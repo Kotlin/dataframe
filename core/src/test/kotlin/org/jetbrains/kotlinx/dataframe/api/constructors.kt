@@ -82,6 +82,32 @@ class ConstructorsTests {
         groupCol.size shouldBe 0
         groupCol.kind() shouldBe ColumnKind.Group
         groupCol.name() shouldBe ""
+
+        val nullableGroupCol = columnOf<AnyRow?>()
+        nullableGroupCol.size shouldBe 0
+        nullableGroupCol.kind() shouldBe ColumnKind.Group
+        nullableGroupCol.name() shouldBe ""
+    }
+
+    @Test
+    fun `columnOf without arguments preserves nullability`() {
+        val nullableStringCol = columnOf<String?>()
+        nullableStringCol.type() shouldBe typeOf<String?>()
+        nullableStringCol shouldBe DataColumn.emptyOf<String?>()
+        nullableStringCol.size shouldBe 0
+        nullableStringCol.kind() shouldBe ColumnKind.Value
+
+        val nullableIntCol = columnOf<Int?>()
+        nullableIntCol.type() shouldBe typeOf<Int?>()
+        nullableIntCol shouldBe DataColumn.emptyOf<Int?>()
+        nullableIntCol.size shouldBe 0
+        nullableIntCol.kind() shouldBe ColumnKind.Value
+
+        val nullableAnyCol = columnOf<Any?>()
+        nullableAnyCol.type() shouldBe typeOf<Any?>()
+        nullableAnyCol shouldBe DataColumn.emptyOf<Any?>()
+        nullableAnyCol.size shouldBe 0
+        nullableAnyCol.kind() shouldBe ColumnKind.Value
     }
 
     @Test

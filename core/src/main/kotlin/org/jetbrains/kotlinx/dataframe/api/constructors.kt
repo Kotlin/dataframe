@@ -453,13 +453,7 @@ public inline fun <reified T> columnOf(vararg values: T): DataColumn<T> =
  *
  * @param T The type of the values the column will hold.
  */
-public inline fun <reified T> columnOf(): DataColumn<T> =
-    createColumnGuessingType(
-        values = emptyList<T>(),
-        suggestedType = TypeSuggestion.InferWithUpperbound(typeOf<T>()),
-        listifyValues = false,
-        allColsMakesColGroup = true,
-    ).forceResolve()
+public inline fun <reified T> columnOf(): DataColumn<T> = DataColumn.createByType<T>(name = "", values = emptyList())
 
 /**
  * Creates a [ColumnGroup] with the given [values] as its children and an empty name.
