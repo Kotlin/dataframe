@@ -72,6 +72,19 @@ class ConstructorsTests {
     }
 
     @Test
+    fun `columnOf without arguments respects frame and group policy`() {
+        val frameCol = columnOf<AnyFrame>()
+        frameCol.size shouldBe 0
+        frameCol.kind() shouldBe ColumnKind.Frame
+        frameCol.name() shouldBe ""
+
+        val groupCol = columnOf<AnyRow>()
+        groupCol.size shouldBe 0
+        groupCol.kind() shouldBe ColumnKind.Group
+        groupCol.name() shouldBe ""
+    }
+
+    @Test
     fun `untitled column naming`() {
         val builder = DynamicDataFrameBuilder()
         repeat(5) {

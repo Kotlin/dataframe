@@ -445,15 +445,21 @@ public inline fun <reified T> columnOf(vararg values: T): DataColumn<T> =
 /**
  * Creates an empty [DataColumn] of type [T] with an empty name.
  *
- * A shorthand for [`DataColumn.emptyOf()`][DataColumn.emptyOf], just like `listOf<T>()` in the stdlib:
- * `columnOf<Int>()` returns an empty value column of type `Int` that can be filled later,
- * without running into the overload resolution ambiguity of the zero-argument `columnOf<T>()` call.
+ * Follows the same column-kind policy as the vararg [columnOf] overload:
+ * `columnOf<Int>()` returns an empty value column that can be filled later,
+ * `columnOf<AnyFrame>()` an empty [FrameColumn], and `columnOf<AnyRow>()` an empty [ColumnGroup].
  *
  * For more information: {@include [DocumentationUrls.ColumnOf]}
  *
  * @param T The type of the values the column will hold.
  */
-public inline fun <reified T> columnOf(): DataColumn<T> = DataColumn.emptyOf<T>()
+public inline fun <reified T> columnOf(): DataColumn<T> =
+    createColumnGuessingType(
+        values = emptyList<T>(),
+        suggestedType = TypeSuggestion.InferWithUpperbound(typeOf<T>()),
+        listifyValues = false,
+        allColsMakesColGroup = true,
+    ).forceResolve()
 
 /**
  * Creates a [ColumnGroup] with the given [values] as its children and an empty name.
