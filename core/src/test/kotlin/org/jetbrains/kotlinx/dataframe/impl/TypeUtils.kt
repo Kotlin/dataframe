@@ -48,6 +48,7 @@ class TypeUtils {
         typeOf<Nothing?>().isPrimitiveArray shouldBe false
     }
 
+    @Suppress("JavaDefaultMethodsNotOverriddenByDelegation", "REDUNDANT_PROJECTION")
     @Test
     fun `projectUpTo keeps nullability of type parameter in supertype`() {
         class NullableItemList<T>(items: List<T?>) : List<T?> by items
