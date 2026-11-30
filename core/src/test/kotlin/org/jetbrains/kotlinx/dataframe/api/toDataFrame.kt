@@ -291,8 +291,6 @@ class CreateDataFrameTests {
         value["data"].type() shouldBe typeOf<List<Int?>>()
     }
 
-    // TODO(#2133): `KType.replace` drops the `?` of a type parameter use
-    @Ignore("toDataFrame drops the `?` of `V?` inside `List<V?>`")
     @Test
     fun `nullable type parameter inside a property type keeps its nullability`() {
         class ListBox<V>(val items: List<V?>)
@@ -303,8 +301,6 @@ class CreateDataFrameTests {
         df["items"].type() shouldBe typeOf<List<Int?>>()
     }
 
-    // TODO(#2133): `KType.replace` drops the `?` of a type parameter use
-    @Ignore("toDataFrame drops the `?` of `V?` inside `List<V?>`")
     @Test
     fun `nullable type parameter inside a property type keeps its nullability with maxDepth`() {
         class ListBox<V>(val items: List<V?>)
@@ -312,6 +308,14 @@ class CreateDataFrameTests {
         val df = listOf(ListBox<Int>(listOf(1, null))).toDataFrame(maxDepth = 10)
 
         df["items"].type() shouldBe typeOf<List<Int?>>()
+    }
+
+    @Test
+    fun `top-level nullable type parameter keeps value-based nullability`() {
+        class NullableBox<V>(val value: V?)
+
+        listOf(NullableBox<Int>(1)).toDataFrame()["value"].type() shouldBe typeOf<Int>()
+        listOf(NullableBox<Int>(null)).toDataFrame()["value"].type() shouldBe typeOf<Int?>()
     }
 
     @Suppress("unused")
