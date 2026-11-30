@@ -57,6 +57,21 @@ class ConstructorsTests {
     }
 
     @Test
+    fun `columnOf without arguments`() {
+        val intCol = columnOf<Int>()
+        intCol shouldBe DataColumn.emptyOf<Int>()
+        intCol.size shouldBe 0
+        intCol.type shouldBe typeOf<Int>()
+        intCol.kind() shouldBe ColumnKind.Value
+
+        val stringCol = columnOf<String>()
+        stringCol shouldBe DataColumn.emptyOf<String>()
+        stringCol.size shouldBe 0
+        stringCol.type shouldBe typeOf<String>()
+        stringCol.name() shouldBe ""
+    }
+
+    @Test
     fun `untitled column naming`() {
         val builder = DynamicDataFrameBuilder()
         repeat(5) {
