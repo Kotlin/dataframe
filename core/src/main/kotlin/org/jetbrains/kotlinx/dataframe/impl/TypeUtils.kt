@@ -135,7 +135,9 @@ internal fun KType.projectDownTo(subClass: KClass<*>): KType {
 
 internal fun KType.replace(substitution: Map<KTypeParameter, KType?>): KType =
     when (val clazz = classifier) {
-        is KTypeParameter -> substitution[clazz] ?: this
+        is KTypeParameter -> substitution[clazz]
+            ?.let { if (isMarkedNullable) it.withNullability(true) else it }
+            ?: this
 
         is KClass<*> -> clazz.createType(
             arguments.map { KTypeProjection(it.variance, it.type?.replace(substitution)) },
