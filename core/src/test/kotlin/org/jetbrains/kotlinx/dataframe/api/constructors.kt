@@ -111,6 +111,14 @@ class ConstructorsTests {
     }
 
     @Test
+    fun `columnOf without arguments is resolvable by name as a column reference`() {
+        val df = dataFrameOf("age" to columnOf(1, 2, 3))
+        val age = columnOf<Int>() named "age"
+        df.getColumn { age }.name() shouldBe "age"
+        df.getColumn { age }.size() shouldBe 3
+    }
+
+    @Test
     fun `untitled column naming`() {
         val builder = DynamicDataFrameBuilder()
         repeat(5) {
