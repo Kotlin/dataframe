@@ -47,4 +47,13 @@ class TypeUtils {
         typeOf<Any>().isPrimitiveArray shouldBe false
         typeOf<Nothing?>().isPrimitiveArray shouldBe false
     }
+
+    @Suppress("JavaDefaultMethodsNotOverriddenByDelegation", "REDUNDANT_PROJECTION")
+    @Test
+    fun `projectUpTo keeps nullability of type parameter in supertype`() {
+        class NullableItemList<T>(items: List<T?>) : List<T?> by items
+
+        typeOf<NullableItemList<Int>>().projectUpTo(List::class) shouldBe typeOf<List<Int?>>()
+        commonType(listOf(typeOf<NullableItemList<Int>>(), typeOf<List<Int>>())) shouldBe typeOf<List<out Int?>>()
+    }
 }

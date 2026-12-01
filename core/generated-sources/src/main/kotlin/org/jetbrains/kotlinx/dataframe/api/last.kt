@@ -147,7 +147,7 @@ public inline fun <T> DataColumn<T>.lastOrNull(predicate: (T) -> Boolean): T? = 
  * [<code>takeWhile</code>][DataFrame.takeWhile],
  * [<code>singleOrNull</code>][DataFrame.singleOrNull], that returns `null` unless there is exactly one row to return.
  *
- * @param [predicate] A [<code>row filter</code>][RowFilter] used to get the last value
+ * @param [predicate] A [<code>row filter</code>][RowFilter] used to get the last row
  * that satisfies a condition specified in this filter.
  *
  * @return A [<code>DataRow</code>][DataRow] containing the last row that matches the given [<code>predicate</code>][predicate],
@@ -432,11 +432,7 @@ public fun <T> PivotGroupBy<T>.last(): ReducedPivotGroupBy<T> = reduce { lastOrN
  *
  * For more information: [See `last` on the documentation website.](https://kotlin.github.io/dataframe/last.html)
  *
- * [See "`pivot` + `groupBy`" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#pivot-groupby)
- *
- * [See `pivot` on the documentation website.](https://kotlin.github.io/dataframe/pivot.html)
- *
- * [See `groupBy` on the documentation website.](https://kotlin.github.io/dataframe/groupby.html)
+ * For more information about [<code>PivotGroupBy</code>][PivotGroupBy] with examples: [See "`pivot` + `groupBy`" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#pivot-groupby)
  *
  *
  *

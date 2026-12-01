@@ -183,7 +183,7 @@ public fun <T> DataFrame<T>.firstOrNull(): DataRow<T>? = if (nrow > 0) first() e
  * [<code>takeLast</code>][DataFrame.takeLast],
  * [<code>single</code>][DataFrame.single], that fails unless there is exactly one row to return.
  *
- * @param [predicate] A [<code>row filter</code>][RowFilter] used to get the first value
+ * @param [predicate] A [<code>row filter</code>][RowFilter] used to get the first row
  * that satisfies a condition specified in this filter.
  *
  * @return A [<code>DataRow</code>][DataRow] containing the first row that matches the given [<code>predicate</code>][predicate].
@@ -435,11 +435,7 @@ public fun <T> PivotGroupBy<T>.first(): ReducedPivotGroupBy<T> = reduce { firstO
  *
  * For more information: [See `first` on the documentation website.](https://kotlin.github.io/dataframe/first.html)
  *
- * [See "`pivot` + `groupBy`" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#pivot-groupby)
- *
- * [See `pivot` on the documentation website.](https://kotlin.github.io/dataframe/pivot.html)
- *
- * [See `groupBy` on the documentation website.](https://kotlin.github.io/dataframe/groupby.html)
+ * For more information about [<code>PivotGroupBy</code>][PivotGroupBy] with examples: [See "`pivot` + `groupBy`" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#pivot-groupby)
  *
  *
  *
