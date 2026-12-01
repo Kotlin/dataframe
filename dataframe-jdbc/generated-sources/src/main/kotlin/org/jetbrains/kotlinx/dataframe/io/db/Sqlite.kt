@@ -174,7 +174,7 @@ public class SqliteCustomConvertersBuilder
          * ### Example
          * ```
          * Sqlite.withCustomConverters {
-         *     forType<String?>("LONGVARCHAR")   // read as `String?` even though affinity says NUMERIC
+         *     forType<String?>("MY_ID")         // read as `String?` even though affinity says NUMERIC
          *     forType<ByteArray?>("BINARY_ID")  // read as raw bytes
          * }
          * ```

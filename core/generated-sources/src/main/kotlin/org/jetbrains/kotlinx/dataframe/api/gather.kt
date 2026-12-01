@@ -255,7 +255,7 @@ public fun <T, C> DataFrame<T>.gather(vararg columns: KProperty<C>): Gather<T, C
  * ```kotlin
  * // Gather `resultA` and `resultB` columns into a single "value" column,
  * // with the "series" column containing a key.
- * // Only values greater than `pValue` are included.
+ * // Only values greater than or equal to `pValue` are included.
  * df.gather { resultA and resultB }.where { it >= pValue }.into("series", "value")
  *
  * // Gather values of all `String` columns
@@ -521,10 +521,10 @@ public class Gather<T, C, K, R>(
      * ```kotlin
      * // Gather all subcolumns in the "results" column group into a single "value" column,
      * // with the "series" column containing a key.
-     * // After `cast`, values are treated as Float in `filter` and `mapValues`.
+     * // After `cast`, values are treated as Float in `where` and `mapValues`.
      * df.gather { results.cols() }
      *   .cast<Float>()
-     *   .filter { it > 0.05 }
+     *   .where { it > 0.05 }
      *   .mapValues { (it + 0.5f).toDouble() }
      *   .into("series", "value")
      * ```

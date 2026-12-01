@@ -49,7 +49,7 @@ public interface ColumnDescription {
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.
@@ -92,7 +92,7 @@ public fun <T> DataColumn<T>.describe(): DataFrame<ColumnDescription> = describe
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.
@@ -134,7 +134,7 @@ public fun <T> DataFrame<T>.describe(): DataFrame<ColumnDescription> =
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.
@@ -209,7 +209,7 @@ public fun <T> DataFrame<T>.describe(columns: ColumnsSelector<T, *>): DataFrame<
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.
@@ -266,7 +266,7 @@ public fun <T> DataFrame<T>.describe(vararg columns: String): DataFrame<ColumnDe
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.
@@ -312,7 +312,7 @@ public fun <T, C : Number?> DataFrame<T>.describe(vararg columns: ColumnReferenc
  * - **`name`** — The name of the column.
  * - **`path`** — path to the column (for hierarchical `DataFrame`)
  * - **`type`** — The data type of the column (e.g., Int, String, Boolean).
- * - **`count`** — The total number of non-null values in the column.
+ * - **`count`** — The total number of values in the column, including `null`s.
  * - **`unique`** — The number of unique values in the column.
  * - **`nulls`** — The count of null (missing) values in the column.
  * - **`top`** — The most frequently occurring value in the column.

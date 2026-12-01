@@ -140,7 +140,8 @@ import kotlin.io.path.inputStream
  * @param allowMissingColumns Whether to allow rows with fewer columns than the header. Default: `true`.
  *
  *   If `true`, rows that are too short will be interpreted as _empty_ values.
- * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+ * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+ *   Default: `true`.
  *
  *   If `true`, rows that are too long will have those columns dropped.
  * @param quote The quote character. Default: `"`.
@@ -304,7 +305,8 @@ public fun DataFrame.Companion.readCsv(
  * @param allowMissingColumns Whether to allow rows with fewer columns than the header. Default: `true`.
  *
  *   If `true`, rows that are too short will be interpreted as _empty_ values.
- * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+ * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+ *   Default: `true`.
  *
  *   If `true`, rows that are too long will have those columns dropped.
  * @param quote The quote character. Default: `"`.
@@ -468,7 +470,8 @@ public fun DataFrame.Companion.readCsv(
  * @param allowMissingColumns Whether to allow rows with fewer columns than the header. Default: `true`.
  *
  *   If `true`, rows that are too short will be interpreted as _empty_ values.
- * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+ * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+ *   Default: `true`.
  *
  *   If `true`, rows that are too long will have those columns dropped.
  * @param quote The quote character. Default: `"`.
@@ -632,7 +635,8 @@ public fun DataFrame.Companion.readCsv(
  * @param allowMissingColumns Whether to allow rows with fewer columns than the header. Default: `true`.
  *
  *   If `true`, rows that are too short will be interpreted as _empty_ values.
- * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+ * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+ *   Default: `true`.
  *
  *   If `true`, rows that are too long will have those columns dropped.
  * @param quote The quote character. Default: `"`.
@@ -796,7 +800,8 @@ public fun DataFrame.Companion.readCsv(
  * @param allowMissingColumns Whether to allow rows with fewer columns than the header. Default: `true`.
  *
  *   If `true`, rows that are too short will be interpreted as _empty_ values.
- * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+ * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+ *   Default: `true`.
  *
  *   If `true`, rows that are too long will have those columns dropped.
  * @param quote The quote character. Default: `"`.

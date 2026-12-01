@@ -277,7 +277,6 @@ private fun <T> List<ColumnWithPath<T>>.singleImpl(): ColumnWithPath<T> =
  * [<code>resolveSingle</code>][resolveSingle] will return the single column of [<code>this</code>][this] if there is only one, else it will throw an exception:
  * In case of an empty [<code>ColumnsResolver</code>][ColumnsResolver], a [<code>NoSuchElementException</code>][NoSuchElementException] will be thrown.
  * In case of more than one column, an [<code>IllegalArgumentException</code>][IllegalArgumentException] will be thrown.
- * If the result is used as a [<code>ColumnSet</code>][ColumnSet], `null` will be converted to an empty list.
  */
 internal fun <T> ColumnsResolver<T>.singleImpl(): SingleColumn<T> =
     object : SingleColumn<T> {

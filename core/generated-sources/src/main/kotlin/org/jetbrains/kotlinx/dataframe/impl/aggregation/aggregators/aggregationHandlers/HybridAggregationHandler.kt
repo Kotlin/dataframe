@@ -22,7 +22,7 @@ import kotlin.reflect.full.withNullability
  * may differ.
  *
  * @param reducer This function actually does the selection/reduction.
- *   Before it is called, nulls are filtered out. The type of the values is passed as [<code>KType</code>][KType] to the selector.
+ *   Before it is called, nulls are filtered out. The type of the values is passed as [<code>KType</code>][KType] to the reducer.
  * @param indexOfResult This function must be supplied to give the index of the result in the input values.
  * @param getReturnType This function must be supplied to give the return type of [<code>reducer</code>][reducer] given some input type and
  *   whether the input is empty.

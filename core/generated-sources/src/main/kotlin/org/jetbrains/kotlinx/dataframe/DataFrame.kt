@@ -114,11 +114,11 @@ public interface DataFrame<out T> :
      * #### Example
      * ```kotlin
      * df.aggregate {
-     *   // Count rows within each group and store the result
+     *   // Count rows and store the result
      *   // into a new "total" column
      *   count() into "total"
      *
-     *   // Compute the maximum in "age" column within each group
+     *   // Compute the maximum in "age" column
      *   // and store it into a new "maxAge" column
      *   max { age } into "maxAge"
      * }

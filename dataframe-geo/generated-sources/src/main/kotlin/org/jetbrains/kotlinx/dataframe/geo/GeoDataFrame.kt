@@ -40,7 +40,7 @@ public class GeoDataFrame<T : WithGeometry>(public val df: DataFrame<T>, public 
      * Transforms the geometries to a specified Coordinate Reference System (CRS).
      *
      * This function reprojects the geometry data from the current CRS to a target CRS.
-     * If no target CRS is specified and the `GeoDataFrame` has no CRS, WGS 84 is used by default.
+     * If the `GeoDataFrame` has no CRS, the source CRS is assumed to be WGS 84 ([<code>DEFAULT_CRS</code>][DEFAULT_CRS]).
      *
      * @param targetCrs The target CRS for transformation.
      * @return A new `GeoDataFrame` with reprojected geometries and the specified CRS.

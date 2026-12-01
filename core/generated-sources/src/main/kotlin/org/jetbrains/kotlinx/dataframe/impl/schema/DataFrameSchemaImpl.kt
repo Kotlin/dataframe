@@ -47,7 +47,7 @@ public class DataFrameSchemaImpl(override val columns: Map<String, ColumnSchema>
 
         // check for each column in this schema if there is a column with the same name in the other schema
         // - if so, check those schemas for equality, taking comparisonMode into account
-        // - if not, consider the other schema derived from this (or unrelated (None) if comparisonMode == STRICT)
+        // - if not, consider this schema derived from the other (or unrelated (None) if comparisonMode == STRICT)
         this.columns.forEach { (thisColName, thisSchema) ->
             val otherSchema = other.columns[thisColName]
             result += when {
@@ -68,7 +68,7 @@ public class DataFrameSchemaImpl(override val columns: Map<String, ColumnSchema>
             if (result == None) return None
         }
         // then check for each column in the other schema if there is a column with the same name in this schema
-        // if not, consider the other schema as super to this (or unrelated (None) if comparisonMode == STRICT)
+        // if not, consider this schema as super to the other (or unrelated (None) if comparisonMode == STRICT)
         other.columns.forEach { (otherColName, _) ->
             if (this.columns[otherColName] != null) return@forEach
             result += if (comparisonMode == STRICT) None else IsSuper

@@ -184,7 +184,8 @@ internal object DelimParams {
     const val ALLOW_MISSING_COLUMNS: Boolean = true
 
     /**
-     * @param ignoreExcessColumns Whether to ignore rows with more columns than the header. Default: `true`.
+     * @param ignoreExcessColumns Whether to ignore excess columns in rows with more columns than the header.
+     *   Default: `true`.
      *
      *   If `true`, rows that are too long will have those columns dropped.
      */
