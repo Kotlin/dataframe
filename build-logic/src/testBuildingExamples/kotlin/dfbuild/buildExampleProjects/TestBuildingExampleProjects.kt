@@ -93,7 +93,9 @@ abstract class TestBuildingExampleProjects {
                     isNoTransferProgress = true
                     isBatchMode = true
                     mavenOpts = "-Xmx2g -XX:MaxMetaspaceSize=512m"
-                    setLocalRepositoryDirectory(File(getGradleProperty("maven.repo.local")!!))
+                    getGradleProperty("maven.repo.local")?.let {
+                        setLocalRepositoryDirectory(File(it))
+                    }
                 },
             ).let { result ->
                 if (result.exitCode != 0) {

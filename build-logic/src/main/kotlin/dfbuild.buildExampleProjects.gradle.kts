@@ -244,6 +244,10 @@ private fun setupGenerateAndRunTestTasks(folder: File, isDev: Boolean) {
         if (buildSystem != BuildSystem.GRADLE && isDev) {
             // Because we're including a dev Maven/Kt-Toolchain project, we need to publish to /build/maven to test it.
             dependsOn(":publishLocal")
+            systemProperty(
+                "gradle.properties.maven.repo.local",
+                layout.buildDirectory.dir("maven").get().asFile.absolutePath,
+            )
         }
 
         maxHeapSize = "512m"
@@ -261,10 +265,6 @@ private fun setupGenerateAndRunTestTasks(folder: File, isDev: Boolean) {
             val value = project.properties[prop]?.toString() ?: continue
             systemProperty("gradle.properties.$prop", value)
         }
-        systemProperty(
-            "gradle.properties.maven.repo.local",
-            layout.buildDirectory.dir("maven").get().asFile.absolutePath,
-        )
     }
     runBuildAllExampleFolders { dependsOn(runTestBuildTask) }
     when (isDev) {
