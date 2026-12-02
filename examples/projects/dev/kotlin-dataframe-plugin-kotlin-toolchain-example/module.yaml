@@ -23,8 +23,8 @@ repositories:
 
 settings:
   kotlin:
-    version: 2.4.21 # TODO $libs.versions.kotlin
+    version: 2.5.0 # TODO $libs.versions.kotlin
     dataframe:
       enabled: true
       # If you don't use libs.versions.toml for dependencies, you can specify the library version like this:
-      # version: 1.0.0-rc1
+      # version: 1.2.3
