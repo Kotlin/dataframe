@@ -163,10 +163,8 @@ internal class DirectedAcyclicGraph<T> private constructor(
  *
  * @see DirectedAcyclicGraph
  */
-@OptIn(ExperimentalTypeInference::class)
-internal fun <T> buildDag(
-    @BuilderInference builder: DirectedAcyclicGraph.Builder<T>.() -> Unit,
-): DirectedAcyclicGraph<T> = DirectedAcyclicGraph.builder<T>().apply(builder).build()
+internal fun <T> buildDag(builder: DirectedAcyclicGraph.Builder<T>.() -> Unit): DirectedAcyclicGraph<T> =
+    DirectedAcyclicGraph.builder<T>().apply(builder).build()
 
 /**
  * Builds a new [<code>DirectedAcyclicGraph</code>][DirectedAcyclicGraph] using the provided [<code>edges</code>][edges].
