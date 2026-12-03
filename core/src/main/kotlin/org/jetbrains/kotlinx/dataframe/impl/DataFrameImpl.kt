@@ -112,7 +112,7 @@ internal open class DataFrameImpl<T>(cols: List<AnyCol>, val nrow: Int) :
 
     override fun <R> aggregate(body: AggregateGroupedBody<T, R>): DataRow<T> {
         val receiver = GroupByReceiverImpl(this, false)
-        body(receiver, receiver)
+        val _ = body(receiver, receiver)
         val row = receiver.compute() ?: DataFrame.empty(1)[0]
         return row.castUnchecked()
     }
