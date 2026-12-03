@@ -143,8 +143,7 @@ Refer to
 [Get started with Kotlin DataFrame on Maven](https://kotlin.github.io/dataframe/setupmaven.html).
 This also describes how to set up the compiler plugin.
 
-*
-See [a Maven example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-maven-example).
+* See [our Maven example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-maven-example).
 
 ### The Kotlin Toolchain
 
@@ -164,8 +163,7 @@ Refer to
 [Get started with Kotlin DataFrame on the Kotlin Toolchain](https://kotlin.github.io/dataframe/setupkotlintoolchain.html).
 This also describes how to set up the compiler plugin.
 
-*
-See [a Kotlin Toolchain example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-kotlin-toolchain-example).
+* See [a Kotlin Toolchain example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-kotlin-toolchain-example).
 
 ### Kotlin Notebook
 
