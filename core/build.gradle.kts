@@ -351,7 +351,6 @@ tasks.withType<DokkaBaseTask>().configureEach {
 tasks.withType<KotlinCompile> {
     compilerOptions {
         optIn.addAll("kotlin.RequiresOptIn")
-        freeCompilerArgs.addAll("-Xinline-classes")
         freeCompilerArgs.addAll("-jvm-default=no-compatibility")
     }
 }
