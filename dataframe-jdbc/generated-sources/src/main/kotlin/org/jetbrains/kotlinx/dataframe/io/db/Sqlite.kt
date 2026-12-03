@@ -520,6 +520,7 @@ public class Sqlite(
             else -> unsupportedConversion(value, "kotlinx.datetime.LocalTime", meta)
         }
 
+    @Suppress("RETURN_VALUE_NOT_USED")
     private fun parseStringAsInstant(s: String, meta: TableColumnMetadata): Instant {
         // Try, in order: full ISO instant, LocalDateTime (T or space separator), LocalDate.
         runCatching { return Instant.parse(s) }
@@ -533,6 +534,7 @@ public class Sqlite(
         parseFailure(s, "an ISO 8601 date/time", meta)
     }
 
+    @Suppress("RETURN_VALUE_NOT_USED")
     private fun parseStringAsLocalDate(s: String, meta: TableColumnMetadata): LocalDate {
         runCatching { return JavaLocalDate.parse(s).toKotlinLocalDate() }
         // Also accept full date-time / instant strings — truncate to the date portion.
@@ -540,6 +542,7 @@ public class Sqlite(
         parseFailure(s, "an ISO 8601 date", meta)
     }
 
+    @Suppress("RETURN_VALUE_NOT_USED")
     private fun parseStringAsLocalDateTime(s: String, meta: TableColumnMetadata): LocalDateTime {
         val normalised = s.replace(' ', 'T')
         runCatching { return JavaLocalDateTime.parse(normalised).toKotlinLocalDateTime() }
@@ -549,6 +552,7 @@ public class Sqlite(
         parseFailure(s, "an ISO 8601 date-time", meta)
     }
 
+    @Suppress("RETURN_VALUE_NOT_USED")
     private fun parseStringAsLocalTime(s: String, meta: TableColumnMetadata): LocalTime {
         runCatching { return JavaLocalTime.parse(s).toKotlinLocalTime() }
         parseFailure(s, "an ISO 8601 time", meta)
