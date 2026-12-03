@@ -114,8 +114,7 @@ class SchemaTests {
             |name: String
             |age: Int
             """.trimMargin()
-        // unordered, the marker is an interface, so the order is the one reflection reports
-        // the properties in — neither the declaration order nor the order of the columns
+        // unordered, the marker is an interface, so the order is the one reflection reports the properties in
         df.compileTimeSchema(ordered = false).toString() shouldBe
             """
             |name: String
