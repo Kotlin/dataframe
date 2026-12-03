@@ -75,7 +75,7 @@ internal inline fun <C : Any?> Sequence<C>.indexOfBestBy(isBetterThan: IsBetterT
 
         else -> {
             var bestIndex = 0
-            reduceIndexed { index, bestFound, next ->
+            val _ = reduceIndexed { index, bestFound, next ->
                 if (next.isBetterThan(bestFound)) {
                     bestIndex = index
                     next

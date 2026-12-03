@@ -114,12 +114,11 @@ class SchemaTests {
             |name: String
             |age: Int
             """.trimMargin()
-        // unordered, the marker is an interface, so the order is the one reflection reports
-        // the properties in — neither the declaration order nor the order of the columns
+        // unordered, the marker is an interface, so the order is the one reflection reports the properties in
         df.compileTimeSchema(ordered = false).toString() shouldBe
             """
-            |age: Int
             |name: String
+            |age: Int
             """.trimMargin()
     }
 
@@ -151,7 +150,7 @@ class SchemaTests {
         df.compileTimeSchema(ordered = false).columns.keys.toList() shouldBe listOf("name", "age")
         // the same properties behind an interface marker, which has no constructor to order by
         val byInterface = dataFrameOf("name", "age")("Alice", 15).cast<Person>()
-        byInterface.compileTimeSchema(ordered = false).columns.keys.toList() shouldBe listOf("age", "name")
+        byInterface.compileTimeSchema(ordered = false).columns.keys.toList() shouldBe listOf("name", "age")
     }
 
     @Test

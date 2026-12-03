@@ -1,4 +1,3 @@
-
 <picture>
   <source
     media="(prefers-color-scheme: dark)"
@@ -12,17 +11,19 @@
 
 # 
 
-[![JetBrains incubator project](https://jb.gg/badges/incubator.svg)](https://confluence.jetbrains.com/display/ALL/JetBrains+on+GitHub)
-[![Kotlin component beta stability](https://img.shields.io/badge/project-beta-kotlin.svg?colorA=555555&colorB=DB3683&label=&logo=kotlin&logoColor=ffffff&logoWidth=10)](https://kotlinlang.org/docs/components-stability.html)
-[![Kotlin](https://img.shields.io/badge/kotlin-2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
+[![JetBrains official project](https://jb.gg/badges/official.svg)](https://confluence.jetbrains.com/display/ALL/JetBrains+on+GitHub)
+[![Kotlin Stable](https://kotl.in/badges/stable.svg)](https://kotlinlang.org/docs/components-stability.html)
+[![Kotlin](https://img.shields.io/badge/kotlin-2.5.0-blue.svg?logo=kotlin)](http://kotlinlang.org)
 [![Dynamic XML Badge](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Forg%2Fjetbrains%2Fkotlinx%2Fdataframe%2Fmaven-metadata.xml&query=%2F%2Fversion%5Bnot%28contains%28text%28%29%2C%27dev%27%29%29+and+not%28contains%28text%28%29%2C%27n%27%29%29%5D%5Blast%28%29%5D&label=Release%20version)](https://search.maven.org/artifact/org.jetbrains.kotlinx/dataframe)
 [![Dynamic XML Badge](https://img.shields.io/badge/dynamic/xml?url=https%3A%2F%2Frepo1.maven.org%2Fmaven2%2Forg%2Fjetbrains%2Fkotlinx%2Fdataframe%2Fmaven-metadata.xml&query=%2F%2Fversion%5Bcontains%28text%28%29%2C%22dev%22%29%5D%5Blast%28%29%5D&label=Dev%20version&color=yellow
 )](https://search.maven.org/artifact/org.jetbrains.kotlinx/dataframe)
 [![GitHub License](https://img.shields.io/badge/license-Apache%20License%202.0-blue.svg?style=flat)](http://www.apache.org/licenses/LICENSE-2.0)
+[![KDoc link](https://img.shields.io/badge/API_reference-KDoc-blue)](https://kotlin.github.io/dataframe/api-docs)
+[![Documentation link](https://img.shields.io/badge/Documentation-Website-blue)](https://kotlin.github.io/dataframe)
 
-Kotlin DataFrame provides type-safe, in-memory processing of tabular data on the JVM. 
-It reconciles Kotlin's static typing with the dynamic nature of data, 
-utilizing the full power of the Kotlin language with the interactive compiler plugin 
+Kotlin DataFrame provides type-safe, in-memory processing of tabular data on the JVM.
+It reconciles Kotlin's static typing with the dynamic nature of data,
+utilizing the full power of the Kotlin language with the interactive compiler plugin
 that provides type-safe access to columns by evaluating structure changes on-the-fly at compile time.
 
 * **Hierarchical** — represents hierarchical data structures, such as JSON or a tree of JVM objects.
@@ -80,7 +81,7 @@ walks coding agents through writing an operation page.
 
 ### What's new
 
-1.0.0-rc02: [Release notes](https://github.com/Kotlin/dataframe/releases/tag/v1.0.0-rc02)
+1.0.0: [Release notes](https://github.com/Kotlin/dataframe/releases/tag/v1.0.0)
 
 ## Setup
 
@@ -93,7 +94,7 @@ Add dependencies in the `build.gradle.kts` script:
 
 ```kotlin
 dependencies {
-    implementation("org.jetbrains.kotlinx:dataframe:1.0.0-rc02")
+    implementation("org.jetbrains.kotlinx:dataframe:1.0.0")
 }
 ```
 
@@ -109,10 +110,11 @@ Refer to
 [Get started with Kotlin DataFrame on Gradle](https://kotlin.github.io/dataframe/setupgradle.html)
 for detailed setup instructions (including Groovy DSL), and how to set up the compiler plugin.
 
-* You can also check the [Custom Gradle Configuration](https://kotlin.github.io/dataframe/setupcustomgradle.html) if you don't need certain formats as dependencies.
+* You can also check the [Custom Gradle Configuration](https://kotlin.github.io/dataframe/setupcustomgradle.html) if you
+  don't need certain formats as dependencies.
 * For Android projects, see [Setup Kotlin DataFrame on Android](https://kotlin.github.io/dataframe/setupandroid.html).
-* See [IDEA Gradle example projects](examples) 
-and [a Gradle example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-gradle-example).
+* See [IDEA Gradle example projects](examples)
+  and [a Gradle example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-gradle-example).
 
 ### Maven
 
@@ -122,7 +124,7 @@ Add dependencies in the `pom.xml` configuration file:
 <dependency>
     <groupId>org.jetbrains.kotlinx</groupId>
     <artifactId>dataframe</artifactId>
-    <version>1.0.0-rc02</version>
+    <version>1.0.0</version>
 </dependency>
 ```
 
@@ -141,7 +143,7 @@ Refer to
 [Get started with Kotlin DataFrame on Maven](https://kotlin.github.io/dataframe/setupmaven.html).
 This also describes how to set up the compiler plugin.
 
-* See [a Maven example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-maven-example).
+* See [our Maven example project with the Kotlin DataFrame compiler plugin](examples/projects/kotlin-dataframe-plugin-maven-example).
 
 ### The Kotlin Toolchain
 
@@ -152,7 +154,7 @@ Add the DataFrame library dependency to your `module.yaml` file:
 
 ```yaml
 dependencies:
-  - org.jetbrains.kotlinx:dataframe:1.0.0-rc02
+    - org.jetbrains.kotlinx:dataframe:1.0.0
 ```
 
 `mavenCentral` is already configured by default in the Kotlin Toolchain, so no need to add it manually.
@@ -188,15 +190,15 @@ to get the latest stable version without updating the Kotlin kernel:
 Or manually specify the version:
 
 ```
-%use dataframe(1.0.0-rc02n)
+%use dataframe(1.0.0n)
 ```
 
 > [!WARNING]
 > Please, use `0.16.0-736` Kotlin Jupyter kernel version or higher for descriptor compatibility
 >
-> Use specified `1.0.0-rc02n` version in Kotlin Notebook.
+> Use specified `1.0.0n` version in Kotlin Notebook.
 > Due to [a known issue](https://github.com/Kotlin/dataframe/issues/1116),
-> common `dataframe:1.0.0-rc02` version works incorrectly in Notebook.
+> common `dataframe:1.0.0` version works incorrectly in Notebook.
 >
 > If you use [`kandy`](https://github.com/Kotlin/kandy) in your notebook, add it after the `dataframe`:
 > ```kotlin
@@ -295,8 +297,10 @@ other recommended versions.
 | 1.0.0-Beta5              | 8 / 11               | 2.3.20         | 0.16.0-736             | 19.0.0               | 2.3.20 / IDEA 2026.1+   | 0.8.4                    |
 | 1.0.0-rc01n  (notebooks) | 8 / 11               | 2.4.0          | 0.16.0-736             | 19.0.0               | -                       | 0.8.5                    |
 | 1.0.0-rc01               | 8 / 11               | 2.4.0          | 0.16.0-736             | 19.0.0               | 2.4.10 / IDEA 2026.1.4+ | 0.8.5                    |
-| 1.0.0-rc02n  (notebooks) | 8 / 11               | 2.4.21          | 0.16.0-736             | 19.0.0               | -                       | 0.8.6                    |
-| 1.0.0-rc02               | 8 / 11               | 2.4.21          | 0.16.0-736             | 19.0.0               | 2.4.21 / IDEA 2026.2.3+ | 0.8.6                    |
+| 1.0.0-rc02n  (notebooks) | 8 / 11               | 2.4.21         | 0.16.0-736             | 19.0.0               | -                       | 0.8.6                    |
+| 1.0.0-rc02               | 8 / 11               | 2.4.21         | 0.16.0-736             | 19.0.0               | 2.4.21 / IDEA 2026.2.3+ | 0.8.6                    |
+| 1.0.0n  (notebooks)      | 8 / 11               | 2.4.21 / 2.5.0 | 0.16.0-736             | 19.0.0               | -                       | 0.8.6                    |
+| 1.0.0                    | 8 / 11               | 2.4.21 / 2.5.0 | 0.19.0-958             | 19.0.0               | 2.5.0 / IDEA 2026.2.3+  | 0.8.6                    |
 
 ## Code of Conduct
 
