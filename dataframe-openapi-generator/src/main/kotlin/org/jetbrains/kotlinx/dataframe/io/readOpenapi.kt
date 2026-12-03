@@ -221,7 +221,7 @@ private fun Map<String, Schema<*>>.toMarkers(topInterfaceName: ValidFieldName): 
     // convert all the retrievable markers to actual markers, resolving references as we go and if possible
     while (retrievableMarkers.isNotEmpty()) {
         try {
-            retrievableMarkers.entries.first { (name, retrieveMarker) ->
+            val _ = retrievableMarkers.entries.first { (name, retrieveMarker) ->
                 // To avoid producing additional markers twice due to a CannotFindRefMarker, save them here first
                 val additionalMarkers = mutableMapOf<String, OpenApiMarker>()
 
