@@ -4,7 +4,7 @@ kotlinJupyter = "0.19.0-958"
 ktlint-gradle = "14.2.0"
 ktlint = "1.8.0"
 
-kotlin = "2.4.21"
+kotlin = "2.5.0"
 kotlinpoet = "2.4.0"
 
 # The jvmToolchain version. Gradle should run with this JDK version.
@@ -15,7 +15,7 @@ dokka = "2.3.0"
 libsPublisher = "2.2.0-rc3-dev-59"
 
 # Latest release version of DataFrame, used in examples
-dataframe = "1.0.0-rc02"
+dataframe = "1.0.0"
 
 korro = "0.2.2"
 
