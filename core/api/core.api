@@ -6606,6 +6606,7 @@ public final class org/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords : j
 	public static final field Companion Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords$Companion;
 	public static final field DATA Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
 	public static final field ENUM Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
+	public static final field ERROR Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
 	public static final field EXPECT Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
 	public static final field EXTERNAL Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
 	public static final field FINAL Lorg/jetbrains/kotlinx/dataframe/keywords/ModifierKeywords;
@@ -6657,6 +6658,7 @@ public final class org/jetbrains/kotlinx/dataframe/keywords/SoftKeywords : java/
 	public static final field DELEGATE Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
 	public static final field DYNAMIC Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
 	public static final field ENUM Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
+	public static final field ERROR Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
 	public static final field EXPECT Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
 	public static final field EXTERNAL Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
 	public static final field FIELD Lorg/jetbrains/kotlinx/dataframe/keywords/SoftKeywords;
