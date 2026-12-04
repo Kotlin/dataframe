@@ -1,7 +1,7 @@
 [versions]
 # TODO Sync manually with module.yaml and build-config/plugin.yaml!
 kotlin = "2.5.0"
-dataframe = "1.0.1-dev"
+dataframe = "1.1.0-dev"
 kandy = "0.8.6"
 ktlint = "1.8.0"
 
