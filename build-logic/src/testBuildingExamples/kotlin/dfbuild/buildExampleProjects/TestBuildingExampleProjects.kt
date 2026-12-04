@@ -126,8 +126,9 @@ abstract class TestBuildingExampleProjects {
                 .directory(folder)
                 .apply {
                     // TODO this may stop working if `kotlin` ever stops running on the JVM
-                    environment()["KOTLIN_CLI_JAVA_OPTIONS"] =
-                        "\"-Dmaven.repo.local=${getGradleProperty("maven.repo.local")!!}\""
+                    getGradleProperty("maven.repo.local")?.let {
+                        environment()["KOTLIN_CLI_JAVA_OPTIONS"] = "\"-Dmaven.repo.local=$it\""
+                    }
                 }
                 .redirectOutput(ProcessBuilder.Redirect.INHERIT)
                 .redirectError(ProcessBuilder.Redirect.INHERIT)
