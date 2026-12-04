@@ -57,6 +57,68 @@ class ConstructorsTests {
     }
 
     @Test
+    fun `columnOf without arguments`() {
+        val intCol = columnOf<Int>()
+        intCol shouldBe DataColumn.emptyOf<Int>()
+        intCol.size shouldBe 0
+        intCol.type shouldBe typeOf<Int>()
+        intCol.kind() shouldBe ColumnKind.Value
+
+        val stringCol = columnOf<String>()
+        stringCol shouldBe DataColumn.emptyOf<String>()
+        stringCol.size shouldBe 0
+        stringCol.type shouldBe typeOf<String>()
+        stringCol.name() shouldBe ""
+    }
+
+    @Test
+    fun `columnOf without arguments respects frame and group policy`() {
+        val frameCol = columnOf<AnyFrame>()
+        frameCol.size shouldBe 0
+        frameCol.kind() shouldBe ColumnKind.Frame
+        frameCol.name() shouldBe ""
+
+        val groupCol = columnOf<AnyRow>()
+        groupCol.size shouldBe 0
+        groupCol.kind() shouldBe ColumnKind.Group
+        groupCol.name() shouldBe ""
+
+        val nullableGroupCol = columnOf<AnyRow?>()
+        nullableGroupCol.size shouldBe 0
+        nullableGroupCol.kind() shouldBe ColumnKind.Group
+        nullableGroupCol.name() shouldBe ""
+    }
+
+    @Test
+    fun `columnOf without arguments preserves nullability`() {
+        val nullableStringCol = columnOf<String?>()
+        nullableStringCol.type() shouldBe typeOf<String?>()
+        nullableStringCol shouldBe DataColumn.emptyOf<String?>()
+        nullableStringCol.size shouldBe 0
+        nullableStringCol.kind() shouldBe ColumnKind.Value
+
+        val nullableIntCol = columnOf<Int?>()
+        nullableIntCol.type() shouldBe typeOf<Int?>()
+        nullableIntCol shouldBe DataColumn.emptyOf<Int?>()
+        nullableIntCol.size shouldBe 0
+        nullableIntCol.kind() shouldBe ColumnKind.Value
+
+        val nullableAnyCol = columnOf<Any?>()
+        nullableAnyCol.type() shouldBe typeOf<Any?>()
+        nullableAnyCol shouldBe DataColumn.emptyOf<Any?>()
+        nullableAnyCol.size shouldBe 0
+        nullableAnyCol.kind() shouldBe ColumnKind.Value
+    }
+
+    @Test
+    fun `columnOf without arguments is resolvable by name as a column reference`() {
+        val df = dataFrameOf("age" to columnOf(1, 2, 3))
+        val age = columnOf<Int>() named "age"
+        df.getColumn { age }.name() shouldBe "age"
+        df.getColumn { age }.size() shouldBe 3
+    }
+
+    @Test
     fun `untitled column naming`() {
         val builder = DynamicDataFrameBuilder()
         repeat(5) {
