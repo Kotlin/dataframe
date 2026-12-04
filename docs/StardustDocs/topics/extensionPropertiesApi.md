@@ -244,7 +244,7 @@ df.sizeInInches
 ## Custom extension properties
 
 Sometimes it is useful to define your own extension properties 
-based on a [data schema](schema.md).
+based on a [data schema](schemas.md).
 
 For example, consider a simple dataframe with two columns and the following `BranchData` schema:
 

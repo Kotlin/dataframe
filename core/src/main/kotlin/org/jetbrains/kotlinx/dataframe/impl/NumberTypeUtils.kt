@@ -105,7 +105,7 @@ internal fun getUnifiedNumberClassGraph(
  * @param second The second numeric type to compare. Cannot be null.
  * @param options See [UnifiedNumberTypeOptions]
  * @return The nearest common numeric type between the two input classes.
- *   If no common class is found, [IllegalStateException] is thrown.
+ *   If no common class is found, `null` is returned.
  * @see UnifyingNumbers
  */
 internal fun getUnifiedNumberTypeOrNull(

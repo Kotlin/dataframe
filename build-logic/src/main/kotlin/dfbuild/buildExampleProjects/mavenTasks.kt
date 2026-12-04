@@ -14,7 +14,7 @@ import java.io.File
  * - .editorconfig
  *
  * @param isDev if true, the DataFrame version in pom.xml will be substituted by the root project's version.
- *   To test a Maven dev build successfully, make sure `publishToMavenLocal` runs before this task.
+ *   To test a Maven dev build successfully, make sure `:publishLocal` runs before this task.
  */
 internal fun Project.setupMavenSyncVersionsTask(
     name: String,
