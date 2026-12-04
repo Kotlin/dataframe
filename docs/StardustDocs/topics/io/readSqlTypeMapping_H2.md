@@ -94,12 +94,12 @@ converted before it can be used as the type it really is.
 - [`ROW(...)`](https://www.h2database.com/html/datatypes.html#row_type) composite /
   structured types; driver reports `Types.OTHER`; DataFrame column type is `Any`.
 - [`INTERVAL`](https://www.h2database.com/html/datatypes.html#interval_type) subtypes
-  (all 13); read as their text form to a `String` column.
+  (all 13); read as an `Any` column holding `org.h2.api.Interval` values.
 - [Domain types](https://www.h2database.com/html/commands.html#create_domain) (H2 supports
   `CREATE DOMAIN`); transparent at the JDBC layer — the underlying primitive's mapping
   applies with a column of the corresponding type.
 - [`GEOMETRY`](https://www.h2database.com/html/datatypes.html#geometry_type) in binary/WKB
-  form; DataFrame reads only the WKT text form to a `String` column.
+  form; DataFrame reads it as an opaque `Any` column.
 
 ## H2 modes
 
