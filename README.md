@@ -166,7 +166,7 @@ This also describes how to set up the compiler plugin.
 ### Kotlin Notebook
 
 You can use Kotlin DataFrame in [Kotlin Notebook](https://kotlinlang.org/docs/kotlin-notebook-overview.html),
-or other interactive environment with [Kotlin Jupyter Kernel](https://github.com/Kotlin/kotlin-jupyter) support,
+or other interactive environments with [Kotlin Jupyter Kernel](https://github.com/Kotlin/kotlin-jupyter) support,
 such as [Datalore](https://datalore.jetbrains.com/),
 and [Jupyter Notebook](https://jupyter.org/).
 

@@ -47,7 +47,7 @@ import java.util.Arrays
  * Kotlin Notebook Plugin acts as a client of Kotlin Jupyter kernel and uses this functionality
  * for dynamic pagination when rendering dataframes.
  * The plugin sends the following code to the kernel to evaluate:
- * DISPLAY(KotlinNotebooksPluginUtils.getRowsSubsetForRendering(Out[...], 0, 20), "")
+ * DISPLAY(KotlinNotebookPluginUtils.getRowsSubsetForRendering(Out[...], 0, 20), "")
  */
 public object KotlinNotebookPluginUtils {
     private const val KTNB_IDE_BUILD_PROP = "KTNB_IDE_BUILD_NUMBER"
