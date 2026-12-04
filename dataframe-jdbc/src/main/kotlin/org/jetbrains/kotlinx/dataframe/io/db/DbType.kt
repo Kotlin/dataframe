@@ -690,12 +690,13 @@ public abstract class DbType(public val dbTypeInJdbcUrl: String) {
      */
     private fun handleArrayValues(values: List<Any?>): List<Array<*>?> {
         // Intermediate variable for the first mapping
-        val sqlArrays = values.mapNotNull {
+        val sqlArrays = values.map {
             (it as? java.sql.Array)?.array?.let { array -> array as? Array<*> }
         }
 
         // Flatten the arrays to iterate through all elements and filter out null values, then map to component types
         val allElementTypes = sqlArrays
+            .filterNotNull()
             .flatMap { array ->
                 (array.javaClass.componentType?.kotlin?.let { listOf(it) } ?: emptyList())
             } // Get the component type of each array and convert it to a Kotlin class, if available
@@ -707,7 +708,7 @@ public abstract class DbType(public val dbTypeInJdbcUrl: String) {
             ?: Any::class // Fallback to Any::class if multiple distinct types or no elements found
 
         return if (commonElementType != Any::class) {
-            sqlArrays.map { castArray(it, commonElementType).toTypedArray() }
+            sqlArrays.map { array -> array?.let { castArray(it, commonElementType).toTypedArray() } }
         } else {
             sqlArrays
         }
