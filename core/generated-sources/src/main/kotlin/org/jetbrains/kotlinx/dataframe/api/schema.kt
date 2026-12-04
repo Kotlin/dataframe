@@ -230,8 +230,8 @@ public fun GroupBy<*, *>.schema(): DataFrameSchema = toDataFrame().schema()
  *   That holds for any class with such a constructor, `data` or not; a Java record is the one
  *   exception, its constructor cannot be read.
  *   Without such a constructor — for an interface marker, for instance — the order is the one
- *   reflection reports the properties of [<code>T</code>][T] in, which is neither their declaration order
- *   nor the order of the columns.
+ *   reflection reports the properties of [<code>T</code>][T] in, which could be neither their declaration order
+ *   nor the order of the columns, depending on your Kotlin version.
  * @return The [<code>DataFrameSchema</code>][DataFrameSchema] that follows from the type argument [<code>T</code>][T] of this [<code>DataFrame</code>][DataFrame].
  * @see [DataFrame.schema]
  */
