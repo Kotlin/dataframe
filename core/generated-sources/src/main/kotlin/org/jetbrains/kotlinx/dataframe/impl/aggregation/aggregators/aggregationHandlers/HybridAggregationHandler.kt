@@ -49,7 +49,7 @@ internal class HybridAggregationHandler<in Value : Any, out Return : Any?>(
      * Base function of [<code>Aggregator</code>][Aggregator].
      *
      * Aggregates the given values, taking [<code>valueType</code>][valueType] into account,
-     * filtering nulls (only if [<code>valueType.type.isMarkedNullable</code>][KType.isMarkedNullable]),
+     * filtering nulls (only if [<code>valueType.kType.isMarkedNullable</code>][KType.isMarkedNullable]),
      * and computes a single resulting value.
      *
      * When the exact [<code>valueType</code>][valueType] is unknown, use [<code>calculateValueType</code>][calculateValueType] or [<code>aggregateCalculatingValueType</code>][aggregateCalculatingValueType].

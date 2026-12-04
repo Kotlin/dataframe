@@ -320,7 +320,7 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
  * ```kotlin
  * // The sum of all ages in the "age" Int column
  * df.age.sum()
- * // The sum of all weights in the "weight" `Double?` column, ignoring `null` values
+ * // The sum of all weights in the "weight" `Int?` column, ignoring `null` values
  * df.weight.sum()
  * ```
  *

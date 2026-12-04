@@ -633,7 +633,7 @@ public interface TakeColumnsSelectionDsl {
      *
      * #### Examples for this overload:
      *
-     * `df.`[<code>select</code>][DataFrame.select]` { myColumnGroup.`[<code>takeLast</code>][SingleColumn.takeLastCols]`(1) }`
+     * `df.`[<code>select</code>][DataFrame.select]` { myColumnGroup.`[<code>takeLastCols</code>][SingleColumn.takeLastCols]`(1) }`
      *
      * See also:
      * - [<code>take</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.take] — takes the first `n` columns instead.
@@ -892,7 +892,7 @@ public interface TakeColumnsSelectionDsl {
      *
      * #### Examples for this overload:
      *
-     * `df.`[<code>select</code>][DataFrame.select]` { myColumnGroup.`[<code>takeWhile</code>][SingleColumn.takeColsWhile]` { it.`[<code>name</code>][ColumnWithPath.name]`.`[<code>startsWith</code>][String.startsWith]`("my") } }`
+     * `df.`[<code>select</code>][DataFrame.select]` { myColumnGroup.`[<code>takeColsWhile</code>][SingleColumn.takeColsWhile]` { it.`[<code>name</code>][ColumnWithPath.name]`.`[<code>startsWith</code>][String.startsWith]`("my") } }`
      *
      * See also:
      * - [<code>take</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.take] — takes a fixed number of first columns.

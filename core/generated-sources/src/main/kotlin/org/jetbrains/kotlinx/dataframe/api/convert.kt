@@ -720,10 +720,10 @@ public fun <T, C, R> Convert<T, DataRow<C>>.asFrame(
  * // Convert all columns into column groups, each containing the original column
  * df.convert { all() }.asColumn { listOf(it).toColumnGroup(it.name) }
  * // Converts all `String` columns by applying heavyIO to each element in parallel and assembling results back into columns.
- * df.convert { colsOf<String>() }.asColumn { it.asList().parallelStream().map { heavyIO(it) }.toList().toColumn() }`
+ * df.convert { colsOf<String>() }.asColumn { it.asList().parallelStream().map { heavyIO(it) }.toList().toColumn() }
  * ```
  *
- * @return A new [<code>DataFrame</code>][DataFrame] with the values converted to [<code>type</code>][type].
+ * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by the columns returned by [<code>columnConverter</code>][columnConverter].
  */
 @Refine
 @Interpretable("ConvertAsColumn")

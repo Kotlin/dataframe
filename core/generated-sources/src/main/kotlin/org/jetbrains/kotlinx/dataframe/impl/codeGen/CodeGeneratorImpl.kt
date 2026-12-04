@@ -9,7 +9,7 @@ import org.jetbrains.kotlinx.dataframe.DataRow
 import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
 import org.jetbrains.kotlinx.dataframe.api.ColumnSelectionDsl
 import org.jetbrains.kotlinx.dataframe.api.DataSchemaEnum
-import org.jetbrains.kotlinx.dataframe.api.cast
+import org.jetbrains.kotlinx.dataframe.api.castUnchecked
 import org.jetbrains.kotlinx.dataframe.codeGen.BaseField
 import org.jetbrains.kotlinx.dataframe.codeGen.Code
 import org.jetbrains.kotlinx.dataframe.codeGen.CodeGenResult
@@ -52,7 +52,7 @@ internal val charsToQuote = """[ `(){}\[\].<>'"/|\\!?@:;%^&*#$-]""".toRegex()
 
 /**
  * Simple utility function that creates a [<code>CodeWithTypeCastGenerator</code>][CodeWithTypeCastGenerator] using [<code>code</code>][code] and [<code>TypeCastGenerator.DataFrameApi</code>][TypeCastGenerator.DataFrameApi],
- * meaning it uses the [<code>cast</code>][cast] functions of DataFrame.
+ * meaning it uses the [<code>castUnchecked</code>][castUnchecked] functions of DataFrame.
  */
 internal fun createCodeWithTypeCastGenerator(code: String, vararg targetTypeNames: String) =
     CodeWithTypeCastGenerator(code, TypeCastGenerator.DataFrameApi(*targetTypeNames))

@@ -638,7 +638,7 @@ internal infix fun <T, C> RowValueFilter<T, C>?.and(other: RowValueFilter<T, C>)
  *
  * `df.`[<code>update</code>][update]` { `[<code>colsOf</code>][colsOf]`<`[<code>Int</code>][Int]`?>() }.`[<code>notNull</code>][notNull]`().`[<code>perRowCol</code>][Update.perRowCol]` { row, col ->`
  *
- * &nbsp;&nbsp;&nbsp;&nbsp;`row[col] / col.`[<code>mean</code>][DataColumn.mean]`(skipNA = true)`
+ * &nbsp;&nbsp;&nbsp;&nbsp;`row[col] / col.`[<code>mean</code>][DataColumn.mean]`(skipNaN = true)`
  *
  * `}`
  *

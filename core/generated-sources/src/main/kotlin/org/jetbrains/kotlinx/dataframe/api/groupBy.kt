@@ -204,7 +204,7 @@ internal interface GroupByDocs {
      * __`.`__[<code><pivot_groupBy_reducer></code>][PivotGroupByDocs.Reducing]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     * `| `__`.`__[<code><pivot_groupBy_groupBy></code>][PivotGroupByDocs.Aggregation]
+     * `| `__`.`__[<code><pivot_groupBy_aggregator></code>][PivotGroupByDocs.Aggregation]
      *
      * Check out [<code>PivotGroupBy Grammar</code>][PivotGroupByDocs.Grammar] for more information.
      */

@@ -376,8 +376,8 @@ public fun <T, C> GroupClause<T, C>.into(
  * df.group { age and weight }.into("info")
  * ```
  *
- * @param [column] A [<code>ColumnsSelector</code>][ColumnsSelector] that defines the path to a [<code>ColumnGroup</code>][ColumnGroup]
- * in the [<code>DataFrame</code>][DataFrame], where the selected columns will be moved.
+ * @param [column] The name of the [<code>ColumnGroup</code>][ColumnGroup]
+ * in the [<code>DataFrame</code>][DataFrame] where the selected columns will be moved.
  */
 @Refine
 @Interpretable("Into0")

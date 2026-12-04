@@ -221,7 +221,7 @@ public fun DbValuePreprocessor<*, *>.castToAny(): DbValuePreprocessor<Any?, Any?
 public fun interface DbColumnBuilder<in D, out P> {
 
     /**
-     * Converts the given [<code>values</code>][values]: [<code>DataColumn</code>][DataColumn] with values of type [<code>D</code>][D] to a [<code>DataColumn</code>][DataColumn] with values of type [<code>P</code>][P].
+     * Converts the given [<code>values</code>][values]: [<code>List</code>][List] with values of type [<code>D</code>][D] to a [<code>DataColumn</code>][DataColumn] with values of type [<code>P</code>][P].
      */
     public fun buildDataColumn(name: String, values: List<D>, inferNullability: Boolean): DataColumn<P>
 }

@@ -250,7 +250,7 @@ internal interface MeanDocs : CommonStatisticsDocs {
  * ```kotlin
  * // The mean of all ages in the "age" Int column
  * df.age.mean()
- * // The mean of all weights in the "weight" `Double?` column, ignoring `null` values
+ * // The mean of all weights in the "weight" `Int?` column, ignoring `null` values
  * df.weight.mean()
  * ```
  *

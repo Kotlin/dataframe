@@ -484,7 +484,7 @@ public fun <T, C> DataFrame<T>.sortByDesc(vararg columns: KProperty<Comparable<C
  * df.sortByDesc("age", "name")
  * ```
  *
- * @param columns The [<code>Column Names</code>][String] that defines which columns are used for sorting.
+ * @param columns The [<code>Column Names</code>][String] that define which columns are used for sorting.
  * @return A new [<code>DataFrame</code>][DataFrame] with the original rows sorted based on the specified columns.
  */
 public fun <T> DataFrame<T>.sortByDesc(vararg columns: String): DataFrame<T> = sortByDesc { columns.toColumnSet() }
@@ -528,12 +528,12 @@ public fun <T> DataFrame<T>.sortByDesc(vararg columns: ColumnReference<*>): Data
  * ### Examples
  * ```kotlin
  * gb.sortBy("age")
- * // Sort group rows by "age" column values descending
- * // and then by the ("name") column values descending
- * gb.sortByDesc("age", "name")
+ * // Sort group rows by "age" column values ascending
+ * // and then by the ("name") column values ascending
+ * gb.sortBy("age", "name")
  * ```
  *
- * @param cols The [<code>Column Names</code>][String] that defines which columns are used for sorting.
+ * @param cols The [<code>Column Names</code>][String] that define which columns are used for sorting.
  * @return A new [<code>GroupBy</code>][GroupBy] with rows sorted within each group and the original key-group order preserved.
  * @throws IllegalStateException if a referenced column cannot be resolved in a group.
  */
