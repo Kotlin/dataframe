@@ -109,7 +109,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
      */
     internal fun parseDuckDbType(sqlTypeName: String, isNullable: Boolean): AnyJdbcToDataFrameConverter =
         duckDbTypeCache.getOrPut(Pair(sqlTypeName, isNullable)) {
-            when (DuckDBResultSetMetaData.TypeNameToType(sqlTypeName)) {
+            when (DuckDBResultSetMetaData.TypeNameToType(sqlTypeName)!!) {
                 BOOLEAN -> jdbcToDfConverterFor<Boolean>(isNullable)
 
                 TINYINT -> jdbcToDfConverterFor<Byte>(isNullable)
