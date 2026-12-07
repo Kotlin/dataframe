@@ -14,19 +14,19 @@ import kotlin.reflect.full.isSubclassOf
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.typeOf
 
+/**
+ * @param values the values of this column. Taking [ColumnStorage] instead of any [List] makes internal code
+ *   build storage directly (e.g. with [ColumnStorageBuilder] or [ColumnStorage.slice]) instead of a list that would
+ *   need to be copied. Lists from the outside are converted with [toColumnStorage] by the public factories,
+ *   like [DataColumn.createValueColumn].
+ */
 internal abstract class DataColumnImpl<T>(
-    values: List<T>,
+    protected val values: ColumnStorage<T>,
     val name: String,
     val type: KType,
     distinct: Lazy<Set<T>>? = null,
 ) : DataColumn<T>,
     DataColumnInternal<T> {
-
-    /**
-     * The values of this column in immutable [ColumnStorage].
-     * Other lists are copied once; existing storage (e.g. from [rename][DataColumn.rename]) is shared.
-     */
-    protected val values: ColumnStorage<T> = values.toColumnStorage(type)
 
     private infix fun <T> T?.matches(type: KType) =
         when {
@@ -94,5 +94,5 @@ internal abstract class DataColumnImpl<T>(
         return createWithValues(values.slice(range))
     }
 
-    protected abstract fun createWithValues(values: List<T>, hasNulls: Boolean? = null): DataColumn<T>
+    protected abstract fun createWithValues(values: ColumnStorage<T>): DataColumn<T>
 }

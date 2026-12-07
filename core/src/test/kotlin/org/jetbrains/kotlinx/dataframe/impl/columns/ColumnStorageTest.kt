@@ -16,6 +16,7 @@ import org.jetbrains.kotlinx.dataframe.api.sortBy
 import org.jetbrains.kotlinx.dataframe.api.take
 import org.jetbrains.kotlinx.dataframe.columns.ColumnKind
 import org.junit.Test
+import java.util.BitSet
 import kotlin.reflect.typeOf
 
 class ColumnStorageTest {
@@ -146,6 +147,104 @@ class ColumnStorageTest {
         // a group without nulls of a nullable DataFrame column becomes a FrameColumn
         a["frame"].kind() shouldBe ColumnKind.Value
         b["frame"].kind() shouldBe ColumnKind.Frame
+    }
+
+    @Test
+    fun `nulls are tracked when the storage is created, not searched for`() {
+        val storage = listOf(1, null, 3).toColumnStorage(typeOf<Int?>())
+        storage.hasNulls() shouldBe true
+        storage.slice(listOf(0, 2)).hasNulls() shouldBe false
+        storage.slice(1..1).hasNulls() shouldBe true
+        listOf("a", "b").toColumnStorage(typeOf<String>()).hasNulls() shouldBe false
+        emptyColumnStorage<Int?>().hasNulls() shouldBe false
+    }
+
+    @Test
+    fun `builder keeps values of one primitive type unboxed`() {
+        val ints = buildColumnStorage<Int>(2) {
+            addInt(1)
+            add(2)
+            addInt(3)
+        }
+        ints.shouldBeInstanceOf<IntColumnStorage>()
+        ints shouldBe listOf(1, 2, 3)
+
+        listOf(1.0, 2.0).mapToColumnStorage { it * 2 }.shouldBeInstanceOf<DoubleColumnStorage>()
+        listOf(true).mapToColumnStorage { !it }.shouldBeInstanceOf<BooleanColumnStorage>()
+        listOf('a').mapToColumnStorage { it }.shouldBeInstanceOf<CharColumnStorage>()
+        buildColumnStorage<Long>(0) { addLong(1L) }.shouldBeInstanceOf<LongColumnStorage>()
+        buildColumnStorage<Float>(0) { addFloat(1f) }.shouldBeInstanceOf<FloatColumnStorage>()
+        buildColumnStorage<Short>(0) { addShort(1) }.shouldBeInstanceOf<ShortColumnStorage>()
+        buildColumnStorage<Byte>(0) { addByte(1) }.shouldBeInstanceOf<ByteColumnStorage>()
+        buildColumnStorage<Int>(0) { }.shouldBe(emptyList())
+    }
+
+    @Test
+    fun `builder switches to references at a null or a value of another type`() {
+        val withNull = buildColumnStorage<Int?>(1) {
+            addInt(1)
+            addNull()
+            addInt(3)
+        }
+        withNull.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        withNull shouldBe listOf(1, null, 3)
+        withNull.hasNulls() shouldBe true
+
+        val startingWithNull = buildColumnStorage<Int?>(1) {
+            addNull()
+            addInt(2)
+        }
+        startingWithNull shouldBe listOf(null, 2)
+        startingWithNull.hasNulls() shouldBe true
+
+        val mixed = buildColumnStorage<Number>(1) {
+            addInt(1)
+            addLong(2L)
+            addDouble(3.0)
+        }
+        mixed.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        mixed shouldBe listOf<Number>(1, 2L, 3.0)
+        mixed.hasNulls() shouldBe false
+
+        listOf("a", "b").mapToColumnStorage { it }.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+    }
+
+    @Test
+    fun `builder can continue after building`() {
+        val builder = ColumnStorageBuilder<Int?>()
+        builder.addInt(1)
+        val first = builder.build()
+        builder.addNull()
+        val second = builder.build()
+
+        first shouldBe listOf(1)
+        first.shouldBeInstanceOf<IntColumnStorage>()
+        second shouldBe listOf(1, null)
+        second.hasNulls() shouldBe true
+        builder.size shouldBe 2
+    }
+
+    @Test
+    fun `storage from arrays copies the used part and boxes only with nulls`() {
+        val values = intArrayOf(1, 2, 3, 4)
+        val noNulls = intColumnStorage(values, 3, BitSet())
+        noNulls.shouldBeInstanceOf<IntColumnStorage>()
+        noNulls shouldBe listOf(1, 2, 3)
+        values[0] = 10
+        noNulls[0] shouldBe 1
+
+        // a null past the size doesn't count
+        intColumnStorage(values, 3, BitSet().apply { set(3) }).shouldBeInstanceOf<IntColumnStorage>()
+
+        val withNulls = doubleColumnStorage(doubleArrayOf(1.0, 0.0, 3.0), 3, BitSet().apply { set(1) })
+        withNulls.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        withNulls shouldBe listOf(1.0, null, 3.0)
+        withNulls.hasNulls() shouldBe true
+
+        val strings = objectColumnStorage(arrayOf("a", "ignored", "c", "unused"), 3, BitSet().apply { set(1) })
+        strings shouldBe listOf("a", null, "c")
+        strings.hasNulls() shouldBe true
+        objectColumnStorage(arrayOf("a"), 1, null).hasNulls() shouldBe false
     }
 
     // compiles to a plain `checkcast`, like a cast in Java, bypassing Kotlin's read-only collection check
