@@ -82,6 +82,8 @@ dockerImage-mssql = "2022-CU22-ubuntu-22.04" # available tags: https://mcr.micro
 
 buildconfig = "6.1.2"
 benchmark = "0.5.0"
+pods4k = "0.7.0"
+jol = "0.17"
 
 geotools = "33.5" # 34.x and higher versions are not compatible with Java 11
 jai-core = "1.1.3"
@@ -113,6 +115,8 @@ composeBom = "2026.09.00"
 exec = "3.7.0"
 
 [libraries]
+pods4k-immutableArrays = { group = "com.danrusu.pods4k.immutable-arrays", name = "core", version.ref = "pods4k" }
+jol-core = { group = "org.openjdk.jol", name = "jol-core", version.ref = "jol" }
 jupyter-api = { group = "org.jetbrains.kotlinx", name = "kotlin-jupyter-kernel", version.ref = "kotlinJupyter" }
 
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }

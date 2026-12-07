@@ -31,7 +31,7 @@ open class AbstractExplainerBlackBoxCodegenTest : AbstractFirLightTreeBlackBoxCo
             }
             defaultDirectives {
                 JvmEnvironmentConfigurationDirectives.JDK_KIND with TestJdkKind.FULL_JDK
-                JvmEnvironmentConfigurationDirectives.JVM_TARGET with JvmTarget.JVM_1_8
+                JvmEnvironmentConfigurationDirectives.JVM_TARGET with JvmTarget.JVM_11
                 +JvmEnvironmentConfigurationDirectives.WITH_REFLECT
                 +IGNORE_DEXING
             }

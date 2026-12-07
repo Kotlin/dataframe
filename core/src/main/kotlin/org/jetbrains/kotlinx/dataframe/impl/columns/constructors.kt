@@ -277,7 +277,7 @@ internal fun <T> createColumnGuessingType(
             }.asDataColumn().cast()
 
         typeOf<AnyFrame>() -> {
-            val frames = values.map {
+            val frames = values.mapToColumnStorage {
                 when (it) {
                     null -> DataFrame.empty()
                     is AnyFrame -> it
@@ -299,7 +299,7 @@ internal fun <T> createColumnGuessingType(
                 !subType.isNothing
             val numberConverter: (Any?) -> Any? by lazy { getSafeNumberConverter(subType) }
 
-            val lists = values.map { value ->
+            val lists = values.mapToColumnStorage { value ->
                 when (value) {
                     null -> if (nullable) null else emptyList()
 
@@ -319,7 +319,7 @@ internal fun <T> createColumnGuessingType(
                 }
             }
             if (isListOfRows == true) {
-                val frames = lists.map {
+                val frames = lists.mapToColumnStorage {
                     if (it == null) {
                         DataFrame.empty()
                     } else {
@@ -345,7 +345,11 @@ internal fun <T> createColumnGuessingType(
 
             DataColumn.createValueColumn(
                 name = name,
-                values = if (needsNumberConversion) values.map(numberConverter) as List<T> else values.asList(),
+                values = if (needsNumberConversion) {
+                    values.mapToColumnStorage(numberConverter) as List<T>
+                } else {
+                    values.asList()
+                },
                 type = if (nullable != null) type.withNullability(nullable) else type,
                 infer = when {
                     // even though an exact type is suggested,

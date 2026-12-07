@@ -29,6 +29,15 @@ Top-level public interfaces, each in its own file at `…/`:
   `DataFrame`. This is how nested/JSON-like structures are represented.
 - `FrameColumn<T>` (`columns/FrameColumn.kt`) — each cell is itself a `DataFrame` (produced by `groupBy`).
 
+Value and frame columns (`impl/columns/DataColumnImpl.kt`) keep their values in **`ColumnStorage`**
+(`impl/columns/ColumnStorage.kt`): an immutable `List` view over a pods4k Immutable Array, with primitive arrays
+for non-nullable primitive types. Lists passed to a column are copied once; existing `ColumnStorage` is shared
+as is. When building a column from another column's rows, use `ColumnStorage.slice` (no intermediate list, no boxing).
+When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
+`mapToColumnStorage`), which keeps primitives unboxed; `DataColumnImpl` and its subclasses only accept `ColumnStorage`.
+The I/O modules (`dataframe-csv`, `-json`, `-excel`, `-arrow`, `-jdbc`) use these internals via `friendPaths` into
+`:core`, which also makes `:core`'s other `internal` declarations visible there, so watch for overload ambiguities.
+
 Type aliases in `aliases.kt`: `AnyFrame`/`AnyRow`/`AnyCol` and the DSL lambda aliases `ColumnsSelector<T,C>`,
 `ColumnSelector<T,C>`, `RowFilter<T>`, `RowExpression`, etc. The `columns/` package holds the lower-level
 abstractions the DSL resolves against: `BaseColumn`, `ColumnReference`, `ColumnAccessor`, `ColumnSet`,

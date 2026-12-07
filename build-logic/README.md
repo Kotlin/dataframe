@@ -15,9 +15,11 @@ acting as [Convention Plugins](https://docs.gradle.org/current/userguide/impleme
     - Sets `explicitApi()`, opt-ins, and the toolchain version.
     - Sets up the `instrumentedJars` configuration and task. 
     - This should not be used directly, as a JVM target version needs to be picked.
-      Use `dfbuild.kotlinJvm8` (preferred) or `dfbuild.kotlinJvm11` instead.
+      Use `dfbuild.kotlinJvm11` (for `:core` and every module depending on it) or `dfbuild.kotlinJvm8` instead.
 
 - `dfbuild.kotlinJvm8`: See `dfbuild.kotlinJvmCommon`.
+  Only for modules that don't depend on `:core` (the compiler plugins in `plugins/`),
+  since `:core` requires JDK 11 for its column storage (pods4k Immutable Arrays).
 
 - `dfbuild.kotlinJvm11`: See `dfbuild.kotlinJvmCommon`.
 
