@@ -3,7 +3,7 @@ import org.gradle.kotlin.dsl.withType
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
     }
     with(libs.plugins) {
         alias(shadow)

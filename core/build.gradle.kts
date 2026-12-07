@@ -10,7 +10,7 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
         alias(buildConfig)
         alias(kodex)
         alias(keywordsGenerator)
@@ -72,6 +72,8 @@ dependencies {
     implementation(libs.kotlinpoet)
     implementation(libs.sl4j)
     implementation(libs.kotlinLogging)
+    // immutable (primitive) arrays used as the storage of column values
+    implementation(libs.pods4k.immutableArrays)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotestAssertions) {
@@ -82,6 +84,8 @@ dependencies {
     // which makes diff very hard to perceive. CodeGenerationTests.kt suffers from it a lot. using assertEquals there for working diff.
     testImplementation(kotlin("test"))
     testImplementation(libs.kotlinx.benchmark.runtime)
+    // for measuring the retained memory of columns, see ColumnStorageMemoryFootprint.kt
+    testImplementation(libs.jol.core)
     testImplementation(libs.kotlin.scriptingJvm)
     testImplementation(libs.jsoup)
     testImplementation(libs.sl4jsimple)
@@ -130,6 +134,9 @@ benchmark {
         }
         register("groupBy") {
             include("GroupByBenchmark")
+        }
+        register("columnStorage") {
+            include("ColumnStorageBenchmark")
         }
     }
 }
@@ -386,4 +393,18 @@ kotlinPublications {
         // publishes the KoDEx-processed jars, see `dfbuild.kodex`
         composeOf { from(kodexAwareComponentToPublish()) }
     }
+}
+
+// Prints the retained memory of column storage, see ColumnStorageMemoryFootprint.kt
+tasks.register<JavaExec>("columnStorageMemoryFootprint") {
+    group = "benchmark"
+    classpath = sourceSets.test.get().runtimeClasspath
+    mainClass = "org.jetbrains.kotlinx.dataframe.ColumnStorageMemoryFootprintKt"
+    // JOL needs this to read object layouts on JDK 17+
+    jvmArgs(
+        "-Djdk.attach.allowAttachSelf",
+        "-Djol.magicFieldOffset=true",
+        "-XX:+EnableDynamicAgentLoading",
+        "-Xmx1500m",
+    )
 }
