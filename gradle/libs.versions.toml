@@ -39,12 +39,12 @@ poi = "5.5.1" # Needs dataframe-excel bump to JVM 17 for 6.0.0+
 # ignoreUpdates
 mariadb = "3.5.11" # Needs dataframe-jdbc bump to JVM 17 for 4.0.0+
 h2db = "2.5.252"
-mssql = "13.6.2.jre11"
+mssql = "13.6.3.jre11"
 mysql = "26.10.0"
-postgresql = "42.7.14"
+postgresql = "42.7.15"
 sqlite = "3.54.1.0"
 kotlinDatetime = "0.8.0-0.6.x-compat"
-openapi = "2.1.48"
+openapi = "2.1.49"
 kotlinLogging = "8.0.7"
 sl4j = "2.0.20"
 log4j = "2.26.1"
@@ -67,11 +67,11 @@ plugin-publish = "2.2.1"
 shadow = "9.6.1"
 # ignoreUpdates
 android-gradle-api = "7.3.1" # unused for now
-ktor = "3.6.1"
+ktor = "3.6.2"
 # ignoreUpdates
 kotlin-compile-testing = "0.7.1" # unused for now
 hikari = "7.1.0"
-duckdb = "2.0.0.1"
+duckdb = "2.0.1.0"
 testcontainers = "2.0.5"
 
 # Docker image tags of the databases used in the Testcontainers tests
@@ -91,7 +91,7 @@ kandy = "0.8.6"
 kotlin-dl = "0.5.2"
 
 exposed = "1.6.1"
-hibernate = "7.4.16.Final"
+hibernate = "7.4.18.Final"
 
 # check the versions down in the [libraries] section too!
 kotlin-spark = "1.2.4"
@@ -101,16 +101,16 @@ spark4 = "4.3.0"
 multik = "0.3.1"
 
 # Used by the Android example project; keys mirror examples/projects/(dev/)android-example/gradle/libs.versions.toml
-agp = "9.5.1"
+agp = "9.5.3"
 coreKtx = "1.19.1"
 junitVersion = "1.3.0"
 espressoCore = "3.7.0"
-lifecycleRuntimeKtx = "2.11.0"
+lifecycleRuntimeKtx = "2.11.1"
 activityCompose = "1.13.0"
-composeBom = "2026.09.00"
+composeBom = "2026.12.00"
 
 # Maven exec
-exec = "3.7.0"
+exec = "3.8.0"
 
 [libraries]
 jupyter-api = { group = "org.jetbrains.kotlinx", name = "kotlin-jupyter-kernel", version.ref = "kotlinJupyter" }
