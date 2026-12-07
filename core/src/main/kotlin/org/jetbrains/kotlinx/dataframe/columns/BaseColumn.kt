@@ -82,6 +82,9 @@ public interface BaseColumn<out T> : ColumnReference<T> {
 
     /**
      * Returns this column's values as a read-only view — changing it is not supported and doesn't affect this column.
+     *
+     * The built-in columns store their values in an immutable list, which cannot be cast to [MutableList].
+     * Use [toList] to get a mutable copy.
      */
     public fun values(): Iterable<T>
 

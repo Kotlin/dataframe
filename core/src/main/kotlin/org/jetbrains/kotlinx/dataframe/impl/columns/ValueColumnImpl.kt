@@ -44,7 +44,7 @@ internal fun <T> ValueColumn<T>.internalValueColumn() =
     this as? ValueColumnInternal<T> ?: ValueColumnInternal.Wrapper(this)
 
 internal open class ValueColumnImpl<T>(
-    values: List<T>,
+    values: ColumnStorage<T>,
     name: String,
     type: KType,
     val defaultValue: T? = null,
@@ -70,7 +70,8 @@ internal open class ValueColumnImpl<T>(
         }
     }
 
-    override fun distinct() = ValueColumnImpl(toSet().toList(), name, type, defaultValue, distinct)
+    override fun distinct() =
+        ValueColumnImpl(toSet().toList().toColumnStorage(type), name, type, defaultValue, distinct)
 
     override fun rename(newName: String) =
         ValueColumnImpl(values, newName, type, defaultValue, distinct, statisticsCache)
@@ -79,8 +80,8 @@ internal open class ValueColumnImpl<T>(
 
     override fun addParent(parent: ColumnGroup<*>): DataColumn<T> = ValueColumnWithParent(parent, this)
 
-    override fun createWithValues(values: List<T>, hasNulls: Boolean?): DataColumn<T> {
-        val nulls = hasNulls ?: values.any { it == null }
+    override fun createWithValues(values: ColumnStorage<T>): DataColumn<T> {
+        val nulls = values.hasNulls()
 
         // If this value column was of type `AnyFrame?` and all nulls are filtered out, return a frame column instead
         if (!nulls && type.isSubtypeOf(typeOf<AnyFrame?>())) {
@@ -90,13 +91,8 @@ internal open class ValueColumnImpl<T>(
     }
 
     override fun get(indices: Iterable<Int>): DataColumn<T> {
-        var nullable = false
-        val newValues = indices.map {
-            val value = values[it]
-            if (value == null) nullable = true
-            value
-        }
-        return createWithValues(newValues, nullable)
+        // copy the selected values straight into new storage, without an intermediate list or boxing primitives
+        return createWithValues(values.slice(indices as? Collection<Int> ?: indices.toList()))
     }
 
     override fun get(columnName: String) =
