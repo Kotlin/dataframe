@@ -35,6 +35,7 @@ import org.jetbrains.kotlinx.dataframe.codeGen.DefaultReadDfMethod
 import org.jetbrains.kotlinx.dataframe.documentation.DocumentationUrls
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import org.jetbrains.kotlinx.dataframe.impl.ColumnNameGenerator
+import org.jetbrains.kotlinx.dataframe.impl.columns.mapToColumnStorage
 import org.jetbrains.kotlinx.dataframe.io.util.NAME_REPAIR_STRATEGY
 import org.jetbrains.kotlinx.dataframe.io.util.READ_EXCEL_OLD
 import org.jetbrains.kotlinx.dataframe.util.DF_READ_EXCEL
@@ -770,7 +771,7 @@ public fun DataFrame.Companion.readExcel(
                 }
             }
         }
-        val values: List<Any?> = valueRowsRange.map {
+        val values: List<Any?> = valueRowsRange.mapToColumnStorage {
             val row: Row? = sheet.getRow(it)
             val cell: Cell? = row?.getCell(index)
             getCellValue(cell)
