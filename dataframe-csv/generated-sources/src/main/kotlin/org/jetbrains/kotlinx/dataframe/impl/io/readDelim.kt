@@ -218,7 +218,7 @@ internal fun readDelimImpl(
                 /* specs = */ csvSpecs,
                 /* stream = */ deBommedInputString,
                 /* streamCharset = */ streamCharset,
-                /* sinkFactory = */ ListSink.SINK_FACTORY,
+                /* sinkFactory = */ ColumnSink.SINK_FACTORY,
             )
         } catch (e: CsvReaderException) {
             when {
@@ -266,10 +266,10 @@ private fun CsvReader.ResultColumn.toDataColumn(
     parserOptions: ParserOptions?,
     desiredColType: ColType?,
 ): DataColumn<*> {
-    val listSink = data()!! as ListSink
-    val columnData = listSink.data
-    val dataType = listSink.dataType
-    val hasNulls = listSink.hasNulls
+    val sink = data()!! as ColumnSink
+    val columnData = sink.toColumnStorage()
+    val dataType = sink.dataType
+    val hasNulls = sink.hasNulls
     val type = dataType().toKType().withNullability(hasNulls)
 
     val column = DataColumn.createValueColumn(

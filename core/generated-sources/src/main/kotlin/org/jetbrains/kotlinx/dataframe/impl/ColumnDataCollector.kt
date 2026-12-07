@@ -7,6 +7,8 @@ import org.jetbrains.kotlinx.dataframe.api.asDataColumn
 import org.jetbrains.kotlinx.dataframe.api.cast
 import org.jetbrains.kotlinx.dataframe.api.concat
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
 import org.jetbrains.kotlinx.dataframe.impl.columns.createColumnGuessingType
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -26,18 +28,27 @@ public interface DataCollector<T> {
     public fun toColumn(name: String): DataColumn<T>
 }
 
+/**
+ * Collects the values straight into [<code>ColumnStorage</code>][ColumnStorage] (see [<code>ColumnStorageBuilder</code>][ColumnStorageBuilder]), so the column created by
+ * [<code>toColumn</code>][toColumn] doesn't need to copy them.
+ * [<code>data</code>][data] is meant to be read after collecting: it's built when read and rebuilt only after more values are added.
+ */
 internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<T> {
 
-    override var hasNulls = false
+    private val builder = ColumnStorageBuilder<T?>(initCapacity)
+    private var built: ColumnStorage<T?>? = null
 
-    override val data = ArrayList<T?>(initCapacity)
+    override val hasNulls: Boolean get() = builder.hasNulls
+
+    override val data: List<T?>
+        get() = built ?: builder.build().also { built = it }
 
     val values: List<T?>
         get() = data
 
     override fun add(value: T) {
-        if (value == null) hasNulls = true
-        data.add(value)
+        builder.add(value)
+        built = null
     }
 
     @Suppress("UNCHECKED_CAST")

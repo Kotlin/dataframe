@@ -22,7 +22,9 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.FrameColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.addPath
 import org.jetbrains.kotlinx.dataframe.impl.columns.createColumnGuessingType
+import org.jetbrains.kotlinx.dataframe.impl.columns.frameColumnType
 import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnKind
+import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.getValuesType
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
@@ -62,7 +64,8 @@ public interface DataColumn<out T> : BaseColumn<T> {
          * unless you specify [<code>infer</code>][infer].
          *
          * @param name name of the column
-         * @param values list of column values
+         * @param values list of column values. They are copied into the immutable storage of the column,
+         *   so changing [<code>values</code>][values] afterwards doesn't affect the column.
          * @param type type of the column
          * @param infer column type inference mode
          */
@@ -72,13 +75,15 @@ public interface DataColumn<out T> : BaseColumn<T> {
             type: KType,
             infer: Infer = Infer.None,
             defaultValue: T? = null,
-        ): ValueColumn<T> =
-            ValueColumnImpl(
-                values = values,
+        ): ValueColumn<T> {
+            val columnType = getValuesType(values, type, infer)
+            return ValueColumnImpl(
+                values = values.toColumnStorage(columnType),
                 name = name,
-                type = getValuesType(values, type, infer),
+                type = columnType,
                 defaultValue = defaultValue,
             )
+        }
 
         /**
          * Creates [<code>ValueColumn</code>][ValueColumn] using given [<code>name</code>][name], [<code>values</code>][values] and reified column [<code>type</code>][type].
@@ -89,7 +94,8 @@ public interface DataColumn<out T> : BaseColumn<T> {
          *
          * @param T type of the column
          * @param name name of the column
-         * @param values list of column values
+         * @param values list of column values. They are copied into the immutable storage of the column,
+         *   so changing [<code>values</code>][values] afterwards doesn't affect the column.
          * @param infer column type inference mode
          */
         public inline fun <reified T> createValueColumn(
@@ -128,7 +134,7 @@ public interface DataColumn<out T> : BaseColumn<T> {
             name: String,
             groups: List<DataFrame<T>>,
             schema: Lazy<DataFrameSchema>? = null,
-        ): FrameColumn<T> = FrameColumnImpl(name, groups, schema)
+        ): FrameColumn<T> = FrameColumnImpl(name, groups.toColumnStorage(frameColumnType), schema)
 
         /**
          * Creates either a [<code>FrameColumn</code>][FrameColumn], [<code>ColumnGroup</code>][ColumnGroup], or [<code>ValueColumn</code>][ValueColumn] by analyzing each value in
