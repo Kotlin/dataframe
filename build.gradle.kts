@@ -6,7 +6,7 @@ import org.jetbrains.kotlinx.publisher.githubRepo
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
         alias(buildExampleProjects)
         alias(caupain)
         alias(dokka)

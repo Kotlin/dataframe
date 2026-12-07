@@ -17,6 +17,7 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 import org.jetbrains.kotlinx.dataframe.columns.FrameColumn
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
@@ -115,7 +116,7 @@ private fun distributeColumnValuesIntoGroups(
     groups: List<List<Int>>,
 ): ColumnGroupByResult =
     when (column) {
-        is ValueColumn<*> -> distributeColumnValuesIntoGroups(column, nRows, nGroups, groupSizes, rowToGroup)
+        is ValueColumn<*> -> distributeColumnValuesIntoGroups(column, nRows, nGroups, groupSizes, rowToGroup, groups)
 
         is ColumnGroup<*> -> {
             val childResults: List<ColumnGroupByResult> = column.columns().map { child ->
@@ -138,33 +139,47 @@ private fun distributeColumnValuesIntoGroups(
     nGroups: Int,
     groupSizes: IntArray,
     rowToGroup: IntArray,
+    groups: List<List<Int>>,
 ): ColumnGroupByResult {
-    @Suppress("UNCHECKED_CAST")
-    val values = column.values() as List<Any?>
     val type = column.type()
     val canBecomeFrameColumn = type.isSubtypeOf(typeOf<AnyFrame?>())
     val nonNullableType = type.withNullability(false)
     val nullableType = type.withNullability(true)
+
+    @Suppress("UNCHECKED_CAST")
+    fun createGroupColumn(values: List<Any?>, nullable: Boolean): AnyCol =
+        if (!nullable && canBecomeFrameColumn) {
+            DataColumn.createFrameColumn(column.name(), values as List<AnyFrame>)
+        } else {
+            DataColumn.createValueColumn(
+                name = column.name(),
+                values = values,
+                type = if (nullable) nullableType else nonNullableType,
+            )
+        }
+
+    val values = column.values()
+
+    // Built-in columns: copy the rows of each group straight into new storage (no boxing, no intermediate list)
+    if (values is ColumnStorage<*>) {
+        return Array(nGroups) { groupIndex ->
+            val groupValues = values.slice(groups[groupIndex])
+            createGroupColumn(groupValues, groupValues.hasNulls())
+        }
+    }
+
+    // Other columns: distribute the values over the groups in a single pass
+    @Suppress("UNCHECKED_CAST")
+    val valueList = values as List<Any?>
     val groupValues = Array<MutableList<Any?>>(nGroups) { ArrayList(groupSizes[it]) }
     val groupNullable = BooleanArray(nGroups)
 
     for (index in 0 until nRows) {
         val groupIndex = rowToGroup[index]
-        val value = values[index]
+        val value = valueList[index]
         if (value == null) groupNullable[groupIndex] = true
         groupValues[groupIndex].add(value)
     }
 
-    return Array(nGroups) { groupIndex ->
-        @Suppress("UNCHECKED_CAST")
-        if (!groupNullable[groupIndex] && canBecomeFrameColumn) {
-            DataColumn.createFrameColumn(column.name(), groupValues[groupIndex] as List<AnyFrame>)
-        } else {
-            DataColumn.createValueColumn(
-                name = column.name(),
-                values = groupValues[groupIndex],
-                type = if (groupNullable[groupIndex]) nullableType else nonNullableType,
-            )
-        }
-    }
+    return Array(nGroups) { groupIndex -> createGroupColumn(groupValues[groupIndex], groupNullable[groupIndex]) }
 }

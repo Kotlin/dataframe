@@ -90,13 +90,9 @@ internal open class ValueColumnImpl<T>(
     }
 
     override fun get(indices: Iterable<Int>): DataColumn<T> {
-        var nullable = false
-        val newValues = indices.map {
-            val value = values[it]
-            if (value == null) nullable = true
-            value
-        }
-        return createWithValues(newValues, nullable)
+        // copy the selected values straight into new storage, without an intermediate list or boxing primitives
+        val newValues = values.slice(indices as? Collection<Int> ?: indices.toList())
+        return createWithValues(newValues, newValues.hasNulls())
     }
 
     override fun get(columnName: String) =

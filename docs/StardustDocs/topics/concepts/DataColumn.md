@@ -22,7 +22,13 @@ See [how to create columns](createColumn.md) or explore the [`DataColumn` Dokka 
 Represents a sequence of values. 
 
 It can store values of primitive (integers, strings, decimals, etc.) or reference types.
-Currently, it uses [`List`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/) as underlying data storage.
+It stores its values in [Immutable Arrays](https://github.com/daniel-rusu/pods4k/tree/main/immutable-arrays):
+values of non-nullable primitive types (`Int`, `Long`, `Double`, `Boolean`, etc.) are kept in primitive arrays without boxing,
+all other values in an array of references.
+The values are copied into this storage when the column is created,
+so changing the list a column was created from doesn't affect the column.
+`values` returns a read-only [`List`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/) view
+of the storage that cannot be modified, not even after a cast to `MutableList`.
 
 > Creating a `ValueColumn` of `DataFrame` is not allowed. Create a `FrameColumn` instead.
 > One exception: `ValueColumn<DataFrame<*>?>` is allowed, since `FrameColumn`s cannot contain `null`s.

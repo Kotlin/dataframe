@@ -406,12 +406,19 @@ class TypeConversionsTests {
     }
 
     @Test
-    fun `values returns a read-only view, mutating it throws and doesn't affect the DataFrame`() {
+    fun `values returns a read-only list, mutating it throws and doesn't affect the DataFrame`() {
         val df = dataFrameOf("a")(1, 2)
-        // the downcast succeeds (any Java List is a MutableList), but the mutation throws
-        shouldThrow<UnsupportedOperationException> { (df["a"].values() as MutableList<Any?>).add(99) }
+        // a Kotlin downcast is rejected, as the values are a read-only Kotlin list
+        shouldThrow<ClassCastException> { df["a"].values() as MutableList<Any?> }
+        // Java code sees a plain java.util.List, but mutating it throws
+        val javaList: MutableList<Any?> = erasedCast(df["a"].values())
+        shouldThrow<UnsupportedOperationException> { javaList.add(99) }
         df["a"].toList() shouldBe listOf(1, 2)
     }
+
+    // compiles to a plain `checkcast`, like a cast in Java, bypassing Kotlin's read-only collection check
+    @Suppress("UNCHECKED_CAST")
+    private fun <T> erasedCast(value: Any): T = value as T
 
     @Test
     fun `asColumnGroup wraps a DataFrame into a group with the given name`() {
