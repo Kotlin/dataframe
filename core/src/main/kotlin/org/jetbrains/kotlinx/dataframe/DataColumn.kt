@@ -62,7 +62,8 @@ public interface DataColumn<out T> : BaseColumn<T> {
          * unless you specify [infer].
          *
          * @param name name of the column
-         * @param values list of column values
+         * @param values list of column values. They are copied into the immutable storage of the column,
+         *   so changing [values] afterwards doesn't affect the column.
          * @param type type of the column
          * @param infer column type inference mode
          */
@@ -89,7 +90,8 @@ public interface DataColumn<out T> : BaseColumn<T> {
          *
          * @param T type of the column
          * @param name name of the column
-         * @param values list of column values
+         * @param values list of column values. They are copied into the immutable storage of the column,
+         *   so changing [values] afterwards doesn't affect the column.
          * @param infer column type inference mode
          */
         public inline fun <reified T> createValueColumn(
