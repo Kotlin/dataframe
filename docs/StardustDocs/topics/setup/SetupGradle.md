@@ -28,7 +28,7 @@ to your Kotlin project (for now only Kotlin/JVM is supported).
 4. From the **Language** list, select **Kotlin**.
 5. Select the **Gradle** build system.
 6. From the **JDK list**, select the [JDK](https://www.oracle.com/java/technologies/downloads/) 
-that you want to use in your project. The minimum supported version is JDK 8.
+that you want to use in your project. The minimum supported version is JDK 11.
     * If the JDK is installed on your computer, but not defined in the IDE, select **Add JDK** 
       and specify the path to the JDK home directory.
     * If you don't have the necessary JDK on your computer, select **Download JDK**.

@@ -2,7 +2,7 @@ import dfbuild.kodex.kodexAwareComponentToPublish
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
         alias(kodex)
         alias(dokka)
     }

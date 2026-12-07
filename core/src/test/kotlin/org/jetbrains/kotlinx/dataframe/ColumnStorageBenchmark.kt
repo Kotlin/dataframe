@@ -1,0 +1,108 @@
+package org.jetbrains.kotlinx.dataframe
+
+import kotlinx.benchmark.Benchmark
+import kotlinx.benchmark.BenchmarkMode
+import kotlinx.benchmark.BenchmarkTimeUnit
+import kotlinx.benchmark.Blackhole
+import kotlinx.benchmark.Measurement
+import kotlinx.benchmark.Mode
+import kotlinx.benchmark.OutputTimeUnit
+import kotlinx.benchmark.Param
+import kotlinx.benchmark.Scope
+import kotlinx.benchmark.Setup
+import kotlinx.benchmark.State
+import kotlinx.benchmark.Warmup
+import org.jetbrains.kotlinx.dataframe.api.filter
+import org.jetbrains.kotlinx.dataframe.api.groupBy
+import org.jetbrains.kotlinx.dataframe.api.map
+import org.jetbrains.kotlinx.dataframe.api.mean
+import org.jetbrains.kotlinx.dataframe.api.sortBy
+import org.jetbrains.kotlinx.dataframe.api.sum
+import org.jetbrains.kotlinx.dataframe.api.toDataFrame
+import kotlin.random.Random
+import kotlin.reflect.typeOf
+
+/**
+ * Measures the operations that touch column storage directly:
+ * creating a column from a list, reading values, and frame operations that build new columns.
+ *
+ * Run with `./gradlew core:testColumnStorageBenchmark`.
+ * The retained memory of the same columns is reported by [ColumnStorageMemoryFootprint].
+ */
+@State(Scope.Benchmark)
+@Warmup(iterations = 3, time = 1)
+@Measurement(iterations = 10, time = 1)
+@BenchmarkMode(Mode.AverageTime)
+@OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
+open class ColumnStorageBenchmark {
+
+    @Param("1000000")
+    var size: Int = 0
+
+    private lateinit var intValues: List<Int>
+    private lateinit var doubleValues: List<Double>
+    private lateinit var df: DataFrame<*>
+    private lateinit var intCol: DataColumn<Int>
+    private lateinit var doubleCol: DataColumn<Double>
+    private lateinit var nullableIntCol: DataColumn<Int?>
+
+    @Setup
+    fun setup() {
+        val random = Random(42)
+        intValues = List(size) { random.nextInt() }
+        doubleValues = List(size) { random.nextDouble() }
+        df = (0 until size).toDataFrame {
+            "int" from { intValues[it] }
+            "double" from { doubleValues[it] }
+            "nullableInt" from { if (it % 10 == 0) null else intValues[it] }
+            "category" from { "c${it % 100}" }
+        }
+        @Suppress("UNCHECKED_CAST")
+        intCol = df["int"] as DataColumn<Int>
+
+        @Suppress("UNCHECKED_CAST")
+        doubleCol = df["double"] as DataColumn<Double>
+
+        @Suppress("UNCHECKED_CAST")
+        nullableIntCol = df["nullableInt"] as DataColumn<Int?>
+    }
+
+    @Benchmark
+    fun createIntColumn(): DataColumn<Int> = DataColumn.createValueColumn("x", intValues, typeOf<Int>())
+
+    @Benchmark
+    fun createDoubleColumn(): DataColumn<Double> = DataColumn.createValueColumn("x", doubleValues, typeOf<Double>())
+
+    @Benchmark
+    fun indexedAccessInt(): Long {
+        var sum = 0L
+        for (i in 0 until intCol.size()) sum += intCol[i]
+        return sum
+    }
+
+    @Benchmark
+    fun iterateNullableInt(bh: Blackhole) {
+        for (value in nullableIntCol.values()) bh.consume(value)
+    }
+
+    // Statistics are cached per column, so each invocation aggregates a fresh column over the same values.
+    // `values()` of a column is a `List`, which `createValueColumn` reuses without copying.
+    @Benchmark
+    fun sumInt(): Number = DataColumn.createValueColumn("x", intCol.values() as List<Int>, typeOf<Int>()).sum()
+
+    @Benchmark
+    fun meanDouble(): Double =
+        DataColumn.createValueColumn("x", doubleCol.values() as List<Double>, typeOf<Double>()).mean()
+
+    @Benchmark
+    fun mapInt(): DataColumn<Int> = intCol.map { it / 2 }
+
+    @Benchmark
+    fun filterFrame(): DataFrame<*> = df.filter { (it["int"] as Int) % 2 == 0 }
+
+    @Benchmark
+    fun sortFrame(): DataFrame<*> = df.sortBy("double")
+
+    @Benchmark
+    fun groupByMean(): DataFrame<*> = df.groupBy("category").mean("double")
+}
