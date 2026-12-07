@@ -1,3 +1,5 @@
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
+
 plugins {
     with(conventions.plugins.dfbuild) {
         alias(kotlinJvm11)
@@ -43,4 +45,9 @@ kotlinPublications {
 
 tasks.test {
     jvmArgs = listOf("--add-opens", "java.base/java.nio=ALL-UNNAMED")
+}
+
+// uses the internal column storage of :core to create columns without intermediate lists
+tasks.withType<KotlinCompile> {
+    friendPaths.from(project(projects.core.path).projectDir)
 }

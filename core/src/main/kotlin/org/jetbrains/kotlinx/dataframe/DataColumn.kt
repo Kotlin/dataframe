@@ -22,7 +22,9 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.FrameColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.addPath
 import org.jetbrains.kotlinx.dataframe.impl.columns.createColumnGuessingType
+import org.jetbrains.kotlinx.dataframe.impl.columns.frameColumnType
 import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnKind
+import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.getValuesType
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
@@ -73,13 +75,15 @@ public interface DataColumn<out T> : BaseColumn<T> {
             type: KType,
             infer: Infer = Infer.None,
             defaultValue: T? = null,
-        ): ValueColumn<T> =
-            ValueColumnImpl(
-                values = values,
+        ): ValueColumn<T> {
+            val columnType = getValuesType(values, type, infer)
+            return ValueColumnImpl(
+                values = values.toColumnStorage(columnType),
                 name = name,
-                type = getValuesType(values, type, infer),
+                type = columnType,
                 defaultValue = defaultValue,
             )
+        }
 
         /**
          * Creates [ValueColumn] using given [name], [values] and reified column [type].
@@ -130,7 +134,7 @@ public interface DataColumn<out T> : BaseColumn<T> {
             name: String,
             groups: List<DataFrame<T>>,
             schema: Lazy<DataFrameSchema>? = null,
-        ): FrameColumn<T> = FrameColumnImpl(name, groups, schema)
+        ): FrameColumn<T> = FrameColumnImpl(name, groups.toColumnStorage(frameColumnType), schema)
 
         /**
          * Creates either a [FrameColumn], [ColumnGroup], or [ValueColumn] by analyzing each value in

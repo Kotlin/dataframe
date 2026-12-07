@@ -17,13 +17,13 @@ import kotlin.reflect.KType
 
 internal open class FrameColumnImpl<T> constructor(
     name: String,
-    values: List<DataFrame<T>>,
+    values: ColumnStorage<DataFrame<T>>,
     columnSchema: Lazy<DataFrameSchema>? = null,
     distinct: Lazy<Set<DataFrame<T>>>? = null,
 ) : DataColumnImpl<DataFrame<T>>(
         values = values,
         name = name,
-        type = DataFrame::class.createStarProjectedType(false),
+        type = frameColumnType,
         distinct = distinct,
     ),
     FrameColumn<T> {
@@ -42,7 +42,7 @@ internal open class FrameColumnImpl<T> constructor(
 
     override fun addParent(parent: ColumnGroup<*>) = FrameColumnWithParent(parent, this)
 
-    override fun createWithValues(values: List<DataFrame<T>>, hasNulls: Boolean?) =
+    override fun createWithValues(values: ColumnStorage<DataFrame<T>>) =
         DataColumn.createFrameColumn(name, values, if (values.allEmpty()) schema else null)
 
     // The schema is computed from the non-empty dataframes. When none is left — an empty slice (`head(0)`,
@@ -51,7 +51,8 @@ internal open class FrameColumnImpl<T> constructor(
     // keeps the dataframes of this column reachable.
     private fun List<DataFrame<*>>.allEmpty(): Boolean = none { it.nrow > 0 }
 
-    override fun distinct() = FrameColumnImpl(name, distinct.value.toList(), schema, distinct)
+    override fun distinct() =
+        FrameColumnImpl(name, distinct.value.toList().toColumnStorage(frameColumnType), schema, distinct)
 
     override val schema: Lazy<DataFrameSchema> = columnSchema ?: lazy {
         values.mapNotNull { it.takeIf { it.nrow > 0 }?.schema() }.intersectSchemas()
@@ -59,7 +60,8 @@ internal open class FrameColumnImpl<T> constructor(
 
     override fun forceResolve() = ResolvingFrameColumn(this)
 
-    override fun get(indices: Iterable<Int>): FrameColumn<T> = createWithValues(indices.map { values[it] }, null)
+    override fun get(indices: Iterable<Int>): FrameColumn<T> =
+        createWithValues(values.slice(indices as? Collection<Int> ?: indices.toList()))
 
     override fun get(columnName: String) =
         throw UnsupportedOperationException("Can not get nested column '$columnName' from FrameColumn '$name'")
@@ -86,3 +88,6 @@ internal class ResolvingFrameColumn<T>(override val source: FrameColumn<T>) :
 
     override fun hashCode(): Int = source.hashCode()
 }
+
+/** The type of every [FrameColumnImpl]. */
+internal val frameColumnType: KType = DataFrame::class.createStarProjectedType(false)
