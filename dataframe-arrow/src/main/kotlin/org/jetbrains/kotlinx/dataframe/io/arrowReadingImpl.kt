@@ -169,8 +169,8 @@ private fun DateMilliVector.values(range: IntRange): List<LocalDateTime?> =
     range.map { getObject(it)?.toKotlinLocalDateTime() }
 
 private fun TimeNanoVector.values(range: IntRange): List<LocalTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             JavaLocalTime.ofNanoOfDay(get(it)).toKotlinLocalTime()
@@ -178,8 +178,8 @@ private fun TimeNanoVector.values(range: IntRange): List<LocalTime?> =
     }
 
 private fun TimeMicroVector.values(range: IntRange): List<LocalTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             JavaLocalTime.ofNanoOfDay(getObject(it) * 1000).toKotlinLocalTime()
@@ -187,8 +187,8 @@ private fun TimeMicroVector.values(range: IntRange): List<LocalTime?> =
     }
 
 private fun TimeMilliVector.values(range: IntRange): List<LocalTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             JavaLocalTime.ofNanoOfDay(get(it).toLong() * 1000_000).toKotlinLocalTime()
@@ -199,8 +199,8 @@ private fun TimeSecVector.values(range: IntRange): List<LocalTime?> =
     range.map { getObject(it)?.let { JavaLocalTime.ofSecondOfDay(it.toLong()).toKotlinLocalTime() } }
 
 private fun TimeStampNanoVector.values(range: IntRange): List<LocalDateTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             getObject(it).toKotlinLocalDateTime()
@@ -208,8 +208,8 @@ private fun TimeStampNanoVector.values(range: IntRange): List<LocalDateTime?> =
     }
 
 private fun TimeStampMicroVector.values(range: IntRange): List<LocalDateTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             getObject(it).toKotlinLocalDateTime()
@@ -217,8 +217,8 @@ private fun TimeStampMicroVector.values(range: IntRange): List<LocalDateTime?> =
     }
 
 private fun TimeStampMilliVector.values(range: IntRange): List<LocalDateTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             getObject(it).toKotlinLocalDateTime()
@@ -226,8 +226,8 @@ private fun TimeStampMilliVector.values(range: IntRange): List<LocalDateTime?> =
     }
 
 private fun TimeStampSecVector.values(range: IntRange): List<LocalDateTime?> =
-    range.mapIndexed { i, it ->
-        if (isNull(i)) {
+    range.map {
+        if (isNull(it)) {
             null
         } else {
             getObject(it).toKotlinLocalDateTime()
