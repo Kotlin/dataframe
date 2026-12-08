@@ -131,7 +131,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * #### Examples for this overload:
      *
      * {@get [CommonColsDocs.Examples]}
-     *
      */
     @ExcludeFromSources
     private interface CommonColsDocs {
@@ -378,14 +377,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertyColsPredicateDocs = Nothing
 
     /** @include [KPropertyColsPredicateDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.cols(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).cols(predicate)
 
     /** @include [KPropertyColsPredicateDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         cols(predicate)
 
@@ -500,16 +499,16 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertyColsVarargColumnReferenceDocs = Nothing
 
     /** @include [KPropertyColsVarargColumnReferenceDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.cols(
         firstCol: ColumnReference<C>,
         vararg otherCols: ColumnReference<C>,
     ): ColumnSet<C> = columnGroup(this).cols(firstCol, *otherCols)
 
     /** @include [KPropertyColsVarargColumnReferenceDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> KProperty<*>.get(
         firstCol: ColumnReference<C>,
         vararg otherCols: ColumnReference<C>,
@@ -556,9 +555,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnsSelectionDslVarargStringDocs = Nothing
 
     /** @include [ColumnsSelectionDslVarargStringDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("DslColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -584,9 +583,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias SingleColumnColsVarargStringDocs = Nothing
 
     /** @include [SingleColumnColsVarargStringDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("SingleColumnColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -614,9 +613,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias StringColsVarargStringDocs = Nothing
 
     /** @include [StringColsVarargStringDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("StringColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> = cols<Any?>(firstCol, *otherCols)
 
     /** @include [StringColsVarargStringDocs] */
@@ -641,22 +640,22 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertiesColsVarargStringDocs = Nothing
 
     /** @include [KPropertiesColsVarargStringDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
     /** @include [KPropertiesColsVarargStringDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<T> =
         columnGroup(this).cols(firstCol, *otherCols).cast()
 
     /** @include [KPropertiesColsVarargStringDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -672,9 +671,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnPathColsVarargStringDocs = Nothing
 
     /** @include [ColumnPathColsVarargStringDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("ColumnPathColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -706,9 +705,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnsSelectionDslVarargColumnPathDocs = Nothing
 
     /** @include [ColumnsSelectionDslVarargColumnPathDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("DslColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -736,9 +735,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias SingleColumnColsVarargColumnPathDocs = Nothing
 
     /** @include [SingleColumnColsVarargColumnPathDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("SingleColumnColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -770,9 +769,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias StringColsVarargColumnPathDocs = Nothing
 
     /** @include [StringColsVarargColumnPathDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("StringColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -800,22 +799,22 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertiesColsVarargColumnPathDocs = Nothing
 
     /** @include [KPropertiesColsVarargColumnPathDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
     /** @include [KPropertiesColsVarargColumnPathDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<T> =
         columnGroup(this).cols(firstCol, *otherCols).cast()
 
     /** @include [KPropertiesColsVarargColumnPathDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -833,9 +832,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnPathColsVarargColumnPathDocs = Nothing
 
     /** @include [ColumnPathColsVarargColumnPathDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("ColumnPathColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -865,14 +864,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnsSelectionDslColsVarargKPropertyDocs = Nothing
 
     /** @include [ColumnsSelectionDslColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnsSelectionDsl<*>.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         this.asSingleColumn().cols(firstCol, *otherCols)
 
     /** @include [ColumnsSelectionDslColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> ColumnsSelectionDsl<*>.get(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
@@ -890,16 +889,16 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias SingleColumnColsVarargKPropertyDocs = Nothing
 
     /** @include [SingleColumnColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.cols(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
     ): ColumnSet<C> = colsInternal(listOf(firstCol, *otherCols).map { pathOf(it.name) }).cast()
 
     /** @include [SingleColumnColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> SingleColumn<DataRow<*>>.get(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
@@ -917,14 +916,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias StringColsVarargKPropertyDocs = Nothing
 
     /** @include [StringColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
     /** @include [StringColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> String.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -940,14 +939,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertyColsVarargKPropertyDocs = Nothing
 
     /** @include [KPropertyColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
     /** @include [KPropertyColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> KProperty<*>.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -963,14 +962,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnPathColsVarargKPropertyDocs = Nothing
 
     /** @include [ColumnPathColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
     /** @include [ColumnPathColsVarargKPropertyDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> ColumnPath.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -1010,8 +1009,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnsSelectionDslColsIndicesDocs = Nothing
 
     /** @include [ColumnsSelectionDslColsIndicesDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -1031,8 +1030,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias SingleColumnColsIndicesDocs = Nothing
 
     /** @include [SingleColumnColsIndicesDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -1052,8 +1051,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias StringColsIndicesDocs = Nothing
 
     /** @include [StringColsIndicesDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -1073,16 +1072,16 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias KPropertyColsIndicesDocs = Nothing
 
     /** @include [KPropertyColsIndicesDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
     /** @include [KPropertyColsIndicesDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<T> =
         columnGroup(this).cols(firstIndex, *otherIndices).cast()
 
@@ -1098,8 +1097,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnPathColsIndicesDocs = Nothing
 
     /** @include [ColumnPathColsIndicesDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -1141,8 +1140,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnsSelectionDslColsRangeDocs = Nothing
 
     /** @include [ColumnsSelectionDslColsRangeDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** @include [ColumnsSelectionDslColsRangeDocs] */
@@ -1161,8 +1160,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias SingleColumnColsRangeDocs = Nothing
 
     /** @include [SingleColumnColsRangeDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** @include [SingleColumnColsRangeDocs] */
@@ -1181,8 +1180,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias StringColsRangeDocs = Nothing
 
     /** @include [StringColsRangeDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** @include [StringColsRangeDocs] */
@@ -1195,21 +1194,20 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[`select`][DataFrame.select]` { Type::myColumnGroup.`[`cols`][SingleColumn.cols]`(1`[`..`][Int.rangeTo]`3) }`
      *
      * `df.`[`select`][DataFrame.select]` { Type::myColumnGroup.`[`cols`][SingleColumn.cols]`<`[`String`][String]`>(1`[`..`][Int.rangeTo]`3) }`
-     *
      */
     @ExcludeFromSources
     private typealias KPropertyColsRangeDocs = Nothing
 
     /** @include [KPropertyColsRangeDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** @include [KPropertyColsRangeDocs] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(range: IntRange): ColumnSet<T> = columnGroup(this).cols(range).cast()
 
     /**
@@ -1224,8 +1222,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     private typealias ColumnPathColsRangeDocs = Nothing
 
     /** @include [ColumnPathColsRangeDocs] */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** @include [ColumnPathColsRangeDocs] */

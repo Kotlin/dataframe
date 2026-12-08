@@ -22,8 +22,8 @@ import kotlin.reflect.KProperty
 /** [Columns Selection DSL][ColumnsSelectionDsl] */
 internal typealias ColumnsSelectionDslLink = Nothing
 
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <T> ColumnsSelectionDsl<T>.asSingleColumn(): SingleColumn<DataRow<T>> = this as SingleColumn<DataRow<T>>
 
 /**
@@ -408,8 +408,8 @@ public interface ColumnsSelectionDsl<out T> : // SingleColumn<DataRow<T>>
      *
      * `df.`[select][DataFrame.select]`  { DataSchemaType::myColGroup  `[`{`][KProperty.select]`  colA  `[`and`][ColumnsSelectionDsl.and]`  colB  `[`}`][KProperty.select]` }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C, R> KProperty<C>.invoke(selector: ColumnsSelector<C, R>): ColumnSet<R> =
         columnGroup(this).select(selector)
 

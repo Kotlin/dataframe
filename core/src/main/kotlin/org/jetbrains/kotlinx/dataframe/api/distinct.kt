@@ -80,12 +80,12 @@ public fun <T> DataFrame<T>.distinct(): DataFrame<T> = distinctBy { all() }
  * that will be included in the resulting [DataFrame] and considered for evaluating distinct rows.
  * @set [DISTINCT_RETURN] A new [DataFrame] containing only selected columns and distinct rows.
  */
-@Refine
 @Interpretable("Distinct0")
+@Refine
 public fun <T, C> DataFrame<T>.distinct(columns: ColumnsSelector<T, C>): DataFrame<T> = select(columns).distinct()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.distinct(vararg columns: KProperty<*>): DataFrame<T> =
     distinct {
         val set = columns.toColumnSet()
@@ -103,13 +103,13 @@ public fun <T> DataFrame<T>.distinct(vararg columns: KProperty<*>): DataFrame<T>
 @StringApiInterpretable(interpreter = "Distinct0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.distinct(vararg columns: String): DataFrame<T> = distinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.distinct(vararg columns: ColumnReference<*>): DataFrame<T> =
     distinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.distinctBy(vararg columns: KProperty<*>): DataFrame<T> =
     distinctBy { columns.toColumnSet() }
 
@@ -124,8 +124,8 @@ public fun <T> DataFrame<T>.distinctBy(vararg columns: KProperty<*>): DataFrame<
  */
 public fun <T> DataFrame<T>.distinctBy(vararg columns: String): DataFrame<T> = distinctBy { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.distinctBy(vararg columns: ColumnReference<*>): DataFrame<T> =
     distinctBy { columns.toColumnSet() }
 

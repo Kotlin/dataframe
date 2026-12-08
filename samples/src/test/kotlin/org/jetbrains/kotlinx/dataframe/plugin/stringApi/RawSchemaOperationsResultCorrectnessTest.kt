@@ -68,8 +68,8 @@ import org.junit.Test
  */
 @Suppress("FunctionName", "TestFunctionName")
 class RawSchemaOperationsResultCorrectnessTest : CommonTestData() {
-    @Test
     @Ignore // need to investigate failure on plugin side
+    @Test
     fun DataFrameCumSum() {
         dfRaw.cumSum("value") matches df.cumSum { value }.select { value.cast<Any?>() }
     }
@@ -81,8 +81,8 @@ class RawSchemaOperationsResultCorrectnessTest : CommonTestData() {
             .select { key.cast<Any?>() and group }
     }
 
-    @Test
     @Ignore // need to investigate failure on plugin side
+    @Test
     fun DataFrameUnfold() {
         recordsRaw.unfold("ab") matches records.unfold { ab }.select { ab.cast<Any?>() }
     }
@@ -117,8 +117,8 @@ class RawSchemaOperationsResultCorrectnessTest : CommonTestData() {
         listsRaw[0].explode("values") matches lists[0].explode { values }.select { values.cast<Any?>() }
     }
 
-    @Test
     @Ignore
+    @Test
     fun FillNaNs0() {
         dfRaw.fillNaNs("nan").withZero() matches df.fillNaNs { nan }.withZero().select { nan.cast<Any?>() }
     }

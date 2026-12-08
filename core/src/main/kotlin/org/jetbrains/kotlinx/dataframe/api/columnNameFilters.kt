@@ -78,7 +78,7 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
         @ExcludeFromSources
         public typealias ColumnSetNameStartsEndsWith = Nothing
 
-        /**__`.`__[**`colsNameContains`**][ColumnsSelectionDsl.colsNameContains] */
+        /** __`.`__[**`colsNameContains`**][ColumnsSelectionDsl.colsNameContains] */
         @ExcludeFromSources
         public typealias ColumnGroupNameContains = Nothing
 
@@ -155,8 +155,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colsOf][SingleColumn.colsOf]`<`[Int][Int]`>().`[nameContains][ColumnSet.nameContains]`("my", ignoreCase = true) }`
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameContains0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.contains(text, ignoreCase) }.cast()
 
@@ -197,8 +197,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::someGroupCol.`[colsNameContains][KProperty.colsNameContains]`("my") }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameContains(text, ignoreCase)
 
@@ -261,8 +261,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::someGroupCol.`[colsNameContains][KProperty.colsNameContains]`(`[Regex][Regex]`("order-[0-9]+")) }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameContains(regex: Regex): ColumnSet<*> = columnGroup(this).colsNameContains(regex)
 
     /**
@@ -308,8 +308,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      * @return A [ColumnSet] containing
      *   all columns {@get [CommonNameStartsEndsDocs.NOUN]} with {@get [CommonNameStartsEndsDocs.ARGUMENT]} in their name.
      */
-    @Suppress("ClassName")
     @ExcludeFromSources
+    @Suppress("ClassName")
     private interface CommonNameStartsEndsDocs {
 
         // "Starts" or "Ends"
@@ -355,8 +355,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colsOf][SingleColumn.colsOf]`<`[Int][Int]`>().`[nameStartsWith][ColumnSet.nameStartsWith]`("order-") }`
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameStartsWith0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameStartsWith(prefix: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.startsWith(prefix, ignoreCase) }.cast()
 
@@ -397,8 +397,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::someGroupCol.`[colsNameStartsWith][KProperty.colsNameStartsWith]`("order-") }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameStartsWith(prefix: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameStartsWith(prefix, ignoreCase)
 
@@ -436,8 +436,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colsOf][SingleColumn.colsOf]`<`[Int][Int]`>().`[nameEndsWith][ColumnSet.nameEndsWith]`("-order") }`
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameEndsWith0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameEndsWith(suffix: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.endsWith(suffix, ignoreCase) }.cast()
 
@@ -478,8 +478,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::someGroupCol.`[colsNameEndsWith][KProperty.colsNameEndsWith]`("-order") }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameEndsWith(suffix: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameEndsWith(suffix, ignoreCase)
 

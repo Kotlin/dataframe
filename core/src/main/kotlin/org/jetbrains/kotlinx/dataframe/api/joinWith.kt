@@ -27,8 +27,8 @@ import org.jetbrains.kotlinx.dataframe.impl.api.joinWithImpl
 private typealias JoinWithCommonDescription = Nothing
 
 // `joinWith` method used in the example
-@Suppress("ClassName")
 @ExcludeFromSources
+@Suppress("ClassName")
 private typealias JOIN_WITH_METHOD = Nothing
 
 /**
@@ -100,8 +100,8 @@ public typealias JoinExpression<A, B> = Selector<JoinedDataRow<A, B>, Boolean>
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("JoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.joinWith(
     right: DataFrame<B>,
     type: JoinType = JoinType.Inner,
@@ -130,8 +130,8 @@ public fun <A, B> DataFrame<A>.joinWith(
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("InnerJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.innerJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Inner, joinExpression)
 
@@ -157,8 +157,8 @@ public fun <A, B> DataFrame<A>.innerJoinWith(right: DataFrame<B>, joinExpression
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("LeftJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.leftJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Left, joinExpression)
 
@@ -184,8 +184,8 @@ public fun <A, B> DataFrame<A>.leftJoinWith(right: DataFrame<B>, joinExpression:
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("RightJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.rightJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Right, joinExpression)
 
@@ -211,8 +211,8 @@ public fun <A, B> DataFrame<A>.rightJoinWith(right: DataFrame<B>, joinExpression
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("FullJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.fullJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Full, joinExpression)
 
@@ -238,8 +238,8 @@ public fun <A, B> DataFrame<A>.fullJoinWith(right: DataFrame<B>, joinExpression:
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("FilterJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.filterJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWithImpl(right, JoinType.Filter, addNewColumns = false, joinExpression)
 
@@ -265,8 +265,8 @@ public fun <A, B> DataFrame<A>.filterJoinWith(right: DataFrame<B>, joinExpressio
  * @param [joinExpression] [JoinExpression] specifying the rows join condition.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("ExcludeJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.excludeJoinWith(
     right: DataFrame<B>,
     joinExpression: JoinExpression<A, B>,

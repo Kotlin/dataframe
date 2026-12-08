@@ -79,8 +79,8 @@ class CreateDataFrameSamples : DataFrameSampleHelper("createDataFrame", "api") {
         // SampleEnd
     }
 
-    @Test
     @Suppress("ktlint:standard:argument-list-wrapping") // one row of values per line
+    @Test
     fun createDataFrameOf() {
         // SampleStart
         // DataFrame with 2 columns and 3 rows

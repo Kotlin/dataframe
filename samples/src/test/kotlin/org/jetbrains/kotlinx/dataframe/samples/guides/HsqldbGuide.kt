@@ -237,7 +237,7 @@ class HsqldbGuide : DataFrameSampleHelper("readSqlFromCustomDatabase", "guides")
              * Constructs a SQL query with a limit clause.
              */
             override fun buildSqlQueryWithLimit(sqlQuery: String, limit: Int): String = "$sqlQuery LIMIT $limit"
-            // SampleEnd
+                // SampleEnd
         }
     }
 
@@ -350,7 +350,7 @@ class HsqldbGuide : DataFrameSampleHelper("readSqlFromCustomDatabase", "guides")
                             expectedPreprocessedValueType = expectedPreprocessedValueType,
                         )
                 }
-            // SampleEnd
+                // SampleEnd
         }
     }
 

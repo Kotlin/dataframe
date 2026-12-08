@@ -365,8 +365,8 @@ internal fun <T> createColumnGuessingType(
 
 /** Just for binary compatibility, since it's @PublishedApi. */
 @Deprecated(CREATE_COLUMN, level = DeprecationLevel.HIDDEN)
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <T> createColumn(values: Iterable<T>, suggestedType: KType, guessType: Boolean = false): DataColumn<T> =
     createColumnGuessingType(
         values = values,

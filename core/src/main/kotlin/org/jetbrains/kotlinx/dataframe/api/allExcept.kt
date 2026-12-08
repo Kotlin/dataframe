@@ -301,8 +301,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @set [ColumnSetInfixDocs.ARGUMENT_1] Person::age
      * @set [ColumnSetInfixDocs.ARGUMENT_2] Person::name
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnSet<C>.except(other: KProperty<C>): ColumnSet<C> = except(column(other))
 
     /**
@@ -312,8 +312,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @set [ColumnSetVarargDocs.ARGUMENT_1] (Person::age, Person::height)
      * @set [ColumnSetVarargDocs.ARGUMENT_2] (Person::name)
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnSet<C>.except(vararg others: KProperty<C>): ColumnSet<C> = except(others.toColumnSet())
 
     /**
@@ -398,8 +398,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @set [ColumnsSelectionDslDocs.ARGUMENT_1] `(Person::age, Person::height)`
      * @set [ColumnsSelectionDslDocs.ARGUMENT_2] `(Person::name)`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnsSelectionDsl<*>.allExcept(vararg others: KProperty<*>): ColumnSet<*> =
         asSingleColumn().allColsExceptInternal(others.toColumnSet())
 
@@ -426,8 +426,8 @@ public interface AllExceptColumnsSelectionDsl {
      *
      *  `df.`[select][ColumnsSelectionDsl.select]`  { city  `[and][ColumnsSelectionDsl.and]` `<code>{@get [RECEIVER_2]}</code>[allColsExcept][{@get [RECEIVER_TYPE]}.allColsExcept]<code>{@get [ARGUMENT_2]}</code>` \}`
      */
-    @Suppress("ClassName")
     @ExcludeFromSources
+    @Suppress("ClassName")
     private interface ColumnGroupDocs {
 
         // receiver
@@ -549,8 +549,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.SingleColumnReceiverArgs]
      * @include [ColumnGroupDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun SingleColumn<DataRow<*>>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         allColsExceptInternal(others.toColumnSet())
 
@@ -608,8 +608,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.SingleColumnReceiverArgs]
      * @include [ColumnGroupExceptDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         exceptInternal(others.toColumnSet())
 
@@ -661,8 +661,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.StringReceiverArgs]
      * @include [ColumnGroupExceptDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -680,26 +680,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.SelectorArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(selector: ColumnsSelector<C, *>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(selector.toColumns())
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(other: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(vararg others: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { others.toColumnSet() }
 
@@ -708,8 +708,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.StringArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -718,10 +718,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.StringArgs]
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -730,8 +730,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -740,10 +740,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.KPropertyArgs]
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -752,8 +752,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.ColumnPathArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -762,10 +762,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupExceptDocs.ColumnPathArgs]
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -808,8 +808,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupExceptDocs.ColumnPathReceiverArgs]
      * @include [ColumnGroupExceptDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -866,8 +866,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.StringReceiverArgs]
      * @include [ColumnGroupDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -889,26 +889,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupDocs.SelectorArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.allColsExcept(selector: ColumnsSelector<C, *>): ColumnSet<*> =
         columnGroup(this).allColsExcept(selector)
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(other: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(vararg others: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { others.toColumnSet() }
 
@@ -917,8 +917,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupDocs.StringArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: String): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -927,8 +927,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -937,8 +937,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.KPropertyReceiverArgs]
      * @include [ColumnGroupDocs.ColumnPathArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: ColumnPath): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -985,8 +985,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @include [ColumnGroupDocs.ColumnPathReceiverArgs]
      * @include [ColumnGroupDocs.KPropertyArgs]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -1034,8 +1034,8 @@ internal fun SingleColumn<DataRow<*>>.allColsExceptInternal(other: ColumnsResolv
  * @param other The [ColumnsResolver] to use for excluding columns.
  * @return A new [SingleColumn] with the filtered columns excluded.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("exceptInternalSingleColumn")
+@Suppress("UNCHECKED_CAST")
 internal fun <C> SingleColumn<DataRow<C>>.exceptInternal(other: ColumnsResolver<*>): SingleColumn<DataRow<C>> =
     ensureIsColumnGroup().transformSingle { singleCol ->
         val columnsToExcept = singleCol
