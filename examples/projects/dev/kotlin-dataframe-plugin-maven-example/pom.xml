@@ -105,7 +105,7 @@
                                 <argument>-classpath</argument>
                                 <!-- automatically creates the classpath using all project dependencies, also adding the project build directory -->
                                 <classpath/>
-                                <argument>com.pinterest.ktlint.Main</argument>
+                                <argument>io.github.ktlint.Main</argument>
                                 <!-- Actual wanted arguments to run ktlint with formatting -->
                                 <argument>--format</argument>
                                 <argument>--relative</argument>
@@ -118,7 +118,7 @@
                 </configuration>
                 <dependencies>
                     <dependency>
-                        <groupId>com.pinterest.ktlint</groupId>
+                        <groupId>io.github.ktlint</groupId>
                         <artifactId>ktlint-cli</artifactId>
                         <version>${ktlint.version}</version>
                         <!-- Use fat jar of ktlint-cli -->

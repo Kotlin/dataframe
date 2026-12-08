@@ -13,7 +13,7 @@ as well as the latest Kotlin plugin-, and Kotlin Toolchain plugin version.
 
 ## Formatting
 
-This Kotlin Toolchain project was set up using a custom [Ktlint](https://pinterest.github.io/ktlint/) plugin
+This Kotlin Toolchain project was set up using a custom [Ktlint](https://ktlint.github.io/ktlint/) plugin
 in the [build-config](./build-config) directory.
 
 Checking whether the code is formatted correctly can be done by calling
