@@ -12,6 +12,8 @@ import org.jetbrains.kotlinx.dataframe.api.schema
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.`dataframe-jdbc`.BuildConfig
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
 import org.jetbrains.kotlinx.dataframe.io.db.DbType
 import org.jetbrains.kotlinx.dataframe.io.db.TableColumnMetadata
 import org.jetbrains.kotlinx.dataframe.io.db.extractDBTypeFromConnection
@@ -1024,8 +1026,9 @@ private fun readAndPreprocessRowsFromResultSet(
     expectedJdbcTypes: List<KType>,
     preprocessedValueTypes: List<KType>,
     limit: Int?,
-): List<List<Any?>> {
-    val columnData = tableColumns.map { mutableListOf<Any?>() }.toMutableList()
+): List<ColumnStorage<Any?>> {
+    // collected straight into column storage, unboxed where possible, so no list has to be copied afterwards
+    val columnData = tableColumns.map { ColumnStorageBuilder<Any?>() }
     var rowsRead = 0
 
     while (rs.next() && (limit == null || rowsRead < limit)) {
@@ -1045,18 +1048,17 @@ private fun readAndPreprocessRowsFromResultSet(
                 expectedJdbcType = expectedJdbcType,
                 expectedPreprocessedValueType = preprocessedValueType,
             )
-            columnData[index] += preprocessedValue
+            columnData[index].add(preprocessedValue)
         }
         rowsRead++
         // if (rowsRead % 1000 == 0) logger.debug { "Loaded $rowsRead rows." } // TODO: https://github.com/Kotlin/dataframe/issues/455
     }
 
-    return columnData
+    return columnData.map { it.build() }
 }
 
 /**
  * Builds DataFrame from column-oriented data.
- * Accepts mutable lists to enable efficient in-place transformations.
  */
 private fun buildDataFrameFromColumnData(
     dbType: DbType,
