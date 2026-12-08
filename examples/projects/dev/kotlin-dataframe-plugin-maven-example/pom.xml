@@ -12,7 +12,7 @@
         <kotlin.version>2.5.0</kotlin.version>
         <dataframe.version>1.0.1-dev</dataframe.version>
         <kandy.version>0.8.6</kandy.version>
-        <ktlint.version>1.8.0</ktlint.version>
+        <ktlint.version>2.0.0</ktlint.version>
 
         <junit.version>5.10.0</junit.version>
         <maven.version>3.9.11</maven.version>
