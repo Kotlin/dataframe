@@ -105,6 +105,7 @@ internal interface FormatDocs {
      *
      * @include [ForHtml]
      */
+    @Suppress("ktlint:standard:comma-spacing")
     interface Grammar {
 
         /**

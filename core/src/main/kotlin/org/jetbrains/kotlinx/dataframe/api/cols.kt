@@ -89,6 +89,7 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *  {@include [Indent]}`| `[**`[`**][cols]{@include [DslGrammarTemplate.ColumnRef]}**`,`**` ..`[**`]`**][cols]
      * }
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface Grammar {
 
         /** [**`cols`**][ColumnsSelectionDsl.cols] */

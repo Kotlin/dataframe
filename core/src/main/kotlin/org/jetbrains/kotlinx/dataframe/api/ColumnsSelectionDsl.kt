@@ -117,6 +117,7 @@ public interface ColumnsSelectionDsl<out T> : // SingleColumn<DataRow<T>>
      * @set [DslGrammarTemplate.COLUMN_SET_FUNCTIONS] {@include [ColumnSetPartOfGrammar]}
      * @set [DslGrammarTemplate.COLUMN_GROUP_FUNCTIONS] {@include [ColumnGroupPartOfGrammar]}
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface DslGrammar {
 
         /**
@@ -289,6 +290,7 @@ public interface ColumnsSelectionDsl<out T> : // SingleColumn<DataRow<T>>
          * {@include [Indent]}`| `{@include [WithoutNullsColumnsSelectionDsl.Grammar.ColumnSetName]}**`()`**
          */
         @ExcludeFromSources
+        @Suppress("ktlint:standard:comma-spacing")
         public interface ColumnSetPartOfGrammar {
 
             /**

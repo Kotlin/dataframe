@@ -58,6 +58,7 @@ public interface ColsOfKindColumnsSelectionDsl {
      *  {@include [Indent]}{@include [ColumnGroupName]}**`(`**{@include [DslGrammarTemplate.ColumnKindRef]}**`,`**` ..`**`)`**`  [  `**`{ `**{@include [DslGrammarTemplate.ConditionRef]}**` \}`**` ]`
      * }
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface Grammar {
 
         /** [**`colsOfKind`**][ColumnsSelectionDsl.colsOfKind] */

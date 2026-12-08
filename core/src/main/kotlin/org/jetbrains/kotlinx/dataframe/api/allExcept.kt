@@ -86,6 +86,7 @@ public interface AllExceptColumnsSelectionDsl {
      *  {@include [Indent]}`| `{@include [ColumnGroupExceptName]}**`(`**{@include [DslGrammarTemplate.ColumnNoAccessorRef]}**`,`**` ..`**`)`**
      * }
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface Grammar {
 
         /** [**`allExcept`**][ColumnsSelectionDsl.allExcept] */
