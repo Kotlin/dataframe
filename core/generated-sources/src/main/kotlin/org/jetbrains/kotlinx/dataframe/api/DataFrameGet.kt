@@ -42,9 +42,6 @@ import kotlin.reflect.KProperty
  * The columns are selected with a [<code>ColumnsSelector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl].
  * They can be columns at any depth and are returned in the order they are selected.
  *
- *
- *
- *
  * A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is the chain of column names from the top level of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to the column,
  * through its parent [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
  *
@@ -71,9 +68,6 @@ public fun <T, C> DataFrame<T>.getColumnsWithPaths(selector: ColumnsSelector<T, 
  *
  * The column is selected with a [<code>ColumnSelector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] lambda in the [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl].
  * It can be a nested column, and its type is inferred from the selector.
- *
- *
- *
  *
  * A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is the chain of column names from the top level of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to the column,
  * through its parent [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
@@ -103,9 +97,6 @@ public fun <T, C> DataFrame<T>.getColumnPath(selector: ColumnSelector<T, C>): Co
  * The columns are selected with a [<code>ColumnsSelector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl].
  * They can be columns at any depth and are returned in the order they are selected.
  *
- *
- *
- *
  * A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is the chain of column names from the top level of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to the column,
  * through its parent [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
  *
@@ -132,9 +123,6 @@ public fun <T, C> DataFrame<T>.getColumnPaths(selector: ColumnsSelector<T, C>): 
  *
  * The column is selected with a [<code>ColumnSelector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] lambda in the [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl].
  * It can be a nested column, and its type is inferred from the selector.
- *
- *
- *
  *
  * A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is the chain of column names from the top level of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to the column,
  * through its parent [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
@@ -170,7 +158,6 @@ public fun <T, C> DataFrame<T>.getColumnWithPath(selector: ColumnSelector<T, C>)
  *
  * It is the same as [<code>get</code>][ColumnsContainer.get] with a [<code>ColumnsSelector</code>][ColumnsSelector].
  *
- *
  * For more information: [See `getColumns` on the documentation website.](https://kotlin.github.io/dataframe/getcolumn.html#getcolumns)
  *
  * See also:
@@ -195,7 +182,6 @@ public fun <T, C> DataFrame<T>.getColumns(selector: ColumnsSelector<T, C>): List
  *
  * The name is looked up among the top-level columns only.
  * To get a nested column, use a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] instead.
- *
  *
  * For more information: [See `getColumns` on the documentation website.](https://kotlin.github.io/dataframe/getcolumn.html#getcolumns)
  *
@@ -252,7 +238,6 @@ public fun <T> DataFrame<T>.getColumnIndex(col: DataColumn<*>): Int = getColumnI
  *
  * It is the same as [<code>get</code>][DataFrame.get] with an [<code>IntRange</code>][IntRange].
  *
- *
  * For more information: [See "Get rows" on the documentation website.](https://kotlin.github.io/dataframe/getrow.html)
  *
  * See also:
@@ -278,7 +263,6 @@ public fun <T> DataFrame<T>.getRows(range: IntRange): DataFrame<T> = get(range)
  *
  * The same index can occur several times; then the row is repeated.
  * It is the same as [<code>get</code>][DataFrame.get] with an [<code>Iterable</code>][Iterable] of indices.
- *
  *
  * For more information: [See "Get rows" on the documentation website.](https://kotlin.github.io/dataframe/getrow.html)
  *
@@ -333,7 +317,6 @@ public fun <T> DataFrame<T>.getOrNull(index: Int): DataRow<T>? = if (index !in 0
  * The [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is a chain of column names that leads through [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * to a column at any depth, like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
  *
- *
  * The `getFrameColumn` overloads find the column by a top-level column name (`String`), a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath],
  * a zero-based column index (`Int`), or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
  * Only the selector overload returns a typed [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]; the others return [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]`<*>`.
@@ -367,7 +350,6 @@ public fun <T> ColumnsContainer<T>.getFrameColumn(columnPath: ColumnPath): Frame
  *
  * The index is the zero-based position of the column among the top-level columns.
  *
- *
  * The `getFrameColumn` overloads find the column by a top-level column name (`String`), a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath],
  * a zero-based column index (`Int`), or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
  * Only the selector overload returns a typed [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]; the others return [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]`<*>`.
@@ -400,7 +382,6 @@ public fun <T> ColumnsContainer<T>.getFrameColumn(index: Int): FrameColumn<*> = 
  *
  * The name is looked up among the top-level columns only.
  * To get a nested column, use a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] instead.
- *
  *
  * The `getFrameColumn` overloads find the column by a top-level column name (`String`), a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath],
  * a zero-based column index (`Int`), or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
@@ -438,7 +419,6 @@ public fun <T> ColumnsContainer<T>.getFrameColumn(columnName: String): FrameColu
  * It can be a nested column, and its type is inferred from the selector.
  *
  * It is the same as [<code>get</code>][ColumnsContainer.get] with a [<code>ColumnSelector</code>][ColumnSelector].
- *
  *
  * The `getFrameColumn` overloads find the column by a top-level column name (`String`), a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath],
  * a zero-based column index (`Int`), or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
@@ -480,7 +460,6 @@ public fun <T, C> ColumnsContainer<T>.getFrameColumn(selector: ColumnSelector<T,
  * The name is looked up among the top-level columns only.
  * To get a nested column, use a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] instead.
  *
- *
  * The `getColumn` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
  * or by a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
@@ -507,18 +486,18 @@ public fun <T, C> ColumnsContainer<T>.getFrameColumn(selector: ColumnSelector<T,
 public fun <T> ColumnsContainer<T>.getColumn(name: String): DataColumn<*> =
     getColumnOrNull(name) ?: throw IllegalArgumentException("Column not found: '$name'")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R> ColumnsContainer<T>.getColumn(column: ColumnReference<DataFrame<R>>): FrameColumn<R> =
     getColumnOrNull(column)?.asFrameColumn() ?: throw IllegalArgumentException("FrameColumn not found: '$column'")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R> ColumnsContainer<T>.getColumn(column: ColumnReference<DataRow<R>>): ColumnGroup<R> =
     getColumnOrNull(column)?.asColumnGroup() ?: throw IllegalArgumentException("ColumnGroup not found: '$column'")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R> ColumnsContainer<T>.getColumn(column: ColumnReference<R>): DataColumn<R> =
     getColumnOrNull(column) ?: throw IllegalArgumentException("Column not found: '$column'")
 
@@ -527,7 +506,6 @@ public fun <T, R> ColumnsContainer<T>.getColumn(column: ColumnReference<R>): Dat
  *
  * The [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is a chain of column names that leads through [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * to a column at any depth, like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
- *
  *
  * The `getColumn` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
@@ -559,7 +537,6 @@ public fun <T> ColumnsContainer<T>.getColumn(path: ColumnPath): DataColumn<*> =
  * Returns the top-level column at [<code>index</code>][index] as a [<code>DataColumn</code>][DataColumn], throwing if [<code>index</code>][index] is out of bounds.
  *
  * The index is the zero-based position of the column among the top-level columns.
- *
  *
  * The `getColumn` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
@@ -596,7 +573,6 @@ public fun <T> ColumnsContainer<T>.getColumn(index: Int): DataColumn<*> =
  * It can be a nested column, and its type is inferred from the selector.
  *
  * It is the same as [<code>get</code>][ColumnsContainer.get] with a [<code>ColumnSelector</code>][ColumnSelector].
- *
  *
  * The `getColumn` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
@@ -635,7 +611,6 @@ public fun <T, C> ColumnsContainer<T>.getColumn(selector: ColumnSelector<T, C>):
  * The [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] is a chain of column names that leads through [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * to a column at any depth, like [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]`("name", "firstName")`.
  *
- *
  * The `getColumnGroup` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
  * or by a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
@@ -668,7 +643,6 @@ public fun <T> ColumnsContainer<T>.getColumnGroup(columnPath: ColumnPath): Colum
  * Returns the top-level column at [<code>index</code>][index] as a [<code>ColumnGroup</code>][ColumnGroup], throwing if [<code>index</code>][index] is out of bounds.
  *
  * The index is the zero-based position of the column among the top-level columns.
- *
  *
  * The `getColumnGroup` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
@@ -703,7 +677,6 @@ public fun <T> ColumnsContainer<T>.getColumnGroup(index: Int): ColumnGroup<*> = 
  * The name is looked up among the top-level columns only.
  * To get a nested column, use a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] or a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] instead.
  *
- *
  * The `getColumnGroup` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
  * or by a [<code>column selector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector].
@@ -731,13 +704,13 @@ public fun <T> ColumnsContainer<T>.getColumnGroup(index: Int): ColumnGroup<*> = 
  */
 public fun <T> ColumnsContainer<T>.getColumnGroup(name: String): ColumnGroup<*> = getColumn(name).asColumnGroup()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnsContainer<T>.getColumnGroup(column: KProperty<*>): ColumnGroup<*> =
     getColumnGroup(column.columnName)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> ColumnsContainer<T>.getColumnGroup(column: ColumnReference<DataRow<C>>): ColumnGroup<C> =
     getColumn(column)
 
@@ -747,7 +720,6 @@ public fun <T, C> ColumnsContainer<T>.getColumnGroup(column: ColumnReference<Dat
  *
  * The column is selected with a [<code>ColumnSelector</code>][org.jetbrains.kotlinx.dataframe.ColumnSelector] lambda in the [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl].
  * It can be a nested column, and its type is inferred from the selector.
- *
  *
  * The `getColumnGroup` overloads differ in how they find the column:
  * by a top-level column name (`String`), by a [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], by a zero-based column index (`Int`),
@@ -791,8 +763,8 @@ public fun <T, C> ColumnsContainer<T>.getColumnGroup(column: ColumnSelector<T, D
 public fun <T> ColumnsContainer<T>.getColumnGroupOrNull(name: String): ColumnGroup<*>? =
     getColumnOrNull(name)?.asColumnGroup()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnsContainer<T>.getColumnGroupOrNull(column: KProperty<*>): ColumnGroup<*>? =
     getColumnOrNull(column.columnName)?.asColumnGroup()
 
@@ -800,20 +772,20 @@ public fun <T> ColumnsContainer<T>.getColumnGroupOrNull(column: KProperty<*>): C
 
 // region containsColumn
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <C> ColumnsContainer<*>.containsColumn(column: ColumnReference<C>): Boolean = getColumnOrNull(column) != null
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnsContainer<*>.containsColumn(column: KProperty<*>): Boolean = containsColumn(column.columnName)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public operator fun ColumnsContainer<*>.contains(column: ColumnReference<*>): Boolean = containsColumn(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public operator fun ColumnsContainer<*>.contains(column: KProperty<*>): Boolean = containsColumn(column)
 
 // endregion
@@ -822,8 +794,6 @@ public operator fun ColumnsContainer<*>.contains(column: KProperty<*>): Boolean 
 
 /**
  * Returns an [<code>Iterable</code>][Iterable] over the [<code>rows</code>][DataRow] of this [<code>DataFrame</code>][DataFrame], from the first row to the last one.
- *
- *
  *
  * The iteration is lazy: no rows are copied,
  * and each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] is created only when the iterator reaches it.
@@ -862,8 +832,6 @@ public fun <T> DataFrame<T>.rows(): Iterable<DataRow<T>> =
  * from the last row to the first one.
  *
  * Unlike [<code>reverse</code>][reverse], it doesn't create a new [<code>DataFrame</code>][DataFrame].
- *
- *
  *
  * The iteration is lazy: no rows are copied,
  * and each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] is created only when the iterator reaches it.

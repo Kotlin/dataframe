@@ -3,8 +3,6 @@ package org.jetbrains.kotlinx.dataframe.documentation
 import org.jetbrains.kotlinx.dataframe.api.expr
 
 /**
- *
- *
  * ## Column Expression
  * In many DSLs, the lambda [<code>`expr {}`</code>][expr] can be used to
  * create a new column by defining an expression to fill up each row.

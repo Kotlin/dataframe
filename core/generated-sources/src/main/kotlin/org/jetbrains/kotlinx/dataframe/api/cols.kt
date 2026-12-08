@@ -36,11 +36,9 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
     /**
      * ## Cols Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -73,72 +71,51 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
-     *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
-     *  [<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**`  .. |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`,`**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
+     *  [<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**`  .. |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`, `**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
      *
      *  `| `[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`  [  `**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**`  }  `**`]`
      *
      *  `| `**`this`**`/`**`it `**[<code>**`[`**</code>][cols]**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**[<code>**`]`**</code>][cols]
      *
-     *  `| `**`this`**`/`**`it `**[<code>**`[`**</code>][cols][`column`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**`  ..  `[<code>**`]`**</code>][cols]
-     *
-     *
-     *
+     *  `| `**`this`**`/`**`it `**[<code>**`[`**</code>][cols][`column`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**`  ..  `[<code>**`]`**</code>][cols]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]**`(`**[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`,`**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
+     *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]**`(`**[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`, `**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`  [  `**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**`  }  `**`]`
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols]**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**[<code>**`]`**</code>][cols]
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols][`index`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`,`**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef][**`]`**][cols]`
-     *
-     *
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols][`index`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`, `**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef][**`]`**][cols]`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**`  .. |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`,`**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
+     *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**`  .. |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`, `**`  .. |  `[<code>`indexRange`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexRangeDef]**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`cols`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`  [  `**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**`  }  `**`]`
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols]**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**[<code>**`]`**</code>][cols]
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols][`column`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**` ..`[<code>**`]`**</code>][cols]
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`[`**</code>][cols][`column`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**` ..`[<code>**`]`**</code>][cols]
      */
     public interface Grammar
 
@@ -177,7 +154,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `// identity call, same as `[<code>`all`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.all]`()`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`colsOf`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>`String`</code>][String]`>().`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.cols]`() }`
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -234,7 +210,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`colsOf`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>`String`</code>][String]`>().`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.cols]`() }`
      *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -284,10 +259,7 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`() }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -340,10 +312,7 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`() }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -394,8 +363,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`{ ... }`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -451,8 +418,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
-     *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -502,7 +467,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `// same as `[<code>`allCols`</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`()`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myGroupCol".`[<code>`cols`</code>][kotlin.String.cols]`() }`
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -554,7 +518,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myGroupCol".`[<code>`cols`</code>][kotlin.String.cols]`() }`
      *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -602,7 +565,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::columnGroup.`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`() }`
      *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -616,8 +578,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCols]
      * @see [ColumnsSelectionDsl.colGroups]
      * @see [ColumnsSelectionDsl.allCols] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.cols(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).cols(predicate)
 
@@ -653,7 +615,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::columnGroup.`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`() }`
      *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -667,8 +628,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCols]
      * @see [ColumnsSelectionDsl.colGroups]
      * @see [ColumnsSelectionDsl.allCols] */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         cols(predicate)
 
@@ -701,7 +662,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["myGroupCol"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`{ it.`[<code>`any`</code>][ColumnWithPath.any]` { it == "Alice" } }`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["myGroupCol"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`() } // identity call, same as `[<code>`allCols`</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]
-     *
      *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
@@ -752,7 +712,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["myGroupCol"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`() } // identity call, same as `[<code>`allCols`</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]
      *
-     *
      * #### Filter vs. Cols:
      * If used with a [predicate], `cols {}` functions exactly like [<code>`filter {}`</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter].
      * This is intentional, however; it is recommended to use `filter {}` on [<code>ColumnSets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] and
@@ -801,7 +760,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`colGroup.columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -841,7 +799,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(colGroup.columnA, columnB) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`colGroup.columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
@@ -883,7 +840,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -924,7 +880,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -964,7 +919,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"`[<code>`[`</code>][kotlin.String.cols]`columnA, columnB`[<code>`]`</code>][kotlin.String.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -1001,7 +955,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup".`[<code>`cols`</code>][kotlin.String.cols]`(columnA, columnB) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"`[<code>`[`</code>][kotlin.String.cols]`columnA, columnB`[<code>`]`</code>][kotlin.String.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
@@ -1042,15 +995,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"pathTo"["colA"], "pathTo"["colB"]`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.cols(
         firstCol: ColumnReference<C>,
         vararg otherCols: ColumnReference<C>,
@@ -1084,15 +1036,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"pathTo"["colA"], "pathTo"["colB"]`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> KProperty<*>.get(
         firstCol: ColumnReference<C>,
         vararg otherCols: ColumnReference<C>,
@@ -1127,7 +1078,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`("pathTo"["colA"], "pathTo"["colB"]) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
@@ -1167,7 +1117,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`("pathTo"["colA"], "pathTo"["colB"]) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`columnA, columnB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s that point to relative columns.
@@ -1214,16 +1163,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("DslColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1256,7 +1204,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`<`[<code>`String`</code>][String]`>("columnA", "columnB") }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1298,7 +1245,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -1337,16 +1283,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("SingleColumnColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1377,7 +1322,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`("columnA", "columnB") }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1418,7 +1362,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -1457,16 +1400,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.String.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("StringColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> = cols<Any?>(firstCol, *otherCols)
 
     /** ## Cols
@@ -1496,7 +1438,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup".`[<code>`cols`</code>][kotlin.String.cols]`("columnA", "columnB") }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.String.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1536,7 +1477,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.String.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -1575,17 +1515,16 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1617,15 +1556,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstCol: String, vararg otherCols: String): ColumnSet<T> =
         columnGroup(this).cols(firstCol, *otherCols).cast()
 
@@ -1657,15 +1595,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1697,16 +1634,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("ColumnPathColsString")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstCol: String, vararg otherCols: String): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1737,7 +1673,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`("columnA", "columnB") }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1776,7 +1711,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`("columnA", "columnB") }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"columnA", "columnB"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1822,16 +1756,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("DslColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1864,7 +1797,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
@@ -1906,7 +1838,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>String</code>][String] that points to a relative column.
      * @param [otherCols] Optional additional [<code>String</code>][String]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -1947,16 +1878,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("SingleColumnColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -1989,7 +1919,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
@@ -2031,7 +1960,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
@@ -2075,16 +2003,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`""pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("StringColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -2117,7 +2044,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup".`[<code>`cols`</code>][kotlin.String.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`""pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
@@ -2159,7 +2085,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "columnGroup"`[<code>`[`</code>][kotlin.String.cols]`""pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
@@ -2200,17 +2125,16 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -2244,15 +2168,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<T> =
         columnGroup(this).cols(firstCol, *otherCols).cast()
 
@@ -2286,15 +2209,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { DataSchemaType::myColumnGroup`[<code>`[`</code>][kotlin.reflect.KProperty.cols]`"columnA", "columnB"`[<code>`]`</code>][kotlin.reflect.KProperty.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.get(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -2328,16 +2250,15 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
     @Interpretable("ColumnPathColsColumnPath")
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstCol: ColumnPath, vararg otherCols: ColumnPath): ColumnSet<*> =
         cols<Any?>(firstCol, *otherCols)
 
@@ -2370,7 +2291,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
@@ -2411,7 +2331,6 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"].`[<code>`cols`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`<`[<code>`String`</code>][String]`>("pathTo"["colA"], "pathTo"["colB"])) }`
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`"pathTo"["colA"], "pathTo"["colB"])`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
-     *
      *
      * @param [firstCol] A [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath] that points to a relative column.
      * @param [otherCols] Optional additional [<code>ColumnPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]s that point to relative columns.
@@ -2455,15 +2374,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnsSelectionDsl<*>.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         this.asSingleColumn().cols(firstCol, *otherCols)
 
@@ -2495,15 +2413,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { this`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> ColumnsSelectionDsl<*>.get(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
@@ -2537,15 +2454,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.cols(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
@@ -2579,15 +2495,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> SingleColumn<DataRow<*>>.get(
         firstCol: KProperty<C>,
         vararg otherCols: KProperty<C>,
@@ -2621,15 +2536,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"`[<code>`[`</code>][kotlin.String.cols]`Type::colA, Type::colB`[<code>`]`</code>][kotlin.String.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
@@ -2661,15 +2575,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"`[<code>`[`</code>][kotlin.String.cols]`Type::colA, Type::colB`[<code>`]`</code>][kotlin.String.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> String.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -2701,15 +2614,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
@@ -2741,15 +2653,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> KProperty<*>.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -2781,15 +2692,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.cols(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         columnGroup(this).cols(firstCol, *otherCols)
 
@@ -2821,15 +2731,14 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      *
      * `df.`[<code>`select`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "pathTo"["columnGroup"]`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]`Type::colA, Type::colB`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath.cols]` }`
      *
-     *
      * @param [firstCol] A [<code>KProperty</code>][KProperty] that points to a relative column.
      * @param [otherCols] Optional additional [<code>KProperty</code>][KProperty]s that point to relative columns.
      * @throws [IllegalArgumentException] if any of the given [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference]s point to a column that doesn't
      *   exist.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns that [firstCol] and [otherCols] point to.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <C> ColumnPath.get(firstCol: KProperty<C>, vararg otherCols: KProperty<C>): ColumnSet<C> =
         cols(firstCol, *otherCols)
 
@@ -2928,8 +2837,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -2992,8 +2901,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -3056,8 +2965,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -3120,10 +3029,10 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -3155,8 +3064,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<T> =
         columnGroup(this).cols(firstIndex, *otherIndices).cast()
 
@@ -3188,8 +3097,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [otherIndices] The other indices of the columns to retrieve.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(firstIndex: Int, vararg otherIndices: Int): ColumnSet<*> =
         cols<Any?>(firstIndex, *otherIndices)
 
@@ -3317,8 +3226,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** ## Cols: Columns by Index Range
@@ -3380,8 +3289,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** ## Cols: Columns by Index Range
@@ -3443,8 +3352,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** ## Cols: Columns by Index Range
@@ -3505,10 +3414,10 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colsUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** ## Cols: Columns by Index Range
@@ -3539,8 +3448,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <T> KProperty<*>.cols(range: IntRange): ColumnSet<T> = columnGroup(this).cols(range).cast()
 
     /** ## Cols: Columns by Index Range
@@ -3571,8 +3480,8 @@ public interface ColsColumnsSelectionDsl<out _UNUSED> {
      * @param [range] The range of indices to retrieve in the form of an [<code>IntRange</code>][IntRange].
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns found at the given indices.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colsUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.cols(range: IntRange): ColumnSet<*> = cols<Any?>(range)
 
     /** ## Cols: Columns by Index Range

@@ -45,8 +45,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][ReplaceSelectingOptions].
@@ -63,17 +61,11 @@ import kotlin.reflect.KProperty
 internal interface ReplaceDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -100,13 +92,8 @@ internal interface ReplaceDocs {
      *
      * <code>`df`</code>`.`[<code>replace</code>][org.jetbrains.kotlinx.dataframe.api.replace]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -114,9 +101,6 @@ internal interface ReplaceDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>replace</code>][org.jetbrains.kotlinx.dataframe.api.replace]`("length", "age")`
-     *
-     *
-     *
      */
     typealias ReplaceSelectingOptions = Nothing
 
@@ -128,7 +112,6 @@ internal interface ReplaceDocs {
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`replace`**</code>][replace]**`  { `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]`  `**`}`**
      *
@@ -168,8 +151,6 @@ internal interface ReplaceDocs {
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ReplaceDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.ReplaceDocs.ReplaceSelectingOptions].
@@ -183,7 +164,6 @@ internal interface ReplaceDocs {
  * - [<code>replaceAll</code>][org.jetbrains.kotlinx.dataframe.DataFrame.replaceAll] - replaces values in the columns, not the columns themselves.
  * Don't confuse the two operations.
  * ### This Replace Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -246,8 +226,6 @@ public fun <T, C> DataFrame<T>.replace(columns: ColumnsSelector<T, C>): ReplaceC
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ReplaceDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.ReplaceDocs.ReplaceSelectingOptions].
@@ -261,7 +239,6 @@ public fun <T, C> DataFrame<T>.replace(columns: ColumnsSelector<T, C>): ReplaceC
  * - [<code>replaceAll</code>][org.jetbrains.kotlinx.dataframe.DataFrame.replaceAll] - replaces values in the columns, not the columns themselves.
  * Don't confuse the two operations.
  * ### This Replace Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -278,13 +255,13 @@ public fun <T, C> DataFrame<T>.replace(columns: ColumnsSelector<T, C>): ReplaceC
  */
 public fun <T> DataFrame<T>.replace(vararg columns: String): ReplaceClause<T, Any?> = replace { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.replace(vararg columns: ColumnReference<C>): ReplaceClause<T, C> =
     replace { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.replace(vararg columns: KProperty<C>): ReplaceClause<T, C> =
     replace { columns.toColumnSet() }
 

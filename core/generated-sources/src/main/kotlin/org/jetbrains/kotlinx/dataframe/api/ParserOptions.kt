@@ -142,12 +142,12 @@ public interface GlobalParserOptions {
      *
      * For more information: [See Parsing Date-time Strings on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parsing-date-time-strings)
      */
-    @OptIn(FormatStringsInDatetimeFormats::class)
     @Deprecated(
         message = ADD_DATE_TIME_PATTERN,
         replaceWith = ReplaceWith("addDateTimeUnicodePattern<LocalDateTime>(pattern)"),
         level = DeprecationLevel.ERROR,
     )
+    @OptIn(FormatStringsInDatetimeFormats::class)
     public fun addDateTimePattern(pattern: String): Unit = addDateTimeUnicodePattern<LocalDateTime>(pattern)
 
     /**
@@ -673,11 +673,11 @@ public class ParserOptions(
 
     // region deprecated constructors
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -696,11 +696,11 @@ public class ParserOptions(
         parseExperimentalInstant = null,
     )
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -817,8 +817,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 vararg dateTimeFormats: Pair<KType, DateTimeFormat<out Any>>,
             ): Kotlin = Kotlin(dateTimeFormats = setOf(dateTimeFormat, *dateTimeFormats))
 
-            @JvmName("fromPatterns")
             @FormatStringsInDatetimeFormats
+            @JvmName("fromPatterns")
             public operator fun invoke(
                 unicodePattern: Pair<KType, String>,
                 vararg unicodePatterns: Pair<KType, String>,
@@ -976,8 +976,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 formatType = null,
             )
 
-        @JvmSynthetic
         @JvmName("withDateTimePatternReified")
+        @JvmSynthetic
         public inline fun <reified T : Temporal> withPattern(pattern: String?): Java =
             withPattern(pattern = pattern, formatType = typeOf<T>())
 

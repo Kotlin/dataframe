@@ -39,8 +39,6 @@ import kotlin.reflect.KProperty
 // region docs
 
 /**
- *
- *
  * ## The Percentile Operation
  *
  * Computes the given [percentile](https://en.wikipedia.org/wiki/Percentile) of values:
@@ -51,24 +49,15 @@ import kotlin.reflect.KProperty
  * the 50th percentile as the [<code>median</code>][DataFrame.median] or second quartile (Q2),
  * and the 75th percentile as the third quartile (Q3).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -76,13 +65,10 @@ import kotlin.reflect.KProperty
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -114,8 +100,6 @@ import kotlin.reflect.KProperty
  * requires either explicit type arguments, like `df.percentile<_, String>(25.0) { name.firstName }`,
  * or passing the lambda inside the parentheses, like `df.percentile(25.0, { name.firstName })`.
  *
- *
- *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
  * like `kotlin { compilerOptions { freeCompilerArgs.add("-XXLanguage:+EagerLambdaAnalysis") } }` in Gradle.
@@ -134,17 +118,11 @@ import kotlin.reflect.KProperty
 internal interface PercentileDocs : CommonMedianPercentileDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -171,13 +149,8 @@ internal interface PercentileDocs : CommonMedianPercentileDocs {
      *
      * <code>`df`</code>`.`[<code>percentile</code>][org.jetbrains.kotlinx.dataframe.api.percentile]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -185,24 +158,15 @@ internal interface PercentileDocs : CommonMedianPercentileDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>percentile</code>][org.jetbrains.kotlinx.dataframe.api.percentile]`("length", "age")`
-     *
-     *
-     *
      */
     typealias PercentileSelectingOptions = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -229,13 +193,8 @@ internal interface PercentileDocs : CommonMedianPercentileDocs {
      *
      * <code>`df`</code>`.`[<code>percentileFor</code>][org.jetbrains.kotlinx.dataframe.api.percentileFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -243,9 +202,6 @@ internal interface PercentileDocs : CommonMedianPercentileDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>percentileFor</code>][org.jetbrains.kotlinx.dataframe.api.percentileFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias PercentileForSelectingOptions = Nothing
 }
@@ -261,29 +217,19 @@ internal interface PercentileDocs : CommonMedianPercentileDocs {
  * Columns of primitive numbers use the [<code>percentile</code>][DataColumn.percentile] overload with a `skipNaN` parameter,
  * which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -323,29 +269,19 @@ public fun <T : Comparable<T & Any>?> DataColumn<T>.percentile(percentile: Doubl
  * Columns of primitive numbers use the [<code>percentileOrNull</code>][DataColumn.percentileOrNull] overload with a `skipNaN`
  * parameter, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -383,38 +319,25 @@ public fun <T : Comparable<T & Any>?> DataColumn<T>.percentileOrNull(percentile:
 /**
  * Returns the given [<code>percentile</code>][percentile] of the numbers in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -461,38 +384,25 @@ public fun <T> DataColumn<T>.percentile(
  * Returns the given [<code>percentile</code>][percentile] of the numbers in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -540,33 +450,22 @@ public fun <T> DataColumn<T>.percentileOrNull(
  * Returns the element of this [<code>DataColumn</code>][DataColumn] at the given [<code>percentile</code>][percentile] of the values that the given [<code>selector</code>][selector]
  * returns for each element.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -613,33 +512,22 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * Returns the element of this [<code>DataColumn</code>][DataColumn] at the given [<code>percentile</code>][percentile] of the values that the given [<code>selector</code>][selector]
  * returns for each element, or `null` if there is nothing to compute the percentile of.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -691,15 +579,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * For expressions returning primitive numbers, the [<code>percentileOf</code>][DataColumn.percentileOf] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -709,33 +593,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -782,15 +654,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * For expressions returning primitive numbers, the [<code>percentileOfOrNull</code>][DataColumn.percentileOfOrNull] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -800,33 +668,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -871,42 +727,27 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.percentile
  * Returns the given [<code>percentile</code>][percentile] of the numbers that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -956,42 +797,27 @@ public inline fun <T, reified R> DataColumn<T>.percentileOf(
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1060,36 +886,24 @@ public fun DataRow<*>.rowPercentile(): Nothing = error(ROW_PERCENTILE)
  *
  * This overload is meant for non-number self-comparable types, like [<code>String</code>][String] or dates.
  *
- *
- *
  * __Careful:__ Calling this function with a primitive number type, like `<Int>`, without passing `skipNaN`
  * also resolves to this overload, instead of the one returning a [<code>Double</code>][Double].
  * The interpolated [<code>Double</code>][Double] result is then returned as [T], which may truncate it or throw a
  * [<code>ClassCastException</code>][ClassCastException]. Pass `skipNaN` explicitly (like `skipNaN = false`) to call the overload for numbers.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1134,36 +948,24 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowPercentileOfOrNull(p
  *
  * This overload is meant for non-number self-comparable types, like [<code>String</code>][String] or dates.
  *
- *
- *
  * __Careful:__ Calling this function with a primitive number type, like `<Int>`, without passing `skipNaN`
  * also resolves to this overload, instead of the one returning a [<code>Double</code>][Double].
  * The interpolated [<code>Double</code>][Double] result is then returned as [T], which may truncate it or throw a
  * [<code>ClassCastException</code>][ClassCastException]. Pass `skipNaN` explicitly (like `skipNaN = false`) to call the overload for numbers.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1206,44 +1008,29 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowPercentileOf(percent
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * __Careful:__ To call this overload, [skipNaN] must be passed explicitly (like `skipNaN = false`).
  * Without it, a call like `<Int>` resolves to the overload for comparable values instead,
  * which returns the interpolated result as [T], possibly truncating it or throwing a [<code>ClassCastException</code>][ClassCastException].
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1294,44 +1081,29 @@ public inline fun <reified T> DataRow<*>.rowPercentileOfOrNull(
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * __Careful:__ To call this overload, [skipNaN] must be passed explicitly (like `skipNaN = false`).
  * Without it, a call like `<Int>` resolves to the overload for comparable values instead,
  * which returns the interpolated result as [T], possibly truncating it or throwing a [<code>ClassCastException</code>][ClassCastException].
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1382,32 +1154,21 @@ public inline fun <reified T> DataRow<*>.rowPercentileOf(
 /**
  * Returns the given [<code>percentile</code>][percentile] of the values of each suitable column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1415,12 +1176,10 @@ public inline fun <reified T> DataRow<*>.rowPercentileOf(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1450,34 +1209,23 @@ public inline fun <reified T> DataRow<*>.rowPercentileOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A single [<code>DataRow</code>][DataRow] with the given percentile of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Percentile0")
+@Refine
 public fun <T> DataFrame<T>.percentile(percentile: Double, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     percentileFor(percentile, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Returns the given percentile of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1485,22 +1233,16 @@ public fun <T> DataFrame<T>.percentile(percentile: Double, skipNaN: Boolean = sk
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1540,8 +1282,8 @@ public fun <T> DataFrame<T>.percentile(percentile: Double, skipNaN: Boolean = sk
  *   to compute the percentile of.
  * @return A single [<code>DataRow</code>][DataRow] with the given percentile of each selected column.
  */
-@Refine
 @Interpretable("Percentile1")
+@Refine
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -1549,28 +1291,17 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
 ): DataRow<T> = Aggregators.percentile.invoke(percentile, skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Returns the given percentile of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1578,18 +1309,14 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs.PercentileForSelectingOptions].
  *
@@ -1626,16 +1353,16 @@ public fun <T> DataFrame<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileFor(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileFor(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -1649,15 +1376,11 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
  * For columns of primitive numbers, the [<code>percentile</code>][DataFrame.percentile] overload with a `skipNaN` parameter
  * is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -1667,29 +1390,19 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1705,8 +1418,6 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1755,15 +1466,11 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
  * For columns of primitive numbers, the [<code>percentileOrNull</code>][DataFrame.percentileOrNull] overload with a `skipNaN`
  * parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -1773,29 +1480,19 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1812,8 +1509,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1859,38 +1554,25 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
 /**
  * Returns a single [<code>percentile</code>][percentile] of all the numbers in the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1908,8 +1590,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1958,38 +1638,25 @@ public fun <T, C> DataFrame<T>.percentile(
  * Returns a single [<code>percentile</code>][percentile] of all the numbers in the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -2008,8 +1675,6 @@ public fun <T, C> DataFrame<T>.percentile(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -2059,35 +1724,24 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
 /**
  * Returns a single [<code>percentile</code>][percentile] of all the values in the columns of this [<code>DataFrame</code>][DataFrame] with the given names.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2102,8 +1756,6 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -2136,35 +1788,24 @@ public fun <T> DataFrame<T>.percentile(
  * Returns a single [<code>percentile</code>][percentile] of all the values in the columns of this [<code>DataFrame</code>][DataFrame] with the given names,
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2179,8 +1820,6 @@ public fun <T> DataFrame<T>.percentile(
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
  * For more information: [See `percentile` on the documentation website.](https://kotlin.github.io/dataframe/percentile.html)
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -2211,22 +1850,22 @@ public fun <T> DataFrame<T>.percentileOrNull(
 ): Any? =
     Aggregators.percentileCommon<Comparable<Any>?>(percentile, skipNaN).aggregateAll(this) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
 ): C & Any = percentileOrNull(percentile, *columns).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: ColumnReference<C>,
 ): C? = percentileOrNull<T, C>(percentile) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -2235,8 +1874,8 @@ public fun <T, C> DataFrame<T>.percentile(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, *columns, skipNaN = skipNaN).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -2245,22 +1884,22 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
 ): C & Any = percentileOrNull(percentile, *columns).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: KProperty<C>,
 ): C? = percentileOrNull<T, C>(percentile) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2269,8 +1908,8 @@ public fun <T, C> DataFrame<T>.percentile(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, *columns, skipNaN = skipNaN).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2287,15 +1926,11 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
  * For expressions returning primitive numbers, the [<code>percentileOf</code>][DataFrame.percentileOf] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -2305,41 +1940,27 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2388,15 +2009,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.percentileO
  * For expressions returning primitive numbers, the [<code>percentileOfOrNull</code>][DataFrame.percentileOfOrNull] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -2406,41 +2023,27 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.percentileO
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting percentile is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2486,50 +2089,33 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.percentileO
  * Returns the given [<code>percentile</code>][percentile] of the numbers that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -2581,50 +2167,33 @@ public inline fun <T, reified R> DataFrame<T>.percentileOf(
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting percentile is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -2676,41 +2245,28 @@ public inline fun <T, reified R> DataFrame<T>.percentileOfOrNull(
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the given [<code>percentile</code>][percentile] of the values that the given [<code>expression</code>][expression]
  * returns for each row.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2755,29 +2311,20 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
 /**
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the given [<code>percentile</code>][percentile] of the values in the column with the given name.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2816,16 +2363,16 @@ public fun <T> DataFrame<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileByOrNull(percentile, column, skipNaN).throwAndSuggestIfNull("percentileBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileByOrNull(percentile, column, skipNaN).throwAndSuggestIfNull("percentileBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -2836,41 +2383,28 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the given [<code>percentile</code>][percentile] of the values that the given [<code>expression</code>][expression]
  * returns for each row, or `null` if there is nothing to compute the percentile of.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2913,29 +2447,20 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the given [<code>percentile</code>][percentile] of the values in the column with the given name,
  * or `null` if there is nothing to compute the percentile of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the percentile of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2974,16 +2499,16 @@ public fun <T> DataFrame<T>.percentileByOrNull(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = percentileByOrNull(percentile, column.toColumnOf<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileByOrNull(
     percentile: Double,
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = Aggregators.percentileCommon<C>(percentile, skipNaN).aggregateByOrNull(this, column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileByOrNull(
     percentile: Double,
     column: KProperty<C>,
@@ -3001,32 +2526,21 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the percentile for each suitable column.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3034,12 +2548,10 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3052,8 +2564,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * - [<code>median</code>][Grouped.median] — the median (50th percentile) of each column, per group.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3072,38 +2582,27 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the given percentile of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByPercentile1")
+@Refine
 public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     percentileFor(percentile, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the percentile for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3111,22 +2610,16 @@ public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skip
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -3147,8 +2640,6 @@ public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skip
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
- *
- *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
  *
@@ -3167,8 +2658,8 @@ public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skip
  *   to compute the percentile of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the given percentile of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByPercentile0")
+@Refine
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -3176,32 +2667,21 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
 ): DataFrame<T> = Aggregators.percentile.invoke(percentile, skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the percentile for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3209,18 +2689,14 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs.PercentileForSelectingOptions].
  *
@@ -3230,8 +2706,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  *   in the selected columns, per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3264,16 +2738,16 @@ public fun <T> Grouped<T>.percentileFor(
 public fun <T> Grouped<T>.percentileFor(percentile: Double, vararg columns: String): DataFrame<T> =
     this.percentileFor(percentile, *columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentileFor(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -3281,8 +2755,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
 ): DataFrame<T> = percentileFor(percentile, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
@@ -3291,24 +2763,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"percentile"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3316,12 +2779,10 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3335,8 +2796,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3361,8 +2820,8 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  *   to compute the percentile of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single percentile per group.
  */
-@Refine
 @Interpretable("GroupByPercentile2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     name: String? = null,
@@ -3371,8 +2830,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
 ): DataFrame<T> = Aggregators.percentileCommon<C>(percentile, skipNaN).aggregateAll(this, name, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
@@ -3381,24 +2838,15 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"percentile"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3406,12 +2854,10 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3425,8 +2871,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3461,8 +2905,8 @@ public fun <T> Grouped<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentile(percentile, name, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -3470,8 +2914,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentile(percentile, name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -3486,36 +2930,23 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the percentile per group, named [<code>name</code>][name] (or `"percentile"` if [<code>name</code>][name] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3523,12 +2954,10 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3543,8 +2972,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  *   per group.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3568,8 +2995,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single percentile per group.
  */
-@Refine
 @Interpretable("GroupByPercentileOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.percentileOf(
     percentile: Double,
     name: String? = null,
@@ -3581,8 +3008,6 @@ public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.percentileOf(
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the row at the given [<code>percentile</code>][percentile] of the values that the given
  * [<code>rowExpression</code>][rowExpression] returns for each row of that group.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -3590,37 +3015,25 @@ public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.percentileOf(
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -3659,8 +3072,8 @@ public inline fun <T, G, reified R : Comparable<R & Any>?> GroupBy<T, G>.percent
     crossinline rowExpression: RowExpression<G, R>,
 ): ReducedGroupBy<T, G> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -3671,8 +3084,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percent
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the row at the given [<code>percentile</code>][percentile] of the values
  * in the column with the given name.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -3680,25 +3091,17 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percent
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -3736,8 +3139,8 @@ public fun <T, G> GroupBy<T, G>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedGroupBy<T, G> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -3755,32 +3158,21 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percent
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the percentile
  * of each suitable column of the corresponding group.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3788,12 +3180,10 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percent
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3807,8 +3197,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percent
  *   in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3837,32 +3225,21 @@ public fun <T> Pivot<T>.percentile(
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the percentile
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3870,22 +3247,16 @@ public fun <T> Pivot<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -3906,8 +3277,6 @@ public fun <T> Pivot<T>.percentile(
  *   in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3940,32 +3309,21 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
 ): DataRow<*> = delegate { percentileFor(percentile, separate, skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the percentile
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3973,18 +3331,14 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs.PercentileForSelectingOptions], or check out the
  * [<code>`Pivot` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
@@ -3995,8 +3349,6 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
  *   in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4027,8 +3379,8 @@ public fun <T> Pivot<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -4036,8 +3388,8 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -4046,32 +3398,21 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the percentile
  * of all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4079,12 +3420,10 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -4099,8 +3438,6 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
  * - [<code>`percentileFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.percentileFor] — the percentile of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4128,32 +3465,21 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
 ): DataRow<*> = delegate { percentile(percentile, skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the percentile
  * of all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4161,12 +3487,10 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -4181,8 +3505,6 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
  * - [<code>`percentileFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.percentileFor] — the percentile of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4210,16 +3532,16 @@ public fun <T> Pivot<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentile(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentile(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -4233,36 +3555,23 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the percentile
  * of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4270,12 +3579,10 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the percentile of
  * (for instance, because the input was empty or contained only `null` values)
@@ -4291,8 +3598,6 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
  *   in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4323,44 +3628,30 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.percentileOf(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the [<code>row</code>][DataRow]
  * at the given [<code>percentile</code>][percentile] of the values that the given [<code>rowExpression</code>][rowExpression] returns for each row of that group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the percentile of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -4400,8 +3691,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.percentileBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivot<T> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -4412,32 +3703,22 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the [<code>row</code>][DataRow]
  * at the given [<code>percentile</code>][percentile] of the values in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the percentile of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -4476,8 +3757,8 @@ public fun <T> Pivot<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedPivot<T> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -4494,32 +3775,21 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the percentile of each suitable column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the percentile, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4527,19 +3797,14 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4552,8 +3817,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4575,8 +3838,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A [<code>DataFrame</code>][DataFrame] with the given percentile of each suitable column per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile0")
+@Refine
 public fun <T> PivotGroupBy<T>.percentile(
     percentile: Double,
     separate: Boolean = false,
@@ -4584,32 +3847,21 @@ public fun <T> PivotGroupBy<T>.percentile(
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the percentile of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4617,27 +3869,18 @@ public fun <T> PivotGroupBy<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -4660,8 +3903,6 @@ public fun <T> PivotGroupBy<T>.percentile(
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
  *
- *
- *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
  *
@@ -4683,8 +3924,8 @@ public fun <T> PivotGroupBy<T>.percentile(
  *   to compute the percentile of.
  * @return A [<code>DataFrame</code>][DataFrame] with the given percentile of each selected column per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile1")
+@Refine
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     separate: Boolean = false,
@@ -4693,32 +3934,21 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
 ): DataFrame<*> = Aggregators.percentile.invoke(percentile, skipNaN).aggregateFor(this, separate, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the given percentile of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the percentile of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4726,23 +3956,16 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs.PercentileForSelectingOptions], or check out the
  * [<code>`PivotGroupBy` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Grammar].
@@ -4754,8 +3977,6 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4788,8 +4009,8 @@ public fun <T> PivotGroupBy<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -4797,8 +4018,8 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -4807,32 +4028,21 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the percentile of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4840,19 +4050,14 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4867,8 +4072,6 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4889,8 +4092,8 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * @return A [<code>DataFrame</code>][DataFrame] with, per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group, a single given percentile of all the values
  *   in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -4898,32 +4101,21 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
 ): DataFrame<*> = Aggregators.percentileCommon<C>(percentile, skipNaN).aggregateAll(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single percentile of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the percentile of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4931,19 +4123,14 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4958,8 +4145,6 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4989,16 +4174,16 @@ public fun <T> PivotGroupBy<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentile(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentile(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -5012,35 +4197,23 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the percentile of the expression's results for the rows
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting percentile is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -5048,19 +4221,14 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * For all other self-comparable values, the resulting percentile is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`percentile` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/percentile.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * percentile of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -5075,8 +4243,6 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Percentile Operation</code>][org.jetbrains.kotlinx.dataframe.api.PercentileDocs] — an overview of all `percentile` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -5097,8 +4263,8 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  *   for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group, the given percentile of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByPercentileOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.percentileOf(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -5110,44 +4276,30 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.percenti
  * the [<code>row</code>][DataRow] at the given [<code>percentile</code>][percentile] of the values that the given [<code>rowExpression</code>][rowExpression] returns
  * for each row of that group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the percentile of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -5189,8 +4341,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.percenti
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivotGroupBy<T> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -5201,32 +4353,22 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.percenti
  * [<code>Reduces</code>][PivotGroupByDocs.Reducing] this [<code>PivotGroupBy</code>][PivotGroupBy] by taking from each group
  * the [<code>row</code>][DataRow] at the given [<code>percentile</code>][percentile] of the values in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the percentile is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the percentile of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -5267,8 +4409,8 @@ public fun <T> PivotGroupBy<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedPivotGroupBy<T> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,

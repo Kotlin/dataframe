@@ -55,8 +55,6 @@ import kotlin.reflect.KProperty
  * This function does not immediately produce a [<code>FormattedFrame</code>][FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][FormatSelectingColumns].
@@ -90,17 +88,11 @@ import kotlin.reflect.KProperty
 internal interface FormatDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -127,13 +119,8 @@ internal interface FormatDocs {
      *
      * <code>`df`</code>`.`[<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -141,9 +128,6 @@ internal interface FormatDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format]`("length", "age")`
-     *
-     *
-     *
      */
     typealias FormatSelectingColumns = Nothing
 
@@ -184,7 +168,7 @@ internal interface FormatDocs {
      * `| `__`.`__[<code>**`perRowCol`**</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause.perRowCol]**`  {  `**[<code>rowColFormatter</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.Grammar.RowColFormatterDef]**` }`**
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     * `| `__`.`__[<code>**`linearBg`**</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause.linearBg]**`(`**`from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
+     * `| `__`.`__[<code>**`linearBg`**</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause.linearBg]**`(`**`from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`, `**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
      *
      * `[ `__`.`__[<code>**format**</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame.format]` ↺ ]`
      *
@@ -208,23 +192,23 @@ internal interface FormatDocs {
      *
      * `| `[<code>**`background`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.background]**`(`**[<code>color</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.Grammar.RgbColorDef]**`)`**
      *
-     * `| `[<code>**`background`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.background]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+     * `| `[<code>**`background`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.background]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
      *
-     * `| `[<code>**`linearBg`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.linearBg]**`(`**`value: `[<code>Number</code>][Number]**`,`**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
+     * `| `[<code>**`linearBg`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.linearBg]**`(`**`value: `[<code>Number</code>][Number]**`, `**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`, `**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
      *
      * `| `[<code>**`textColor`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.textColor]**`(`**[<code>color</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.Grammar.RgbColorDef]**`)`**
      *
-     * `| `[<code>**`textColor`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.textColor]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+     * `| `[<code>**`textColor`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.textColor]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
      *
-     * `| `[<code>**`attr`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.attr]**`(`**`name: `[<code>String</code>][String]**`,`**` value: `[<code>String</code>][String]**`)`**
+     * `| `[<code>**`attr`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.attr]**`(`**`name: `[<code>String</code>][String]**`, `**` value: `[<code>String</code>][String]**`)`**
      *
      * _- Returning [<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]:_
      *
      * [<code>**`black`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.black]`  |  `[<code>**`white`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.white]`  |  `[<code>**`green`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.green]`  |  `[<code>**`red`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.red]`  |  `[<code>**`blue`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.blue]`  |  `[<code>**`gray`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.gray]`  |  `[<code>**`darkGray`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.darkGray]`  |  `[<code>**`lightGray`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.lightGray]
      *
-     * `| `[<code>**`rgb`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.rgb]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+     * `| `[<code>**`rgb`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.rgb]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
      *
-     * `| `[<code>**`linear`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.linear]**`(`**`value: `[<code>Number</code>][Number]**`,`**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
+     * `| `[<code>**`linear`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.linear]**`(`**`value: `[<code>Number</code>][Number]**`, `**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`, `**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
      */
     interface Grammar {
 
@@ -247,23 +231,23 @@ internal interface FormatDocs {
          *
          * `| `[<code>**`background`**</code>][FormattingDsl.background]**`(`**[<code>color</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.Grammar.RgbColorDef]**`)`**
          *
-         * `| `[<code>**`background`**</code>][FormattingDsl.background]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+         * `| `[<code>**`background`**</code>][FormattingDsl.background]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
          *
-         * `| `[<code>**`linearBg`**</code>][FormattingDsl.linearBg]**`(`**`value: `[<code>Number</code>][Number]**`,`**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`)`**
+         * `| `[<code>**`linearBg`**</code>][FormattingDsl.linearBg]**`(`**`value: `[<code>Number</code>][Number]**`, `**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`, `**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`)`**
          *
          * `| `[<code>**`textColor`**</code>][FormattingDsl.textColor]**`(`**[<code>color</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.Grammar.RgbColorDef]**`)`**
          *
-         * `| `[<code>**`textColor`**</code>][FormattingDsl.textColor]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+         * `| `[<code>**`textColor`**</code>][FormattingDsl.textColor]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
          *
-         * `| `[<code>**`attr`**</code>][attr]**`(`**`name: `[<code>String</code>][String]**`,`**` value: `[<code>String</code>][String]**`)`**
+         * `| `[<code>**`attr`**</code>][attr]**`(`**`name: `[<code>String</code>][String]**`, `**` value: `[<code>String</code>][String]**`)`**
          *
          * _- Returning [<code>RgbColor</code>][RgbColor]:_
          *
          * [<code>**`black`**</code>][FormattingDsl.black]`  |  `[<code>**`white`**</code>][FormattingDsl.white]`  |  `[<code>**`green`**</code>][FormattingDsl.green]`  |  `[<code>**`red`**</code>][FormattingDsl.red]`  |  `[<code>**`blue`**</code>][FormattingDsl.blue]`  |  `[<code>**`gray`**</code>][FormattingDsl.gray]`  |  `[<code>**`darkGray`**</code>][FormattingDsl.darkGray]`  |  `[<code>**`lightGray`**</code>][FormattingDsl.lightGray]
          *
-         * `| `[<code>**`rgb`**</code>][FormattingDsl.rgb]**`(`**`r: `[<code>Short</code>][Short]**`,`**` g: `[<code>Short</code>][Short]**`,`**` b: `[<code>Short</code>][Short]**`)`**
+         * `| `[<code>**`rgb`**</code>][FormattingDsl.rgb]**`(`**`r: `[<code>Short</code>][Short]**`, `**` g: `[<code>Short</code>][Short]**`, `**` b: `[<code>Short</code>][Short]**`)`**
          *
-         * `| `[<code>**`linear`**</code>][FormattingDsl.linear]**`(`**`value: `[<code>Number</code>][Number]**`,`**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`)`**
+         * `| `[<code>**`linear`**</code>][FormattingDsl.linear]**`(`**`value: `[<code>Number</code>][Number]**`, `**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`, `**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][RgbColor]`>`**`)`**
          */
         typealias FormattingDslGrammarDef = Nothing
 
@@ -300,8 +284,6 @@ internal interface FormatDocs {
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -332,7 +314,6 @@ internal interface FormatDocs {
  *
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -372,8 +353,6 @@ public fun <T, C> DataFrame<T>.format(columns: ColumnsSelector<T, C>): FormatCla
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -405,7 +384,6 @@ public fun <T, C> DataFrame<T>.format(columns: ColumnsSelector<T, C>): FormatCla
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Examples:
@@ -430,8 +408,6 @@ public fun <T> DataFrame<T>.format(vararg columns: String): FormatClause<T, Any?
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -480,13 +456,13 @@ public fun <T> DataFrame<T>.format(vararg columns: String): FormatClause<T, Any?
  */
 public fun <T> DataFrame<T>.format(): FormatClause<T, Any?> = FormatClause(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.format(vararg columns: ColumnReference<C>): FormatClause<T, C> =
     format { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClause<T, C> =
     format { columns.toColumnSet() }
 
@@ -500,8 +476,6 @@ public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClaus
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -533,7 +507,6 @@ public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClaus
  *
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -575,8 +548,6 @@ public fun <T, C> FormattedFrame<T>.format(columns: ColumnsSelector<T, C>): Form
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -608,7 +579,6 @@ public fun <T, C> FormattedFrame<T>.format(columns: ColumnsSelector<T, C>): Form
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Examples:
@@ -634,8 +604,6 @@ public fun <T> FormattedFrame<T>.format(vararg columns: String): FormatClause<T,
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *

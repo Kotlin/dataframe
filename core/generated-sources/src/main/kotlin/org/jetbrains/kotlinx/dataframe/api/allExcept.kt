@@ -40,11 +40,9 @@ public interface AllExceptColumnsSelectionDsl {
     /**
      * ## (All) (Cols) Except Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -71,27 +69,19 @@ public interface AllExceptColumnsSelectionDsl {
      *
      *  `columnsResolver: `[<code>`ColumnsResolver`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnsResolver]
      *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  [<code>**`allExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allExcept]**`   {   `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**` }`**
      *
-     *  `| `[<code>**`allExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allExcept]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**` ..`**`)`**
-     *
-     *
-     *
+     *  `| `[<code>**`allExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allExcept]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**` ..`**`)`**
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -101,15 +91,11 @@ public interface AllExceptColumnsSelectionDsl {
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]` `[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `**`.`**[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**` ..`**`)`**
-     *
-     *
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `**`.`**[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`, `**` ..`**`)`**
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -117,17 +103,11 @@ public interface AllExceptColumnsSelectionDsl {
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`allColsExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept]**`  {  `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**`  }  `**
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`allColsExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept]**`(`**[<code>`columnNoAccessor`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnNoAccessorDef]**`,`**` ..`**`)`**
+     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`allColsExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept]**`(`**[<code>`columnNoAccessor`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnNoAccessorDef]**`, `**` ..`**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`  {  `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**`  }  `**
      *
-     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`columnNoAccessor`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnNoAccessorDef]**`,`**` ..`**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`columnNoAccessor`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnNoAccessorDef]**`, `**` ..`**`)`**
      */
     public interface Grammar
 
@@ -152,7 +132,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -162,7 +141,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -235,7 +213,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptSelector")
     public infix fun <C> ColumnSet<C>.except(selector: () -> ColumnsResolver<*>): ColumnSet<C> = except(selector())
@@ -259,7 +236,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -269,7 +245,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -342,7 +317,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnsResolver")
     public infix fun <C> ColumnSet<C>.except(other: ColumnsResolver<*>): ColumnSet<C> = exceptInternal(other)
@@ -366,7 +340,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -376,7 +349,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -449,7 +421,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnsResolvers")
     public fun <C> ColumnSet<C>.except(vararg others: ColumnsResolver<*>): ColumnSet<C> = except(others.toColumnSet())
@@ -473,7 +444,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -483,7 +453,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -556,7 +525,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptString")
     public infix fun <C> ColumnSet<C>.except(other: String): ColumnSet<C> = except(column<Any?>(other))
@@ -580,7 +548,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -590,7 +557,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -663,7 +629,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptStrings")
     public fun <C> ColumnSet<C>.except(vararg others: String): ColumnSet<C> = except(others.toColumnSet())
@@ -687,7 +652,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -697,7 +661,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -770,10 +733,9 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnSet<C>.except(other: KProperty<C>): ColumnSet<C> = except(column(other))
 
     /**
@@ -795,7 +757,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -805,7 +766,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -878,10 +838,9 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnSet<C>.except(vararg others: KProperty<C>): ColumnSet<C> = except(others.toColumnSet())
 
     /**
@@ -903,7 +862,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -913,7 +871,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -986,7 +943,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnPath")
     public infix fun <C> ColumnSet<C>.except(other: ColumnPath): ColumnSet<C> = except(column<Any?>(other))
@@ -1010,7 +966,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1020,7 +975,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1093,7 +1047,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnPaths")
     public fun <C> ColumnSet<C>.except(vararg others: ColumnPath): ColumnSet<C> = except(others.toColumnSet())
@@ -1121,7 +1074,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1131,7 +1083,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1210,7 +1161,6 @@ public interface AllExceptColumnsSelectionDsl {
         this.asSingleColumn().allColsExcept(selector)
 
     /**
-     *
      * ## (All) (Cols) Except
      *
      * Exclude a selection of columns from the current selection using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1229,7 +1179,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1239,7 +1188,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1336,7 +1284,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1346,7 +1293,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1443,7 +1389,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1453,7 +1398,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1527,8 +1471,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnsSelectionDsl<*>.allExcept(vararg others: KProperty<*>): ColumnSet<*> =
         asSingleColumn().allColsExceptInternal(others.toColumnSet())
 
@@ -1551,7 +1495,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1561,7 +1504,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1663,7 +1605,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1673,7 +1614,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1787,7 +1727,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1797,7 +1736,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1895,7 +1833,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -1905,7 +1842,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -1980,8 +1916,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun SingleColumn<DataRow<*>>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         allColsExceptInternal(others.toColumnSet())
 
@@ -2004,7 +1940,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2014,7 +1949,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2116,7 +2050,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2126,7 +2059,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2232,7 +2164,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2242,7 +2173,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2340,7 +2270,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2350,7 +2279,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2425,8 +2353,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         exceptInternal(others.toColumnSet())
 
@@ -2449,7 +2377,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2459,7 +2386,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2557,7 +2483,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2567,7 +2492,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2681,7 +2605,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2691,7 +2614,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2789,7 +2711,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2799,7 +2720,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -2874,8 +2794,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -2898,7 +2818,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -2908,7 +2827,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3006,7 +2924,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3016,7 +2933,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3091,26 +3007,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(selector: ColumnsSelector<C, *>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(selector.toColumns())
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(other: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(vararg others: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { others.toColumnSet() }
 
@@ -3133,7 +3049,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3143,7 +3058,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3218,8 +3132,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3242,7 +3156,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3252,7 +3165,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3327,10 +3239,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3353,7 +3265,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3363,7 +3274,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3438,8 +3348,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3462,7 +3372,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3472,7 +3381,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3547,10 +3455,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3573,7 +3481,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3583,7 +3490,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3658,8 +3564,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3682,7 +3588,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3692,7 +3597,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3767,10 +3671,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3793,7 +3697,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3803,7 +3706,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -3917,7 +3819,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -3927,7 +3828,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4025,7 +3925,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4035,7 +3934,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4110,8 +4008,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -4134,7 +4032,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4144,7 +4041,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4247,7 +4143,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4257,7 +4152,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4371,7 +4265,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4381,7 +4274,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4479,7 +4371,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4489,7 +4380,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4564,8 +4454,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -4588,7 +4478,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4598,7 +4487,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4700,7 +4588,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4710,7 +4597,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4785,26 +4671,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.allColsExcept(selector: ColumnsSelector<C, *>): ColumnSet<*> =
         columnGroup(this).allColsExcept(selector)
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(other: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(vararg others: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { others.toColumnSet() }
 
@@ -4827,7 +4713,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4837,7 +4722,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -4912,8 +4796,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: String): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -4936,7 +4820,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -4946,7 +4829,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5021,8 +4903,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5045,7 +4927,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -5055,7 +4936,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5130,8 +5010,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: ColumnPath): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5158,7 +5038,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -5168,7 +5047,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5282,7 +5160,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -5292,7 +5169,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5390,7 +5266,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -5400,7 +5275,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5475,8 +5349,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5499,7 +5373,6 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -5509,7 +5382,6 @@ public interface AllExceptColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
@@ -5623,8 +5495,8 @@ internal fun SingleColumn<DataRow<*>>.allColsExceptInternal(other: ColumnsResolv
  * @param other The [<code>ColumnsResolver</code>][ColumnsResolver] to use for excluding columns.
  * @return A new [<code>SingleColumn</code>][SingleColumn] with the filtered columns excluded.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("exceptInternalSingleColumn")
+@Suppress("UNCHECKED_CAST")
 internal fun <C> SingleColumn<DataRow<C>>.exceptInternal(other: ColumnsResolver<*>): SingleColumn<DataRow<C>> =
     ensureIsColumnGroup().transformSingle { singleCol ->
         val columnsToExcept = singleCol
