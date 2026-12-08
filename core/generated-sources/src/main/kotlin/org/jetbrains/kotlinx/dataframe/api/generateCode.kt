@@ -320,7 +320,6 @@ public fun DataFrameSchema.generateInterfaces(
  * @return [CodeString][org.jetbrains.kotlinx.dataframe.api.CodeString] – A value class wrapper for [<code>String</code>][String], containing
  *   the generated Kotlin code of data schema declarations (markers).
  *
- *
  * @param markerName The base name to use for generated data schema declarations (markers).
  * @param extensionProperties Whether to generate [<code>extension properties (column accessors)</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi]
  *   in addition to data schema declarations (markers).

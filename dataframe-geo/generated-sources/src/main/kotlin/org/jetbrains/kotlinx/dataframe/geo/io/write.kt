@@ -17,8 +17,6 @@ import kotlin.io.path.notExists
 import kotlin.io.path.outputStream
 
 /**
- *
- *
  * Writes this [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] into a [GeoJSON](https://geojson.org/) file.
  *
  * Each [`Feature`](https://datatracker.ietf.org/doc/html/rfc7946#section-3.2)
@@ -37,8 +35,6 @@ import kotlin.io.path.outputStream
 public fun GeoDataFrame<*>.writeGeoJson(path: String): Unit = writeGeoJson(File(path))
 
 /**
- *
- *
  * Writes this [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] into a [GeoJSON](https://geojson.org/) file.
  *
  * Each [`Feature`](https://datatracker.ietf.org/doc/html/rfc7946#section-3.2)
@@ -62,8 +58,6 @@ public fun GeoDataFrame<*>.writeGeoJson(path: Path) {
 }
 
 /**
- *
- *
  * Writes this [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] into a [GeoJSON](https://geojson.org/) file.
  *
  * Each [`Feature`](https://datatracker.ietf.org/doc/html/rfc7946#section-3.2)

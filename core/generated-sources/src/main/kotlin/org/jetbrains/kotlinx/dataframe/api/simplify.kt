@@ -21,41 +21,20 @@ public interface SimplifyColumnsSelectionDsl {
     /**
      * ## Simplify [<code>ColumnSet</code>][ColumnSet] Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
      *
-     *
-     *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`simplify`**</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify]**`()`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -75,9 +54,7 @@ public interface SimplifyColumnsSelectionDsl {
      * ## For example:
      *
      * [<code>cols</code>][ColumnsSelectionDsl.cols]`(a, a.b, d.c).`[<code>simplify</code>][SimplifyColumnsSelectionDsl.simplify]`() == `[<code>cols</code>][ColumnsSelectionDsl.cols]`(a, d.c)`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][ColumnsSelectionDsl.colsAtAnyDepth]`  { "e"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][DataColumn.name]` }.`[<code>simplify</code>][ColumnSet.simplify]`() }`
      *
      * @return A [<code>ColumnSet</code>][ColumnSet]`<`[<code>C</code>][C]`>` containing only the columns that are not inside any column group in [<code>this</code>][this].

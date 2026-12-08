@@ -32,80 +32,42 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
     /**
      * ## Col Group Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `index: `[<code>`Int`</code>][Int]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `T: Column type`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`colGroup`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroup]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colGroup`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroup]**`(`**[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colGroup`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroup]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -123,10 +85,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -158,13 +117,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> colGroup(colGroup: ColumnAccessor<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         colGroup.ensureIsColumnGroup()
 
@@ -180,10 +137,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -215,13 +169,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.colGroup(colGroup: ColumnAccessor<DataRow<C>>): SingleColumn<DataRow<C>> =
         this.ensureIsColumnGroup().transformSingle {
             val child = it.getCol(colGroup)
@@ -244,10 +196,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -279,13 +228,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.colGroup(
         colGroup: ColumnAccessor<DataRow<C>>,
     ): ColumnAccessor<DataRow<C>> = this.ensureIsColumnGroup().columnGroup<C>(colGroup.path()).ensureIsColumnGroup()
@@ -302,10 +249,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -337,13 +281,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.colGroup(colGroup: ColumnAccessor<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup<C>(colGroup.path()).ensureIsColumnGroup()
 
@@ -359,10 +301,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -394,13 +333,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colGroup(colGroup: ColumnAccessor<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup<C>(colGroup.path()).ensureIsColumnGroup()
 
@@ -416,10 +353,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -451,13 +385,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [colGroup] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.colGroup(colGroup: ColumnAccessor<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup<C>(colGroup.path()).ensureIsColumnGroup()
 
@@ -477,10 +409,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -514,12 +443,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun colGroup(name: String): ColumnAccessor<DataRow<*>> = columnGroup<Any?>(name).ensureIsColumnGroup()
 
     /**
@@ -534,10 +461,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -570,8 +494,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
@@ -590,10 +512,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -627,12 +546,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.colGroup(name: String): SingleColumn<DataRow<*>> = colGroup<Any?>(name)
 
     /**
@@ -647,10 +564,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -683,8 +597,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
@@ -709,10 +621,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -746,12 +655,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.colGroup(name: String): ColumnAccessor<DataRow<*>> = colGroup<Any?>(name)
 
     /**
@@ -766,10 +673,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -802,8 +706,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
@@ -823,10 +725,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -860,12 +759,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.colGroup(name: String): ColumnAccessor<DataRow<*>> = colGroup<Any?>(name)
 
     /**
@@ -880,10 +777,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -916,8 +810,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
@@ -937,10 +829,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -974,14 +863,12 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.colGroup(name: String): ColumnAccessor<DataRow<*>> = colGroup<Any?>(name)
 
     /**
@@ -996,10 +883,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1033,13 +917,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colGroup(name: String): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup<C>(name).ensureIsColumnGroup()
 
@@ -1055,10 +937,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1092,12 +971,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [name] The name of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.colGroup(name: String): ColumnAccessor<DataRow<*>> = colGroup<Any?>(name)
 
     /**
@@ -1112,10 +989,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1148,8 +1022,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [name] The name of the column group.
      * @param [C] The type of the column group.
@@ -1173,10 +1045,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1210,12 +1079,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun colGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = columnGroup<Any?>(path).ensureIsColumnGroup()
 
     /**
@@ -1230,10 +1097,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1266,8 +1130,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
@@ -1286,10 +1148,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1323,12 +1182,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.colGroup(path: ColumnPath): SingleColumn<DataRow<*>> = colGroup<Any?>(path)
 
     /**
@@ -1343,10 +1200,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1379,8 +1233,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
@@ -1406,10 +1258,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1443,12 +1292,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.colGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = colGroup<Any?>(path)
 
     /**
@@ -1463,10 +1310,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1499,8 +1343,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
@@ -1520,10 +1362,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1557,12 +1396,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.colGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = colGroup<Any?>(path)
 
     /**
@@ -1577,10 +1414,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1613,8 +1447,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
@@ -1634,10 +1466,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1671,14 +1500,12 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.colGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = colGroup<Any?>(path)
 
     /**
@@ -1693,10 +1520,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1730,13 +1554,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colGroup(path: ColumnPath): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup<C>(path).ensureIsColumnGroup()
 
@@ -1752,10 +1574,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1789,12 +1608,10 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [path] The path to the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.colGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = colGroup<Any?>(path)
 
     /**
@@ -1809,10 +1626,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1845,8 +1659,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [path] The path to the column group.
      * @param [C] The type of the column group.
@@ -1870,10 +1682,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1905,15 +1714,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> colGroup(property: KProperty<DataRow<C>>): SingleColumn<DataRow<C>> =
         columnGroup(property).ensureIsColumnGroup()
 
@@ -1929,10 +1736,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1964,13 +1768,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> colGroup(property: KProperty<C>): SingleColumn<DataRow<C>> =
         columnGroup(property).ensureIsColumnGroup()
 
@@ -1986,10 +1788,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2021,15 +1820,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> SingleColumn<DataRow<*>>.colGroup(property: KProperty<DataRow<C>>): SingleColumn<DataRow<C>> =
         colGroup<C>(property.name)
 
@@ -2045,10 +1842,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2080,13 +1874,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.colGroup(property: KProperty<C>): SingleColumn<DataRow<C>> =
         colGroup<C>(property.name)
 
@@ -2102,10 +1894,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2137,15 +1926,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnAccessor<DataRow<*>>.colGroup(property: KProperty<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         this.ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2161,10 +1948,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2196,13 +1980,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.colGroup(property: KProperty<C>): ColumnAccessor<DataRow<C>> =
         this.ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2218,10 +2000,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2253,15 +2032,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> String.colGroup(property: KProperty<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2277,10 +2054,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2312,13 +2086,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.colGroup(property: KProperty<C>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2334,10 +2106,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2369,15 +2138,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<*>.colGroup(property: KProperty<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2393,10 +2160,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2428,13 +2192,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colGroup(property: KProperty<C>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2450,10 +2212,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2485,15 +2244,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupDataRowKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupDataRowKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnPath.colGroup(property: KProperty<DataRow<C>>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2509,10 +2266,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2544,13 +2298,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column group.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.colGroup(property: KProperty<C>): ColumnAccessor<DataRow<C>> =
         columnGroup(this).ensureIsColumnGroup().columnGroup(property).ensureIsColumnGroup()
 
@@ -2570,10 +2322,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2605,15 +2354,12 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column group.
-     *
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("ColumnSetDataRowColGroupIndex")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnSet<DataRow<C>>.colGroup(index: Int): SingleColumn<DataRow<C>> =
         getAt(index).ensureIsColumnGroup()
 
@@ -2629,10 +2375,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2664,12 +2407,9 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column group.
-     *
      */
     public fun ColumnSet<*>.colGroup(index: Int): SingleColumn<DataRow<*>> =
         getAt(index).cast<DataRow<*>>().ensureIsColumnGroup()
@@ -2686,10 +2426,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2723,13 +2460,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.colGroup(index: Int): SingleColumn<DataRow<*>> = colGroup<Any?>(index)
 
     /**
@@ -2744,10 +2479,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2780,8 +2512,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2802,10 +2532,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2839,13 +2566,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.colGroup(index: Int): SingleColumn<DataRow<*>> = colGroup<Any?>(index)
 
     /**
@@ -2860,10 +2585,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2896,8 +2618,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2922,10 +2642,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2959,13 +2676,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.colGroup(index: Int): SingleColumn<DataRow<*>> = colGroup<Any?>(index)
 
     /**
@@ -2980,10 +2695,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3016,8 +2728,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -3037,10 +2747,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3074,15 +2781,13 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colGroupUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.colGroup(index: Int): SingleColumn<DataRow<*>> = colGroup<Any?>(index)
 
     /**
@@ -3097,10 +2802,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3134,14 +2836,12 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column group.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colGroup(index: Int): SingleColumn<DataRow<C>> = columnGroup(this).colGroup<C>(index)
 
     /**
@@ -3156,10 +2856,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3193,13 +2890,11 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
-     *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colGroupUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.colGroup(index: Int): SingleColumn<DataRow<*>> = colGroup<Any?>(index)
 
     /**
@@ -3214,10 +2909,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a column group.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column group inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `colGroup` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3250,8 +2942,6 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
-     *
      *
      * @param [index] The index of the column group.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.

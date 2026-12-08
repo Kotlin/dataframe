@@ -68,7 +68,6 @@ internal interface ExpressionsGivenRow {
          * `df.`<code>`operation`</code>` { name.firstName + " " + name.lastName }`
          *
          * `df.`<code>`operation`</code>` { 2021 - age }`
-         *
          */
         typealias WithExample = Nothing
     }
@@ -91,7 +90,6 @@ internal interface ExpressionsGivenRow {
          * `df.`<code>`operation`</code>` { name.firstName + " from " + it }`
          *
          * `df.`<code>`operation`</code>` { it.uppercase() }`
-         *
          */
         typealias WithExample = Nothing
     }

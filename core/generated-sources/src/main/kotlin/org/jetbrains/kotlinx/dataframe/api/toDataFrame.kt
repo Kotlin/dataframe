@@ -37,16 +37,12 @@ import kotlin.reflect.typeOf
 /**
  * Creates a [<code>DataFrame</code>][DataFrame] from this [<code>Iterable</code>][Iterable] of objects by reading their public properties.
  *
- *
- *
  * The columns are the public properties of the elements;
  * a class without properties contributes its getter-like functions instead, such as `getX()`.
  * The columns are named after the properties, in the order of the primary constructor's parameters,
  * with the remaining properties sorted by name.
  * When there is no constructor to read parameter names from — in Java classes, for example —
  * all columns are sorted by name.
- *
- *
  *
  * Every element of the iterable becomes a row of the new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
@@ -73,8 +69,6 @@ import kotlin.reflect.typeOf
  *
  * For more information: [See DataFrame from Iterable<T> on the documentation website.](https://kotlin.github.io/dataframe/createdataframe.html#dataframe-from-iterable-t)
  *
- *
- *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
  * - [<code>toDataFrameFromPairs</code>][org.jetbrains.kotlinx.dataframe.api.toDataFrameFromPairs] — the nesting-aware builder behind this operation,
@@ -94,8 +88,8 @@ import kotlin.reflect.typeOf
  * @param [T] The type of the elements; the schema marker of the result.
  * @return The new [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("toDataFrameDefault")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
     toDataFrame {
         properties()
@@ -106,8 +100,6 @@ public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
  * [<code>body</code>][body] decides the columns —
  * the properties of the elements via [<code>properties</code>][CreateDataFrameDsl.properties],
  * computed columns and column groups via the other members of [<code>CreateDataFrameDsl</code>][CreateDataFrameDsl].
- *
- *
  *
  * Every element of the iterable becomes a row of the new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
@@ -129,8 +121,6 @@ public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
  * that stores them as they are.
  *
  * For more information: [See DataFrame from Iterable<T> on the documentation website.](https://kotlin.github.io/dataframe/createdataframe.html#dataframe-from-iterable-t)
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -174,8 +164,8 @@ public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
  * @param [body] The [<code>CreateDataFrameDsl</code>][CreateDataFrameDsl] lambda that adds the columns.
  * @return The new [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("toDataFrameDsl")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataFrameDsl<T>.() -> Unit): DataFrame<T> =
     createDataFrameImpl(typeOf<T>(), body)
 
@@ -183,16 +173,12 @@ public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataF
  * Creates a [<code>DataFrame</code>][DataFrame] from this [<code>Iterable</code>][Iterable] of objects, with a column per property in [<code>props</code>][props],
  * or for all public properties of the elements when [<code>props</code>][props] is empty.
  *
- *
- *
  * The columns are the public properties of the elements;
  * a class without properties contributes its getter-like functions instead, such as `getX()`.
  * The columns are named after the properties, in the order of the primary constructor's parameters,
  * with the remaining properties sorted by name.
  * When there is no constructor to read parameter names from — in Java classes, for example —
  * all columns are sorted by name.
- *
- *
  *
  * Every element of the iterable becomes a row of the new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
@@ -213,8 +199,6 @@ public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataF
  * or of a class without public properties or getter-like functions — the result is a single `value` column
  * that stores them as they are.
  *
- *
- *
  * With `maxDepth` = 0, the values of the properties stay as they are:
  * a nested object stays an object, and a list stays a list.
  * With `maxDepth` = 1, nested objects become [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and lists of objects [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s;
@@ -222,8 +206,6 @@ public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataF
  * Properties of a [<code>DataSchema</code>][org.jetbrains.kotlinx.dataframe.annotations.DataSchema] type, [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow]s and [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s are converted at any depth.
  *
  * For more information: [See DataFrame from Iterable<T> on the documentation website.](https://kotlin.github.io/dataframe/createdataframe.html#dataframe-from-iterable-t)
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -253,8 +235,8 @@ public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataF
  * @param [maxDepth] How deep to convert the values of the properties; `0` by default.
  * @return The new [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("toDataFrame")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(vararg props: KProperty<*>, maxDepth: Int = 0): DataFrame<T> =
     toDataFrame {
         properties(roots = props, maxDepth = maxDepth)
@@ -375,8 +357,6 @@ public fun Iterable<BaseColumn<*>>.toDataFrame(): DataFrame<*> = dataFrameOf(thi
 /**
  * Creates a [<code>DataFrame</code>][DataFrame] from this [<code>Iterable</code>][Iterable] of pairs of a [<code>ColumnPath</code>][ColumnPath] and a column.
  *
- *
- *
  * A pair with a path of one segment becomes a top-level column.
  * A longer path nests the column in [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, one group per path segment
  * except the last, which names the column.
@@ -389,8 +369,6 @@ public fun Iterable<BaseColumn<*>>.toDataFrame(): DataFrame<*> = dataFrameOf(thi
  *
  * To create the columns from values and infer their types, use the `toDataFrameFromPairs` overload
  * for pairs of a [<code>ColumnPath</code>][ColumnPath] and an [<code>Iterable</code>][Iterable] of values.
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -468,8 +446,6 @@ public fun <T> Iterable<Pair<ColumnPath, BaseColumn<*>>>.toDataFrameFromPairs():
  * Creates a [<code>DataFrame</code>][DataFrame] from this [<code>Iterable</code>][Iterable] of pairs of a [<code>ColumnPath</code>][ColumnPath] and the values of the column,
  * inferring the type of each column from its values.
  *
- *
- *
  * A pair with a path of one segment becomes a top-level column.
  * A longer path nests the column in [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, one group per path segment
  * except the last, which names the column.
@@ -477,8 +453,6 @@ public fun <T> Iterable<Pair<ColumnPath, BaseColumn<*>>>.toDataFrameFromPairs():
  * is renamed to `a1`. When a column and a group would share a name,
  * the one that comes later in the pairs is renamed.
  * A column whose name in the path is empty gets a generated name: `untitled`.
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -507,8 +481,6 @@ public fun Iterable<Pair<ColumnPath, Iterable<Any?>>>.toDataFrameFromPairs(): Da
  * Creates a [<code>DataFrame</code>][DataFrame] from this [<code>Iterable</code>][Iterable] of pairs of a column name and the values of the column,
  * inferring the type of each column from its values.
  *
- *
- *
  * A pair with a path of one segment becomes a top-level column.
  * A longer path nests the column in [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, one group per path segment
  * except the last, which names the column.
@@ -519,8 +491,6 @@ public fun Iterable<Pair<ColumnPath, Iterable<Any?>>>.toDataFrameFromPairs(): Da
  *
  * To nest the columns in [<code>ColumnGroup</code>][ColumnGroup]s, use the `toDataFrameFromPairs` overload
  * for pairs of a [<code>ColumnPath</code>][ColumnPath] and an [<code>Iterable</code>][Iterable] of values.
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -676,8 +646,6 @@ public abstract class CreateDataFrameDsl<T> {
     /**
      * Adds a column per property of the elements.
      *
-     *
-     *
      * With `maxDepth` = 0, the values of the properties stay as they are:
      * a nested object stays an object, and a list stays a list.
      * With `maxDepth` = 1, nested objects become [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and lists of objects [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s;
@@ -760,8 +728,8 @@ public abstract class CreateDataFrameDsl<T> {
     @Interpretable("ToDataFrameFrom0")
     public inline infix fun <reified R> String.from(noinline expression: (T) -> R): Unit = add(this, expression)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> KProperty<R>.from(noinline expression: (T) -> R): Unit =
         add(columnName, expression)
 
@@ -776,8 +744,8 @@ public abstract class CreateDataFrameDsl<T> {
     public inline infix fun <reified R> String.from(inferType: InferType<T, R>): Unit =
         add(DataColumn.createByInference(this, source.map { inferType.expression(it) }))
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> KProperty<R>.from(inferType: InferType<T, R>): Unit =
         add(DataColumn.createByInference(columnName, source.map { inferType.expression(it) }))
 
@@ -817,8 +785,6 @@ public abstract class CreateDataFrameDsl<T> {
  *
  * For more information: [See DataFrame from Iterable<T> on the documentation website.](https://kotlin.github.io/dataframe/createdataframe.html#dataframe-from-iterable-t)
  *
- *
- *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
  * - [<code>toDataFrameFromPairs</code>][org.jetbrains.kotlinx.dataframe.api.toDataFrameFromPairs] — the nesting-aware builder behind this operation,
@@ -837,8 +803,8 @@ public abstract class CreateDataFrameDsl<T> {
  * @param [columnName] The name of the single column.
  * @return The new [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("ToDataFrameColumn")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(columnName: String): DataFrame<*> =
     toDataFrame {
         columnName from { it }
@@ -874,8 +840,6 @@ public interface ValueProperty<T> {
  *
  * For more information: [See DataFrame from Map<String, List<*>> on the documentation website.](https://kotlin.github.io/dataframe/createdataframe.html#dataframe-from-map-string-list)
  *
- *
- *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
  * - [<code>toDataFrameFromPairs</code>][org.jetbrains.kotlinx.dataframe.api.toDataFrameFromPairs] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from an [<code>Iterable</code>][Iterable] of pairs instead of a [<code>Map</code>][Map].
@@ -901,8 +865,6 @@ public fun Map<String, Iterable<Any?>>.toDataFrame(): DataFrame<*> =
  * and the key is its [<code>ColumnPath</code>][ColumnPath]. A path of one segment names a top-level column;
  * a longer path nests the column in [<code>ColumnGroup</code>][ColumnGroup]s,
  * one group per path segment except the last, which names the column.
- *
- *
  *
  * See also:
  * - [<code>dataFrameOf</code>][org.jetbrains.kotlinx.dataframe.api.dataFrameOf] — creates a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from columns, or from name and value pairs.
@@ -951,8 +913,8 @@ public fun Map<ColumnPath, Iterable<Any?>>.toDataFrame(): DataFrame<*> =
  * @return A [<code>DataFrame</code>][DataFrame] containing the data from the nested list structure.
  *         Returns an empty [DataFrame] if the input is empty or invalid.
  */
-@Refine
 @Interpretable("ValuesListsToDataFrame")
+@Refine
 public fun <T> List<List<T>>.toDataFrame(header: List<String>?, containsColumns: Boolean = false): DataFrame<*> =
     when {
         containsColumns -> {
