@@ -162,8 +162,8 @@ internal interface ToDataFrameDocs {
  * @param [T] The type of the elements; the schema marker of the result.
  * @return The new [DataFrame].
  */
-@Refine
 @Interpretable("toDataFrameDefault")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
     toDataFrame {
         properties()
@@ -188,8 +188,8 @@ public inline fun <reified T> Iterable<T>.toDataFrame(): DataFrame<T> =
  * @param [body] The [CreateDataFrameDsl] lambda that adds the columns.
  * @return The new [DataFrame].
  */
-@Refine
 @Interpretable("toDataFrameDsl")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataFrameDsl<T>.() -> Unit): DataFrame<T> =
     createDataFrameImpl(typeOf<T>(), body)
 
@@ -215,8 +215,8 @@ public inline fun <reified T> Iterable<T>.toDataFrame(noinline body: CreateDataF
  * @include [ToDataFrameDocs.MaxDepthParamSnippet]
  * @return The new [DataFrame].
  */
-@Refine
 @Interpretable("toDataFrame")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(vararg props: KProperty<*>, maxDepth: Int = 0): DataFrame<T> =
     toDataFrame {
         properties(roots = props, maxDepth = maxDepth)
@@ -623,8 +623,8 @@ public abstract class CreateDataFrameDsl<T> {
     @Interpretable("ToDataFrameFrom0")
     public inline infix fun <reified R> String.from(noinline expression: (T) -> R): Unit = add(this, expression)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> KProperty<R>.from(noinline expression: (T) -> R): Unit =
         add(columnName, expression)
 
@@ -639,8 +639,8 @@ public abstract class CreateDataFrameDsl<T> {
     public inline infix fun <reified R> String.from(inferType: InferType<T, R>): Unit =
         add(DataColumn.createByInference(this, source.map { inferType.expression(it) }))
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> KProperty<R>.from(inferType: InferType<T, R>): Unit =
         add(DataColumn.createByInference(columnName, source.map { inferType.expression(it) }))
 
@@ -689,8 +689,8 @@ public abstract class CreateDataFrameDsl<T> {
  * @param [columnName] The name of the single column.
  * @return The new [DataFrame].
  */
-@Refine
 @Interpretable("ToDataFrameColumn")
+@Refine
 public inline fun <reified T> Iterable<T>.toDataFrame(columnName: String): DataFrame<*> =
     toDataFrame {
         columnName from { it }
@@ -783,8 +783,8 @@ public fun Map<ColumnPath, Iterable<Any?>>.toDataFrame(): DataFrame<*> =
  * @return A [DataFrame] containing the data from the nested list structure.
  *         Returns an empty [DataFrame] if the input is empty or invalid.
  */
-@Refine
 @Interpretable("ValuesListsToDataFrame")
+@Refine
 public fun <T> List<List<T>>.toDataFrame(header: List<String>?, containsColumns: Boolean = false): DataFrame<*> =
     when {
         containsColumns -> {
