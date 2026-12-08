@@ -35,8 +35,6 @@ import kotlin.reflect.KProperty
  * that return a new [<code>DataFrame</code>][DataFrame] with grouped columns.
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][GroupSelectingOptions].
@@ -53,17 +51,11 @@ import kotlin.reflect.KProperty
 internal interface GroupDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -90,13 +82,8 @@ internal interface GroupDocs {
      *
      * <code>`df`</code>`.`[<code>group</code>][org.jetbrains.kotlinx.dataframe.api.group]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -104,9 +91,6 @@ internal interface GroupDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>group</code>][org.jetbrains.kotlinx.dataframe.api.group]`("length", "age")`
-     *
-     *
-     *
      */
     typealias GroupSelectingOptions = Nothing
 
@@ -119,7 +103,6 @@ internal interface GroupDocs {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
-     *
      * **[<code>`group`</code>][group]****`  {  `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]**` }`**
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
@@ -130,7 +113,6 @@ internal interface GroupDocs {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      * __`.`__[<code>**`into`**</code>][GroupClause.into]` { column: `[<code>`ColumnsSelectionDsl<T>`</code>][ColumnsSelectionDsl]`.(`[<code>`ColumnWithPath<C>`</code>][ColumnWithPath]`) -> `[<code>`AnyColumnReference`</code>][AnyColumnReference]` }`
-     *
      */
     typealias Grammar = Nothing
 }
@@ -148,8 +130,6 @@ internal interface GroupDocs {
  * that return a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with grouped columns.
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GroupDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.GroupDocs.GroupSelectingOptions].
@@ -163,7 +143,6 @@ internal interface GroupDocs {
  * Don't confuse this with [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy],
  * which groups the dataframe by the values in the selected columns!
  * ### This Group Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -204,8 +183,6 @@ public fun <T, C> DataFrame<T>.group(columns: ColumnsSelector<T, C>): GroupClaus
  * that return a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with grouped columns.
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GroupDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.GroupDocs.GroupSelectingOptions].
@@ -220,7 +197,6 @@ public fun <T, C> DataFrame<T>.group(columns: ColumnsSelector<T, C>): GroupClaus
  * which groups the dataframe by the values in the selected columns!
  * ### This Group Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Example:
@@ -233,13 +209,13 @@ public fun <T, C> DataFrame<T>.group(columns: ColumnsSelector<T, C>): GroupClaus
 @StringApiInterpretable(interpreter = "Group0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.group(vararg columns: String): GroupClause<T, Any?> = group { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.group(vararg columns: ColumnReference<*>): GroupClause<T, Any?> =
     group { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.group(vararg columns: KProperty<*>): GroupClause<T, Any?> = group { columns.toColumnSet() }
 
 // endregion
@@ -279,8 +255,6 @@ public class GroupClause<T, C>(internal val df: DataFrame<T>, internal val colum
  *
  * For more information: [See `group` on the documentation website.](https://kotlin.github.io/dataframe/group.html)
  *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -294,11 +268,11 @@ public class GroupClause<T, C>(internal val df: DataFrame<T>, internal val colum
  * where that column should be grouped.
  * All selected columns will be moved under the groups defined by this expression.
  */
-@Refine
-@JvmName("intoString")
-@OverloadResolutionByLambdaReturnType
-@OptIn(ExperimentalTypeInference::class)
 @Interpretable("IntoStringLambda")
+@JvmName("intoString")
+@OptIn(ExperimentalTypeInference::class)
+@OverloadResolutionByLambdaReturnType
+@Refine
 public fun <T, C> GroupClause<T, C>.into(column: ColumnsSelectionDsl<T>.(ColumnWithPath<C>) -> String): DataFrame<T> =
     df.move(columns).under { column(it).toColumnAccessor() }
 
@@ -306,16 +280,12 @@ public fun <T, C> GroupClause<T, C>.into(column: ColumnsSelectionDsl<T>.(ColumnW
  * Groups columns, previously selected with [<code>group</code>][group], into a new or existing column group
  * within the [<code>DataFrame</code>][DataFrame] by specifying its path via [<code>ColumnsSelectionDsl</code>][ColumnsSelectionDsl] expression.
  *
- *
- *
  * If the specified path is partially or fully missing — that is, if any segment of the path
  * does not correspond to an existing column or column group — all missing parts will be created automatically.
  *
  * See [<code>Selecting Columns</code>][SelectingColumns].
  *
  * For more information: [See `group` on the documentation website.](https://kotlin.github.io/dataframe/group.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -365,8 +335,6 @@ public fun <T, C> GroupClause<T, C>.into(
  *
  * For more information: [See `group` on the documentation website.](https://kotlin.github.io/dataframe/group.html)
  *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -379,17 +347,17 @@ public fun <T, C> GroupClause<T, C>.into(
  * @param [column] A [<code>ColumnsSelector</code>][ColumnsSelector] that defines the path to a [<code>ColumnGroup</code>][ColumnGroup]
  * in the [<code>DataFrame</code>][DataFrame], where the selected columns will be moved.
  */
-@Refine
 @Interpretable("Into0")
+@Refine
 public fun <T, C> GroupClause<T, C>.into(column: String): DataFrame<T> = into(columnGroup().named(column))
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> GroupClause<T, C>.into(column: ColumnAccessor<DataRow<*>>): DataFrame<T> =
     df.move(columns).under(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> GroupClause<T, C>.into(column: KProperty<*>): DataFrame<T> = into(column.columnName)
 
 // endregion

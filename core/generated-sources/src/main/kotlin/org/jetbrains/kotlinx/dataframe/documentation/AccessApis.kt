@@ -3,8 +3,6 @@ package org.jetbrains.kotlinx.dataframe.documentation
 import org.jetbrains.kotlinx.dataframe.DataFrame
 
 /**
- *
- *
  * ## Access APIs
  *
  * Accessing and specifying columns is one of the most important parts of the API,
@@ -18,8 +16,6 @@ import org.jetbrains.kotlinx.dataframe.DataFrame
 internal interface AccessApis {
 
     /**
-     *
-     *
      * ## String API
      *
      * In this [<code>AccessApis</code>][AccessApis], columns are accessed by a [<code>String</code>][String] representing their name.
@@ -36,8 +32,6 @@ internal interface AccessApis {
     typealias StringApi = Nothing
 
     /**
-     *
-     *
      * ## Extension Properties API
      *
      * When working with a [<code>DataFrame</code>][DataFrame], the most convenient and reliable way to [<code>access its columns</code>][AccessApis] —

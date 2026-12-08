@@ -44,8 +44,6 @@ import kotlin.reflect.typeOf
  *
  * This operation is the reverse of [<code>split</code>][split].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `merge` on the documentation website.](https://kotlin.github.io/dataframe/merge.html)
@@ -62,7 +60,6 @@ internal interface MergeDocs {
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`merge`**</code>][merge]**`  {  `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]**` }`**
      *
@@ -106,15 +103,12 @@ internal interface MergeDocs {
  *
  * This operation is the reverse of [<code>split</code>][org.jetbrains.kotlinx.dataframe.api.split].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `merge` on the documentation website.](https://kotlin.github.io/dataframe/merge.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.MergeDocs.Grammar].
  * ### This Merge Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -168,15 +162,12 @@ public fun <T, C> DataFrame<T>.merge(selector: ColumnsSelector<T, C>): Merge<T, 
  *
  * This operation is the reverse of [<code>split</code>][org.jetbrains.kotlinx.dataframe.api.split].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `merge` on the documentation website.](https://kotlin.github.io/dataframe/merge.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.MergeDocs.Grammar].
  * ### This Merge Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -190,13 +181,13 @@ public fun <T, C> DataFrame<T>.merge(selector: ColumnsSelector<T, C>): Merge<T, 
 @StringApiInterpretable(interpreter = "Merge0", stringArgument = "columns", targetArgument = "selector")
 public fun <T> DataFrame<T>.merge(vararg columns: String): Merge<T, Any?, List<Any?>> = merge { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C> DataFrame<T>.merge(vararg columns: ColumnReference<C>): Merge<T, C, List<C>> =
     merge { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C> DataFrame<T>.merge(vararg columns: KProperty<C>): Merge<T, C, List<C>> =
     merge { columns.toColumnSet() }
 
@@ -297,8 +288,8 @@ public fun <T, C, R> Merge<T, C, R>.notNull(): Merge<T, C & Any, R> = copy(notNu
  * ```
  * @return A new [<code>Merge</code>][org.jetbrains.kotlinx.dataframe.api.Merge] instance with `null` values excluded from the merged values.
  */
-@JvmName("notNullList")
 @Interpretable("MergeId")
+@JvmName("notNullList")
 public fun <T, C, R> Merge<T, C, List<R>>.notNull(): Merge<T, C & Any, List<R & Any>> =
     copy(notNull = true) as Merge<T, C & Any, List<R & Any>>
 
@@ -319,8 +310,8 @@ public fun <T, C, R> Merge<T, C, List<R>>.notNull(): Merge<T, C & Any, List<R & 
  * @param [columnName] The name of the column to store the merged values in.
  * @return A new [<code>DataFrame</code>][DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeInto0")
+@Refine
 public fun <T, C, R> MergeWithTransform<T, C, R>.into(columnName: String): DataFrame<T> = into(pathOf(columnName))
 
 /**
@@ -340,16 +331,16 @@ public fun <T, C, R> MergeWithTransform<T, C, R>.into(columnName: String): DataF
  * @param [columnName] The name of the column to store the merged values in.
  * @return A new [<code>DataFrame</code>][DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeInto0")
+@Refine
 public fun <T, C, R> Merge<T, C, R>.into(columnName: String): DataFrame<T> = into(pathOf(columnName))
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> Merge<T, C, R>.into(column: ColumnAccessor<*>): DataFrame<T> = into(column.path())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> MergeWithTransform<T, C, R>.into(column: ColumnAccessor<*>): DataFrame<T> =
     into(column.path())
 
@@ -427,8 +418,8 @@ private fun <C> List<C>.filterNotNullAndEmptyRows(notNull: Boolean): List<C> =
  * @param [path] The [<code>path</code>][ColumnPath] of the column to store the merged values in.
  * @return A new [<code>DataFrame</code>][DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeWithTransformIntoPath")
+@Refine
 @Suppress("DEPRECATION_ERROR")
 public fun <T, C, R> MergeWithTransform<T, C, R>.into(path: ColumnPath): DataFrame<T> {
     // If target path exists, merge into temp path
@@ -475,8 +466,8 @@ public fun <T, C, R> MergeWithTransform<T, C, R>.into(path: ColumnPath): DataFra
  * @param [path] The [<code>path</code>][ColumnPath] of the column to store the merged values in.
  * @return A new [<code>DataFrame</code>][DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeIntoPath")
+@Refine
 public fun <T, C, R> Merge<T, C, R>.into(path: ColumnPath): DataFrame<T> =
     MergeWithTransform(df, selector, notNull, transform, resultType, infer).into(path)
 

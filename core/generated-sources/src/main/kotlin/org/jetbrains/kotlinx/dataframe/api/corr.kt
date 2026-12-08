@@ -44,8 +44,6 @@ import kotlin.reflect.typeOf
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See also: [<code>Selecting Columns</code>][SelectingOptions].
@@ -55,17 +53,11 @@ import kotlin.reflect.typeOf
 internal interface CorrDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -92,13 +84,8 @@ internal interface CorrDocs {
      *
      * <code>`df`</code>`.`[<code>corr</code>][org.jetbrains.kotlinx.dataframe.api.corr]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -106,9 +93,6 @@ internal interface CorrDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>corr</code>][org.jetbrains.kotlinx.dataframe.api.corr]`("length", "age")`
-     *
-     *
-     *
      */
     typealias SelectingOptions = Nothing
 
@@ -120,7 +104,6 @@ internal interface CorrDocs {
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * **[<code>`corr`</code>][corr]**`  { columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]`  }`
      *
@@ -175,8 +158,8 @@ public class Corr<T, C>(internal val df: DataFrame<T>, internal val columns: Col
  *
  * @return A square correlation matrix as a [<code>DataFrame</code>][DataFrame], where both rows and columns correspond to the original columns.
  */
-@Refine
 @Interpretable("DataFrameCorr")
+@Refine
 public fun <T> DataFrame<T>.corr(): DataFrame<T> =
     corr {
         colsAtAnyDepth().filter { it.isSuitableForCorr() }
@@ -207,15 +190,12 @@ public fun <T> DataFrame<T>.corr(): DataFrame<T> =
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See also: [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.SelectingOptions].
  *
  * For more information, see: [See `corr` on the documentation website.](https://kotlin.github.io/dataframe/corr.html)
  * ### This Corr Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -280,15 +260,12 @@ public fun <T, C> DataFrame<T>.corr(columns: ColumnsSelector<T, C>): Corr<T, C> 
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See also: [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.SelectingOptions].
  *
  * For more information, see: [See `corr` on the documentation website.](https://kotlin.github.io/dataframe/corr.html)
  * ### This Corr Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -314,12 +291,12 @@ public fun <T, C> DataFrame<T>.corr(columns: ColumnsSelector<T, C>): Corr<T, C> 
 @StringApiInterpretable(interpreter = "Corr0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.corr(vararg columns: String): Corr<T, Any?> = corr { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.corr(vararg columns: KProperty<C>): Corr<T, C> = corr { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.corr(vararg columns: ColumnReference<C>): Corr<T, C> = corr { columns.toColumnSet() }
 
 /**
@@ -332,15 +309,12 @@ public fun <T, C> DataFrame<T>.corr(vararg columns: ColumnReference<C>): Corr<T,
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See also: [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.SelectingOptions].
  *
  * For more information, see: [See `corr` on the documentation website.](https://kotlin.github.io/dataframe/corr.html)
  * ### This Corr With Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -372,8 +346,8 @@ public fun <T, C> DataFrame<T>.corr(vararg columns: ColumnReference<C>): Corr<T,
  * from this [<code>DataFrame</code>][DataFrame] to compute correlations against the initially selected columns.
  * @return A [<code>DataFrame</code>][DataFrame] containing the resulting correlation matrix.
  */
-@Refine
 @Interpretable("CorrWith")
+@Refine
 public fun <T, C, R> Corr<T, C>.with(otherColumns: ColumnsSelector<T, R>): DataFrame<T> = corrImpl(otherColumns)
 
 /**
@@ -386,15 +360,12 @@ public fun <T, C, R> Corr<T, C>.with(otherColumns: ColumnsSelector<T, R>): DataF
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See also: [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.CorrDocs.SelectingOptions].
  *
  * For more information, see: [See `corr` on the documentation website.](https://kotlin.github.io/dataframe/corr.html)
  * ### This Corr With Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -416,13 +387,13 @@ public fun <T, C, R> Corr<T, C>.with(otherColumns: ColumnsSelector<T, R>): DataF
 @StringApiInterpretable(interpreter = "CorrWith", stringArgument = "otherColumns", targetArgument = "otherColumns")
 public fun <T, C> Corr<T, C>.with(vararg otherColumns: String): DataFrame<T> = with { otherColumns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> Corr<T, C>.with(vararg otherColumns: KProperty<R>): DataFrame<T> =
     with { otherColumns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> Corr<T, C>.with(vararg otherColumns: ColumnReference<R>): DataFrame<T> =
     with { otherColumns.toColumnSet() }
 
@@ -440,8 +411,8 @@ public fun <T, C, R> Corr<T, C>.with(vararg otherColumns: ColumnReference<R>): D
  *
  * @return A [<code>DataFrame</code>][DataFrame] containing the pairwise correlation matrix.
  */
-@Refine
 @Interpretable("CorrWithItself")
+@Refine
 public fun <T, C> Corr<T, C>.withItself(): DataFrame<T> = with(columns)
 
 // endregion

@@ -44,8 +44,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][RenameSelectingOptions].
@@ -57,17 +55,11 @@ import kotlin.reflect.KProperty
 internal interface RenameDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -94,13 +86,8 @@ internal interface RenameDocs {
      *
      * <code>`df`</code>`.`[<code>rename</code>][org.jetbrains.kotlinx.dataframe.api.rename]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -108,9 +95,6 @@ internal interface RenameDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>rename</code>][org.jetbrains.kotlinx.dataframe.api.rename]`("length", "age")`
-     *
-     *
-     *
      */
     typealias RenameSelectingOptions = Nothing
 
@@ -122,7 +106,6 @@ internal interface RenameDocs {
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`rename`**</code>][rename]**`  { `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]`  `**`}`**
      *
@@ -157,8 +140,8 @@ internal interface RenameDocs {
  * and the new column name (`second`).
  * @return A new [<code>DataFrame</code>][DataFrame] with the renamed columns.
  */
-@Refine
 @Interpretable("RenameMapping")
+@Refine
 public fun <T> DataFrame<T>.rename(vararg mappings: Pair<String, String>): DataFrame<T> =
     rename { mappings.map { it.first.toColumnAccessor() }.toColumnSet() }
         .to(*mappings.map { it.second }.toTypedArray())
@@ -179,8 +162,6 @@ public fun <T> DataFrame<T>.rename(vararg mappings: Pair<String, String>): DataF
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.RenameDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.RenameDocs.RenameSelectingOptions].
@@ -189,7 +170,6 @@ public fun <T> DataFrame<T>.rename(vararg mappings: Pair<String, String>): DataF
  *
  * See also [<code>renameToCamelCase</code>][org.jetbrains.kotlinx.dataframe.api.renameToCamelCase] which renames all columns to "camelCase" format.
  * ### This Rename Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -223,13 +203,13 @@ public fun <T> DataFrame<T>.rename(vararg mappings: Pair<String, String>): DataF
 @Interpretable("Rename")
 public fun <T, C> DataFrame<T>.rename(columns: ColumnsSelector<T, C>): RenameClause<T, C> = RenameClause(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.rename(vararg cols: ColumnReference<C>): RenameClause<T, C> =
     rename { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.rename(vararg cols: KProperty<C>): RenameClause<T, C> = rename { cols.toColumnSet() }
 
 /**
@@ -248,8 +228,6 @@ public fun <T, C> DataFrame<T>.rename(vararg cols: KProperty<C>): RenameClause<T
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.RenameDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.RenameDocs.RenameSelectingOptions].
@@ -258,7 +236,6 @@ public fun <T, C> DataFrame<T>.rename(vararg cols: KProperty<C>): RenameClause<T
  *
  * See also [<code>renameToCamelCase</code>][org.jetbrains.kotlinx.dataframe.api.renameToCamelCase] which renames all columns to "camelCase" format.
  * ### This Rename Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -324,8 +301,8 @@ public class RenameClause<T, C>(internal val df: DataFrame<T>, internal val colu
      * @param [newNames] The new names for the selected columns, applied in order of selecting.
      * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the columns renamed.
      */
-    @Refine
     @Interpretable("RenameInto")
+    @Refine
     public fun to(vararg newNames: String): DataFrame<T> = renameImpl(newNames)
 
     /**
@@ -351,8 +328,8 @@ public class RenameClause<T, C>(internal val df: DataFrame<T>, internal val colu
      * and returns the new column name.
      * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the columns renamed.
      */
-    @Refine
     @Interpretable("RenameIntoLambda")
+    @Refine
     public fun to(transform: (ColumnWithPath<C>) -> String): DataFrame<T> = renameImpl(transform)
 }
 
@@ -383,8 +360,8 @@ public class RenameClause<T, C>(internal val df: DataFrame<T>, internal val colu
  * @see [rename]
  * @return a [<code>DataFrame</code>][DataFrame] with column names converted to "camelCase" format.
  */
-@Refine
 @Interpretable("RenameToCamelCase")
+@Refine
 public fun <T> DataFrame<T>.renameToCamelCase(): DataFrame<T> =
     // recursively rename all columns written with delimiters or starting with a capital to camel case
     rename {
@@ -397,8 +374,8 @@ public fun <T> DataFrame<T>.renameToCamelCase(): DataFrame<T> =
             it.renameToCamelCase()
         }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> RenameClause<T, C>.into(vararg newColumns: ColumnReference<*>): DataFrame<T> =
     to(*newColumns.map { it.name() }.toTypedArray())
 
@@ -429,9 +406,9 @@ public fun <T, C> RenameClause<T, C>.into(vararg newColumns: ColumnReference<*>)
  * @param newNames The new names for the selected columns, applied in order of selecting.
  * @return A new [<code>DataFrame</code>][DataFrame] with the columns renamed.
  */
-@Refine
-@Interpretable("RenameInto")
 @Deprecated(message = RENAME_INTO, replaceWith = ReplaceWith("to(*newNames)"))
+@Interpretable("RenameInto")
+@Refine
 public fun <T, C> RenameClause<T, C>.into(vararg newNames: String): DataFrame<T> = renameImpl(newNames)
 
 /** Renames the columns selected with [<code>rename</code>][org.jetbrains.kotlinx.dataframe.api.rename] to the specified [newNames],
@@ -456,12 +433,12 @@ public fun <T, C> RenameClause<T, C>.into(vararg newNames: String): DataFrame<T>
  *
  * @param [newNames] The new names for the selected columns, applied in order of selecting.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the columns renamed. */
-@Refine
 @Interpretable("RenameInto")
+@Refine
 public fun <T, C> RenameClause<T, C>.to(vararg newNames: String): DataFrame<T> = renameImpl(newNames)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> RenameClause<T, C>.into(vararg newNames: KProperty<*>): DataFrame<T> =
     to(*newNames.map { it.name }.toTypedArray())
 
@@ -491,9 +468,9 @@ public fun <T, C> RenameClause<T, C>.into(vararg newNames: KProperty<*>): DataFr
  * and returns the new column name.
  * @return A new [<code>DataFrame</code>][DataFrame] with the columns renamed.
  */
-@Refine
-@Interpretable("RenameIntoLambda")
 @Deprecated(message = RENAME_INTO, replaceWith = ReplaceWith("to(transform)"))
+@Interpretable("RenameIntoLambda")
+@Refine
 public fun <T, C> RenameClause<T, C>.into(transform: (ColumnWithPath<C>) -> String): DataFrame<T> =
     renameImpl(transform)
 
@@ -518,8 +495,8 @@ public fun <T, C> RenameClause<T, C>.into(transform: (ColumnWithPath<C>) -> Stri
  * @param [transform] A function that takes a [<code>ColumnWithPath</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnWithPath] for each selected column
  * and returns the new column name.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the columns renamed. */
-@Refine
 @Interpretable("RenameIntoLambda")
+@Refine
 public fun <T, C> RenameClause<T, C>.to(transform: (ColumnWithPath<C>) -> String): DataFrame<T> = renameImpl(transform)
 
 /**
@@ -554,8 +531,8 @@ public fun <T, C> RenameClause<T, C>.to(transform: (ColumnWithPath<C>) -> String
  *
  * @return a [<code>DataFrame</code>][DataFrame] with column names converted to "camelCase" format.
  */
-@Refine
 @Interpretable("RenameToCamelCaseClause")
+@Refine
 public fun <T, C> RenameClause<T, C>.toCamelCase(): DataFrame<T> = to { it.renameToCamelCase().name() }
 
 // endregion
@@ -563,7 +540,6 @@ public fun <T, C> RenameClause<T, C>.toCamelCase(): DataFrame<T> = to { it.renam
 // region DataColumn
 
 /**
- *
  * Renames this column to "camelCase" format.
  * All delimiters between words are removed, words are capitalized except for the first one.
  * Places underscore between numbers.
@@ -592,14 +568,14 @@ public fun <T, C : ColumnReference<T>> C.renameToCamelCase(): C =
         this.name().toCamelCaseByDelimiters(),
     ) as C
 
-@Suppress("UNCHECKED_CAST")
 @AccessApiOverload
 @Deprecated(DEPRECATED_ACCESS_API)
+@Suppress("UNCHECKED_CAST")
 public fun <T, C : ColumnReference<T>> C.rename(column: KProperty<T>): C = rename(column.columnName) as C
 
-@Suppress("UNCHECKED_CAST")
 @AccessApiOverload
 @Deprecated(DEPRECATED_ACCESS_API)
+@Suppress("UNCHECKED_CAST")
 public fun <T, C : ColumnReference<T>> C.rename(column: ColumnAccessor<T>): C = rename(column.name()) as C
 
 // endregion
@@ -649,24 +625,18 @@ public interface RenameColumnsSelectionDsl {
     /**
      * ## Rename: `named` / `into` Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### Definitions:
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
      *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -675,17 +645,6 @@ public interface RenameColumnsSelectionDsl {
      *  `| `[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]__`.`__[<code>**named**</code>][org.jetbrains.kotlinx.dataframe.api.RenameColumnsSelectionDsl.named]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`)`**
      *
      *  `| `[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]__`.`__[<code>**into**</code>][org.jetbrains.kotlinx.dataframe.api.RenameColumnsSelectionDsl.into]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -822,8 +781,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.named(nameOf: ColumnReference<*>): ColumnReference<C> = named(nameOf.name)
 
     /**
@@ -853,8 +812,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.named(nameOf: KProperty<*>): ColumnReference<C> = named(nameOf.columnName)
 
     /**
@@ -913,8 +872,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun String.named(nameOf: ColumnReference<*>): ColumnReference<*> =
         toColumnAccessor().named(nameOf.name)
 
@@ -945,8 +904,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun String.named(nameOf: KProperty<*>): ColumnReference<*> =
         toColumnAccessor().named(nameOf.columnName)
 
@@ -977,8 +936,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [newName] A [String] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.named(newName: String): ColumnReference<C> = toColumnAccessor().named(newName)
 
     /**
@@ -1008,8 +967,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.named(nameOf: ColumnReference<*>): ColumnReference<C> =
         toColumnAccessor().named(nameOf.name)
 
@@ -1040,8 +999,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.named(nameOf: KProperty<*>): ColumnReference<C> =
         toColumnAccessor().named(nameOf.columnName)
 
@@ -1136,8 +1095,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.into(nameOf: ColumnReference<*>): ColumnReference<C> = named(nameOf)
 
     /**
@@ -1167,8 +1126,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.into(nameOf: KProperty<*>): ColumnReference<C> = named(nameOf)
 
     /**
@@ -1227,8 +1186,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun String.into(nameOf: ColumnReference<*>): ColumnReference<*> = named(nameOf)
 
     /**
@@ -1258,8 +1217,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun String.into(nameOf: KProperty<*>): ColumnReference<*> = named(nameOf)
 
     /**
@@ -1289,8 +1248,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [newName] A [String] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.into(newName: String): ColumnReference<C> = named(newName)
 
     /**
@@ -1320,8 +1279,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [ColumnReference] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.into(nameOf: ColumnReference<*>): ColumnReference<C> = named(nameOf)
 
     /**
@@ -1351,8 +1310,8 @@ public interface RenameColumnsSelectionDsl {
      * @param [nameOf] A [KProperty] used to specify the new name of the column.
      * @return A [<code>ColumnReference</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] to the renamed column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.into(nameOf: KProperty<*>): ColumnReference<C> = named(nameOf)
 
     /**

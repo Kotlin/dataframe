@@ -47,14 +47,11 @@ import kotlin.reflect.KProperty
  * - [<code>valuesNotNull</code>][org.jetbrains.kotlinx.dataframe.DataFrame.valuesNotNull] — the same, but `null` values are skipped.
  * - [<code>asSequence</code>][org.jetbrains.kotlinx.dataframe.DataFrame.asSequence] — a [<code>Sequence</code>][Sequence] over the [<code>rows</code>][org.jetbrains.kotlinx.dataframe.DataRow] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -117,8 +114,6 @@ public fun <T, C> DataFrame<T>.values(byRow: Boolean = false, columns: ColumnsSe
  * - [<code>valuesNotNull</code>][org.jetbrains.kotlinx.dataframe.DataFrame.valuesNotNull] — the same, but `null` values are skipped.
  * - [<code>asSequence</code>][org.jetbrains.kotlinx.dataframe.DataFrame.asSequence] — a [<code>Sequence</code>][Sequence] over the [<code>rows</code>][org.jetbrains.kotlinx.dataframe.DataRow] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
@@ -156,14 +151,11 @@ public fun <T> DataFrame<T>.values(byRows: Boolean = false): Sequence<Any?> = va
  * See also:
  * - [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] — the same, but `null` values are included.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `valuesNotNull` overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -211,8 +203,6 @@ public fun <T, C> DataFrame<T>.valuesNotNull(byRow: Boolean = false, columns: Co
  * See also:
  * - [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] — the same, but `null` values are included.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
@@ -250,8 +240,8 @@ internal const val GROUP_BY_VALUES_EXCEPTION_MESSAGE =
         "This can happen when using `.updateGroups {}`, `.filter {}`, or `.add() {}`. " +
         "Try renaming the columns inside the groups or aggregate them manually."
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Grouped<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -259,8 +249,6 @@ public fun <T> Grouped<T>.values(
 ): DataFrame<T> = values(dropNA, distinct) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by collecting the values of the columns with the given names
  * from all rows of each group into a [<code>List</code>][List].
  *
@@ -292,9 +280,6 @@ public fun <T> Grouped<T>.values(
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>GroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Aggregation] — all other ways to aggregate a [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy].
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -321,8 +306,6 @@ public fun <T> Grouped<T>.values(
 ): DataFrame<T> = values(dropNA, distinct) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by collecting the values of the selected columns
  * from all rows of each group into a [<code>List</code>][List].
  *
@@ -354,12 +337,7 @@ public fun <T> Grouped<T>.values(
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>GroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Aggregation] — all other ways to aggregate a [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy].
  *
- *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -368,8 +346,6 @@ public fun <T> Grouped<T>.values(
  *   (or the [<code>path</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath], see [<code>pathOf</code>][org.jetbrains.kotlinx.dataframe.api.pathOf]) of the resulting column.
  *   If several columns are selected, their results are put into a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  *   with this name, keeping the names of the columns.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -405,8 +381,6 @@ public fun <T> Grouped<T>.values(
     }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by collecting the values of all remaining columns (all group columns except the grouping keys)
  * from all rows of each group into a [<code>List</code>][List].
  *
@@ -437,7 +411,6 @@ public fun <T> Grouped<T>.values(
  *   or stores the groups themselves in a [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn].
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>GroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Aggregation] — all other ways to aggregate a [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy].
- *
  *
  * ### Examples
  *
@@ -470,8 +443,6 @@ public fun <T> Grouped<T>.values(dropNA: Boolean = false, distinct: Boolean = fa
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
@@ -483,14 +454,12 @@ public fun <T> Grouped<T>.values(dropNA: Boolean = false, distinct: Boolean = fa
  * columns, and a [<code>DuplicateColumnPathInsertException</code>][org.jetbrains.kotlinx.dataframe.api.DuplicateColumnPathInsertException] is thrown with a hint about the
  * cause. Try renaming the columns inside the groups or aggregate them manually instead.
  *
- *
  * This is the final step of [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing].
  * A [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.last],
  * [<code>minBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.minBy], [<code>maxBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.maxBy], [<code>medianBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.medianBy], or
  * [<code>percentileBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.percentileBy], which selects at most one row in each group.
  *
  * Check out [<code>`GroupBy grammar`</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Grammar].
- *
  *
  * If no row is selected in a group (for example, if no row of the group satisfies
  * the predicate of [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first]), the result still contains a row for this group.
@@ -530,8 +499,8 @@ public fun <T> Grouped<T>.values(dropNA: Boolean = false, distinct: Boolean = fa
  */
 public fun <T, G> ReducedGroupBy<T, G>.values(): DataFrame<G> = values(groupBy.remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>): DataFrame<G> =
     values { columns.toColumnSet() }
 
@@ -542,8 +511,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>
  *
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -556,14 +523,12 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>
  * columns, and a [<code>DuplicateColumnPathInsertException</code>][org.jetbrains.kotlinx.dataframe.api.DuplicateColumnPathInsertException] is thrown with a hint about the
  * cause. Try renaming the columns inside the groups or aggregate them manually instead.
  *
- *
  * This is the final step of [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing].
  * A [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.last],
  * [<code>minBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.minBy], [<code>maxBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.maxBy], [<code>medianBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.medianBy], or
  * [<code>percentileBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.percentileBy], which selects at most one row in each group.
  *
  * Check out [<code>`GroupBy grammar`</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Grammar].
- *
  *
  * If no row is selected in a group (for example, if no row of the group satisfies
  * the predicate of [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first]), the result still contains a row for this group.
@@ -572,7 +537,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>
  * Missing values in a [<code>List</code>][List] column are represented by empty lists, and missing values in a [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] by empty
  * [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s; these columns do not become nullable. A missing [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] remains a column group, and its
  * nested columns are filled according to these same rules recursively.
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -602,8 +566,8 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>
  */
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: String): DataFrame<G> = values { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: KProperty<*>): DataFrame<G> =
     values { columns.toColumnSet() }
 
@@ -614,8 +578,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: KProperty<*>): Dat
  *
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -628,14 +590,12 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: KProperty<*>): Dat
  * columns, and a [<code>DuplicateColumnPathInsertException</code>][org.jetbrains.kotlinx.dataframe.api.DuplicateColumnPathInsertException] is thrown with a hint about the
  * cause. Try renaming the columns inside the groups or aggregate them manually instead.
  *
- *
  * This is the final step of [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing].
  * A [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.last],
  * [<code>minBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.minBy], [<code>maxBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.maxBy], [<code>medianBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.medianBy], or
  * [<code>percentileBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.percentileBy], which selects at most one row in each group.
  *
  * Check out [<code>`GroupBy grammar`</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Grammar].
- *
  *
  * If no row is selected in a group (for example, if no row of the group satisfies
  * the predicate of [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first]), the result still contains a row for this group.
@@ -644,7 +604,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: KProperty<*>): Dat
  * Missing values in a [<code>List</code>][List] column are represented by empty lists, and missing values in a [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] by empty
  * [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s; these columns do not become nullable. A missing [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] remains a column group, and its
  * nested columns are filled according to these same rules recursively.
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -702,8 +661,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(columns: ColumnsForAggregateSelect
 // region Pivot
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by collecting the values of the selected columns
  * from all rows of each pivot group into a [<code>List</code>][List].
  *
@@ -711,8 +668,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(columns: ColumnsForAggregateSelect
  * (or as [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * for multiple or nested pivot keys).
  * The value of each [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key is aggregated from the corresponding group:
- *
- *
  *
  * For each pivot cell: an empty group yields `null`, a group of exactly one row yields
  * that single value, and a group of several rows yields a `List` of all its values.
@@ -738,14 +693,7 @@ public fun <T, G> ReducedGroupBy<T, G>.values(columns: ColumnsForAggregateSelect
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.aggregate] — the general way to aggregate pivot groups.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  *
- *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -756,8 +704,6 @@ public fun <T, G> ReducedGroupBy<T, G>.values(columns: ColumnsForAggregateSelect
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -788,8 +734,8 @@ public fun <T> Pivot<T>.values(
     columns: ColumnsForAggregateSelector<T, *>,
 ): DataRow<*> = delegate { values(dropNA, distinct, separate, columns) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -798,8 +744,6 @@ public fun <T> Pivot<T>.values(
 ): DataRow<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by collecting the values of the columns with the given names
  * from all rows of each pivot group into a [<code>List</code>][List].
  *
@@ -807,8 +751,6 @@ public fun <T> Pivot<T>.values(
  * (or as [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * for multiple or nested pivot keys).
  * The value of each [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key is aggregated from the corresponding group:
- *
- *
  *
  * For each pivot cell: an empty group yields `null`, a group of exactly one row yields
  * that single value, and a group of several rows yields a `List` of all its values.
@@ -833,9 +775,6 @@ public fun <T> Pivot<T>.values(
  * See also:
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.aggregate] — the general way to aggregate pivot groups.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
- *
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -868,8 +807,8 @@ public fun <T> Pivot<T>.values(
     separate: Boolean = false,
 ): DataRow<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.values(
     vararg columns: KProperty<*>,
     dropNA: Boolean = false,
@@ -878,8 +817,6 @@ public fun <T> Pivot<T>.values(
 ): DataRow<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by collecting the values of all remaining columns (all columns except the pivoted columns)
  * from all rows of each pivot group into a [<code>List</code>][List].
  *
@@ -887,8 +824,6 @@ public fun <T> Pivot<T>.values(
  * (or as [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]
  * for multiple or nested pivot keys).
  * The value of each [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key is aggregated from the corresponding group:
- *
- *
  *
  * For each pivot cell: an empty group yields `null`, a group of exactly one row yields
  * that single value, and a group of several rows yields a `List` of all its values.
@@ -913,7 +848,6 @@ public fun <T> Pivot<T>.values(
  * See also:
  * - [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.aggregate] — the general way to aggregate pivot groups.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
- *
  *
  * ### Examples
  *
@@ -956,14 +890,11 @@ public fun <T> Pivot<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * This is the final step of [<code>Pivot reducing</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Reducing].
  * A [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.last],
@@ -1010,8 +941,8 @@ public fun <T> Pivot<T>.values(
 public fun <T> ReducedPivot<T>.values(separate: Boolean = false): DataRow<*> =
     pivot.delegate { reduce(reducer).values(separate = separate) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -1023,14 +954,11 @@ public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separa
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * This is the final step of [<code>Pivot reducing</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Reducing].
  * A [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.last],
@@ -1042,7 +970,6 @@ public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separa
  * in the resulting [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow], but all the values under it are `null`.
  *
  * Check out [<code>`Pivot grammar`</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1078,8 +1005,8 @@ public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separa
 public fun <T> ReducedPivot<T>.values(vararg columns: String, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivot<T>.values(vararg columns: KProperty<*>, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -1091,14 +1018,11 @@ public fun <T> ReducedPivot<T>.values(vararg columns: KProperty<*>, separate: Bo
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * This is the final step of [<code>Pivot reducing</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Reducing].
  * A [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.last],
@@ -1110,7 +1034,6 @@ public fun <T> ReducedPivot<T>.values(vararg columns: KProperty<*>, separate: Bo
  * in the resulting [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow], but all the values under it are `null`.
  *
  * Check out [<code>`Pivot grammar`</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1178,8 +1101,6 @@ public fun <T> ReducedPivot<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
@@ -1209,16 +1130,16 @@ public fun <T> ReducedPivot<T>.values(
  *   as a nested [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the collected rows of the columns inside it, instead
  *   of a [<code>List</code>][List].
  */
-@Refine
 @Interpretable("PivotGroupByValues0")
+@Refine
 public fun <T> PivotGroupBy<T>.values(
     dropNA: Boolean = false,
     distinct: Boolean = false,
     separate: Boolean = false,
 ): DataFrame<*> = values(dropNA, distinct, separate, remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> PivotGroupBy<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -1234,14 +1155,11 @@ public fun <T> PivotGroupBy<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1282,8 +1200,8 @@ public fun <T> PivotGroupBy<T>.values(
     separate: Boolean = false,
 ): DataFrame<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> PivotGroupBy<T>.values(
     vararg columns: KProperty<*>,
     dropNA: Boolean = false,
@@ -1299,14 +1217,11 @@ public fun <T> PivotGroupBy<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1358,8 +1273,8 @@ public fun <T> PivotGroupBy<T>.values(
  *   as a nested [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the collected rows of the columns inside it, instead
  *   of a [<code>List</code>][List].
  */
-@Refine
 @Interpretable("PivotGroupByValues1")
+@Refine
 public fun <T> PivotGroupBy<T>.values(
     dropNA: Boolean = false,
     distinct: Boolean = false,
@@ -1384,8 +1299,6 @@ public fun <T> PivotGroupBy<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
@@ -1406,13 +1319,13 @@ public fun <T> PivotGroupBy<T>.values(
  *   every cell holds, per selected column, the value from the row that the reduction
  *   (for example, `minBy`) picked in that cell, or `null` if the reduction picked no row.
  */
-@Refine
 @Interpretable("ReducedPivotGroupByValues0")
+@Refine
 public fun <T> ReducedPivotGroupBy<T>.values(separate: Boolean = false): DataFrame<*> =
     values(separate, pivot.remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivotGroupBy<T>.values(
     vararg columns: ColumnReference<*>,
     separate: Boolean = false,
@@ -1426,14 +1339,11 @@ public fun <T> ReducedPivotGroupBy<T>.values(
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1465,8 +1375,8 @@ public fun <T> ReducedPivotGroupBy<T>.values(
 public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: String, separate: Boolean = false): DataFrame<*> =
     values(separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: KProperty<*>, separate: Boolean = false): DataFrame<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -1478,14 +1388,11 @@ public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: KProperty<*>, separ
  * Don't confuse this `values` with [<code>values</code>][org.jetbrains.kotlinx.dataframe.DataFrame.values] on a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], which
  * extracts the values of the selected columns into a lazy [<code>Sequence</code>][Sequence], without any grouping.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `values` on the documentation website.](https://kotlin.github.io/dataframe/values.html)
  *
  * ### This `values` overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1524,8 +1431,8 @@ public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: KProperty<*>, separ
  *   every cell holds, per selected column, the value from the row that the reduction
  *   (for example, `minBy`) picked in that cell, or `null` if the reduction picked no row.
  */
-@Refine
 @Interpretable("ReducedPivotGroupByValues1")
+@Refine
 public fun <T> ReducedPivotGroupBy<T>.values(
     separate: Boolean = false,
     columns: ColumnsForAggregateSelector<T, *>,

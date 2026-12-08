@@ -32,14 +32,10 @@ import kotlin.reflect.typeOf
 // region docs
 
 /**
- *
- *
  * ## The Std Operation
  *
  * Computes the [standard deviation](https://en.wikipedia.org/wiki/Standard_deviation) of values —
  * a measure of how spread out the values are around their [<code>mean</code>][DataFrame.mean].
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -49,10 +45,7 @@ import kotlin.reflect.typeOf
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -101,16 +94,11 @@ import kotlin.reflect.typeOf
 internal interface StdDocs : CommonStatisticsDocs {
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -137,13 +125,8 @@ internal interface StdDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>std</code>][org.jetbrains.kotlinx.dataframe.api.std]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -151,23 +134,15 @@ internal interface StdDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>std</code>][org.jetbrains.kotlinx.dataframe.api.std]`("length", "age")`
-     *
-     *
-     *
      */
     typealias StdSelectingOptions = Nothing
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -194,13 +169,8 @@ internal interface StdDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>stdFor</code>][org.jetbrains.kotlinx.dataframe.api.stdFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -208,9 +178,6 @@ internal interface StdDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>stdFor</code>][org.jetbrains.kotlinx.dataframe.api.stdFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias StdForSelectingOptions = Nothing
 
@@ -231,8 +198,6 @@ internal interface StdDocs : CommonStatisticsDocs {
 /**
  * Returns the standard deviation of the values in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -241,10 +206,7 @@ internal interface StdDocs : CommonStatisticsDocs {
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -254,7 +216,6 @@ internal interface StdDocs : CommonStatisticsDocs {
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -293,12 +254,7 @@ public fun DataColumn<Number?>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int 
  * Returns the standard deviation of the values that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -308,10 +264,7 @@ public fun DataColumn<Number?>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -321,7 +274,6 @@ public fun DataColumn<Number?>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int 
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -374,8 +326,6 @@ public inline fun <T, reified R : Number?> DataColumn<T>.stdOf(
  * Since the values of different columns are combined, the result is the standard deviation
  * of all those values converted to their common type.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -384,10 +334,7 @@ public inline fun <T, reified R : Number?> DataColumn<T>.stdOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -397,7 +344,6 @@ public inline fun <T, reified R : Number?> DataColumn<T>.stdOf(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -442,8 +388,6 @@ public fun DataRow<*>.rowStd(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddof
  *
  * [<code>T</code>][T] must be a primitive number type or [<code>Number</code>][Number] itself.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -452,10 +396,7 @@ public fun DataRow<*>.rowStd(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddof
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -465,7 +406,6 @@ public fun DataRow<*>.rowStd(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddof
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -517,17 +457,11 @@ public inline fun <reified T : Number?> DataRow<*>.rowStdOf(
 /**
  * Returns the standard deviation of the values of each suitable column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the standard deviation, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -537,10 +471,7 @@ public inline fun <reified T : Number?> DataRow<*>.rowStdOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -550,7 +481,6 @@ public inline fun <reified T : Number?> DataRow<*>.rowStdOf(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -581,17 +511,13 @@ public inline fun <reified T : Number?> DataRow<*>.rowStdOf(
  *   (as in Numpy).
  * @return A single [<code>DataRow</code>][DataRow] with the standard deviation of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Std0")
+@Refine
 public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddofDefault): DataRow<T> =
     stdFor(skipNaN, ddof, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Returns the standard deviation of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -601,10 +527,7 @@ public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = d
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -615,17 +538,12 @@ public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = d
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -666,8 +584,8 @@ public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = d
  *   to compute the standard deviation of.
  * @return A single [<code>DataRow</code>][DataRow] with the standard deviation of each selected column.
  */
-@Refine
 @Interpretable("Std1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
@@ -675,11 +593,7 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
 ): DataRow<T> = Aggregators.std(skipNaN, ddof).aggregateFor(this, columns)
 
 /**
- *
- *
  * Returns the standard deviation of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -689,10 +603,7 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -703,13 +614,10 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs.StdForSelectingOptions].
  *
@@ -747,16 +655,16 @@ public fun <T> DataFrame<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<T> = stdFor(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
 ): DataRow<T> = stdFor(skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -767,8 +675,6 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
  * Returns a single standard deviation of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * as a [<code>Double</code>][Double].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -777,10 +683,7 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -790,7 +693,6 @@ public fun <T, C : Number?> DataFrame<T>.stdFor(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -844,15 +746,13 @@ public fun <T> DataFrame<T>.std(
     columns: ColumnsSelector<T, Number?>,
 ): Double = Aggregators.std(skipNaN, ddof).aggregateAll(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.std(vararg columns: ColumnReference<C>): Double = std { columns.toColumnSet() }
 
 /**
  * Returns a single standard deviation of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * as a [<code>Double</code>][Double].
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -862,10 +762,7 @@ public fun <T, C : Number?> DataFrame<T>.std(vararg columns: ColumnReference<C>)
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -875,7 +772,6 @@ public fun <T, C : Number?> DataFrame<T>.std(vararg columns: ColumnReference<C>)
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -919,15 +815,13 @@ public fun <T> DataFrame<T>.std(
 @Deprecated(DF_STD_BINARY_COMPAT, level = DeprecationLevel.HIDDEN)
 public fun <T> DataFrame<T>.std(vararg columns: String): Double = this.std(*columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.std(vararg columns: KProperty<C>): Double = std { columns.toColumnSet() }
 
 /**
  * Returns the standard deviation of the values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
- *
- *
  *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
@@ -935,10 +829,7 @@ public fun <T, C : Number?> DataFrame<T>.std(vararg columns: KProperty<C>): Doub
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -948,10 +839,7 @@ public fun <T, C : Number?> DataFrame<T>.std(vararg columns: KProperty<C>): Doub
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -961,7 +849,6 @@ public fun <T, C : Number?> DataFrame<T>.std(vararg columns: KProperty<C>): Doub
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * When there is nothing to compute the standard deviation of, for instance, when the input is empty
  * or contains only `null` values, the result is [<code>Double.NaN</code>][Double.NaN].
@@ -1008,17 +895,11 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the standard deviation for each suitable column.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the standard deviation, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1028,10 +909,7 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1041,7 +919,6 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1054,8 +931,6 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  * - [<code>`mean`</code>][Grouped.mean]`()` — the mean of each column, per group.
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1076,21 +951,17 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  *   (as in Numpy).
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the standard deviation of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByStd1")
+@Refine
 public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddofDefault): DataFrame<T> =
     stdFor(skipNaN, ddof, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the standard deviation for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1100,10 +971,7 @@ public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddo
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1114,17 +982,12 @@ public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddo
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1146,8 +1009,6 @@ public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddo
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
  *
- *
- *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
  *
@@ -1168,8 +1029,8 @@ public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddo
  *   to compute the standard deviation of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the standard deviation of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByStd0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.stdFor(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
@@ -1177,15 +1038,11 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
 ): DataFrame<T> = Aggregators.std(skipNaN, ddof).aggregateFor(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the standard deviation for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1195,10 +1052,7 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1209,13 +1063,10 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs.StdForSelectingOptions].
  *
@@ -1226,8 +1077,6 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * - [<code>`meanFor`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.meanFor] — the mean of each selected column, per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1258,16 +1107,16 @@ public fun <T> Grouped<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<T> = stdFor(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.stdFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
 ): DataFrame<T> = stdFor(skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.stdFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1275,8 +1124,6 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
 ): DataFrame<T> = stdFor(skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
@@ -1284,8 +1131,6 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * a single column with the standard deviation per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"std"` otherwise.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1295,10 +1140,7 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1308,7 +1150,6 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1323,8 +1164,6 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1351,8 +1190,8 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  *   to compute the standard deviation of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single standard deviation per group.
  */
-@Refine
 @Interpretable("GroupByStd2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.std(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1360,8 +1199,8 @@ public fun <T, C : Number?> Grouped<T>.std(
     columns: ColumnsSelector<T, C>,
 ): DataFrame<T> = Aggregators.std(skipNaN, ddof).aggregateAll(this, name, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.std(
     vararg columns: ColumnReference<C>,
     name: String? = null,
@@ -1370,8 +1209,6 @@ public fun <T, C : Number?> Grouped<T>.std(
 ): DataFrame<T> = std(name, skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
@@ -1379,8 +1216,6 @@ public fun <T, C : Number?> Grouped<T>.std(
  * a single column with the standard deviation per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"std"` otherwise.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1390,10 +1225,7 @@ public fun <T, C : Number?> Grouped<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1403,7 +1235,6 @@ public fun <T, C : Number?> Grouped<T>.std(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1418,8 +1249,6 @@ public fun <T, C : Number?> Grouped<T>.std(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1456,8 +1285,8 @@ public fun <T> Grouped<T>.std(
     ddof: Int = ddofDefault,
 ): DataFrame<T> = std(name, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.std(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1472,18 +1301,13 @@ public fun <T, C : Number?> Grouped<T>.std(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the standard deviation per group, named [<code>name</code>][name] (or `"std"` if [<code>name</code>][name] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1493,10 +1317,7 @@ public fun <T, C : Number?> Grouped<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1506,7 +1327,6 @@ public fun <T, C : Number?> Grouped<T>.std(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1518,8 +1338,6 @@ public fun <T, C : Number?> Grouped<T>.std(
  * - [<code>`meanOf`</code>][Grouped.meanOf] — the mean of those values, per group.
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1545,8 +1363,8 @@ public fun <T, C : Number?> Grouped<T>.std(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single standard deviation per group.
  */
-@Refine
 @Interpretable("GroupByStdOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1565,17 +1383,11 @@ public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the standard
  * deviation of each suitable column of the corresponding group.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the standard deviation, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1585,10 +1397,7 @@ public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1598,7 +1407,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1612,8 +1420,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
  * - [<code>`std`</code>][Pivot.std]` { columns }` — a single standard deviation of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1644,15 +1450,11 @@ public fun <T> Pivot<T>.std(
 ): DataRow<*> = stdFor(separate, skipNaN, ddof, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the standard
  * deviation of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1662,10 +1464,7 @@ public fun <T> Pivot<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1676,17 +1475,12 @@ public fun <T> Pivot<T>.std(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1707,8 +1501,6 @@ public fun <T> Pivot<T>.std(
  *   per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1743,15 +1535,11 @@ public fun <T, R : Number?> Pivot<T>.stdFor(
 ): DataRow<*> = delegate { stdFor(separate, skipNaN, ddof, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the standard
  * deviation of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1761,10 +1549,7 @@ public fun <T, R : Number?> Pivot<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1775,13 +1560,10 @@ public fun <T, R : Number?> Pivot<T>.stdFor(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs.StdForSelectingOptions], or check out the
  * [<code>`Pivot` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
@@ -1792,8 +1574,6 @@ public fun <T, R : Number?> Pivot<T>.stdFor(
  *   per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1826,8 +1606,8 @@ public fun <T> Pivot<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.stdFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
@@ -1835,8 +1615,8 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.stdFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1845,15 +1625,11 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
 ): DataRow<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the standard
  * deviation of all the values in the selected columns of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1863,10 +1639,7 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1876,7 +1649,6 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1891,8 +1663,6 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
  * - [<code>`stdFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.stdFor] — the standard deviation of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1921,8 +1691,8 @@ public fun <T, C : Number?> Pivot<T>.std(
     columns: ColumnsSelector<T, C>,
 ): DataRow<*> = delegate { std(skipNaN, ddof, columns) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.std(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1930,15 +1700,11 @@ public fun <T, C : Number?> Pivot<T>.std(
 ): DataRow<*> = std(skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the standard
  * deviation of all the values in the selected columns of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1948,10 +1714,7 @@ public fun <T, C : Number?> Pivot<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1961,7 +1724,6 @@ public fun <T, C : Number?> Pivot<T>.std(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1976,8 +1738,6 @@ public fun <T, C : Number?> Pivot<T>.std(
  * - [<code>`stdFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.stdFor] — the standard deviation of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2007,8 +1767,8 @@ public fun <T> Pivot<T>.std(
     ddof: Int = ddofDefault,
 ): DataRow<*> = std(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.std(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2022,18 +1782,13 @@ public fun <T, C : Number?> Pivot<T>.std(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the standard
  * deviation of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2043,10 +1798,7 @@ public fun <T, C : Number?> Pivot<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2056,7 +1808,6 @@ public fun <T, C : Number?> Pivot<T>.std(
  *
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the standard deviation of
  * (for instance, because the input was empty or contained only `null` values)
@@ -2069,8 +1820,6 @@ public fun <T, C : Number?> Pivot<T>.std(
  * - [<code>`std`</code>][Pivot.std]` { columns }` — a single standard deviation of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2110,17 +1859,11 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the standard deviation of each suitable column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the standard deviation, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2130,10 +1873,7 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2144,13 +1884,10 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2163,8 +1900,6 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2188,8 +1923,8 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  *   (as in Numpy).
  * @return A [<code>DataFrame</code>][DataFrame] with the standard deviation of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByStd0")
+@Refine
 public fun <T> PivotGroupBy<T>.std(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -2197,15 +1932,11 @@ public fun <T> PivotGroupBy<T>.std(
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the standard deviation of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2215,10 +1946,7 @@ public fun <T> PivotGroupBy<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2229,21 +1957,14 @@ public fun <T> PivotGroupBy<T>.std(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2265,8 +1986,6 @@ public fun <T> PivotGroupBy<T>.std(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2291,8 +2010,8 @@ public fun <T> PivotGroupBy<T>.std(
  *   to compute the standard deviation of.
  * @return A [<code>DataFrame</code>][DataFrame] with the standard deviation of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByStd1")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -2301,15 +2020,11 @@ public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
 ): DataFrame<*> = Aggregators.std(skipNaN, ddof).aggregateFor(this, separate, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the standard deviation of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the standard deviation of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2319,10 +2034,7 @@ public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2333,17 +2045,12 @@ public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs.StdForSelectingOptions], or check out the
  * [<code>`PivotGroupBy` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Grammar].
@@ -2355,8 +2062,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2391,8 +2096,8 @@ public fun <T> PivotGroupBy<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
@@ -2400,8 +2105,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -2410,15 +2115,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the standard deviation of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2428,10 +2129,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2442,13 +2140,10 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2461,8 +2156,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2484,16 +2177,16 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
  *   to compute the standard deviation of.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, a single standard deviation of all the values in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByStd2")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
     columns: ColumnsSelector<T, C>,
 ): DataFrame<*> = Aggregators.std(skipNaN, ddof).aggregateAll(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2501,15 +2194,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
 ): DataFrame<*> = std(skipNaN, ddof) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single standard deviation of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the standard deviation of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2519,10 +2208,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2533,13 +2219,10 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2552,8 +2235,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2584,8 +2265,8 @@ public fun <T> PivotGroupBy<T>.std(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = std(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2599,18 +2280,13 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the standard deviation of the expression's results for the
  * rows of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2620,10 +2296,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2634,13 +2307,10 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * For more information about the resulting types:
  * [See "`std` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/std.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * standard deviation of (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * The same holds when there are no more than `ddof` values, so, by default, for a single value.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2652,8 +2322,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Std Operation</code>][org.jetbrains.kotlinx.dataframe.api.StdDocs] — an overview of all `std` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2676,8 +2344,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  *   for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the standard deviation of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByStdOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.stdOf(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,

@@ -22,7 +22,6 @@ import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
  * The keys are in the same order as the rows. A key that occurs in several rows appears
  * at the position of its first row, with the row of its last one.
  *
- *
  * For more information: [See `associateBy` on the documentation website.](https://kotlin.github.io/dataframe/associateby.html)
  *
  * See also:
@@ -56,7 +55,6 @@ public inline fun <T, V> DataFrame<T>.associateBy(transform: RowExpression<T, V>
  *
  * The keys are in the same order as the rows. A key that occurs in several rows appears
  * at the position of its first row, with the value of its last one.
- *
  *
  * For more information: [See `associate` on the documentation website.](https://kotlin.github.io/dataframe/associate.html)
  *

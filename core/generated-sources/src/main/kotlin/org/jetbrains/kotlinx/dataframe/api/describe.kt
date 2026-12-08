@@ -157,9 +157,6 @@ public fun <T> DataFrame<T>.describe(): DataFrame<ColumnDescription> =
  *
  * ### This Describe Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -184,9 +181,6 @@ public fun <T> DataFrame<T>.describe(): DataFrame<ColumnDescription> =
  * <code>`df`</code>`.`[<code>describe</code>][org.jetbrains.kotlinx.dataframe.api.describe]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>describe</code>][org.jetbrains.kotlinx.dataframe.api.describe]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
- *
  *
  * @param [columns] The [<code>Columns Selector</code>][ColumnsSelector] that specifies which
  * columns of this [<code>DataFrame</code>][DataFrame] should be described.
@@ -232,18 +226,12 @@ public fun <T> DataFrame<T>.describe(columns: ColumnsSelector<T, *>): DataFrame<
  *
  * ### This Describe Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>describe</code>][org.jetbrains.kotlinx.dataframe.api.describe]`("length", "age")`
- *
- *
- *
  *
  * @param [columns] The [<code>Column Names</code>][String] that specify which
  * columns of this [<code>DataFrame</code>][DataFrame] should be described.
@@ -292,8 +280,8 @@ public fun <T> DataFrame<T>.describe(vararg columns: String): DataFrame<ColumnDe
  * @param [columns] The [<code>Column Accessors</code>][ColumnReference] that specify which
  * columns of this [<code>DataFrame</code>][DataFrame] should be described.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.describe(vararg columns: ColumnReference<C>): DataFrame<ColumnDescription> =
     describe { columns.toColumnSet() }
 
@@ -338,8 +326,8 @@ public fun <T, C : Number?> DataFrame<T>.describe(vararg columns: ColumnReferenc
  * @param [columns] The [<code>KProperties</code>][KProperty] that specify which
  * columns of this [<code>DataFrame</code>][DataFrame] should be described.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.describe(vararg columns: KProperty<C>): DataFrame<ColumnDescription> =
     describe { columns.toColumnSet() }
 

@@ -25,17 +25,12 @@ import kotlin.reflect.KProperty
  *
  * Removes the specified [<code>columns</code>][org.jetbrains.kotlinx.dataframe.columns] from the original [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] and returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] without them.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  *
  * For more information: [See `remove` on the documentation website.](https://kotlin.github.io/dataframe/remove.html)
  * ### This Remove Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -62,12 +57,10 @@ import kotlin.reflect.KProperty
  *
  * <code>`df`</code>`.`[<code>remove</code>][org.jetbrains.kotlinx.dataframe.api.remove]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
  *
- *
- *
  * @param [columns] The [<code>Columns Selector</code>][ColumnsSelector] used to remove the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Remove0")
+@Refine
 public fun <T> DataFrame<T>.remove(columns: ColumnsSelector<T, *>): DataFrame<T> =
     removeImpl(allowMissingColumns = true, columns = columns).df
 
@@ -76,8 +69,6 @@ public fun <T> DataFrame<T>.remove(columns: ColumnsSelector<T, *>): DataFrame<T>
  *
  * Removes the specified [<code>columns</code>][org.jetbrains.kotlinx.dataframe.columns] from the original [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] and returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] without them.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -85,17 +76,12 @@ public fun <T> DataFrame<T>.remove(columns: ColumnsSelector<T, *>): DataFrame<T>
  * For more information: [See `remove` on the documentation website.](https://kotlin.github.io/dataframe/remove.html)
  * ### This Remove Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>remove</code>][org.jetbrains.kotlinx.dataframe.api.remove]`("length", "age")`
- *
- *
  *
  * @param [columns] The [<code>Column Names</code>][String] used to remove the columns of this [<code>DataFrame</code>][DataFrame].
  */
@@ -108,8 +94,6 @@ public fun <T> DataFrame<T>.remove(vararg columns: String): DataFrame<T> = remov
  *
  * Removes the specified [<code>columns</code>][org.jetbrains.kotlinx.dataframe.columns] from the original [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] and returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] without them.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -119,16 +103,14 @@ public fun <T> DataFrame<T>.remove(vararg columns: String): DataFrame<T> = remov
  *
  * @param [columns] The [<code>Column Accessors</code>][ColumnReference] used to remove the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.remove(vararg columns: ColumnReference<*>): DataFrame<T> = remove { columns.toColumnSet() }
 
 /**
  * ## The Remove Operation
  *
  * Removes the specified [<code>columns</code>][org.jetbrains.kotlinx.dataframe.columns] from the original [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] and returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] without them.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -139,8 +121,8 @@ public fun <T> DataFrame<T>.remove(vararg columns: ColumnReference<*>): DataFram
  *
  * @param [columns] The [<code>KProperties</code>][KProperty] used to remove the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.remove(vararg columns: KProperty<*>): DataFrame<T> = remove { columns.toColumnSet() }
 
 // endregion
@@ -153,12 +135,12 @@ public infix operator fun <T> DataFrame<T>.minus(columns: ColumnsSelector<T, *>)
 @Deprecated(MINUS, ReplaceWith(MINUS_REPLACE), DeprecationLevel.ERROR)
 public infix operator fun <T> DataFrame<T>.minus(column: String): DataFrame<T> = remove(column)
 
-@Deprecated(MINUS, ReplaceWith(MINUS_REPLACE), DeprecationLevel.ERROR)
 @AccessApiOverload
+@Deprecated(MINUS, ReplaceWith(MINUS_REPLACE), DeprecationLevel.ERROR)
 public infix operator fun <T> DataFrame<T>.minus(column: ColumnReference<*>): DataFrame<T> = remove(column)
 
-@Deprecated(MINUS, ReplaceWith(MINUS_REPLACE), DeprecationLevel.ERROR)
 @AccessApiOverload
+@Deprecated(MINUS, ReplaceWith(MINUS_REPLACE), DeprecationLevel.ERROR)
 public infix operator fun <T> DataFrame<T>.minus(columns: KProperty<*>): DataFrame<T> = remove(columns)
 
 // endregion

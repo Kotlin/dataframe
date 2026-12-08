@@ -28,8 +28,6 @@ import kotlin.reflect.KProperty
  *
  * Returns a new [<code>DataFrame</code>][DataFrame] with only the columns selected by [columns].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][SelectSelectingOptions].
@@ -39,17 +37,11 @@ import kotlin.reflect.KProperty
 internal interface Select {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -76,13 +68,8 @@ internal interface Select {
      *
      * <code>`df`</code>`.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.api.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -90,9 +77,6 @@ internal interface Select {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.api.select]`("length", "age")`
-     *
-     *
-     *
      */
     typealias SelectSelectingOptions = Nothing
 }
@@ -102,17 +86,12 @@ internal interface Select {
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with only the columns selected by [columns].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  *
  * For more information: [See `select` on the documentation website.](https://kotlin.github.io/dataframe/select.html)
  * ### This Select Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -139,12 +118,10 @@ internal interface Select {
  *
  * <code>`df`</code>`.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.api.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
  *
- *
- *
  * @param [columns] The [<code>Columns Selector</code>][ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Select0")
+@Refine
 public fun <T> DataFrame<T>.select(columns: ColumnsSelector<T, *>): DataFrame<T> =
     get(columns).toDataFrame().castUnchecked()
 
@@ -152,8 +129,6 @@ public fun <T> DataFrame<T>.select(columns: ColumnsSelector<T, *>): DataFrame<T>
  * ## The Select Operation
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with only the columns selected by [columns].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -164,16 +139,14 @@ public fun <T> DataFrame<T>.select(columns: ColumnsSelector<T, *>): DataFrame<T>
  *
  * @param [columns] The [<code>KProperties</code>][KProperty] used to select the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.select(vararg columns: KProperty<*>): DataFrame<T> = select { columns.toColumnSet() }
 
 /**
  * ## The Select Operation
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with only the columns selected by [columns].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -182,9 +155,6 @@ public fun <T> DataFrame<T>.select(vararg columns: KProperty<*>): DataFrame<T> =
  * For more information: [See `select` on the documentation website.](https://kotlin.github.io/dataframe/select.html)
  * ### This Select Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -192,20 +162,16 @@ public fun <T> DataFrame<T>.select(vararg columns: KProperty<*>): DataFrame<T> =
  *
  * <code>`df`</code>`.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.api.select]`("length", "age")`
  *
- *
- *
  * @param [columns] The [<code>Column Names</code>][String] used to select the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("SelectString")
+@Refine
 public fun <T> DataFrame<T>.select(vararg columns: String): DataFrame<T> = select { columns.toColumnSet() }
 
 /**
  * ## The Select Operation
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with only the columns selected by [columns].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -216,8 +182,8 @@ public fun <T> DataFrame<T>.select(vararg columns: String): DataFrame<T> = selec
  *
  * @param [columns] The [<code>Column Accessors</code>][ColumnReference] used to select the columns of this [<code>DataFrame</code>][DataFrame].
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.select(vararg columns: ColumnReference<*>): DataFrame<T> = select { columns.toColumnSet() }
 
 // endregion
@@ -239,7 +205,6 @@ public interface SelectColumnsSelectionDsl {
      *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### Definitions:
@@ -253,17 +218,9 @@ public interface SelectColumnsSelectionDsl {
      *
      *  `colsSelector: `[<code>`ColumnsSelector`</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector]
      *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -272,13 +229,6 @@ public interface SelectColumnsSelectionDsl {
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`select`**</code>][org.jetbrains.kotlinx.dataframe.api.SelectColumnsSelectionDsl.select]**`  {  `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**` }`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `[<code>**`{`**</code>][ColumnsSelectionDsl.select]` `[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]` `[<code>**`}`**</code>][ColumnsSelectionDsl.select]
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -314,9 +264,7 @@ public interface SelectColumnsSelectionDsl {
      *
      * `df.`[<code>select</code>][DataFrame.select]`  { myColGroup  `[<code>`{`</code>][SingleColumn.select]`  colA  `[<code>and</code>][ColumnsSelectionDsl.and]`  colB  `[<code>`}`</code>][SingleColumn.select]` }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * See also [<code>except</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]/[<code>allExcept</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept] for the inverted operation of this function.
      *
@@ -362,9 +310,7 @@ public interface SelectColumnsSelectionDsl {
      *
      * `df.`[<code>select</code>][DataFrame.select]`  { DataSchemaType::myColGroup  `[<code>`{`</code>][KProperty.select]`  colA  `[<code>and</code>][ColumnsSelectionDsl.and]`  colB  `[<code>`}`</code>][KProperty.select]` }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * See also [<code>except</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]/[<code>allExcept</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept] for the inverted operation of this function.
      *
@@ -374,8 +320,8 @@ public interface SelectColumnsSelectionDsl {
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns selected by [selector].
      * @see [ColumnsSelectionDsl.except]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C, R> KProperty<C>.select(selector: ColumnsSelector<C, R>): ColumnSet<R> =
         columnGroup(this).select(selector)
 
@@ -411,9 +357,7 @@ public interface SelectColumnsSelectionDsl {
      *
      * `df.`[<code>select</code>][DataFrame.select]`  { "myColGroup"  `[<code>`{`</code>][String.select]`  colA  `[<code>and</code>][ColumnsSelectionDsl.and]`  colB  `[<code>`}`</code>][String.select]` }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * See also [<code>except</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]/[<code>allExcept</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept] for the inverted operation of this function.
      *
@@ -462,9 +406,7 @@ public interface SelectColumnsSelectionDsl {
      *
      * `df.`[<code>select</code>][DataFrame.select]`  {  `[<code>pathOf</code>][pathOf]`("pathTo", "myColGroup")`[<code>`() {`</code>][ColumnPath.select]`  someCol  `[<code>and</code>][ColumnsSelectionDsl.and]` `[<code>colsOf</code>][SingleColumn.colsOf]`<`[<code>String</code>][String]`>() `[<code>`}`</code>][ColumnPath.select]` }`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * See also [<code>except</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]/[<code>allExcept</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept] for the inverted operation of this function.
      *

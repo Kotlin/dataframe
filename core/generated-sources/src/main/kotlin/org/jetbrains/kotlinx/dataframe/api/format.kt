@@ -55,8 +55,6 @@ import kotlin.reflect.KProperty
  * This function does not immediately produce a [<code>FormattedFrame</code>][FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][FormatSelectingColumns].
@@ -90,17 +88,11 @@ import kotlin.reflect.KProperty
 internal interface FormatDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -127,13 +119,8 @@ internal interface FormatDocs {
      *
      * <code>`df`</code>`.`[<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -141,9 +128,6 @@ internal interface FormatDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format]`("length", "age")`
-     *
-     *
-     *
      */
     typealias FormatSelectingColumns = Nothing
 
@@ -226,6 +210,7 @@ internal interface FormatDocs {
      *
      * `| `[<code>**`linear`**</code>][org.jetbrains.kotlinx.dataframe.api.FormattingDsl.linear]**`(`**`value: `[<code>Number</code>][Number]**`,`**` from: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`,`**` to: `[<code>Pair</code>][Pair]`<`[<code>Number</code>][Number]`, `[<code>RgbColor</code>][org.jetbrains.kotlinx.dataframe.api.RgbColor]`>`**`)`**
      */
+    @Suppress("ktlint:standard:comma-spacing")
     interface Grammar {
 
         /**
@@ -300,8 +285,6 @@ internal interface FormatDocs {
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -332,7 +315,6 @@ internal interface FormatDocs {
  *
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -372,8 +354,6 @@ public fun <T, C> DataFrame<T>.format(columns: ColumnsSelector<T, C>): FormatCla
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -405,7 +385,6 @@ public fun <T, C> DataFrame<T>.format(columns: ColumnsSelector<T, C>): FormatCla
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Examples:
@@ -430,8 +409,6 @@ public fun <T> DataFrame<T>.format(vararg columns: String): FormatClause<T, Any?
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -480,13 +457,13 @@ public fun <T> DataFrame<T>.format(vararg columns: String): FormatClause<T, Any?
  */
 public fun <T> DataFrame<T>.format(): FormatClause<T, Any?> = FormatClause(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.format(vararg columns: ColumnReference<C>): FormatClause<T, C> =
     format { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClause<T, C> =
     format { columns.toColumnSet() }
 
@@ -500,8 +477,6 @@ public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClaus
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -533,7 +508,6 @@ public fun <T, C> DataFrame<T>.format(vararg columns: KProperty<C>): FormatClaus
  *
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -575,8 +549,6 @@ public fun <T, C> FormattedFrame<T>.format(columns: ColumnsSelector<T, C>): Form
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FormatDocs.FormatSelectingColumns].
@@ -608,7 +580,6 @@ public fun <T, C> FormattedFrame<T>.format(columns: ColumnsSelector<T, C>): Form
  * For more information: [See `format` on the documentation website.](https://kotlin.github.io/dataframe/format.html)
  * ### This Format Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Examples:
@@ -634,8 +605,6 @@ public fun <T> FormattedFrame<T>.format(vararg columns: String): FormatClause<T,
  *
  * This function does not immediately produce a [<code>FormattedFrame</code>][org.jetbrains.kotlinx.dataframe.api.FormattedFrame], but instead it selects the columns to be formatted
  * and returns a [<code>FormatClause</code>][org.jetbrains.kotlinx.dataframe.api.FormatClause] which serves as an intermediate step.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *

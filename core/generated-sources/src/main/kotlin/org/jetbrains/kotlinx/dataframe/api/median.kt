@@ -39,8 +39,6 @@ import kotlin.reflect.KProperty
 // region docs
 
 /**
- *
- *
  * ## The Median Operation
  *
  * Computes the [median](https://en.wikipedia.org/wiki/Median) of values:
@@ -48,24 +46,15 @@ import kotlin.reflect.KProperty
  * This is also called the 50th [<code>percentile</code>][DataFrame.percentile],
  * or the 2-[quantile](https://en.wikipedia.org/wiki/Quantile).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -73,13 +62,10 @@ import kotlin.reflect.KProperty
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -109,8 +95,6 @@ import kotlin.reflect.KProperty
  * `df.median<_, String> { name.firstName }`, or passing the lambda inside the parentheses, like
  * `df.median({ name.firstName })`.
  *
- *
- *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
  * like `kotlin { compilerOptions { freeCompilerArgs.add("-XXLanguage:+EagerLambdaAnalysis") } }` in Gradle.
@@ -129,17 +113,11 @@ import kotlin.reflect.KProperty
 internal interface MedianDocs : CommonMedianPercentileDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -166,13 +144,8 @@ internal interface MedianDocs : CommonMedianPercentileDocs {
      *
      * <code>`df`</code>`.`[<code>median</code>][org.jetbrains.kotlinx.dataframe.api.median]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -180,24 +153,15 @@ internal interface MedianDocs : CommonMedianPercentileDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>median</code>][org.jetbrains.kotlinx.dataframe.api.median]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MedianSelectingOptions = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -224,13 +188,8 @@ internal interface MedianDocs : CommonMedianPercentileDocs {
      *
      * <code>`df`</code>`.`[<code>medianFor</code>][org.jetbrains.kotlinx.dataframe.api.medianFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -238,9 +197,6 @@ internal interface MedianDocs : CommonMedianPercentileDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>medianFor</code>][org.jetbrains.kotlinx.dataframe.api.medianFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MedianForSelectingOptions = Nothing
 }
@@ -256,29 +212,19 @@ internal interface MedianDocs : CommonMedianPercentileDocs {
  * Columns of primitive numbers use the [<code>median</code>][DataColumn.median] overload with a `skipNaN` parameter,
  * which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -314,29 +260,19 @@ public fun <T : Comparable<T & Any>?> DataColumn<T>.median(): T & Any = medianOr
  * Columns of primitive numbers use the [<code>medianOrNull</code>][DataColumn.medianOrNull] overload with a `skipNaN`
  * parameter, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -369,38 +305,25 @@ public fun <T : Comparable<T & Any>?> DataColumn<T>.medianOrNull(): T? =
 /**
  * Returns the median of the numbers in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -444,38 +367,25 @@ public fun <T> DataColumn<T>.median(
  * Returns the median of the numbers in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the median of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -518,33 +428,22 @@ public fun <T> DataColumn<T>.medianOrNull(
  * Returns the element of this [<code>DataColumn</code>][DataColumn] at the median of the values that the given [<code>selector</code>][selector]
  * returns for each element.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -586,33 +485,22 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianBy(
  * Returns the element of this [<code>DataColumn</code>][DataColumn] at the median of the values that the given [<code>selector</code>][selector]
  * returns for each element, or `null` if there is nothing to compute the median of.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -660,15 +548,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianByOr
  * For expressions returning primitive numbers, the [<code>medianOf</code>][DataColumn.medianOf] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -678,33 +562,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianByOr
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -747,15 +619,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianOf(
  * For expressions returning primitive numbers, the [<code>medianOfOrNull</code>][DataColumn.medianOfOrNull] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -765,33 +633,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianOf(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -832,42 +688,27 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.medianOfOr
  * Returns the median of the numbers that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -914,42 +755,27 @@ public inline fun <T, reified R> DataColumn<T>.medianOf(
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the median of.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1014,36 +840,24 @@ public fun DataRow<*>.rowMedian(): Nothing = error(ROW_MEDIAN)
  *
  * This overload is meant for non-number self-comparable types, like [<code>String</code>][String] or dates.
  *
- *
- *
  * __Careful:__ Calling this function with a primitive number type, like `<Int>`, without passing `skipNaN`
  * also resolves to this overload, instead of the one returning a [<code>Double</code>][Double].
  * The interpolated [<code>Double</code>][Double] result is then returned as [T], which may truncate it or throw a
  * [<code>ClassCastException</code>][ClassCastException]. Pass `skipNaN` explicitly (like `skipNaN = false`) to call the overload for numbers.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1084,36 +898,24 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMedianOfOrNull(): T?
  *
  * This overload is meant for non-number self-comparable types, like [<code>String</code>][String] or dates.
  *
- *
- *
  * __Careful:__ Calling this function with a primitive number type, like `<Int>`, without passing `skipNaN`
  * also resolves to this overload, instead of the one returning a [<code>Double</code>][Double].
  * The interpolated [<code>Double</code>][Double] result is then returned as [T], which may truncate it or throw a
  * [<code>ClassCastException</code>][ClassCastException]. Pass `skipNaN` explicitly (like `skipNaN = false`) to call the overload for numbers.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1152,44 +954,29 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMedianOf(): T =
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * __Careful:__ To call this overload, [skipNaN] must be passed explicitly (like `skipNaN = false`).
  * Without it, a call like `<Int>` resolves to the overload for comparable values instead,
  * which returns the interpolated result as [T], possibly truncating it or throwing a [<code>ClassCastException</code>][ClassCastException].
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1235,44 +1022,29 @@ public inline fun <reified T> DataRow<*>.rowMedianOfOrNull(
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * __Careful:__ To call this overload, [skipNaN] must be passed explicitly (like `skipNaN = false`).
  * Without it, a call like `<Int>` resolves to the overload for comparable values instead,
  * which returns the interpolated result as [T], possibly truncating it or throwing a [<code>ClassCastException</code>][ClassCastException].
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1318,32 +1090,21 @@ public inline fun <reified T> DataRow<*>.rowMedianOf(
 /**
  * Returns the median of the values of each suitable column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1351,12 +1112,10 @@ public inline fun <reified T> DataRow<*>.rowMedianOf(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -1382,34 +1141,23 @@ public inline fun <reified T> DataRow<*>.rowMedianOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A single [<code>DataRow</code>][DataRow] with the median of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Median0")
+@Refine
 public fun <T> DataFrame<T>.median(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     medianFor(skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Returns the median of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1417,22 +1165,16 @@ public fun <T> DataFrame<T>.median(skipNaN: Boolean = skipNaNDefault): DataRow<T
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1468,36 +1210,25 @@ public fun <T> DataFrame<T>.median(skipNaN: Boolean = skipNaNDefault): DataRow<T
  *   to compute the median of.
  * @return A single [<code>DataRow</code>][DataRow] with the median of each selected column.
  */
-@Refine
 @Interpretable("Median1")
+@Refine
 public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataRow<T> = Aggregators.median.invoke(skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Returns the median of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -1505,18 +1236,14 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs.MedianForSelectingOptions].
  *
@@ -1546,15 +1273,15 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
 public fun <T> DataFrame<T>.medianFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     medianFor(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = medianFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1567,15 +1294,11 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
  * For columns of primitive numbers, the [<code>median</code>][DataFrame.median] overload with a `skipNaN` parameter is used,
  * which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -1585,29 +1308,19 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1623,8 +1336,6 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.medianFor(
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1668,15 +1379,11 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.median(columns: ColumnsSel
  * For columns of primitive numbers, the [<code>medianOrNull</code>][DataFrame.medianOrNull] overload with a `skipNaN`
  * parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -1686,29 +1393,19 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.median(columns: ColumnsSel
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -1725,8 +1422,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.median(columns: ColumnsSel
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1767,38 +1462,25 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.medianOrNull(columns: Colu
 /**
  * Returns a single median of all the numbers in the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1816,8 +1498,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.medianOrNull(columns: Colu
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1862,38 +1542,25 @@ public fun <T, C> DataFrame<T>.median(
  * Returns a single median of all the numbers in the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double],
  * or `null` if there is nothing to compute the median of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -1912,8 +1579,6 @@ public fun <T, C> DataFrame<T>.median(
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -1959,35 +1624,24 @@ public fun <T, C> DataFrame<T>.medianOrNull(
 /**
  * Returns a single median of all the values in the columns of this [<code>DataFrame</code>][DataFrame] with the given names.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2002,8 +1656,6 @@ public fun <T, C> DataFrame<T>.medianOrNull(
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -2030,35 +1682,24 @@ public fun <T> DataFrame<T>.median(vararg columns: String, skipNaN: Boolean = sk
  * Returns a single median of all the values in the columns of this [<code>DataFrame</code>][DataFrame] with the given names,
  * or `null` if there is nothing to compute the median of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2073,8 +1714,6 @@ public fun <T> DataFrame<T>.median(vararg columns: String, skipNaN: Boolean = sk
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
  * For more information: [See `median` on the documentation website.](https://kotlin.github.io/dataframe/median.html)
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -2098,18 +1737,18 @@ public fun <T> DataFrame<T>.median(vararg columns: String, skipNaN: Boolean = sk
 public fun <T> DataFrame<T>.medianOrNull(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Any? =
     Aggregators.medianCommon<Comparable<Any>?>(skipNaN).aggregateAll(this) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.median(vararg columns: ColumnReference<C>): C & Any =
     medianOrNull(*columns).throwAndSuggestIfNull("median")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.medianOrNull(vararg columns: ColumnReference<C>): C? =
     medianOrNull<T, C> { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.median(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2117,26 +1756,26 @@ public fun <T, C> DataFrame<T>.median(
     where C : Comparable<C & Any>?, C : Number? =
     medianOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("median")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.medianOrNull(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): Double?
     where C : Comparable<C & Any>?, C : Number? = medianOrNull(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.median(vararg columns: KProperty<C>): C & Any =
     medianOrNull(*columns).throwAndSuggestIfNull("median")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.medianOrNull(vararg columns: KProperty<C>): C? =
     medianOrNull<T, C> { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.median(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2144,8 +1783,8 @@ public fun <T, C> DataFrame<T>.median(
     where C : Comparable<C & Any>?, C : Number? =
     medianOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("median")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.medianOrNull(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2160,15 +1799,11 @@ public fun <T, C> DataFrame<T>.medianOrNull(
  * For expressions returning primitive numbers, the [<code>medianOf</code>][DataFrame.medianOf] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -2178,41 +1813,27 @@ public fun <T, C> DataFrame<T>.medianOrNull(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2257,15 +1878,11 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.medianOf(
  * For expressions returning primitive numbers, the [<code>medianOfOrNull</code>][DataFrame.medianOfOrNull] overload
  * with a `skipNaN` parameter is used, which returns an interpolated [<code>Double</code>][Double].
  *
- *
- *
  * __Note:__ Due to a limitation in Kotlin's overload resolution
  * ([KT-76683](https://youtrack.jetbrains.com/issue/KT-76683)), calling this overload with a lambda
  * returning non-number comparable values, like strings or dates, requires either explicit type arguments,
  * or passing the lambda inside the parentheses (see the examples below).
  * For a lambda returning primitive numbers, the overload returning a [<code>Double</code>][Double] is picked automatically.
- *
- *
  *
  * From Kotlin 2.5, this limitation can be lifted by enabling eager lambda analysis
  * ([KT-51107](https://youtrack.jetbrains.com/issue/KT-51107/ELA-Overload-resolution-via-eager-lambda-return-type-analysis)) with the compiler option `-XXLanguage:+EagerLambdaAnalysis`,
@@ -2275,41 +1892,27 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.medianOf(
  * Note that this is an internal compiler option without any stability guarantees,
  * so it is not recommended for production use yet.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
  *
- *
- *
  * The resulting median is selected from the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3],
  * so it has the same type as the values (minus nullability, if the values were nullable).
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -2351,50 +1954,33 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataFrame<T>.medianOfOrN
  * Returns the median of the numbers that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -2442,50 +2028,33 @@ public inline fun <T, reified R> DataFrame<T>.medianOf(
  * Returns the median of the numbers that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double], or `null` if there is nothing to compute the median of.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
- *
- *
  *
  * The resulting median is a [<code>Double</code>][Double], interpolated between the values using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
  * Converting [<code>Long</code>][Long] values to [<code>Double</code>][Double] may lose precision for very large values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
- *
  *
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * explicitly supported. They are self-comparable, so some overloads select a value without interpolating it,
@@ -2533,41 +2102,28 @@ public inline fun <T, reified R> DataFrame<T>.medianOfOrNull(
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the median of the values that the given [<code>expression</code>][expression]
  * returns for each row.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2608,29 +2164,20 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianBy(
 /**
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the median of the values in the column with the given name.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2663,15 +2210,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianBy(
 public fun <T> DataFrame<T>.medianBy(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     medianByOrNull(column, skipNaN).throwAndSuggestIfNull("medianBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = medianByOrNull(column, skipNaN).throwAndSuggestIfNull("medianBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2681,41 +2228,28 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianBy(
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the median of the values that the given [<code>expression</code>][expression]
  * returns for each row, or `null` if there is nothing to compute the median of.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2754,29 +2288,20 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
  * Returns the row of this [<code>DataFrame</code>][DataFrame] at the median of the values in the column with the given name,
  * or `null` if there is nothing to compute the median of.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
- *
  *
  * Returns `null` when there is nothing to compute the median of,
  * for instance, when the input is empty or contains only `null` values.
@@ -2809,15 +2334,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
 public fun <T> DataFrame<T>.medianByOrNull(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T>? =
     medianByOrNull(column.toColumnOf<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrNull(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = Aggregators.medianCommon<C>(skipNaN).aggregateByOrNull(this, column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrNull(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2834,32 +2359,21 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the median for each suitable column.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -2867,12 +2381,10 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -2885,8 +2397,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
  * - [<code>percentile</code>][Grouped.percentile] — any other percentile of each column, per group.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2902,38 +2412,27 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.medianByOrN
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the median of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByMedian1")
+@Refine
 public fun <T> Grouped<T>.median(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     medianFor(skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the median for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -2941,22 +2440,16 @@ public fun <T> Grouped<T>.median(skipNaN: Boolean = skipNaNDefault): DataFrame<T
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2977,8 +2470,6 @@ public fun <T> Grouped<T>.median(skipNaN: Boolean = skipNaNDefault): DataFrame<T
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
- *
- *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
  *
@@ -2994,40 +2485,29 @@ public fun <T> Grouped<T>.median(skipNaN: Boolean = skipNaNDefault): DataFrame<T
  *   to compute the median of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the median of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByMedian0")
+@Refine
 public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataFrame<T> = Aggregators.median.invoke(skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the median for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3035,18 +2515,14 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs.MedianForSelectingOptions].
  *
@@ -3056,8 +2532,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  *   per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3083,23 +2557,21 @@ public fun <T> Grouped<T>.medianFor(vararg columns: String, skipNaN: Boolean = s
 @Deprecated(GROUPED_MEDIAN_FOR_BINARY_COMPAT, level = DeprecationLevel.HIDDEN)
 public fun <T> Grouped<T>.medianFor(vararg columns: String): DataFrame<T> = this.medianFor(*columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = medianFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = medianFor(skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single median of all the values
  * in the selected columns, per group.
  *
@@ -3108,24 +2580,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"median"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3133,12 +2596,10 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3152,8 +2613,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3175,8 +2634,8 @@ public fun <T, C : Comparable<*>?> Grouped<T>.medianFor(
  *   to compute the median of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single median per group.
  */
-@Refine
 @Interpretable("GroupByMedian2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -3184,8 +2643,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
 ): DataFrame<T> = Aggregators.medianCommon<C>(skipNaN).aggregateAll(this, name, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single median of all the values
  * in the selected columns, per group.
  *
@@ -3194,24 +2651,15 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"median"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3219,12 +2667,10 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3238,8 +2684,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3270,16 +2714,16 @@ public fun <T> Grouped<T>.median(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = median(name, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = median(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -3293,36 +2737,23 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the median per group, named [<code>name</code>][name] (or `"median"` if [<code>name</code>][name] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3330,12 +2761,10 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3350,8 +2779,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  *   per group.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -3372,8 +2799,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.median(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single median per group.
  */
-@Refine
 @Interpretable("GroupByMedianOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.medianOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -3384,8 +2811,6 @@ public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.medianOf(
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the row at the median of the values that the given
  * [<code>rowExpression</code>][rowExpression] returns for each row of that group.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -3393,37 +2818,25 @@ public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.medianOf(
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -3457,8 +2870,8 @@ public inline fun <T, G, reified R : Comparable<R & Any>?> GroupBy<T, G>.medianB
     crossinline rowExpression: RowExpression<G, R>,
 ): ReducedGroupBy<T, G> = reduce { medianByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3468,8 +2881,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the row at the median of the values
  * in the column with the given name.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -3477,25 +2888,17 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
- *
  *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
@@ -3526,8 +2929,8 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
 public fun <T, G> GroupBy<T, G>.medianBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedGroupBy<T, G> =
     medianBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3544,32 +2947,21 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the median
  * of each suitable column of the corresponding group.
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3577,12 +2969,10 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3596,8 +2986,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.medianB
  *   per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3620,32 +3008,21 @@ public fun <T> Pivot<T>.median(separate: Boolean = false, skipNaN: Boolean = ski
     medianFor(separate, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the median
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3653,22 +3030,16 @@ public fun <T> Pivot<T>.median(separate: Boolean = false, skipNaN: Boolean = ski
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -3689,8 +3060,6 @@ public fun <T> Pivot<T>.median(separate: Boolean = false, skipNaN: Boolean = ski
  *   per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3719,32 +3088,21 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
 ): DataRow<*> = delegate { medianFor(separate, skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the median
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3752,18 +3110,14 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs.MedianForSelectingOptions], or check out the
  * [<code>`Pivot` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
@@ -3774,8 +3128,6 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
  *   per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3802,16 +3154,16 @@ public fun <T> Pivot<T>.medianFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = medianFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = medianFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -3819,32 +3171,21 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
 ): DataRow<*> = medianFor(separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single median of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the median
  * of all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3852,12 +3193,10 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3871,8 +3210,6 @@ public fun <T, C : Comparable<*>?> Pivot<T>.medianFor(
  * - [<code>`medianFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.medianFor] — the median of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3895,32 +3232,21 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
 ): DataRow<*> = delegate { median(skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single median of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the median
  * of all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -3928,12 +3254,10 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -3947,8 +3271,6 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
  * - [<code>`medianFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.medianFor] — the median of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3969,15 +3291,15 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
 public fun <T> Pivot<T>.median(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     median(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = median(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3990,36 +3312,23 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the median
  * of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4027,12 +3336,10 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to compute the median of
  * (for instance, because the input was empty or contained only `null` values)
@@ -4048,8 +3355,6 @@ public fun <T, C : Comparable<C & Any>?> Pivot<T>.median(
  *   per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4076,44 +3381,30 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.medianOf(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the [<code>row</code>][DataRow]
  * at the median of the values that the given [<code>rowExpression</code>][rowExpression] returns for each row of that group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the median of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -4149,8 +3440,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.medianBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivot<T> = reduce { medianByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -4160,32 +3451,22 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the [<code>row</code>][DataRow]
  * at the median of the values in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the median of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -4218,8 +3499,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
 public fun <T> Pivot<T>.medianBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivot<T> =
     medianBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -4235,32 +3516,21 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the median of each suitable column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
  * All columns whose values are mutually comparable are taken into account;
  * the other columns are simply left out of the result.
  *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the median, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4268,19 +3538,14 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4293,8 +3558,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4313,38 +3576,27 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.medianBy(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A [<code>DataFrame</code>][DataFrame] with the median of each suitable column per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByMedian0")
+@Refine
 public fun <T> PivotGroupBy<T>.median(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     medianFor(separate, skipNaN, intraComparableColumns())
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the median of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4352,27 +3604,18 @@ public fun <T> PivotGroupBy<T>.median(separate: Boolean = false, skipNaN: Boolea
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -4395,8 +3638,6 @@ public fun <T> PivotGroupBy<T>.median(separate: Boolean = false, skipNaN: Boolea
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
  *
- *
- *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
  *
@@ -4415,8 +3656,8 @@ public fun <T> PivotGroupBy<T>.median(separate: Boolean = false, skipNaN: Boolea
  *   to compute the median of.
  * @return A [<code>DataFrame</code>][DataFrame] with the median of each selected column per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByMedian1")
+@Refine
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -4424,32 +3665,21 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
 ): DataFrame<*> = Aggregators.median.invoke(skipNaN).aggregateFor(this, separate, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the median of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the median of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4457,23 +3687,16 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs.MedianForSelectingOptions], or check out the
  * [<code>`PivotGroupBy` Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Grammar].
@@ -4485,8 +3708,6 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4515,16 +3736,16 @@ public fun <T> PivotGroupBy<T>.medianFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = medianFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = medianFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -4532,32 +3753,21 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
 ): DataFrame<*> = medianFor(separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single median of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the median of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4565,19 +3775,14 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4590,8 +3795,6 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4609,40 +3812,29 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.medianFor(
  * @return A [<code>DataFrame</code>][DataFrame] with, per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group, a single median of all the values
  *   in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByMedian2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, C>,
 ): DataFrame<*> = Aggregators.medianCommon<C>(skipNaN).aggregateAll(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single median of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the median of all the values in the
  * selected columns of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4650,19 +3842,14 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4675,8 +3862,6 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4700,15 +3885,15 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
 public fun <T> PivotGroupBy<T>.median(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     median(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = median(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -4721,36 +3906,23 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the median of the expression's results for the rows
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * For primitive numbers, the resulting median is a [<code>Double</code>][Double], interpolated between
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R8</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8].
@@ -4758,19 +3930,14 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  * For all other self-comparable values, the resulting median is selected from
  * the values using [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so it has the same type as those values.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * For more information about the resulting types: [See "`median` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/median.html#type-conversion)
  *
- *
- *
  * Result cells for which there exists a group, but there is nothing to compute the
  * median of (for instance, because the group was empty or contained only `null` values)
  * simply become `null`.
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -4785,8 +3952,6 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Median Operation</code>][org.jetbrains.kotlinx.dataframe.api.MedianDocs] — an overview of all `median` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -4804,8 +3969,8 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.median(
  *   for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per [<code>pivot</code>][pivot] and [<code>groupBy</code>][groupBy] group, the median of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByMedianOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.medianOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, R>,
@@ -4816,44 +3981,30 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.medianOf
  * the [<code>row</code>][DataRow] at the median of the values that the given [<code>rowExpression</code>][rowExpression] returns
  * for each row of that group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the median of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -4891,8 +4042,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.medianBy
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivotGroupBy<T> = reduce { medianByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.medianBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -4902,32 +4053,22 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.medianBy
  * [<code>Reduces</code>][PivotGroupByDocs.Reducing] this [<code>PivotGroupBy</code>][PivotGroupBy] by taking from each group
  * the [<code>row</code>][DataRow] at the median of the values in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * Which value lies at the median is determined using
  * [<code>quantile estimation method</code>][org.jetbrains.kotlinx.dataframe.documentation.CommonMedianPercentileDocs.QuantileEstimationMethods] [<code>R3</code>][org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3], so no interpolation takes place, not even for numbers.
  * If [skipNaN] is `false` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values are encountered,
  * the first one with a [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] value is selected.
  *
- *
  * Currently, only the default quantile estimation methods can be used.
  * In the future, it might become possible to choose a different one, see #1121.
  *
  * Groups that have no values to compute the median of cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -4961,8 +4102,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.medianBy
 public fun <T> PivotGroupBy<T>.medianBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivotGroupBy<T> =
     medianBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.medianBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
