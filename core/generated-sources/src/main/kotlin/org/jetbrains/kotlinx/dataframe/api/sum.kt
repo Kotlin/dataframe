@@ -40,13 +40,9 @@ import kotlin.reflect.typeOf
 // region docs
 
 /**
- *
- *
  * ## The Sum Operation
  *
  * Computes the [sum](https://en.wikipedia.org/wiki/Summation) of values.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -56,10 +52,7 @@ import kotlin.reflect.typeOf
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -96,16 +89,11 @@ import kotlin.reflect.typeOf
 internal interface SumDocs : CommonStatisticsDocs {
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -132,13 +120,8 @@ internal interface SumDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -146,23 +129,15 @@ internal interface SumDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum]`("length", "age")`
-     *
-     *
-     *
      */
     typealias SumSelectingOptions = Nothing
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -189,13 +164,8 @@ internal interface SumDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>sumFor</code>][org.jetbrains.kotlinx.dataframe.api.sumFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -203,9 +173,6 @@ internal interface SumDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>sumFor</code>][org.jetbrains.kotlinx.dataframe.api.sumFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias SumForSelectingOptions = Nothing
 }
@@ -216,10 +183,6 @@ internal interface SumDocs : CommonStatisticsDocs {
 
 /**
  * Returns the sum of the [<code>Short</code>][Short] values in this [<code>DataColumn</code>][DataColumn], as an [<code>Int</code>][Int].
- *
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -247,10 +210,6 @@ public fun DataColumn<Short?>.sum(): Int = Aggregators.sum(false, typeOf<Short>(
 /**
  * Returns the sum of the [<code>Byte</code>][Byte] values in this [<code>DataColumn</code>][DataColumn], as an [<code>Int</code>][Int].
  *
- *
- *
- *
- *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
  *
@@ -277,8 +236,6 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
 /**
  * Returns the sum of the values in this [<code>DataColumn</code>][DataColumn].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -287,10 +244,7 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -300,9 +254,6 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -329,8 +280,8 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return The sum of the values in this column.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumNumber")
+@Suppress("UNCHECKED_CAST")
 public fun <T : Number?> DataColumn<T>.sum(skipNaN: Boolean = skipNaNDefault): T & Any =
     Aggregators.sum(skipNaN, typeOf<Double>()).aggregateSingleColumn(this) as (T & Any)
 
@@ -338,12 +289,7 @@ public fun <T : Number?> DataColumn<T>.sum(skipNaN: Boolean = skipNaNDefault): T
  * Returns the sum of the [<code>Short</code>][Short] values that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as an [<code>Int</code>][Int].
  *
- *
- *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -353,19 +299,13 @@ public fun <T : Number?> DataColumn<T>.sum(skipNaN: Boolean = skipNaNDefault): T
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -396,12 +336,7 @@ public inline fun <C, reified V : Short?> DataColumn<C>.sumOf(crossinline expres
  * Returns the sum of the [<code>Byte</code>][Byte] values that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as an [<code>Int</code>][Int].
  *
- *
- *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -411,19 +346,13 @@ public inline fun <C, reified V : Short?> DataColumn<C>.sumOf(crossinline expres
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -454,12 +383,7 @@ public inline fun <C, reified V : Byte?> DataColumn<C>.sumOf(crossinline express
  * Returns the sum of the values that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn].
  *
- *
- *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -469,10 +393,7 @@ public inline fun <C, reified V : Byte?> DataColumn<C>.sumOf(crossinline express
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -482,9 +403,6 @@ public inline fun <C, reified V : Byte?> DataColumn<C>.sumOf(crossinline express
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -509,9 +427,9 @@ public inline fun <C, reified V : Byte?> DataColumn<C>.sumOf(crossinline express
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return The sum of the values [<code>expression</code>][expression] returns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: (C) -> V,
@@ -533,8 +451,6 @@ public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(
  * Since the values of different columns are summed together, the result is the sum of all those
  * values converted to their common type.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -543,10 +459,7 @@ public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -556,9 +469,6 @@ public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
@@ -595,8 +505,6 @@ public fun DataRow<*>.rowSum(skipNaN: Boolean = skipNaNDefault): Number =
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -605,17 +513,13 @@ public fun DataRow<*>.rowSum(skipNaN: Boolean = skipNaNDefault): Number =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -639,8 +543,8 @@ public fun DataRow<*>.rowSum(skipNaN: Boolean = skipNaNDefault): Number =
  *   you never need to supply it.
  * @return The sum of the [<code>Short</code>][Short] values in this row, as an [<code>Int</code>][Int].
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfShort")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short> = Short::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -653,8 +557,6 @@ public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short>
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -663,17 +565,13 @@ public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short>
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -697,8 +595,8 @@ public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short>
  *   you never need to supply it.
  * @return The sum of the [<code>Byte</code>][Byte] values in this row, as an [<code>Int</code>][Int].
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfByte")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> = Byte::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -711,8 +609,6 @@ public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> =
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -721,17 +617,13 @@ public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -755,8 +647,8 @@ public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> =
  *   you never need to supply it.
  * @return The sum of the [<code>Int</code>][Int] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfInt")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = Int::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -769,8 +661,6 @@ public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = I
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -779,17 +669,13 @@ public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = I
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -813,8 +699,8 @@ public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = I
  *   you never need to supply it.
  * @return The sum of the [<code>Long</code>][Long] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfLong")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> = Long::class): Long =
     rowSumOf(typeOf<T>(), false) as Long
 
@@ -827,8 +713,6 @@ public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> =
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -837,10 +721,7 @@ public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -850,7 +731,6 @@ public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> =
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -877,8 +757,8 @@ public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> =
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return The sum of the [<code>Float</code>][Float] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfFloat")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Float> DataRow<*>.rowSumOf(
     skipNaN: Boolean = skipNaNDefault,
     _kClass: KClass<Float> = Float::class,
@@ -893,8 +773,6 @@ public inline fun <reified T : Float> DataRow<*>.rowSumOf(
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -903,10 +781,7 @@ public inline fun <reified T : Float> DataRow<*>.rowSumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -916,7 +791,6 @@ public inline fun <reified T : Float> DataRow<*>.rowSumOf(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -943,8 +817,8 @@ public inline fun <reified T : Float> DataRow<*>.rowSumOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return The sum of the [<code>Double</code>][Double] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfDouble")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Double> DataRow<*>.rowSumOf(
     skipNaN: Boolean = skipNaNDefault,
     _kClass: KClass<Double> = Double::class,
@@ -964,8 +838,6 @@ public inline fun <reified T : Double> DataRow<*>.rowSumOf(
  * This overload takes the type as a [<code>KType</code>][KType] argument; prefer the `reified` overloads, like
  * [<code>`rowSumOf`</code>][DataRow.rowSumOf]`<`[<code>`Int`</code>][Int]`>()`, whenever the type is known at compile time.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -974,10 +846,7 @@ public inline fun <reified T : Double> DataRow<*>.rowSumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -987,7 +856,6 @@ public inline fun <reified T : Double> DataRow<*>.rowSumOf(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -1027,17 +895,11 @@ public fun DataRow<*>.rowSumOf(type: KType, skipNaN: Boolean = skipNaNDefault): 
 /**
  * Returns the sum of the values of each suitable column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1047,10 +909,7 @@ public fun DataRow<*>.rowSumOf(type: KType, skipNaN: Boolean = skipNaNDefault): 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1060,7 +919,6 @@ public fun DataRow<*>.rowSumOf(type: KType, skipNaN: Boolean = skipNaNDefault): 
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
@@ -1088,17 +946,13 @@ public fun DataRow<*>.rowSumOf(type: KType, skipNaN: Boolean = skipNaNDefault): 
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A single [<code>DataRow</code>][DataRow] with the sum of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Sum0")
+@Refine
 public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     sumFor(skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Returns the sum of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1108,10 +962,7 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1122,7 +973,6 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -1130,10 +980,6 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1144,7 +990,6 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1172,19 +1017,15 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  *   to compute the sum of.
  * @return A single [<code>DataRow</code>][DataRow] with the sum of each selected column.
  */
-@Refine
 @Interpretable("Sum1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataRow<T> = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateFor(this, columns)
 
 /**
- *
- *
  * Returns the sum of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1194,10 +1035,7 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1208,15 +1046,12 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1248,15 +1083,15 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
 public fun <T> DataFrame<T>.sumFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     sumFor(skipNaN) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = sumFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1266,8 +1101,6 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
  * Returns a single sum of all the [<code>Short</code>][Short] values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * as an [<code>Int</code>][Int].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1276,10 +1109,7 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
@@ -1287,12 +1117,8 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
- *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1339,8 +1165,6 @@ public fun <T, C : Short?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int
  * Returns a single sum of all the [<code>Byte</code>][Byte] values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * as an [<code>Int</code>][Int].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1349,10 +1173,7 @@ public fun <T, C : Short?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
@@ -1360,12 +1181,8 @@ public fun <T, C : Short?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
- *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1410,8 +1227,6 @@ public fun <T, C : Byte?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int 
 /**
  * Returns a single sum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1420,10 +1235,7 @@ public fun <T, C : Byte?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1434,12 +1246,8 @@ public fun <T, C : Byte?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int 
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
- *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1480,27 +1288,27 @@ public fun <T, C : Byte?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int 
  *   to compute the sum of.
  * @return The sum of all the values in the selected columns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public fun <T, C : Number?> DataFrame<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, C>,
 ): C & Any = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateAll(this, columns) as (C & Any)
 
-@JvmName("sumShort")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumShort")
 public fun <T, C : Short?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumByte")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumByte")
 public fun <T, C : Byte?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumNumber")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumNumber")
 public fun <T, C : Number?> DataFrame<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1508,8 +1316,6 @@ public fun <T, C : Number?> DataFrame<T>.sum(
 
 /**
  * Returns a single sum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame].
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1519,10 +1325,7 @@ public fun <T, C : Number?> DataFrame<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1533,12 +1336,8 @@ public fun <T, C : Number?> DataFrame<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
- *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1569,19 +1368,19 @@ public fun <T, C : Number?> DataFrame<T>.sum(
 public fun <T> DataFrame<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Number =
     sum(skipNaN) { columns.toColumnsSetOf<Number?>() }
 
-@JvmName("sumShort")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumShort")
 public fun <T> DataFrame<T>.sum(vararg columns: KProperty<Short?>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumByte")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumByte")
 public fun <T> DataFrame<T>.sum(vararg columns: KProperty<Byte?>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumNumber")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumNumber")
 public fun <T, C : Number?> DataFrame<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     vararg columns: KProperty<C>,
@@ -1591,18 +1390,13 @@ public fun <T, C : Number?> DataFrame<T>.sum(
  * Returns the sum of the [<code>Short</code>][Short] values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as an [<code>Int</code>][Int].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1612,17 +1406,13 @@ public fun <T, C : Number?> DataFrame<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -1651,18 +1441,13 @@ public inline fun <T, reified C : Short?> DataFrame<T>.sumOf(crossinline express
  * Returns the sum of the [<code>Byte</code>][Byte] values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as an [<code>Int</code>][Int].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1672,17 +1457,13 @@ public inline fun <T, reified C : Short?> DataFrame<T>.sumOf(crossinline express
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * The result is never `null` and has the same type as the input, except for [<code>Byte</code>][Byte] and [<code>Short</code>][Short],
  * which sum to [<code>Int</code>][Int], and "mixed" [<code>Number</code>][Number] input, which sums to the common type of its values.
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -1711,18 +1492,13 @@ public inline fun <T, reified C : Byte?> DataFrame<T>.sumOf(crossinline expressi
  * Returns the sum of the values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1732,10 +1508,7 @@ public inline fun <T, reified C : Byte?> DataFrame<T>.sumOf(crossinline expressi
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1745,7 +1518,6 @@ public inline fun <T, reified C : Byte?> DataFrame<T>.sumOf(crossinline expressi
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * When there is nothing to sum, for instance, when the input is empty or contains only `null` values,
  * the result is `0` in the result type
@@ -1769,9 +1541,9 @@ public inline fun <T, reified C : Byte?> DataFrame<T>.sumOf(crossinline expressi
  *   for each row.
  * @return The sum of the values [<code>expression</code>][expression] returns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, C>,
@@ -1788,17 +1560,11 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the sum for each suitable column.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1808,10 +1574,7 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1821,7 +1584,6 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
@@ -1837,8 +1599,6 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
  *
- *
- *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
  *
@@ -1853,21 +1613,17 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the sum of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupBySum1")
+@Refine
 public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     sumFor(skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the sum for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1877,10 +1633,7 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1891,7 +1644,6 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -1899,10 +1651,6 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1913,7 +1661,6 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1926,8 +1673,6 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  *   per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1944,23 +1689,19 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  *   to compute the sum of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the sum of each selected column per group.
  */
-@Refine
 @Interpretable("GroupBySum0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataFrame<T> = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateFor(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the sum for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1970,10 +1711,7 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1984,15 +1722,12 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2005,8 +1740,6 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  *   per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2029,23 +1762,21 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
 public fun <T> Grouped<T>.sumFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     sumFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sumFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sumFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sumFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sumFor(skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single sum of all the values
  * in the selected columns, per group.
  *
@@ -2053,8 +1784,6 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * a single column with the sum per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"sum"` otherwise.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2064,10 +1793,7 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2078,14 +1804,12 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2097,8 +1821,6 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2120,8 +1842,8 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  *   to compute the sum of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single sum per group.
  */
-@Refine
 @Interpretable("GroupBySum2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.sum(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -2129,8 +1851,6 @@ public fun <T, C : Number?> Grouped<T>.sum(
 ): DataFrame<T> = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateAll(this, name, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single sum of all the values
  * in the selected columns, per group.
  *
@@ -2138,8 +1858,6 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * a single column with the sum per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"sum"` otherwise.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2149,10 +1867,7 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2163,14 +1878,12 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2182,8 +1895,6 @@ public fun <T, C : Number?> Grouped<T>.sum(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2214,16 +1925,16 @@ public fun <T> Grouped<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sum(name, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sum(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sum(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sum(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -2237,18 +1948,13 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the sum per group, named [<code>resultName</code>][resultName] (or `"sum"` if [<code>resultName</code>][resultName] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2258,10 +1964,7 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2271,7 +1974,6 @@ public fun <T, C : Number?> Grouped<T>.sum(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
@@ -2285,8 +1987,6 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * - [<code>`meanOf`</code>][Grouped.meanOf] — the sum of those values divided by the number of values, per group.
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2306,8 +2006,8 @@ public fun <T, C : Number?> Grouped<T>.sum(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single sum per group.
  */
-@Refine
 @Interpretable("GroupBySumOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
     resultName: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -2325,17 +2025,11 @@ public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the sum
  * of each suitable column of the corresponding group.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2345,10 +2039,7 @@ public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2358,7 +2049,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
@@ -2374,8 +2064,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
  * - [<code>`sum`</code>][Pivot.sum]` { columns }` — a single sum of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2398,15 +2086,11 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
     sumFor(separate, skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the sum
  * of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2416,10 +2100,7 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2430,7 +2111,6 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -2438,10 +2118,6 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2453,7 +2129,6 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
  *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs.SumForSelectingOptions], or check out the
@@ -2464,8 +2139,6 @@ public fun <T> Pivot<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNa
  * - [<code>`sum`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.sum]` { columns }` — a single sum of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2494,15 +2167,11 @@ public fun <T, R : Number?> Pivot<T>.sumFor(
 ): DataRow<*> = delegate { sumFor(separate, skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the sum
  * of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2512,10 +2181,7 @@ public fun <T, R : Number?> Pivot<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2526,15 +2192,12 @@ public fun <T, R : Number?> Pivot<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2546,8 +2209,6 @@ public fun <T, R : Number?> Pivot<T>.sumFor(
  * - [<code>`sum`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.sum]` { columns }` — a single sum of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2574,16 +2235,16 @@ public fun <T> Pivot<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sumFor(separate, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sumFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sumFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -2591,15 +2252,11 @@ public fun <T, C : Number?> Pivot<T>.sumFor(
 ): DataRow<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single sum of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the sum of all
  * the values in the selected columns of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2609,10 +2266,7 @@ public fun <T, C : Number?> Pivot<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2623,14 +2277,12 @@ public fun <T, C : Number?> Pivot<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2642,8 +2294,6 @@ public fun <T, C : Number?> Pivot<T>.sumFor(
  * - [<code>`sumFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.sumFor] — the sum of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2667,15 +2317,11 @@ public fun <T, C : Number?> Pivot<T>.sum(
 ): DataRow<*> = delegate { sum(skipNaN, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single sum of all the values
  * in the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the sum of all
  * the values in the selected columns of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2685,10 +2331,7 @@ public fun <T, C : Number?> Pivot<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2699,14 +2342,12 @@ public fun <T, C : Number?> Pivot<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2718,8 +2359,6 @@ public fun <T, C : Number?> Pivot<T>.sum(
  * - [<code>`sumFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.sumFor] — the sum of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2741,15 +2380,15 @@ public fun <T, C : Number?> Pivot<T>.sum(
 public fun <T> Pivot<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     sum(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sum(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     sum(skipNaN) { columns.toColumnSet() }
 
@@ -2760,18 +2399,13 @@ public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: 
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the sum
  * of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2781,10 +2415,7 @@ public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2794,7 +2425,6 @@ public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: 
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to sum
  * (for instance, because the input was empty or contained only `null` values)
@@ -2809,8 +2439,6 @@ public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: 
  * - [<code>`sum`</code>][Pivot.sum]` { columns }` — a single sum of all values in the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2844,17 +2472,11 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the sum of each suitable column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the sum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2864,10 +2486,7 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2878,15 +2497,12 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2899,8 +2515,6 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2919,21 +2533,17 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A [<code>DataFrame</code>][DataFrame] with the sum of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupBySum0")
+@Refine
 public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     sumFor(separate, skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the sum of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2943,10 +2553,7 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2957,7 +2564,6 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -2965,14 +2571,8 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2983,7 +2583,6 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2997,8 +2596,6 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3018,8 +2615,8 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  *   to compute the sum of.
  * @return A [<code>DataFrame</code>][DataFrame] with the sum of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupBySum1")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -3027,15 +2624,11 @@ public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
 ): DataFrame<*> = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateFor(this, separate, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the sum of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the sum of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -3045,10 +2638,7 @@ public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -3059,7 +2649,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -3067,11 +2656,7 @@ public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3085,8 +2670,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3115,16 +2698,16 @@ public fun <T> PivotGroupBy<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sumFor(separate, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -3132,15 +2715,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
 ): DataFrame<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single sum of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the sum of all the values in the selected columns
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -3150,10 +2729,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -3164,7 +2740,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -3172,10 +2747,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3188,8 +2760,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3206,23 +2776,19 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  *   to compute the sum of.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the sum of all the values in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupBySum2")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, C>,
 ): DataFrame<*> = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateAll(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single sum of all the values
  * in the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the sum of all the values in the selected columns
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -3232,10 +2798,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -3246,7 +2809,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
@@ -3254,10 +2816,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3270,8 +2829,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3294,15 +2851,15 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
 public fun <T> PivotGroupBy<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     sum(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sum(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3315,18 +2872,13 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the sum of the expression's results for the
  * rows of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -3336,10 +2888,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -3350,15 +2899,12 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to sum
  * (for instance, because the group was empty or contained only `null` values)
  * simply become `0` in the result type (defaulting to [<code>Double</code>][Double] if there is no number type to speak of).
  *
  * For more information about the resulting types:
  * [See "`sum` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/sum.html#type-conversion)
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -3370,8 +2916,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Sum Operation</code>][org.jetbrains.kotlinx.dataframe.api.SumDocs] — an overview of all `sum` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3389,8 +2933,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  *   for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the sum of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupBySumOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, R>,
@@ -3400,26 +2944,26 @@ public inline fun <T, reified R : Number?> PivotGroupBy<T>.sumOf(
 
 // region binary compatibility
 
-@Suppress("UNCHECKED_CAST")
-@JvmName("sumNumber")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
+@Suppress("UNCHECKED_CAST")
 public fun <T : Number?> DataColumn<T>.sum(): T = sum(skipNaN = skipNaNDefault)
 
-@JvmName("sumOfNumber")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumOfNumber")
 public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(crossinline expression: (C) -> V): V & Any =
     sumOf(skipNaN = skipNaNDefault, expression = expression)
 
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public fun DataRow<*>.rowSum(): Number = rowSum(skipNaN = skipNaNDefault)
 
-@JvmName("rowSumOfFloat")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("rowSumOfFloat")
 public inline fun <reified T : Float?> DataRow<*>.rowSumOf(_kClass: KClass<Float> = Float::class): Float =
     rowSumOf(typeOf<T>(), skipNaN = skipNaNDefault) as Float
 
-@JvmName("rowSumOfDouble")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("rowSumOfDouble")
 public inline fun <reified T : Double?> DataRow<*>.rowSumOf(_kClass: KClass<Double> = Double::class): Double =
     rowSumOf(typeOf<T>(), skipNaN = skipNaNDefault) as Double
 
@@ -3447,30 +2991,30 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(vararg columns: ColumnReference<
 public fun <T, C : Number?> DataFrame<T>.sumFor(vararg columns: KProperty<C>): DataRow<T> =
     sumFor(columns = columns, skipNaN = skipNaNDefault)
 
+@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 @JvmName("sumNumber")
 @OverloadResolutionByLambdaReturnType
-@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(noinline columns: ColumnsSelector<T, C>): C =
     sum(skipNaN = skipNaNDefault, columns = columns)
 
-@JvmName("sumNumber")
 @AccessApiOverload
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): C & Any =
     sum(columns = columns, skipNaN = skipNaNDefault)
 
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public fun <T> DataFrame<T>.sum(vararg columns: String): Number = sum(columns = columns, skipNaN = skipNaNDefault)
 
-@JvmName("sumNumber")
 @AccessApiOverload
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(vararg columns: KProperty<C>): C & Any =
     sum(skipNaN = skipNaNDefault, columns = columns)
 
+@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
-@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(crossinline expression: RowExpression<T, C>): C & Any =
     sumOf(skipNaN = skipNaNDefault, expression = expression)
 

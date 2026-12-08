@@ -8,8 +8,6 @@ import org.jetbrains.kotlinx.dataframe.documentation.SelectingRows
 /**
  * Returns a [<code>DataFrame</code>][DataFrame] containing the last [<code>numRows</code>][numRows] rows, five by default.
  *
- *
- *
  * If the number of rows to take is greater than or equal to the number of rows, the whole [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]
  * is returned as it is.
  * Otherwise, each column keeps its runtime type except for nullability: a nullable column
@@ -18,7 +16,6 @@ import org.jetbrains.kotlinx.dataframe.documentation.SelectingRows
  *
  * When the number of rows to take is `0`, the result has no rows but keeps all columns:
  * a column group keeps its nested columns, and a frame column keeps its schema.
- *
  *
  * This is equivalent to calling [<code>takeLast</code>][DataFrame.takeLast] with the same [<code>numRows</code>][numRows].
  *

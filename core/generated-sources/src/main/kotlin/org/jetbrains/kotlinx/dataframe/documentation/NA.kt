@@ -6,8 +6,6 @@ import org.jetbrains.kotlinx.dataframe.api.dropNA
 import org.jetbrains.kotlinx.dataframe.api.fillNA
 
 /**
- *
- *
  * ## `NA`
  * `NA` in DataFrame can be seen as "[<code>NaN</code>][NaN] or `null`".
  *

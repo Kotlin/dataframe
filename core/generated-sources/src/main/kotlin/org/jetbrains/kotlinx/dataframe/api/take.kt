@@ -74,8 +74,6 @@ public fun <T> DataColumn<T>.takeLast(n: Int = 1): DataColumn<T> = drop(size - n
 /**
  * Returns a [<code>DataFrame</code>][DataFrame] containing the first [<code>n</code>][n] rows.
  *
- *
- *
  * If the number of rows to take is greater than or equal to the number of rows, the whole [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]
  * is returned as it is.
  * Otherwise, each column keeps its runtime type except for nullability: a nullable column
@@ -84,7 +82,6 @@ public fun <T> DataColumn<T>.takeLast(n: Int = 1): DataColumn<T> = drop(size - n
  *
  * When the number of rows to take is `0`, the result has no rows but keeps all columns:
  * a column group keeps its nested columns, and a frame column keeps its schema.
- *
  *
  * For more information: [See `take` on the documentation website.](https://kotlin.github.io/dataframe/slicerows.html#take)
  *
@@ -108,8 +105,6 @@ public fun <T> DataFrame<T>.take(n: Int): DataFrame<T> {
 /**
  * Returns a [<code>DataFrame</code>][DataFrame] containing the last [<code>n</code>][n] rows.
  *
- *
- *
  * If the number of rows to take is greater than or equal to the number of rows, the whole [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]
  * is returned as it is.
  * Otherwise, each column keeps its runtime type except for nullability: a nullable column
@@ -118,7 +113,6 @@ public fun <T> DataFrame<T>.take(n: Int): DataFrame<T> {
  *
  * When the number of rows to take is `0`, the result has no rows but keeps all columns:
  * a column group keeps its nested columns, and a frame column keeps its schema.
- *
  *
  * For more information: [See `takeLast` on the documentation website.](https://kotlin.github.io/dataframe/slicerows.html#takelast)
  *
@@ -145,8 +139,6 @@ public fun <T> DataFrame<T>.takeLast(n: Int = 1): DataFrame<T> {
  * Rows are taken for as long as the [<code>predicate</code>][predicate] holds; the operation stops at the first row that
  * does not satisfy it, and no later row is taken even if it satisfies the [<code>predicate</code>][predicate].
  *
- *
- *
  * The [predicate] is a [<code>RowFilter</code>][org.jetbrains.kotlinx.dataframe.RowFilter] — a lambda that receives each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] as both `this` and `it`
  * and is expected to return a [<code>Boolean</code>][Boolean] value.
  *
@@ -155,8 +147,6 @@ public fun <T> DataFrame<T>.takeLast(n: Int = 1): DataFrame<T> {
  * for convenient and type-safe access.
  *
  * For more information, [See RowFilter on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowfilter)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -188,11 +178,9 @@ public interface TakeColumnsSelectionDsl {
     /**
      * ## Take (Last) (Cols) (While) Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -211,13 +199,9 @@ public interface TakeColumnsSelectionDsl {
      *
      *  `number: `[<code>`Int`</code>][Int]
      *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -225,13 +209,9 @@ public interface TakeColumnsSelectionDsl {
      *
      *  `| `[<code>**`take`**</code>][ColumnsSelectionDsl.takeWhile]`(`[<code>**`Last`**</code>][ColumnsSelectionDsl.takeLastWhile]`)`[<code>**`While`**</code>][ColumnsSelectionDsl.takeWhile]**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**
      *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -241,13 +221,9 @@ public interface TakeColumnsSelectionDsl {
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`take`**</code>][ColumnsSelectionDsl.takeWhile]`(`[<code>**`Last`**</code>][ColumnsSelectionDsl.takeLastWhile]`)`[<code>**`While`**</code>][ColumnsSelectionDsl.takeWhile]**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**
      *
-     *
-     *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
-     *
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      *
@@ -256,14 +232,6 @@ public interface TakeColumnsSelectionDsl {
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`take`**</code>][ColumnsSelectionDsl.takeCols]`(`[<code>**`Last`**</code>][ColumnsSelectionDsl.takeLastCols]`)`[<code>**`Cols`**</code>][ColumnsSelectionDsl.takeCols]**`(`**[<code>`number`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.NumberDef]**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`take`**</code>][ColumnsSelectionDsl.takeColsWhile]`(`[<code>**`Last`**</code>][ColumnsSelectionDsl.takeLastColsWhile]`)`[<code>**`ColsWhile`**</code>][ColumnsSelectionDsl.takeColsWhile]**`  {  `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -307,7 +275,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
     @Interpretable("Take0")
     public fun <C> ColumnSet<C>.take(n: Int): ColumnSet<C> = transform { it.take(n) }
@@ -348,7 +315,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
     @Interpretable("Take1")
     public fun ColumnsSelectionDsl<*>.take(n: Int): ColumnSet<*> = this.asSingleColumn().takeCols(n)
@@ -389,7 +355,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
     @Interpretable("Take2")
     public fun SingleColumn<DataRow<*>>.takeCols(n: Int): ColumnSet<*> =
@@ -431,7 +396,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
     public fun String.takeCols(n: Int): ColumnSet<*> = columnGroup(this).takeCols(n)
 
@@ -473,10 +437,9 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.takeCols(n: Int): ColumnSet<*> = columnGroup(this).takeCols(n)
 
     /**
@@ -515,7 +478,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first [n] columns.
-     *
      */
     public fun ColumnPath.takeCols(n: Int): ColumnSet<*> = columnGroup(this).takeCols(n)
 
@@ -561,7 +523,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
     @Interpretable("TakeLast0")
     public fun <C> ColumnSet<C>.takeLast(n: Int = 1): ColumnSet<C> = transform { it.takeLast(n) }
@@ -602,7 +563,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
     @Interpretable("TakeLast1")
     public fun ColumnsSelectionDsl<*>.takeLast(n: Int = 1): ColumnSet<*> = asSingleColumn().takeLastCols(n)
@@ -643,7 +603,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
     @Interpretable("TakeLast2")
     public fun SingleColumn<DataRow<*>>.takeLastCols(n: Int): ColumnSet<*> =
@@ -685,7 +644,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
     public fun String.takeLastCols(n: Int): ColumnSet<*> = columnGroup(this).takeLastCols(n)
 
@@ -727,10 +685,9 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.takeLastCols(n: Int): ColumnSet<*> = columnGroup(this).takeLastCols(n)
 
     /**
@@ -769,7 +726,6 @@ public interface TakeColumnsSelectionDsl {
      *
      * @param [n] The number of columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last [n] columns.
-     *
      */
     public fun ColumnPath.takeLastCols(n: Int): ColumnSet<*> = columnGroup(this).takeLastCols(n)
 
@@ -817,7 +773,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
     public fun <C> ColumnSet<C>.takeWhile(predicate: (ColumnWithPath<C>) -> Boolean): ColumnSet<C> =
         transform { it.takeWhile(predicate) }
@@ -860,7 +815,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
     public fun ColumnsSelectionDsl<*>.takeWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         asSingleColumn().takeColsWhile(predicate)
@@ -903,7 +857,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
     public fun SingleColumn<DataRow<*>>.takeColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         this.ensureIsColumnGroup().transformSingle { it.cols().takeWhile(predicate) }
@@ -946,7 +899,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
     public fun String.takeColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeColsWhile(predicate)
@@ -991,10 +943,9 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.takeColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeColsWhile(predicate)
 
@@ -1036,7 +987,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the first columns
      * adhering to the [predicate].
-     *
      */
     public fun ColumnPath.takeColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeColsWhile(predicate)
@@ -1085,7 +1035,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
     public fun <C> ColumnSet<C>.takeLastWhile(predicate: (ColumnWithPath<C>) -> Boolean): ColumnSet<C> =
         transform { it.takeLastWhile(predicate) }
@@ -1128,7 +1077,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
     public fun ColumnsSelectionDsl<*>.takeLastWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         asSingleColumn().takeLastColsWhile(predicate)
@@ -1171,7 +1119,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
     public fun SingleColumn<DataRow<*>>.takeLastColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         this.ensureIsColumnGroup().transformSingle { it.cols().takeLastWhile(predicate) }
@@ -1214,7 +1161,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
     public fun String.takeLastColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeLastColsWhile(predicate)
@@ -1259,10 +1205,9 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.takeLastColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeLastColsWhile(predicate)
 
@@ -1304,7 +1249,6 @@ public interface TakeColumnsSelectionDsl {
      * @param [predicate] The [<code>ColumnFilter</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter] to control which columns to take.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the last columns
      * adhering to the [predicate].
-     *
      */
     public fun ColumnPath.takeLastColsWhile(predicate: (ColumnWithPath<*>) -> Boolean): ColumnSet<*> =
         columnGroup(this).takeLastColsWhile(predicate)

@@ -41,8 +41,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][InsertSelectingOptions].
@@ -57,17 +55,11 @@ import kotlin.reflect.KProperty
 internal interface InsertDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -94,13 +86,8 @@ internal interface InsertDocs {
      *
      * <code>`df`</code>`.`[<code>insert</code>][org.jetbrains.kotlinx.dataframe.api.insert]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -108,9 +95,6 @@ internal interface InsertDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>insert</code>][org.jetbrains.kotlinx.dataframe.api.insert]`("length", "age")`
-     *
-     *
-     *
      */
     typealias InsertSelectingOptions = Nothing
 
@@ -122,7 +106,6 @@ internal interface InsertDocs {
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`insert`**</code>][insert]**`(`**`column: `[<code>`DataColumn`</code>][DataColumn]**`)`**` /`
      *
@@ -154,8 +137,6 @@ internal interface InsertDocs {
  * Each method returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the inserted column.
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.InsertDocs.Grammar].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -204,8 +185,6 @@ public fun <T, C> DataFrame<T>.insert(column: DataColumn<C>): InsertClause<T> = 
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.InsertDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.InsertDocs.InsertSelectingOptions].
@@ -245,16 +224,16 @@ public inline fun <T, reified R> DataFrame<T>.insert(
     noinline expression: AddExpression<T, R>,
 ): InsertClause<T> = insert(mapToColumn(name, infer, expression))
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified R> DataFrame<T>.insert(
     column: ColumnAccessor<R>,
     infer: Infer = Infer.Nulls,
     noinline expression: AddExpression<T, R>,
 ): InsertClause<T> = insert(column.name(), infer, expression)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified R> DataFrame<T>.insert(
     column: KProperty<R>,
     infer: Infer = Infer.Nulls,
@@ -313,8 +292,8 @@ public class InsertClause<T>(internal val df: DataFrame<T>, internal val column:
  * under which the new column will be inserted.
  * @return A new [<code>DataFrame</code>][DataFrame] with the inserted column placed under the selected group.
  */
-@Refine
 @Interpretable("Under0")
+@Refine
 public fun <T> InsertClause<T>.under(column: ColumnSelector<T, *>): DataFrame<T> {
     val parentPath = df.getColumnPaths(UnresolvedColumnsPolicy.Create, column).single()
     return df.insertImpl(
@@ -335,16 +314,16 @@ public fun <T> InsertClause<T>.under(column: ColumnSelector<T, *>): DataFrame<T>
     replaceWith = ReplaceWith("this.under { columnPath }"),
     level = DeprecationLevel.ERROR,
 )
-@Refine
 @Interpretable("Under1")
+@Refine
 public fun <T> InsertClause<T>.under(columnPath: ColumnPath): DataFrame<T> = under { columnPath }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> InsertClause<T>.under(column: ColumnAccessor<*>): DataFrame<T> = under { column }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> InsertClause<T>.under(column: KProperty<*>): DataFrame<T> = under(column.columnName)
 
 /**
@@ -367,8 +346,8 @@ public fun <T> InsertClause<T>.under(column: KProperty<*>): DataFrame<T> = under
  * If the group does not exist, it will be created.
  * @return A new [<code>DataFrame</code>][DataFrame] with the inserted column placed under the specified column group.
  */
-@Refine
 @Interpretable("Under4")
+@Refine
 public fun <T> InsertClause<T>.under(column: String): DataFrame<T> = under { pathOf(column) }
 
 // endregion
@@ -398,8 +377,8 @@ public fun <T> InsertClause<T>.under(column: String): DataFrame<T> = under { pat
  * after which the new column will be inserted.
  * @return A new [<code>DataFrame</code>][DataFrame] with the inserted column placed after the selected column.
  */
-@Refine
 @Interpretable("InsertAfter0")
+@Refine
 public fun <T> InsertClause<T>.after(column: ColumnSelector<T, *>): DataFrame<T> = afterImpl(df.getColumnPath(column))
 
 /**
@@ -424,12 +403,12 @@ public fun <T> InsertClause<T>.after(column: ColumnSelector<T, *>): DataFrame<T>
  */
 public fun <T> InsertClause<T>.after(column: String): DataFrame<T> = df.add(this.column).move(this.column).after(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> InsertClause<T>.after(column: ColumnAccessor<*>): DataFrame<T> = afterImpl(column.path())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> InsertClause<T>.after(column: KProperty<*>): DataFrame<T> = after(column.columnName)
 
 @Deprecated(INSERT_AFTER_COL_PATH, ReplaceWith(INSERT_AFTER_COL_PATH_REPLACE), DeprecationLevel.ERROR)
@@ -465,8 +444,8 @@ public fun <T> InsertClause<T>.after(columnPath: ColumnPath): DataFrame<T> {
  * before which the new column will be inserted.
  * @return A new [<code>DataFrame</code>][DataFrame] with the inserted column placed before the selected column.
  */
-@Refine
 @Interpretable("InsertBefore0")
+@Refine
 public fun <T> InsertClause<T>.before(column: ColumnSelector<T, *>): DataFrame<T> = beforeImpl(df.getColumnPath(column))
 
 /**
@@ -516,8 +495,8 @@ public fun <T> InsertClause<T>.before(column: String): DataFrame<T> =
  *                 Columns currently at this index and after will be shifted right.
  * @return A new [<code>DataFrame</code>][DataFrame] with the inserted column placed at the specified position.
  */
-@Refine
 @Interpretable("InsertAt")
+@Refine
 public fun <T> InsertClause<T>.at(position: Int): DataFrame<T> = df.add(column).move(column).to(position)
 
 // endregion

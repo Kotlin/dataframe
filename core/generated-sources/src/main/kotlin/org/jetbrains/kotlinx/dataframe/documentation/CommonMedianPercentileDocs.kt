@@ -44,8 +44,6 @@ internal interface CommonMedianPercentileDocs : CommonStatisticsDocs {
      *   where `N` is the number of values and `p` is the requested quantile, like `0.5` for the median.
      *   Ties are rounded to the even rank. The result is thus always one of the values itself.
      *
-     *
-     *
      * Currently, only the default quantile estimation methods can be used.
      * In the future, it might become possible to choose a different one, see #1121.
      *

@@ -32,8 +32,6 @@ import org.jetbrains.kotlinx.dataframe.nrow
  *
  * ### Example
  *
- *
- *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`isEmpty` page on the documentation website](https://kotlin.github.io/dataframe/isempty.html):
  *
@@ -75,8 +73,6 @@ public fun DataFrame<*>.isEmpty(): Boolean = ncol == 0 || nrow == 0
  * - [<code>DataFrame.Empty</code>][DataFrame.Empty], [<code>DataFrame.empty</code>][DataFrame.empty] and [<code>emptyDataFrame</code>][emptyDataFrame] — create an empty [<code>DataFrame</code>][DataFrame].
  *
  * ### Example
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`isEmpty` page on the documentation website](https://kotlin.github.io/dataframe/isempty.html):
