@@ -1,8 +1,9 @@
 import dfbuild.kodex.kodexAwareComponentToPublish
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
         alias(kodex)
         alias(dokka)
     }
@@ -56,4 +57,9 @@ kotlinPublications {
         // publishes the KoDEx-processed jars, see `dfbuild.kodex`
         composeOf { from(kodexAwareComponentToPublish()) }
     }
+}
+
+// uses the internal column storage of :core to create columns without intermediate lists
+tasks.withType<KotlinCompile> {
+    friendPaths.from(project(projects.core.path).projectDir)
 }

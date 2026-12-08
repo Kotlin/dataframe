@@ -1,8 +1,9 @@
 import dfbuild.kodex.kodexAwareComponentToPublish
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     with(conventions.plugins.dfbuild) {
-        alias(kotlinJvm8)
+        alias(kotlinJvm11)
         alias(buildConfig)
         alias(kodex)
         alias(dokka)
@@ -101,4 +102,9 @@ tasks.register<Test>("localDbTest") {
     filter {
         includeTestsMatching(localDbTests)
     }
+}
+
+// uses the internal column storage of :core to create columns without intermediate lists
+tasks.withType<KotlinCompile> {
+    friendPaths.from(project(projects.core.path).projectDir)
 }

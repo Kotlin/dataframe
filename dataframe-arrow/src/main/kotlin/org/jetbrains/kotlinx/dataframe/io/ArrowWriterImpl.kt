@@ -495,7 +495,7 @@ internal class ArrowWriterImpl(
                     infillVector(vector.getChild(childColumn.name()), childColumn, strictType)
                 }
 
-                column.indices.forEach { i -> vector.setIndexDefined(i) }
+                for (i in 0..<column.size()) vector.setIndexDefined(i)
             }
 
             is NullVector -> { }
