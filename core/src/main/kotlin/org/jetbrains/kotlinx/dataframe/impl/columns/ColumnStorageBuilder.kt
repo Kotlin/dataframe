@@ -28,20 +28,20 @@ import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
  * @param initialCapacity the expected number of values, to avoid growing the backing array.
  */
 @Suppress("UNCHECKED_CAST")
-internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_CAPACITY) {
+public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_CAPACITY) {
 
     private var primitive: PrimitiveBuffer? = null
     private var objects: ImmutableArray.Builder<Any?>? = null
 
     /** The number of values added so far. */
-    var size: Int = 0
+    public var size: Int = 0
         private set
 
     /** Whether a `null` value was added. */
-    var hasNulls: Boolean = false
+    public var hasNulls: Boolean = false
         private set
 
-    fun add(value: T) {
+    public fun add(value: T) {
         val objects = objects
         if (objects != null) {
             addObject(objects, value)
@@ -62,15 +62,15 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addNull() = add(null as T)
+    public fun addNull(): Unit = add(null as T)
 
-    fun addAll(values: Iterable<T>) {
+    public fun addAll(values: Iterable<T>) {
         for (value in values) add(value)
     }
 
     // region unboxed adds, for readers that know the type of their values
 
-    fun addInt(value: Int) {
+    public fun addInt(value: Int) {
         val primitive = primitive
         if (primitive is IntBuffer) {
             primitive.builder.add(value)
@@ -80,7 +80,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addLong(value: Long) {
+    public fun addLong(value: Long) {
         val primitive = primitive
         if (primitive is LongBuffer) {
             primitive.builder.add(value)
@@ -90,7 +90,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addDouble(value: Double) {
+    public fun addDouble(value: Double) {
         val primitive = primitive
         if (primitive is DoubleBuffer) {
             primitive.builder.add(value)
@@ -100,7 +100,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addFloat(value: Float) {
+    public fun addFloat(value: Float) {
         val primitive = primitive
         if (primitive is FloatBuffer) {
             primitive.builder.add(value)
@@ -110,7 +110,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addShort(value: Short) {
+    public fun addShort(value: Short) {
         val primitive = primitive
         if (primitive is ShortBuffer) {
             primitive.builder.add(value)
@@ -120,7 +120,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addByte(value: Byte) {
+    public fun addByte(value: Byte) {
         val primitive = primitive
         if (primitive is ByteBuffer) {
             primitive.builder.add(value)
@@ -130,7 +130,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addChar(value: Char) {
+    public fun addChar(value: Char) {
         val primitive = primitive
         if (primitive is CharBuffer) {
             primitive.builder.add(value)
@@ -140,7 +140,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
         }
     }
 
-    fun addBoolean(value: Boolean) {
+    public fun addBoolean(value: Boolean) {
         val primitive = primitive
         if (primitive is BooleanBuffer) {
             primitive.builder.add(value)
@@ -152,7 +152,7 @@ internal class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAUL
 
     // endregion
 
-    fun build(): ColumnStorage<T> {
+    public fun build(): ColumnStorage<T> {
         objects?.let { return ObjectColumnStorage(it.build(), hasNulls) as ColumnStorage<T> }
         primitive?.let { return it.build() as ColumnStorage<T> }
         return emptyColumnStorage()
@@ -301,14 +301,14 @@ private class BooleanBuffer(capacity: Int) : PrimitiveBuffer() {
 // endregion
 
 /** Collects the results of [transform] for each value straight into [ColumnStorage], see [ColumnStorageBuilder]. */
-internal inline fun <T, R> Iterable<T>.mapToColumnStorage(transform: (T) -> R): ColumnStorage<R> {
+public inline fun <T, R> Iterable<T>.mapToColumnStorage(transform: (T) -> R): ColumnStorage<R> {
     val builder = if (this is Collection<*>) ColumnStorageBuilder<R>(size) else ColumnStorageBuilder()
     for (value in this) builder.add(transform(value))
     return builder.build()
 }
 
 /** Collects the values that [build] adds straight into [ColumnStorage], see [ColumnStorageBuilder]. */
-internal inline fun <T> buildColumnStorage(
+public inline fun <T> buildColumnStorage(
     expectedSize: Int,
     build: ColumnStorageBuilder<T>.() -> Unit,
 ): ColumnStorage<T> = ColumnStorageBuilder<T>(expectedSize).apply(build).build()
