@@ -61,7 +61,7 @@ kotestAsserions = "6.2.7"
 
 jsoup = "1.24.1"
 arrow = "19.0.0"
-kodex = "0.8.0"
+kodex = "0.8.1"
 caupain = "1.10.1"
 plugin-publish = "2.2.1"
 shadow = "9.6.1"
