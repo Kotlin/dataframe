@@ -434,8 +434,10 @@ public inline fun <T> DataRow<T>.diff(firstRowResult: Double, expression: RowExp
     prev()?.let { p -> expression(this, this) - expression(p, p) }
         ?: firstRowResult
 
-/** @include [DiffDocs] */
-// required to resolve `diff(0) { intValue }`
+/**
+ * @comment required to resolve `diff(0) { intValue }`
+ * @include [DiffDocs]
+ */
 @OptIn(ExperimentalTypeInference::class)
 @OverloadResolutionByLambdaReturnType
 public inline fun <T> DataRow<T>.diff(firstRowResult: Int, expression: RowExpression<T, Int>): Int =

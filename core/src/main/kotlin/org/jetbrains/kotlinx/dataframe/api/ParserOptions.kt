@@ -226,7 +226,8 @@ public interface GlobalParserOptions {
     /**
      * {@comment Snippet that can be included in functions that import KDocs from functions that use [FORMAT_TYPE].
      *   Including it will set the [FORMAT_TYPE] to [T] and remove the 'If null' message from the KDoc.}
-     * {@set [FORMAT_TYPE] T}{@set [HIDE_FORMAT_TYPE_NULL_MESSAGE]} */
+     * {@set [FORMAT_TYPE] T}{@set [HIDE_FORMAT_TYPE_NULL_MESSAGE]}
+     */
     @ExcludeFromSources
     private typealias SetFormatTypeReified = Nothing
 

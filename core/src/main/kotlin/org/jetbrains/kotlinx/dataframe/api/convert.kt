@@ -593,8 +593,10 @@ public inline fun <T, C, R> Convert<T, C>.asColumn(
     crossinline columnConverter: DataFrame<T>.(DataColumn<C>) -> BaseColumn<R>,
 ): DataFrame<T> = df.replace(columns).with { columnConverter(df, it).rename(it.name()) }
 
-/** [Convert with][Convert.with] to provide a new value for every selected cell
- * giving its row and its previous value. */
+/**
+ * [Convert with][Convert.with] to provide a new value for every selected cell
+ * giving its row and its previous value.
+ */
 @ExcludeFromSources
 private typealias SeeAlsoConvertWith = Nothing
 

@@ -204,7 +204,8 @@ public fun <T, C> DataFrame<T>.update(vararg columns: ColumnReference<C>): Updat
 
 // endregion
 
-/** ## Where
+/**
+ * ## Where
  * @include [SelectingRows.RowValueCondition.WithExample]
  * {@set [SelectingRows.FIRST_OPERATION] [update][update]}
  * {@set [SelectingRows.SECOND_OPERATION] [where][where]}
@@ -217,7 +218,8 @@ public fun <T, C> DataFrame<T>.update(vararg columns: ColumnReference<C>): Updat
 public fun <T, C> Update<T, C>.where(predicate: RowValueFilter<T, C>): Update<T, C> =
     Update(df = df, filter = filter and predicate, columns = columns)
 
-/** ## At
+/**
+ * ## At
  * Only update the columns at certain given [row indices][CommonUpdateAtFunctionDoc.RowIndicesParam]:
  *
  * Either a [Collection]<[Int]>, an [IntRange], or just `vararg` indices.
@@ -268,7 +270,8 @@ public fun <T, C> Update<T, C>.at(vararg rowIndices: Int): Update<T, C> = at(row
 @Interpretable("UpdateAt")
 public fun <T, C> Update<T, C>.at(rowRange: IntRange): Update<T, C> = where { index in rowRange }
 
-/** ## Per Row Col
+/**
+ * ## Per Row Col
  * @include [ExpressionsGivenRowAndColumn.RowColumnExpression.WithExample]
  * {@set [ExpressionsGivenRowAndColumn.OPERATION] [update][update]` { age \}.`[perRowCol][perRowCol]}
  *
@@ -295,7 +298,8 @@ private typealias SeeAlsoUpdatePerRowCol = Nothing
  */
 public typealias UpdateExpression<T, C, R> = AddDataRow<T>.(C) -> R
 
-/** ## With
+/**
+ * ## With
  * {@include [ExpressionsGivenRow.RowValueExpression.WithExample]}
  * {@set [ExpressionsGivenRow.OPERATION] [update][update]` { city \}.`[with][with]}
  *
@@ -316,12 +320,15 @@ public inline fun <T, C, R : C?> Update<T, C>.with(crossinline expression: Updat
         expression(row, value)
     }
 
-/** [Update with][Update.with] to provide a new value for every selected cell giving its row
- * and its previous value. */
+/**
+ * [Update with][Update.with] to provide a new value for every selected cell giving its row
+ * and its previous value.
+ */
 @ExcludeFromSources
 private typealias SeeAlsoUpdateWith = Nothing
 
-/** ## As Frame
+/**
+ * ## As Frame
  *
  * Updates selected [column group][ColumnGroup] as a [DataFrame] with the given [expression].
  *
@@ -337,7 +344,8 @@ private typealias SeeAlsoUpdateWith = Nothing
 public fun <T, C, R> Update<T, DataRow<C>>.asFrame(expression: DataFrameExpression<C, DataFrame<R>>): DataFrame<T> =
     asFrameImpl(expression)
 
-/** ## Per Col
+/**
+ * ## Per Col
  *
  * Per Col can be used for two different types of operations:
  *  - {@include [ExpressionsGivenColumn.ColumnExpression]}
@@ -353,8 +361,10 @@ public fun <T, C, R> Update<T, DataRow<C>>.asFrame(expression: DataFrameExpressi
 @ExcludeFromSources
 private typealias CommonUpdatePerColDoc = Nothing
 
-/** Provide a new value for every selected cell per column using a [Map][Map]`<`[colName: String][String]`, value: C>`
- *  or [DataRow][DataRow] as Map. */
+/**
+ * Provide a new value for every selected cell per column using a [Map][Map]`<`[colName: String][String]`, value: C>`
+ *  or [DataRow][DataRow] as Map.
+ */
 @ExcludeFromSources
 private typealias UpdatePerColMap = Nothing
 
