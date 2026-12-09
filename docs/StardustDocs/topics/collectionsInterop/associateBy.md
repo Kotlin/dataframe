@@ -22,7 +22,7 @@ The rows themselves (or values derived from them) become the map values.
 
 If multiple rows produce the same key, only the last row for that key is kept. 
 This matches the behavior of Kotlin’s standard 
-[`kotlin.collections.associateBy`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/associate-by.html) 
+[`kotlin.collections.associateBy`](https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/associate-by.html) 
 function.
 
 The keys are in the same order as the rows. A key that occurs in several rows appears

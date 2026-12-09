@@ -17,7 +17,7 @@ describe [ columns ]
 - **`name`** — The name of the column.
 - **`path`** — The path to the column (for a hierarchical `DataFrame`).
 - **`type`** — The data type of the column (e.g., Int, String, Boolean).
-- **`count`** — The total number of non-null values in the column.
+- **`count`** — The total number of values in the column, including `null`s.
 - **`unique`** — The number of unique values in the column.
 - **`nulls`** — The count of null (missing) values in the column.
 - **`top`** — The most frequently occurring value in the column.
