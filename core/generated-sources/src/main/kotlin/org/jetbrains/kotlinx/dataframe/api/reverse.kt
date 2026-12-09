@@ -13,7 +13,6 @@ import org.jetbrains.kotlinx.dataframe.indices
 // region DataFrame
 
 /**
- *
  * Returns a new [<code>DataFrame</code>][DataFrame] with the same rows in reversed order,
  * so the last row becomes the first one.
  *
@@ -35,7 +34,6 @@ public fun <T> DataFrame<T>.reverse(): DataFrame<T> = get(indices.reversed())
 // region DataColumn
 
 /**
- *
  * Returns a new [<code>DataColumn</code>][DataColumn] with the same values in reversed order,
  * so the last value becomes the first one.
  *
@@ -56,7 +54,6 @@ public fun <T> DataFrame<T>.reverse(): DataFrame<T> = get(indices.reversed())
 public fun <T> DataColumn<T>.reverse(): DataColumn<T> = get(indices.reversed())
 
 /**
- *
  * Returns a new [<code>ColumnGroup</code>][ColumnGroup] with the same rows in reversed order,
  * so the last row becomes the first one.
  *
@@ -75,7 +72,6 @@ public fun <T> DataColumn<T>.reverse(): DataColumn<T> = get(indices.reversed())
 public fun <T> ColumnGroup<T>.reverse(): ColumnGroup<T> = get(indices.reversed())
 
 /**
- *
  * Returns a new [<code>FrameColumn</code>][FrameColumn] with the same dataframes in reversed order,
  * so the last dataframe becomes the first one.
  *
@@ -94,7 +90,6 @@ public fun <T> ColumnGroup<T>.reverse(): ColumnGroup<T> = get(indices.reversed()
 public fun <T> FrameColumn<T>.reverse(): FrameColumn<T> = get(indices.reversed())
 
 /**
- *
  * Returns a new [<code>ValueColumn</code>][ValueColumn] with the same values in reversed order,
  * so the last value becomes the first one.
  *

@@ -65,8 +65,6 @@ import kotlin.reflect.KProperty
  *
  * See also [<code>joinWith</code>][org.jetbrains.kotlinx.dataframe.api.joinWith], which performs a join by a condition that matches row values.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -108,8 +106,8 @@ import kotlin.reflect.KProperty
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Join0")
+@Refine
 public fun <A, B> DataFrame<A>.join(
     other: DataFrame<B>,
     type: JoinType = JoinType.Inner,
@@ -157,8 +155,6 @@ public fun <A, B> DataFrame<A>.join(
  *
  * See also [<code>joinWith</code>][org.jetbrains.kotlinx.dataframe.api.joinWith], which performs a join by a condition that matches row values.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -166,7 +162,6 @@ public fun <A, B> DataFrame<A>.join(
  * For more information: [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `join` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -206,8 +201,6 @@ public fun <A, B> DataFrame<A>.join(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -248,8 +241,8 @@ public fun <A, B> DataFrame<A>.join(
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("InnerJoin")
+@Refine
 public fun <A, B> DataFrame<A>.innerJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -273,8 +266,6 @@ public fun <A, B> DataFrame<A>.innerJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -282,7 +273,6 @@ public fun <A, B> DataFrame<A>.innerJoin(
  * For more information, [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `innerJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -318,8 +308,6 @@ public fun <A, B> DataFrame<A>.innerJoin(other: DataFrame<B>, vararg columns: St
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -360,8 +348,8 @@ public fun <A, B> DataFrame<A>.innerJoin(other: DataFrame<B>, vararg columns: St
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("LeftJoin")
+@Refine
 public fun <A, B> DataFrame<A>.leftJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -385,8 +373,6 @@ public fun <A, B> DataFrame<A>.leftJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -394,7 +380,6 @@ public fun <A, B> DataFrame<A>.leftJoin(
  * For more information, [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `leftJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -430,8 +415,6 @@ public fun <A, B> DataFrame<A>.leftJoin(other: DataFrame<B>, vararg columns: Str
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -472,8 +455,8 @@ public fun <A, B> DataFrame<A>.leftJoin(other: DataFrame<B>, vararg columns: Str
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("RightJoin")
+@Refine
 public fun <A, B> DataFrame<A>.rightJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -497,8 +480,6 @@ public fun <A, B> DataFrame<A>.rightJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -506,7 +487,6 @@ public fun <A, B> DataFrame<A>.rightJoin(
  * For more information, [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `rightJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -542,8 +522,6 @@ public fun <A, B> DataFrame<A>.rightJoin(other: DataFrame<B>, vararg columns: St
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -584,8 +562,8 @@ public fun <A, B> DataFrame<A>.rightJoin(other: DataFrame<B>, vararg columns: St
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("FullJoin")
+@Refine
 public fun <A, B> DataFrame<A>.fullJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -609,8 +587,6 @@ public fun <A, B> DataFrame<A>.fullJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -618,7 +594,6 @@ public fun <A, B> DataFrame<A>.fullJoin(
  * For more information, [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `fullJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -654,8 +629,6 @@ public fun <A, B> DataFrame<A>.fullJoin(other: DataFrame<B>, vararg columns: Str
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -696,8 +669,8 @@ public fun <A, B> DataFrame<A>.fullJoin(other: DataFrame<B>, vararg columns: Str
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("FilterJoin")
+@Refine
 public fun <A, B> DataFrame<A>.filterJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -721,8 +694,6 @@ public fun <A, B> DataFrame<A>.filterJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin], [<code>excludeJoin</code>][org.jetbrains.kotlinx.dataframe.api.excludeJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -730,7 +701,6 @@ public fun <A, B> DataFrame<A>.filterJoin(
  * For more information, [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `filterJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -766,8 +736,6 @@ public fun <A, B> DataFrame<A>.filterJoin(other: DataFrame<B>, vararg columns: S
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -808,8 +776,8 @@ public fun <A, B> DataFrame<A>.filterJoin(other: DataFrame<B>, vararg columns: S
  * if `null`, same-name columns are used.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("ExcludeJoin")
+@Refine
 public fun <A, B> DataFrame<A>.excludeJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -833,8 +801,6 @@ public fun <A, B> DataFrame<A>.excludeJoin(
  * See also general [<code>join</code>][org.jetbrains.kotlinx.dataframe.api.join], as well as the shortcuts for the other join types:
  * [<code>innerJoin</code>][org.jetbrains.kotlinx.dataframe.api.innerJoin], [<code>leftJoin</code>][org.jetbrains.kotlinx.dataframe.api.leftJoin], [<code>rightJoin</code>][org.jetbrains.kotlinx.dataframe.api.rightJoin], [<code>filterJoin</code>][org.jetbrains.kotlinx.dataframe.api.filterJoin], [<code>fullJoin</code>][org.jetbrains.kotlinx.dataframe.api.fullJoin].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
@@ -842,7 +808,6 @@ public fun <A, B> DataFrame<A>.excludeJoin(
  * For more information: [See `join` on the documentation website.](https://kotlin.github.io/dataframe/join.html)
  *
  * ### This `excludeJoin` overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -968,18 +933,18 @@ public interface JoinDsl<out A, out B> : ColumnsSelectionDsl<A> {
     public infix fun String.match(other: String): ColumnMatch<Any?> =
         ColumnMatch(toColumnAccessor(), other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.match(other: KProperty<C>): ColumnMatch<C> =
         ColumnMatch(toColumnAccessor(), other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.match(other: KProperty<C>): ColumnMatch<C> =
         ColumnMatch(this, other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.match(other: ColumnReference<C>): ColumnMatch<C> =
         ColumnMatch(toColumnAccessor(), other)
 

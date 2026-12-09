@@ -35,8 +35,6 @@ import kotlin.reflect.KProperty
  *
  * ### Example
  *
- *
- *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]:
  *
  * | name  | age | city   |
@@ -63,8 +61,8 @@ import kotlin.reflect.KProperty
  *   at once, their lists may stop lining up by position, and [<code>explode</code>][org.jetbrains.kotlinx.dataframe.api.explode] will not restore the original rows.
  * @return A [<code>DataRow</code>][DataRow] with all values of every column merged into lists.
  */
-@Refine
 @Interpretable("ImplodeDefault")
+@Refine
 public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implode(dropNA) { all() }.single()
 
 /**
@@ -83,14 +81,11 @@ public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implo
  *
  * Reverse operation: [<code>explode</code>][org.jetbrains.kotlinx.dataframe.api.explode].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `implode` on the documentation website.](https://kotlin.github.io/dataframe/implode.html)
  *
  * ### This `implode` overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -104,14 +99,10 @@ public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implo
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * ### Examples
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]:
  *
@@ -154,8 +145,8 @@ public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implo
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per distinct combination of values in the other columns,
  *   where the specified [<code>columns</code>][columns] contain merged lists of values.
  */
-@Refine
 @Interpretable("Implode")
+@Refine
 public fun <T, C> DataFrame<T>.implode(dropNA: Boolean = false, columns: ColumnsSelector<T, C>): DataFrame<T> =
     implodeImpl(dropNA, columns)
 
@@ -175,21 +166,16 @@ public fun <T, C> DataFrame<T>.implode(dropNA: Boolean = false, columns: Columns
  *
  * Reverse operation: [<code>explode</code>][org.jetbrains.kotlinx.dataframe.api.explode].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `implode` on the documentation website.](https://kotlin.github.io/dataframe/implode.html)
  *
  * ### This `implode` overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * ### Examples
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]:
  *
@@ -236,13 +222,13 @@ public fun <T, C> DataFrame<T>.implode(dropNA: Boolean = false, columns: Columns
 public fun <T> DataFrame<T>.implode(vararg columns: String, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.implode(vararg columns: ColumnReference<C>, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.implode(vararg columns: KProperty<C>, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 

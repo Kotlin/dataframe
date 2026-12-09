@@ -38,8 +38,6 @@ import kotlin.reflect.typeOf
  * Splits the values of the selected [<code>columns</code>][columns] into several values or parts and optionally spreads them
  * in new columns (horizontally), in new rows (vertically), or as [<code>List</code>][List]s in the original columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * This operation allows splitting:
@@ -102,13 +100,9 @@ internal interface SplitDocs {
 
     /**
      * ## [<code>split</code>][split] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`split`**</code>][split]**`  {  `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]**` }`**
      *
@@ -156,8 +150,6 @@ internal interface SplitDocs {
  * Splits the values of the selected [<code>columns</code>][columns] into several values or parts and optionally spreads them
  * in new columns (horizontally), in new rows (vertically), or as [<code>List</code>][List]s in the original columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * This operation allows splitting:
@@ -217,7 +209,6 @@ internal interface SplitDocs {
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  * ### This Split Overload
  *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -230,9 +221,7 @@ internal interface SplitDocs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  * ### Examples
  *
@@ -252,8 +241,6 @@ public fun <T, C> DataFrame<T>.split(columns: ColumnsSelector<T, C?>): Split<T, 
  * Splits the values of the selected [<code>columns</code>][columns] into several values or parts and optionally spreads them
  * in new columns (horizontally), in new rows (vertically), or as [<code>List</code>][List]s in the original columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * This operation allows splitting:
@@ -312,7 +299,6 @@ public fun <T, C> DataFrame<T>.split(columns: ColumnsSelector<T, C?>): Split<T, 
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  * ### This Split Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -334,12 +320,12 @@ public fun <T, C> DataFrame<T>.split(columns: ColumnsSelector<T, C?>): Split<T, 
 @StringApiInterpretable(interpreter = "Split0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.split(vararg columns: String): Split<T, Any> = split { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.split(vararg columns: ColumnReference<C?>): Split<T, C> = split { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.split(vararg columns: KProperty<C?>): Split<T, C> = split { columns.toColumnSet() }
 
 // endregion
@@ -841,15 +827,15 @@ internal fun <T, C> Split<T, C>.toDataFrame(): DataFrame<T> =
 
 // region into
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     firstName: ColumnAccessor<*>,
     vararg otherNames: ColumnAccessor<*>,
 ): DataFrame<T> = into(listOf(firstName.name()) + otherNames.map { it.name() })
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     firstName: KProperty<*>,
     vararg otherNames: KProperty<*>,
@@ -889,7 +875,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -916,8 +901,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitWithTransformInto0")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -956,7 +941,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  * For more information: [See `split` on the documentation website.](https://kotlin.github.io/dataframe/split.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
- *
  *
  * ### Examples
  *
@@ -1021,7 +1005,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1037,8 +1020,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitIterableInto")
+@Refine
 public fun <T, C : Iterable<*>> Split<T, C>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -1078,7 +1061,6 @@ public fun <T, C : Iterable<*>> Split<T, C>.into(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1094,9 +1076,9 @@ public fun <T, C : Iterable<*>> Split<T, C>.into(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by the new column groups.
  */
-@Refine
 @Interpretable("SplitDataFrameInto")
 @JvmName("splitDataFrameInto")
+@Refine
 public fun <T, C> Split<T, DataFrame<C>>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<DataFrame<C>>? = null,
@@ -1137,13 +1119,13 @@ public fun <T, C> Split<T, DataFrame<C>>.into(
  * @param [secondCol] The name of the new column with the second components.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitPair")
+@Refine
 public fun <T, A, B> Split<T, Pair<A, B>>.into(firstCol: String, secondCol: String): DataFrame<T> =
     by { listOf(it.first, it.second) }.into(firstCol, secondCol)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified A, reified B> Split<T, Pair<A, B>>.into(
     firstCol: ColumnAccessor<A>,
     secondCol: ColumnAccessor<B>,
@@ -1192,7 +1174,6 @@ public fun <T> Split<T, String>.into(
  * For more information: [See `split` on the documentation website.](https://kotlin.github.io/dataframe/split.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
- *
  *
  * ### Examples
  *
@@ -1256,7 +1237,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1274,22 +1254,22 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitWithTransformInward0")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
 ): DataFrame<T> = inward(names.toList(), extraNamesGenerator)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     firstName: ColumnAccessor<*>,
     vararg otherNames: ColumnAccessor<*>,
 ): DataFrame<T> = inward(listOf(firstName.name()) + otherNames.map { it.name() })
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     firstName: KProperty<*>,
     vararg otherNames: KProperty<*>,
@@ -1328,7 +1308,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1345,8 +1324,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitIterableInward")
+@Refine
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inward(
     vararg names: String,
     noinline extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -1385,7 +1364,6 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inward(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1402,9 +1380,9 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inward(
  *   starting from `1`. If `null`, such columns are named `split1`, `split2`, and so on.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by column groups with the new column groups.
  */
-@Refine
 @Interpretable("SplitDataFrameInward")
 @JvmName("splitDataFrameInward")
+@Refine
 public fun <T, C : DataFrame<R>, R> Split<T, C>.inward(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -1444,13 +1422,13 @@ public fun <T, C : DataFrame<R>, R> Split<T, C>.inward(
  * @param [secondCol] The name of the new column with the second components.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitPairInward")
+@Refine
 public fun <T, A, B> Split<T, Pair<A, B>>.inward(firstCol: String, secondCol: String): DataFrame<T> =
     by { listOf(it.first, it.second) }.inward(firstCol, secondCol)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified A, reified B> Split<T, Pair<A, B>>.inward(
     firstCol: ColumnAccessor<A>,
     secondCol: ColumnAccessor<B>,
@@ -1507,8 +1485,8 @@ public fun <T> Split<T, String>.inward(
  * @param [C] The [<code>DataFrame</code>][DataFrame] type of the values in the columns selected by [<code>split</code>][split].
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns replaced by column groups.
  */
-@Refine
 @Interpretable("SplitAnyFrameIntoColumns")
+@Refine
 public fun <T, C : DataFrame<*>> Split<T, C>.intoColumns(): DataFrame<T> =
     df.convert(columns).with {
         when {
@@ -1545,7 +1523,6 @@ public fun <T, C : DataFrame<*>> Split<T, C>.intoColumns(): DataFrame<T> =
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1561,9 +1538,9 @@ public fun <T, C : DataFrame<*>> Split<T, C>.intoColumns(): DataFrame<T> =
  * If `false`, such rows will be exploded into `null` values.
  * @return A new [<code>DataFrame</code>][DataFrame] with a separate row for each element.
  */
+@Interpretable("SplitIntoRows")
 @JvmName("intoRowsTC")
 @Refine
-@Interpretable("SplitIntoRows")
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.intoRows(dropEmpty: Boolean = true): DataFrame<T> =
     by { it }
         .intoRows(dropEmpty)
@@ -1591,7 +1568,6 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.intoRows(dropEmpty
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1606,9 +1582,9 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.intoRows(dropEmpty
  * If `false`, such rows will be exploded into `null` values.
  * @return A new [<code>DataFrame</code>][DataFrame] with a separate row for each row of the [<code>DataFrame</code>][DataFrame] values.
  */
+@Interpretable("SplitAnyFrameRows")
 @JvmName("intoRowsFrame")
 @Refine
-@Interpretable("SplitAnyFrameRows")
 public fun <T, C : DataFrame<*>> Split<T, C>.intoRows(dropEmpty: Boolean = true): DataFrame<T> =
     by { it.rows() }.intoRows(dropEmpty)
 
@@ -1640,7 +1616,6 @@ internal inline fun <T, C, R> Convert<T, C?>.splitInplace(
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1656,8 +1631,8 @@ internal inline fun <T, C, R> Convert<T, C?>.splitInplace(
  * If `false`, such rows will be exploded into `null` values.
  * @return A new [<code>DataFrame</code>][DataFrame] with a separate row for each part.
  */
-@Refine
 @Interpretable("SplitWithTransformIntoRows")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.intoRows(dropEmpty: Boolean = true): DataFrame<T> {
     val paths = df.getColumnPaths(columns).toColumnSet()
     return df.convert { paths as ColumnSet<C?> }.splitInplace(tartypeOf, transform).explode(dropEmpty) { paths }
@@ -1683,7 +1658,6 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.intoRows(dropEmpty: Boolean = t
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1695,9 +1669,9 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.intoRows(dropEmpty: Boolean = t
  * @param [R] The type of the elements of the [<code>Iterable</code>][Iterable] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the values of the selected columns converted to [<code>List</code>][List]s.
  */
+@Interpretable("SplitInplace")
 @JvmName("inplaceTC")
 @Refine
-@Interpretable("SplitInplace")
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inplace(): DataFrame<T> = by { it }.inplace()
 
 /**
@@ -1716,7 +1690,6 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inplace(): DataFra
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.SplitDocs.Grammar].
  *
- *
  * ### Examples
  *
  * ```kotlin
@@ -1728,8 +1701,8 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inplace(): DataFra
  * @param [R] The type of the parts the values are split into.
  * @return A new [<code>DataFrame</code>][DataFrame] with the values of the selected columns replaced by [<code>List</code>][List]s of their parts.
  */
-@Refine
 @Interpretable("SplitWithTransformInplace")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.inplace(): DataFrame<T> =
     df.convert(columns).splitInplace(tartypeOf, transform)
 

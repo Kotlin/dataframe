@@ -16,8 +16,6 @@ import org.jetbrains.kotlinx.dataframe.indices
  *
  * For more information: [See `indices` on the documentation website.](https://kotlin.github.io/dataframe/indexing.html#row-indices)
  *
- *
- *
  * See also:
  *  - [<code>rowsCount</code>][org.jetbrains.kotlinx.dataframe.DataFrame.rowsCount] — returns the number of rows in this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *  - [<code>getRows</code>][org.jetbrains.kotlinx.dataframe.DataFrame.getRows] — returns the rows at the given indices, as a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
@@ -40,8 +38,6 @@ public fun DataFrame<*>.indices(): IntRange = 0 until rowsCount()
  * for convenient and type-safe access.
  *
  * For more information: [See `indices` on the documentation website.](https://kotlin.github.io/dataframe/indexing.html#row-indices) [See RowFilter on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowfilter)
- *
- *
  *
  * See also:
  *  - [<code>rowsCount</code>][org.jetbrains.kotlinx.dataframe.DataFrame.rowsCount] — returns the number of rows in this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].

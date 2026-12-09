@@ -20,10 +20,6 @@ import org.jetbrains.kotlinx.dataframe.util.PATH_OF_IMPORT
  * A specialized [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl] for selecting columns to aggregate
  * and specifying how their aggregation results should be stored.
  *
- *
- *
- *
- *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  * It also allows configuring how the aggregation result of each selected column is stored:

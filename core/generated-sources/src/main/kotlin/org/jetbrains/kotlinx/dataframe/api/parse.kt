@@ -52,8 +52,8 @@ import kotlin.reflect.KProperty
  * @param [options] options for parsing, like providing a locale or a custom date-time formatter.
  * @return a new [<code>DataFrame</code>][DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("ParseDefault")
+@Refine
 public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> =
     parse(options) {
         colsAtAnyDepth().filter { !it.isColumnGroup() }
@@ -77,7 +77,6 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> 
  * For more information: [See `parse` on the documentation website.](https://kotlin.github.io/dataframe/parse.html) [See Parser Options on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parser-options) [See Parsing Order on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parsing-order)
  * ### This Parse Overload
  *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -90,9 +89,7 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> 
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * To parse only particular columns, use a [<code>Columns Selector</code>][ColumnsSelector]; the columns outside
@@ -110,8 +107,8 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> 
  * @param [columns] The [<code>Columns Selector</code>][ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][DataFrame] to parse.
  * @return a new [<code>DataFrame</code>][DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("Parse")
+@Refine
 public fun <T> DataFrame<T>.parse(options: ParserOptions? = null, columns: ColumnsSelector<T, Any?>): DataFrame<T> =
     parseImpl(options, columns)
 
@@ -133,7 +130,6 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null, columns: Colum
  * For more information: [See `parse` on the documentation website.](https://kotlin.github.io/dataframe/parse.html) [See Parser Options on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parser-options) [See Parsing Order on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parsing-order)
  * ### This Parse Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -151,18 +147,18 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null, columns: Colum
  * @param [options] options for parsing, like providing a locale or a custom date-time formatter.
  * @return a new [<code>DataFrame</code>][DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("ParseString")
+@Refine
 public fun <T> DataFrame<T>.parse(vararg columns: String, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.parse(vararg columns: ColumnReference<C>, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.parse(vararg columns: KProperty<C>, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
