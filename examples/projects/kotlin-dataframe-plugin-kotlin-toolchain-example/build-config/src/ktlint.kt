@@ -24,7 +24,7 @@ fun ktlint(
             add(java)
             add("-classpath")
             add(ktlintClasspath.resolvedFiles.joinToString(File.pathSeparator) { it.pathString })
-            add("com.pinterest.ktlint.Main")
+            add("io.github.ktlint.Main")
             if (doFormat) add("--format")
             add("--relative")
         }.toTypedArray(),

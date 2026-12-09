@@ -256,12 +256,12 @@ public interface SingleColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colsOf][SingleColumn.colsOf]`<`[Int][Int]`>().`[single][ColumnSet.single]`() }`
      */
-    @Interpretable("Single0")
     @Deprecated(
         message = SINGLE,
         replaceWith = ReplaceWith(SINGLE_SET_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("Single0")
     public fun <C> ColumnSet<C>.single(condition: (ColumnWithPath<C>) -> Boolean = { true }): SingleColumn<C> =
         singleInternal(condition)
 
@@ -281,12 +281,12 @@ public interface SingleColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[single][ColumnsSelectionDsl.single]` { it.`[name][ColumnReference.name]`().`[startsWith][String.startsWith]`("year") } }`
      */
-    @Interpretable("Single1")
     @Deprecated(
         message = SINGLE,
         replaceWith = ReplaceWith(SINGLE_PLAIN_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("Single1")
     public fun ColumnsSelectionDsl<*>.single(condition: (ColumnWithPath<*>) -> Boolean = { true }): SingleColumn<*> =
         asSingleColumn().singleCol(condition)
 
@@ -305,12 +305,12 @@ public interface SingleColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { myColumnGroup.`[singleCol][SingleColumn.singleCol]`() }`
      */
-    @Interpretable("Single2")
     @Deprecated(
         message = SINGLE,
         replaceWith = ReplaceWith(SINGLE_COL_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("Single2")
     public fun SingleColumn<DataRow<*>>.singleCol(
         condition: (ColumnWithPath<*>) -> Boolean = { true },
     ): SingleColumn<*> = this.ensureIsColumnGroup().asColumnSet().single(condition)
@@ -351,8 +351,8 @@ public interface SingleColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::myColumnGroup.`[singleCol][KProperty.singleCol]`() }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.singleCol(condition: (ColumnWithPath<*>) -> Boolean = { true }): SingleColumn<*> =
         columnGroup(this).singleCol(condition)
 

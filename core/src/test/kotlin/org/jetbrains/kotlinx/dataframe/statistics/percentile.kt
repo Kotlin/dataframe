@@ -204,7 +204,7 @@ class PercentileTests {
         } shouldBe 3.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowPercentileOf with dataframe`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -223,7 +223,7 @@ class PercentileTests {
         df[2].rowPercentileOf<Int>(50.0) shouldBe 8.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe percentile`() {
         val df = dataFrameOf(
             "a", "b", "c", "d",
@@ -259,7 +259,7 @@ class PercentileTests {
         percentileFor50["d"] shouldBe 2.toBigInteger() // not interpolated!
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe percentileBy and percentileOf`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -291,7 +291,7 @@ class PercentileTests {
         df.percentileOf(75.0) { "a"<Int>() + "c"<Int>() } shouldBe 15.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `percentile with NaN values for floating point numbers`() {
         // Test with Float.NaN values
         val floatWithNaN = columnOf(5.0f, 2.0f, Float.NaN, 1.0f, 9.0f)

@@ -313,8 +313,8 @@ class QuickStartGuide : DataFrameSampleHelper("quickstart", "guides") {
     }
 
     companion object {
-        @JvmStatic
         @AfterClass
+        @JvmStatic
         fun removeGeneratedFiles() {
             File("plots").deleteRecursively()
             File("jb_repos.xlsx").deleteRecursively()
