@@ -61,8 +61,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][SelectingColumns].
@@ -73,13 +71,9 @@ internal interface PivotDocs {
 
     /**
      * ## [<code>pivot</code>][pivot] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * ### Create [<code>Pivot</code>][Pivot]
      *
@@ -372,25 +366,25 @@ public interface PivotDsl<out T> : ColumnsSelectionDsl<T> {
      */
     public infix fun String.then(other: String): ColumnSet<Any?> = toColumnAccessor() then other.toColumnAccessor()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.then(other: ColumnsResolver<C>): ColumnSet<C> = toColumnAccessor() then other
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnsResolver<C>.then(other: KProperty<C>): ColumnSet<C> = this then other.toColumnAccessor()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.then(other: KProperty<C>): ColumnSet<C> =
         toColumnAccessor() then other.toColumnAccessor()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.then(other: String): ColumnSet<C> = toColumnAccessor() then other.toColumnOf()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> String.then(other: KProperty<C>): ColumnSet<C> = toColumnOf<C>() then other.toColumnAccessor()
 }
 
@@ -424,8 +418,6 @@ public interface PivotDsl<out T> : ColumnsSelectionDsl<T> {
  * ```
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -501,15 +493,12 @@ public fun <T> DataFrame<T>.pivot(inward: Boolean? = null, columns: PivotColumns
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns].
  *
  * For more information: [See `pivot` on the documentation website.](https://kotlin.github.io/dataframe/pivot.html)
  * ### This `pivot` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -544,13 +533,13 @@ public fun <T> DataFrame<T>.pivot(inward: Boolean? = null, columns: PivotColumns
 public fun <T> DataFrame<T>.pivot(vararg columns: String, inward: Boolean? = null): Pivot<T> =
     pivot(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivot(vararg columns: ColumnReference<*>, inward: Boolean? = null): Pivot<T> =
     pivot(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivot(vararg columns: KProperty<*>, inward: Boolean? = null): Pivot<T> =
     pivot(inward) { columns.toColumnSet() }
 
@@ -576,8 +565,6 @@ public fun <T> DataFrame<T>.pivot(vararg columns: KProperty<*>, inward: Boolean?
  *
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot], [<code>groupByOther</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.groupByOther],
  * and [<code>matches</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.matches] operations into a single call.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -630,8 +617,8 @@ public fun <T> DataFrame<T>.pivot(vararg columns: KProperty<*>, inward: Boolean?
  * @return A new [<code>DataFrame</code>][DataFrame] representing a [<code>Boolean</code>][Boolean] presence matrix — with grouping key columns as rows,
  *         pivot key values as columns, and `true`/`false` cells indicating existing combinations.
  */
-@Refine
 @Interpretable("DataFramePivotMatches")
+@Refine
 public fun <T> DataFrame<T>.pivotMatches(inward: Boolean = true, columns: PivotColumnsSelector<T, *>): DataFrame<*> =
     pivot(inward, columns).groupByOther().matches()
 
@@ -654,8 +641,6 @@ public fun <T> DataFrame<T>.pivotMatches(inward: Boolean = true, columns: PivotC
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot], [<code>groupByOther</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.groupByOther],
  * and [<code>matches</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.matches] operations into a single call.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -668,7 +653,6 @@ public fun <T> DataFrame<T>.pivotMatches(inward: Boolean = true, columns: PivotC
  *   to produce a count matrix.
  *
  * ### This `pivotMatches` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -696,13 +680,13 @@ public fun <T> DataFrame<T>.pivotMatches(inward: Boolean = true, columns: PivotC
 public fun <T> DataFrame<T>.pivotMatches(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivotMatches(vararg columns: ColumnReference<*>, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivotMatches(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
@@ -726,8 +710,6 @@ public fun <T> DataFrame<T>.pivotMatches(vararg columns: KProperty<*>, inward: B
  *
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot], [<code>groupByOther</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.groupByOther],
  * and [<code>count</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.count] operations into a single call.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -784,8 +766,8 @@ public fun <T> DataFrame<T>.pivotMatches(vararg columns: KProperty<*>, inward: B
  * @return A new [<code>DataFrame</code>][DataFrame] representing a counting matrix — with grouping key columns as rows,
  *         pivot key values as columns, and the number of rows with the corresponding combinations in the cells.
  */
-@Refine
 @Interpretable("DataFramePivotCounts")
+@Refine
 public fun <T> DataFrame<T>.pivotCounts(inward: Boolean = true, columns: PivotColumnsSelector<T, *>): DataFrame<*> =
     pivot(inward, columns).groupByOther().count()
 
@@ -806,8 +788,6 @@ public fun <T> DataFrame<T>.pivotCounts(inward: Boolean = true, columns: PivotCo
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot], [<code>groupByOther</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.groupByOther],
  * and [<code>count</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.count] operations into a single call.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -819,7 +799,6 @@ public fun <T> DataFrame<T>.pivotCounts(inward: Boolean = true, columns: PivotCo
  * to produce a [<code>Boolean</code>][Boolean] matrix.
  *
  * ### This `pivotCounts` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -847,13 +826,13 @@ public fun <T> DataFrame<T>.pivotCounts(inward: Boolean = true, columns: PivotCo
 public fun <T> DataFrame<T>.pivotCounts(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivotCounts(vararg columns: ColumnReference<*>, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.pivotCounts(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
@@ -896,9 +875,6 @@ public fun <T> DataFrame<T>.pivotCounts(vararg columns: KProperty<*>, inward: Bo
  * ```
  * ### This `pivot` Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -911,9 +887,7 @@ public fun <T> DataFrame<T>.pivotCounts(vararg columns: KProperty<*>, inward: Bo
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -923,8 +897,6 @@ public fun <T> DataFrame<T>.pivotCounts(vararg columns: KProperty<*>, inward: Bo
  * <code>`gb`</code>`.`[<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`gb`</code>`.`[<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [inward] Defines whether the generated columns are nested under a supercolumn:
  *   - `true` (default) — pivot key columns are nested under a supercolumn named after
@@ -938,8 +910,8 @@ public fun <T> DataFrame<T>.pivotCounts(vararg columns: KProperty<*>, inward: Bo
 public fun <G> GroupBy<*, G>.pivot(inward: Boolean = true, columns: PivotColumnsSelector<G, *>): PivotGroupBy<G> =
     PivotGroupByImpl(this, columns, inward)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: Boolean = true): PivotGroupBy<G> =
     pivot(inward) { columns.toColumnSet() }
 
@@ -974,9 +946,6 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: B
  * ```
  * ### This `pivot` Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -989,9 +958,7 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: B
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -1001,8 +968,6 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: B
  * <code>`gb`</code>`.`[<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`gb`</code>`.`[<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [inward] Defines whether the generated columns are nested under a supercolumn:
  *   - `true` (default) — pivot key columns are nested under a supercolumn named after
@@ -1016,8 +981,8 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: B
 public fun <G> GroupBy<*, G>.pivot(vararg columns: String, inward: Boolean = true): PivotGroupBy<G> =
     pivot(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivot(vararg columns: KProperty<*>, inward: Boolean = true): PivotGroupBy<G> =
     pivot(inward) { columns.toColumnSet() }
 
@@ -1043,8 +1008,6 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: KProperty<*>, inward: Boolean
  *
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.pivot]
  * and [<code>matches</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.matches] operations into a single call.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1097,8 +1060,8 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: KProperty<*>, inward: Boolean
  * @return A new [<code>DataFrame</code>][DataFrame] representing a Boolean presence matrix — with grouping key columns as rows,
  *         pivot key values as columns, and `true`/`false` cells indicating existing combinations.
  */
-@Refine
 @Interpretable("GroupByPivotMatches")
+@Refine
 public fun <G> GroupBy<*, G>.pivotMatches(inward: Boolean = true, columns: PivotColumnsSelector<G, *>): DataFrame<*> =
     pivot(inward, columns).matches()
 
@@ -1121,8 +1084,6 @@ public fun <G> GroupBy<*, G>.pivotMatches(inward: Boolean = true, columns: Pivot
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.pivot]
  * and [<code>matches</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.matches] operations into a single call.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -1133,7 +1094,6 @@ public fun <G> GroupBy<*, G>.pivotMatches(inward: Boolean = true, columns: Pivot
  * but counts the number of matching rows instead of checking for their presence.
  *
  * ### This `pivotMatches` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1158,13 +1118,13 @@ public fun <G> GroupBy<*, G>.pivotMatches(inward: Boolean = true, columns: Pivot
 public fun <G> GroupBy<*, G>.pivotMatches(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivotMatches(vararg columns: ColumnReference<*>, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivotMatches(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
@@ -1188,8 +1148,6 @@ public fun <G> GroupBy<*, G>.pivotMatches(vararg columns: KProperty<*>, inward: 
  *
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.pivot]
  * and [<code>count</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.count] operations into a single call.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1242,8 +1200,8 @@ public fun <G> GroupBy<*, G>.pivotMatches(vararg columns: KProperty<*>, inward: 
  * @return A new [<code>DataFrame</code>][DataFrame] representing a counting matrix — with grouping key columns as rows,
  *         pivot key values as columns, and the number of rows with the corresponding combinations in the cells.
  */
-@Refine
 @Interpretable("GroupByPivotCounts")
+@Refine
 public fun <G> GroupBy<*, G>.pivotCounts(inward: Boolean = true, columns: PivotColumnsSelector<G, *>): DataFrame<*> =
     pivot(inward, columns).count()
 
@@ -1264,8 +1222,6 @@ public fun <G> GroupBy<*, G>.pivotCounts(inward: Boolean = true, columns: PivotC
  * This function combines [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.pivot]
  * and [<code>count</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.count] operations into a single call.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
@@ -1276,7 +1232,6 @@ public fun <G> GroupBy<*, G>.pivotCounts(inward: Boolean = true, columns: PivotC
  * but checks if there is any matching row instead of counting them.
  *
  * ### This `pivotCounts` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1301,13 +1256,13 @@ public fun <G> GroupBy<*, G>.pivotCounts(inward: Boolean = true, columns: PivotC
 public fun <G> GroupBy<*, G>.pivotCounts(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivotCounts(vararg columns: ColumnReference<*>, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <G> GroupBy<*, G>.pivotCounts(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
@@ -1404,7 +1359,6 @@ public fun <T> AggregateGroupedDsl<T>.pivot(
  *
  * ### This `pivot` overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Example
@@ -1443,15 +1397,15 @@ public fun <T> AggregateGroupedDsl<T>.pivot(
 public fun <T> AggregateGroupedDsl<T>.pivot(vararg columns: String, inward: Boolean = true): PivotGroupBy<T> =
     pivot(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivot(
     vararg columns: ColumnReference<*>,
     inward: Boolean = true,
 ): PivotGroupBy<T> = pivot(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivot(vararg columns: KProperty<*>, inward: Boolean = true): PivotGroupBy<T> =
     pivot(inward) { columns.toColumnSet() }
 
@@ -1545,7 +1499,6 @@ public fun <T> AggregateGroupedDsl<T>.pivotMatches(
  *
  * ### This `pivotMatches` overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Example
@@ -1570,15 +1523,15 @@ public fun <T> AggregateGroupedDsl<T>.pivotMatches(
 public fun <T> AggregateGroupedDsl<T>.pivotMatches(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivotMatches(
     vararg columns: ColumnReference<*>,
     inward: Boolean = true,
 ): DataFrame<*> = pivotMatches(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivotMatches(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotMatches(inward) { columns.toColumnSet() }
 
@@ -1672,7 +1625,6 @@ public fun <T> AggregateGroupedDsl<T>.pivotCounts(
  *
  * ### This `pivotCounts` overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  * ### Example
@@ -1697,15 +1649,15 @@ public fun <T> AggregateGroupedDsl<T>.pivotCounts(
 public fun <T> AggregateGroupedDsl<T>.pivotCounts(vararg columns: String, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivotCounts(
     vararg columns: ColumnReference<*>,
     inward: Boolean = true,
 ): DataFrame<*> = pivotCounts(inward) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> AggregateGroupedDsl<T>.pivotCounts(vararg columns: KProperty<*>, inward: Boolean = true): DataFrame<*> =
     pivotCounts(inward) { columns.toColumnSet() }
 
@@ -1801,13 +1753,9 @@ internal interface PivotGroupByDocs {
 
     /**
      * ## [<code>PivotGroupBy</code>][PivotGroupBy] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * ### Create [<code>PivotGroupBy</code>][PivotGroupBy]
      *
@@ -1918,8 +1866,6 @@ internal interface PivotGroupByDocs {
      * * [<code>percentile</code>][PivotGroupBy.percentile] / [<code>percentileOf</code>][PivotGroupBy.percentileOf] / [<code>percentileFor</code>][PivotGroupBy.percentileFor] —
      *   calculate a specified percentile of all values on the selected columns / by a row expression /
      *   for each of the selected columns within each group.
-     *
-     *
      *
      * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
      * The exception is [<code>count</code>][PivotGroupBy.count]: it always produces `0` for the empty pivot intersections.
@@ -2044,7 +1990,6 @@ public interface PivotGroupBy<out T> : Aggregatable<T> {
      * [<code>AggregateDsl</code>][AggregateDsl] allows you to compute statistics on the columns within groups in [<code>PivotGroupBy</code>][PivotGroupBy]
      * and store the results as a new column using [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into]. The given [<code>expression</code>][body] is applied to each group independently.
      *
-     *
      * The resulting [<code>DataFrame</code>][DataFrame] has the same structure as the original
      * [<code>PivotGroupBy</code>][PivotGroupBy];
      * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into].
@@ -2057,13 +2002,6 @@ public interface PivotGroupBy<out T> : Aggregatable<T> {
      * to creating a [<code>value column</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn],
      * a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], or a [<code>frame column</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] respectively
      * in the resulting [<code>DataFrame</code>][DataFrame] while preserving the original structure at higher levels.
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      *
      * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
      *
@@ -2092,8 +2030,8 @@ public interface PivotGroupBy<out T> : Aggregatable<T> {
      * @param [body] The aggregation logic defined using [<code>AggregateDsl</code>][AggregateDsl].
      * @return A new [<code>DataFrame</code>][DataFrame] with the results of the aggregation applied to each group.
      */
-    @Refine
     @Interpretable("PivotGroupByAggregate")
+    @Refine
     public fun <R> aggregate(separate: Boolean = false, body: AggregateBody<T, R>): DataFrame<*>
 
     /**

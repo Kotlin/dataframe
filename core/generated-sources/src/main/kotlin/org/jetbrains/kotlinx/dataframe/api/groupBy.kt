@@ -57,8 +57,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][GroupBySelectingOptions].
@@ -73,13 +71,9 @@ import kotlin.reflect.KProperty
 internal interface GroupByDocs {
     /**
      * ## [<code>groupBy</code>][groupBy] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * ### Create and transform [<code>GroupBy</code>][GroupBy]
      *
@@ -211,17 +205,11 @@ internal interface GroupByDocs {
     typealias Grammar = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -235,9 +223,7 @@ internal interface GroupByDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -248,13 +234,8 @@ internal interface GroupByDocs {
      *
      * <code>`df`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -262,9 +243,6 @@ internal interface GroupByDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`("length", "age")`
-     *
-     *
-     *
      */
     typealias GroupBySelectingOptions = Nothing
 
@@ -485,8 +463,6 @@ internal interface GroupByDocs {
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.GroupBySelectingOptions].
@@ -498,9 +474,6 @@ internal interface GroupByDocs {
  *
  * See also [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot] that groups rows of [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] horizontally.
  * ### This `groupBy` Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -514,9 +487,7 @@ internal interface GroupByDocs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -527,9 +498,6 @@ internal interface GroupByDocs {
  *
  * <code>`df`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
  *
- *
- *
- *
  * @param [moveToTop] Specifies whether nested grouping columns should be moved to the top level
  * or kept inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
  * Defaults to `true`.
@@ -538,13 +506,13 @@ internal interface GroupByDocs {
  * @return A new [<code>GroupBy</code>][GroupBy] containing the unique combinations of values from the provided [<code>key columns</code>][cols],
  * together with their corresponding groups of rows.
  */
-@Refine
 @Interpretable("DataFrameGroupBy")
+@Refine
 public fun <T> DataFrame<T>.groupBy(moveToTop: Boolean = true, cols: ColumnsSelector<T, *>): GroupBy<T, T> =
     groupByImpl(moveToTop, cols)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.groupBy(vararg cols: KProperty<*>): GroupBy<T, T> = groupBy { cols.toColumnSet() }
 
 /**
@@ -573,8 +541,6 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: KProperty<*>): GroupBy<T, T> = 
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.GroupBySelectingOptions].
@@ -587,18 +553,12 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: KProperty<*>): GroupBy<T, T> = 
  * See also [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot] that groups rows of [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] horizontally.
  * ### This `groupBy` Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`("length", "age")`
- *
- *
- *
  *
  * @param [cols] The [<code>Column names</code>][String] that define which columns are used
  * as keys for grouping.
@@ -609,8 +569,8 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: KProperty<*>): GroupBy<T, T> = 
 @StringApiInterpretable(interpreter = "DataFrameGroupBy", stringArgument = "cols", targetArgument = "cols")
 public fun <T> DataFrame<T>.groupBy(vararg cols: String): GroupBy<T, T> = groupBy { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.groupBy(vararg cols: ColumnReference<*>, moveToTop: Boolean = true): GroupBy<T, T> =
     groupBy(moveToTop) { cols.toColumnSet() }
 
@@ -650,9 +610,6 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: ColumnReference<*>, moveToTop: 
  * ```
  * ### This `groupBy` Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -665,9 +622,7 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: ColumnReference<*>, moveToTop: 
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -677,9 +632,6 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: ColumnReference<*>, moveToTop: 
  * <code>`pivot`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`pivot`</code>`.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
- *
  *
  * @param moveToTop Specifies whether nested grouping columns should be moved to the top level
  * or kept inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
@@ -693,8 +645,8 @@ public fun <T> DataFrame<T>.groupBy(vararg cols: ColumnReference<*>, moveToTop: 
 public fun <T> Pivot<T>.groupBy(moveToTop: Boolean = true, columns: ColumnsSelector<T, *>): PivotGroupBy<T> =
     (this as PivotImpl<T>).toGroupedPivot(moveToTop, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.groupBy(vararg columns: ColumnReference<*>): PivotGroupBy<T> = groupBy { columns.toColumnSet() }
 
 /**
@@ -729,14 +681,12 @@ public fun <T> Pivot<T>.groupBy(vararg columns: ColumnReference<*>): PivotGroupB
  * ```
  * ### This `groupBy` Overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * `df.`[<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy]`("length", "age")`
- *
  *
  * @param [columns] The [<code>Column names</code>][String] that define which columns are used
  * as keys for grouping.
@@ -746,8 +696,8 @@ public fun <T> Pivot<T>.groupBy(vararg columns: ColumnReference<*>): PivotGroupB
 @StringApiInterpretable(interpreter = "PivotGroupBy", stringArgument = "columns", targetArgument = "columns")
 public fun <T> Pivot<T>.groupBy(vararg columns: String): PivotGroupBy<T> = groupBy { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.groupBy(vararg columns: KProperty<*>): PivotGroupBy<T> = groupBy { columns.toColumnSet() }
 
 /**
@@ -931,8 +881,8 @@ public interface GroupBy<out T, out G> : Grouped<G> {
      * @return A new [<code>DataFrame</code>][DataFrame] that includes the grouping key columns together
      * with a [<code>FrameColumn</code>][FrameColumn] containing the corresponding groups.
      */
-    @Refine
     @Interpretable("GroupByToDataFrame")
+    @Refine
     public fun toDataFrame(groupedColumnName: String? = null): DataFrame<T>
 
     /**
