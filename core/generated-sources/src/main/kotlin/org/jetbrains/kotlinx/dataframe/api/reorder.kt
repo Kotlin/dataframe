@@ -45,8 +45,6 @@ import kotlin.reflect.KProperty
  *
  * Check out [<code>Grammar</code>][Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][ReorderSelectingOptions].
@@ -61,17 +59,11 @@ import kotlin.reflect.KProperty
 internal interface ReorderDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -85,9 +77,7 @@ internal interface ReorderDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -98,13 +88,8 @@ internal interface ReorderDocs {
      *
      * <code>`df`</code>`.`[<code>reorder</code>][org.jetbrains.kotlinx.dataframe.api.reorder]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -112,21 +97,14 @@ internal interface ReorderDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>reorder</code>][org.jetbrains.kotlinx.dataframe.api.reorder]`("length", "age")`
-     *
-     *
-     *
      */
     typealias ReorderSelectingOptions = Nothing
 
     /**
      * ## Reorder Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * **[<code>`reorder`</code>][reorder]****`  {  `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]**` }`**
      *
@@ -215,8 +193,6 @@ public data class Reorder<T, C>(
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ReorderDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.ReorderDocs.ReorderSelectingOptions].
@@ -228,7 +204,6 @@ public data class Reorder<T, C>(
  *
  * Don't confuse it with [<code>sortBy</code>][org.jetbrains.kotlinx.dataframe.DataFrame.sortBy], which changes the order of rows, not columns.
  * ### This Reorder Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -242,9 +217,7 @@ public data class Reorder<T, C>(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  * ### Examples:
  * ```kotlin
@@ -266,13 +239,13 @@ public data class Reorder<T, C>(
 @Interpretable("Reorder")
 public fun <T, C> DataFrame<T>.reorder(selector: ColumnsSelector<T, C>): Reorder<T, C> = Reorder(this, selector, false)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.reorder(vararg columns: ColumnReference<C>): Reorder<T, C> =
     reorder { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.reorder(vararg columns: KProperty<C>): Reorder<T, C> = reorder { columns.toColumnSet() }
 
 /**
@@ -299,8 +272,6 @@ public fun <T, C> DataFrame<T>.reorder(vararg columns: KProperty<C>): Reorder<T,
  *
  * Check out [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ReorderDocs.Grammar].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.ReorderDocs.ReorderSelectingOptions].
@@ -312,7 +283,6 @@ public fun <T, C> DataFrame<T>.reorder(vararg columns: KProperty<C>): Reorder<T,
  *
  * Don't confuse it with [<code>sortBy</code>][org.jetbrains.kotlinx.dataframe.DataFrame.sortBy], which changes the order of rows, not columns.
  * ### This Reorder Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -405,8 +375,8 @@ public fun <T, C, V : Comparable<V>> Reorder<T, C>.by(expression: ColumnExpressi
  * @param [desc] If `true`, the columns are put in descending order. `false` by default.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected columns reordered.
  */
-@Refine
 @Interpretable("ByName")
+@Refine
 public fun <T, C> Reorder<T, C>.byName(desc: Boolean = false): DataFrame<T> =
     if (desc) byDesc { it.name } else by { it.name }
 
@@ -497,7 +467,6 @@ public fun <T, C, V : Comparable<V>> Reorder<T, C>.byDesc(expression: ColumnExpr
  * @param [desc] If `true`, the columns are put in descending order. `false` by default.
  * @param [expression] The expression that gives the value to sort the columns by.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with all columns reordered.
- *
  */
 public fun <T, V : Comparable<V>> DataFrame<T>.reorderColumnsBy(
     atAnyDepth: Boolean = true,
@@ -594,15 +563,13 @@ public fun <T, V : Comparable<V>> DataFrame<T>.reorderColumnsBy(
  * @param [atAnyDepth] If `true`, the columns inside column groups are reordered too. `true` by default.
  * @param [desc] If `true`, the columns are put in descending order. `false` by default.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with all columns reordered.
- *
  */
-@Refine
 @Interpretable("ReorderColumnsByName")
+@Refine
 public fun <T> DataFrame<T>.reorderColumnsByName(atAnyDepth: Boolean = true, desc: Boolean = false): DataFrame<T> =
     reorderColumnsByName(atAnyDepth, desc, inFrameColumns = false)
 
 /**
- *
  * Puts all columns of the [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] in lexicographic order of their names and returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].
  *
  * It is a shortcut for [<code>reorderColumnsBy</code>][org.jetbrains.kotlinx.dataframe.api.reorderColumnsBy] with `{ name() }`.
@@ -638,8 +605,8 @@ public fun <T> DataFrame<T>.reorderColumnsByName(atAnyDepth: Boolean = true, des
  *
  * @param [inFrameColumns] If `true`, the columns inside frame columns are reordered too.
  */
-@Refine
 @Interpretable("ReorderColumnsByNameIncludingFrames")
+@Refine
 public fun <T> DataFrame<T>.reorderColumnsByName(
     atAnyDepth: Boolean = true,
     desc: Boolean = false,

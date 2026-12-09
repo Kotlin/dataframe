@@ -12,8 +12,6 @@ import org.jetbrains.kotlinx.dataframe.impl.api.xsImpl
 // region docs
 
 /**
- *
- *
  * ## The Xs Operation
  *
  * Returns a cross-section: keeps only the rows in which the key columns hold the given key values,
@@ -52,8 +50,6 @@ internal interface XsDocs
  * Returns a cross-section of this [<code>DataFrame</code>][DataFrame]: only the rows in which the key columns hold
  * the given [<code>keyValues</code>][keyValues], without those key columns.
  *
- *
- *
  * The key columns are the first `n` columns of this [<code>DataFrame</code>][DataFrame],
  * where `n` is the number of given key values.
  * Columns are counted from left to right;
@@ -67,8 +63,6 @@ internal interface XsDocs
  * For more information: [See `xs` on the documentation website.](https://kotlin.github.io/dataframe/xs.html)
  *
  * ### Example
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`xs` page on the documentation website](https://kotlin.github.io/dataframe/xs.html).
@@ -110,8 +104,8 @@ internal interface XsDocs
  * @param [keyValues] The values that the key columns must hold.
  * @return A new [<code>DataFrame</code>][DataFrame] with the matching rows and without the key columns.
  */
-@Refine
 @Interpretable("DataFrameXs")
+@Refine
 public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
     xs(*keyValues) {
         colsAtAnyDepth().filter { !it.isColumnGroup() }.take(keyValues.size)
@@ -121,14 +115,10 @@ public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
  * Returns a cross-section of this [<code>DataFrame</code>][DataFrame]: only the rows in which the [<code>key columns</code>][keyColumns] hold
  * the given [<code>keyValues</code>][keyValues], without those key columns.
  *
- *
- *
  * The key columns are the columns returned by the [keyColumns] selector,
  * in the order the selector returns them — not in the order they appear in the data.
  * The selector must return exactly one column per key value;
  * otherwise, an [<code>IllegalArgumentException</code>][IllegalArgumentException] is thrown.
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -142,9 +132,7 @@ public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * See also:
@@ -154,8 +142,6 @@ public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
  * For more information: [See `xs` on the documentation website.](https://kotlin.github.io/dataframe/xs.html)
  *
  * ### Example
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`xs` page on the documentation website](https://kotlin.github.io/dataframe/xs.html).
@@ -187,8 +173,8 @@ public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
  * @param [keyColumns] The [<code>Columns Selector</code>][ColumnsSelector] that defines the key columns.
  * @return A new [<code>DataFrame</code>][DataFrame] with the matching rows and without the key columns.
  */
-@Refine
 @Interpretable("DataFrameXs")
+@Refine
 public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelector<T, C>): DataFrame<T> =
     xsImpl(keyColumns, false, *keyValues)
 
@@ -200,12 +186,8 @@ public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelect
  * Returns a cross-section of this [<code>GroupBy</code>][GroupBy]: only the key–group pairs in which the key columns hold
  * the given [<code>keyValues</code>][keyValues], without those key columns.
  *
- *
- *
  * Both parts of the [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] are filtered: the key–group pairs, and the rows inside the groups.
  * The key columns are removed from [<code>keys</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.keys] and from the groups.
- *
- *
  *
  * The key columns are the first `n` columns of [<code>keys</code>][GroupBy.keys],
  * where `n` is the number of given key values.
@@ -220,8 +202,6 @@ public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelect
  * For more information: [See `xs` on the documentation website.](https://kotlin.github.io/dataframe/xs.html)
  *
  * ### Example
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`xs` page on the documentation website](https://kotlin.github.io/dataframe/xs.html).
@@ -266,8 +246,8 @@ public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelect
  * @param [keyValues] The values that the key columns must hold.
  * @return A new [<code>GroupBy</code>][GroupBy] with the matching key–group pairs and without the key columns.
  */
-@Refine
 @Interpretable("GroupByXs")
+@Refine
 public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
     // the selector is resolved against `keys` plus the frame column that holds the groups;
     // that frame column is not part of `keys`, so it must not be counted as a key column
@@ -281,12 +261,8 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * Returns a cross-section of this [<code>GroupBy</code>][GroupBy]: only the key–group pairs in which
  * the [<code>key columns</code>][keyColumns] hold the given [<code>keyValues</code>][keyValues], without those key columns.
  *
- *
- *
  * Both parts of the [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] are filtered: the key–group pairs, and the rows inside the groups.
  * The key columns are removed from [<code>keys</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.keys] and from the groups.
- *
- *
  *
  * The key columns are the columns returned by the [keyColumns] selector,
  * in the order the selector returns them — not in the order they appear in the data.
@@ -296,8 +272,6 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * A key column that exists in only one part is used in that part only.
  * For example, a column that is not a grouping key exists only in the groups,
  * so only the groups are filtered by it.
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -311,9 +285,7 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * See also:
@@ -323,8 +295,6 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * For more information: [See `xs` on the documentation website.](https://kotlin.github.io/dataframe/xs.html)
  *
  * ### Example
- *
- *
  *
  * The examples below use this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame], the same data as the
  * [`xs` page on the documentation website](https://kotlin.github.io/dataframe/xs.html).
@@ -377,8 +347,8 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * @param [keyColumns] The [<code>Columns Selector</code>][ColumnsSelector] that defines the key columns.
  * @return A new [<code>GroupBy</code>][GroupBy] with the matching key–group pairs and without the key columns.
  */
-@Refine
 @Interpretable("GroupByXs")
+@Refine
 public fun <T, G, C> GroupBy<T, G>.xs(vararg keyValues: C, keyColumns: ColumnsSelector<T, C>): GroupBy<T, G> =
     xsImpl(*keyValues, keyColumns = keyColumns)
 

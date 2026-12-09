@@ -457,7 +457,6 @@ public fun <T> FrameColumn<T>.toValueColumn(): ValueColumn<DataFrame<T>?> =
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asNumbers</code>][DataColumn.asNumbers], which checks [<code>isNumber</code>][isNumber] first, and [<code>ColumnSet.asComparable</code>][ColumnSet.asComparable].
- *
  */
 @JvmName("asNumbersAny")
 public fun ColumnSet<Any>.asNumbers(): ColumnSet<Number> = this as ColumnSet<Number>
@@ -471,7 +470,6 @@ public fun ColumnSet<Any>.asNumbers(): ColumnSet<Number> = this as ColumnSet<Num
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asNumbers</code>][DataColumn.asNumbers], which checks [<code>isNumber</code>][isNumber] first, and [<code>SingleColumn.asComparable</code>][SingleColumn.asComparable].
- *
  */
 @JvmName("asNumbersAny")
 public fun SingleColumn<Any>.asNumbers(): SingleColumn<Number> = this as SingleColumn<Number>
@@ -485,7 +483,6 @@ public fun SingleColumn<Any>.asNumbers(): SingleColumn<Number> = this as SingleC
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asNumbers</code>][DataColumn.asNumbers], which checks [<code>isNumber</code>][isNumber] first, and [<code>ColumnSet.asComparable</code>][ColumnSet.asComparable].
- *
  */
 @JvmName("asNumbersAnyNullable")
 public fun ColumnSet<Any?>.asNumbers(): ColumnSet<Number?> = this as ColumnSet<Number?>
@@ -499,7 +496,6 @@ public fun ColumnSet<Any?>.asNumbers(): ColumnSet<Number?> = this as ColumnSet<N
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asNumbers</code>][DataColumn.asNumbers], which checks [<code>isNumber</code>][isNumber] first, and [<code>SingleColumn.asComparable</code>][SingleColumn.asComparable].
- *
  */
 @JvmName("asNumbersAnyNullable")
 public fun SingleColumn<Any?>.asNumbers(): SingleColumn<Number?> = this as SingleColumn<Number?>
@@ -513,7 +509,6 @@ public fun SingleColumn<Any?>.asNumbers(): SingleColumn<Number?> = this as Singl
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asComparable</code>][DataColumn.asComparable], which checks [<code>valuesAreComparable</code>][valuesAreComparable] first, and [<code>ColumnSet.asNumbers</code>][ColumnSet.asNumbers].
- *
  */
 public fun <T> ColumnSet<T>.asComparable(): ColumnSet<Comparable<T>> = this as ColumnSet<Comparable<T>>
 
@@ -526,7 +521,6 @@ public fun <T> ColumnSet<T>.asComparable(): ColumnSet<Comparable<T>> = this as C
  * When the columns actually contain values of another type, the wrong static type simply propagates.
  *
  * See also [<code>DataColumn.asComparable</code>][DataColumn.asComparable], which checks [<code>valuesAreComparable</code>][valuesAreComparable] first, and [<code>SingleColumn.asNumbers</code>][SingleColumn.asNumbers].
- *
  */
 public fun <T> SingleColumn<T>.asComparable(): SingleColumn<Comparable<T>> = this as SingleColumn<Comparable<T>>
 
@@ -561,13 +555,13 @@ public inline fun <reified T> Iterable<T>.toValueColumn(name: String = ""): Valu
  *
  * See also [<code>Iterable.toValueColumn</code>][Iterable.toValueColumn].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toValueColumn(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toValueColumn(column.name())"))
 public inline fun <reified T> Iterable<T>.toValueColumn(column: ColumnAccessor<T>): ValueColumn<T> =
     toValueColumn(column.name())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <reified T> Iterable<T>.toValueColumn(column: KProperty<T>): ValueColumn<T> =
     toValueColumn(column.columnName)
 
@@ -711,13 +705,13 @@ public inline fun <reified T> Iterable<*>.toColumnOf(name: String = ""): DataCol
  *
  * See also [<code>Iterable.toColumn</code>][Iterable.toColumn].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumn(ref.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumn(ref.name())"))
 public inline fun <reified T> Iterable<T>.toColumn(ref: ColumnReference<T>): DataColumn<T> =
     DataColumn.createByType(ref.name(), asList()).forceResolve()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <reified T> Iterable<T>.toColumn(property: KProperty<T>): DataColumn<T> =
     DataColumn.createByType(property.columnName, asList()).forceResolve()
 
@@ -741,8 +735,8 @@ public fun Iterable<BaseColumn<*>>.toColumnGroup(name: String): ColumnGroup<*> =
  *
  * See also [<code>Iterable.toColumnGroup</code>][Iterable.toColumnGroup].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumnGroupOf(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumnGroupOf(column.name())"))
 public fun <T> Iterable<BaseColumn<*>>.toColumnGroup(column: ColumnGroupAccessor<T>): ColumnGroup<T> =
     dataFrameOf(this).castUnchecked<T>().asColumnGroup(column)
 
@@ -787,8 +781,8 @@ public fun <T> DataFrame<T>.asColumnGroup(name: String = ""): ColumnGroup<T> =
  * Wraps this [<code>DataFrame</code>][DataFrame] into a [<code>ColumnGroup</code>][ColumnGroup] named as [<code>column</code>][column],
  * equivalent to [<code>asColumnGroup</code>][asColumnGroup] with the [<code>name</code>][ColumnGroupAccessor.name] of [<code>column</code>][column].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("asColumnGroup(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("asColumnGroup(column.name())"))
 public fun <T> DataFrame<T>.asColumnGroup(column: ColumnGroupAccessor<T>): ColumnGroup<T> = asColumnGroup(column.name)
 
 // region as GroupedDataFrame
@@ -815,8 +809,8 @@ public fun <T> DataFrame<T>.asGroupBy(groupedColumnName: String): GroupBy<T, T> 
     return asGroupBy { groups.cast() }
 }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> DataFrame<T>.asGroupBy(groupedColumn: ColumnReference<DataFrame<G>>): GroupBy<T, G> {
     val groups = getFrameColumn(groupedColumn.name()).castFrameColumn<G>()
     return asGroupBy { groups }
@@ -834,8 +828,8 @@ public fun <T, G> DataFrame<T>.asGroupBy(groupedColumn: ColumnReference<DataFram
  * @throws [NoSuchElementException] if this DataFrame has no frame column.
  * @throws [IllegalArgumentException] if this DataFrame has more than one frame column.
  */
-@Refine
 @Interpretable("AsGroupByDefault")
+@Refine
 public fun <T> DataFrame<T>.asGroupBy(): GroupBy<T, T> {
     val groupCol = columns().single { it.isFrameColumn() }.asAnyFrameColumn().castFrameColumn<T>()
     return asGroupBy { groupCol }
@@ -854,8 +848,8 @@ public fun <T> DataFrame<T>.asGroupBy(): GroupBy<T, T> {
  * df.asGroupBy { data } // convert dataframe to GroupBy by interpreting the 'data' column as groups
  * ```
  */
-@Refine
 @Interpretable("AsGroupBy")
+@Refine
 public fun <T, G> DataFrame<T>.asGroupBy(selector: ColumnSelector<T, DataFrame<G>>): GroupBy<T, G> {
     val column = getColumn(selector).asFrameColumn()
     return GroupByImpl(this.move { column }.toEnd(), column) { none() }

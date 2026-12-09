@@ -39,17 +39,11 @@ public class UngroupWrongColumnKindException(public val df: DataFrame<*>, public
  */
 internal interface UngroupDocs {
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -63,9 +57,7 @@ internal interface UngroupDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -76,13 +68,8 @@ internal interface UngroupDocs {
      *
      * <code>`df`</code>`.`[<code>ungroup</code>][org.jetbrains.kotlinx.dataframe.api.ungroup]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -90,9 +77,6 @@ internal interface UngroupDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>ungroup</code>][org.jetbrains.kotlinx.dataframe.api.ungroup]`("length", "age")`
-     *
-     *
-     *
      */
     typealias UngroupSelectingOptions = Nothing
 }
@@ -110,7 +94,6 @@ internal interface UngroupDocs {
  * Reverse operation: [<code>group</code>][org.jetbrains.kotlinx.dataframe.api.group].
  * ### This Ungroup Overload
  *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -123,9 +106,7 @@ internal interface UngroupDocs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  * ### Examples:
  * ```kotlin
@@ -138,8 +119,8 @@ internal interface UngroupDocs {
  * @return A new [<code>DataFrame</code>][DataFrame] with ungrouped columns.
  * @throws IllegalArgumentException if the specified columns are not a [<code>ColumnGroup</code>][ColumnGroup].
  */
-@Refine
 @Interpretable("Ungroup0")
+@Refine
 public fun <T, C> DataFrame<T>.ungroup(columns: ColumnsSelector<T, C>): DataFrame<T> {
     getColumnsWithPaths(columns).forEach { col ->
         if (!col.isColumnGroup()) {
@@ -163,17 +144,12 @@ public fun <T, C> DataFrame<T>.ungroup(columns: ColumnsSelector<T, C>): DataFram
  * Reverse operation: [<code>group</code>][org.jetbrains.kotlinx.dataframe.api.group].
  * ### This Ungroup Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>ungroup</code>][org.jetbrains.kotlinx.dataframe.api.ungroup]`("length", "age")`
- *
- *
  *
  * @param [columns] The [<code>Column Names</code>][String] used to select the columns of this [<code>DataFrame</code>][DataFrame] to ungroup.
  * @return A new [<code>DataFrame</code>][DataFrame] with ungrouped columns.
@@ -183,13 +159,13 @@ public fun <T, C> DataFrame<T>.ungroup(columns: ColumnsSelector<T, C>): DataFram
 @StringApiInterpretable(interpreter = "Ungroup0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.ungroup(vararg columns: String): DataFrame<T> = ungroup { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.ungroup(vararg columns: ColumnReference<*>): DataFrame<T> =
     ungroup { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.ungroup(vararg columns: KProperty<*>): DataFrame<T> = ungroup { columns.toColumnSet() }
 
 // endregion

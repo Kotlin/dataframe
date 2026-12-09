@@ -16,8 +16,6 @@ import java.net.URI
 import java.net.URL
 
 /**
- *
- *
  * Reads a [GeoJSON](https://geojson.org/) file into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
  * Each row in the resulting [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] corresponds to a single
@@ -40,8 +38,6 @@ import java.net.URL
 public fun GeoDataFrame.Companion.readGeoJson(path: String): GeoDataFrame<*> = readGeoJson(asUrl(path))
 
 /**
- *
- *
  * Reads a [GeoJSON](https://geojson.org/) file into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
  * Each row in the resulting [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] corresponds to a single
@@ -68,8 +64,6 @@ public fun GeoDataFrame.Companion.readGeoJson(url: URL): GeoDataFrame<*> =
     }
 
 /**
- *
- *
  * Reads a [GeoJSON](https://geojson.org/) file into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
  * Each row in the resulting [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] corresponds to a single
@@ -92,8 +86,6 @@ public fun GeoDataFrame.Companion.readGeoJson(url: URL): GeoDataFrame<*> =
 public fun DataFrame.Companion.readGeoJson(path: String): GeoDataFrame<*> = GeoDataFrame.readGeoJson(path)
 
 /**
- *
- *
  * Reads a [GeoJSON](https://geojson.org/) file into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
  * Each row in the resulting [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame] corresponds to a single
@@ -116,8 +108,6 @@ public fun DataFrame.Companion.readGeoJson(path: String): GeoDataFrame<*> = GeoD
 public fun DataFrame.Companion.readGeoJson(url: URL): GeoDataFrame<*> = GeoDataFrame.readGeoJson(url)
 
 /**
- *
- *
  * Reads a [Shapefile](https://doc.arcgis.com/en/arcgis-online/reference/shapefiles.htm) file
  * into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
@@ -150,8 +140,6 @@ public fun GeoDataFrame.Companion.readShapefile(path: String): GeoDataFrame<*> {
 }
 
 /**
- *
- *
  * Reads a [Shapefile](https://doc.arcgis.com/en/arcgis-online/reference/shapefiles.htm) file
  * into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
@@ -214,8 +202,6 @@ private fun findShapefileInDirectory(dir: File): File =
         ?: throw IllegalArgumentException("No shapefile found in directory: ${dir.absolutePath}")
 
 /**
- *
- *
  * Reads a [Shapefile](https://doc.arcgis.com/en/arcgis-online/reference/shapefiles.htm) file
  * into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *
@@ -245,8 +231,6 @@ private fun findShapefileInDirectory(dir: File): File =
 public fun DataFrame.Companion.readShapefile(path: String): GeoDataFrame<*> = GeoDataFrame.readShapefile(path)
 
 /**
- *
- *
  * Reads a [Shapefile](https://doc.arcgis.com/en/arcgis-online/reference/shapefiles.htm) file
  * into a [<code>GeoDataFrame</code>][org.jetbrains.kotlinx.dataframe.geo.GeoDataFrame].
  *

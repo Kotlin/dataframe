@@ -72,8 +72,6 @@ public fun <T> DataFrame<T>.count(): Int = rowsCount()
 /**
  * Counts the number of rows in this [<code>DataFrame</code>][DataFrame] that satisfy the given [<code>predicate</code>][predicate].
  *
- *
- *
  * The [predicate] is a [<code>RowFilter</code>][org.jetbrains.kotlinx.dataframe.RowFilter] — a lambda that receives each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] as both `this` and `it`
  * and is expected to return a [<code>Boolean</code>][Boolean] value.
  *
@@ -132,16 +130,14 @@ public inline fun <T> DataFrame<T>.count(predicate: RowFilter<T>): Int = rows().
  * @param resultName The name of the result column that will store the group sizes. Defaults to `"count"`.
  * @return A new [<code>DataFrame</code>][DataFrame] with group keys and corresponding group sizes.
  */
-@Refine
 @Interpretable("GroupByCount0")
+@Refine
 public fun <T> Grouped<T>.count(resultName: String = "count"): DataFrame<T> =
     aggregateValue(resultName) { count() default 0 }
 
 /**
  * Aggregates this [<code>GroupBy</code>][GroupBy] by counting the number of rows in each group
  * that satisfy the given [<code>predicate</code>][predicate].
- *
- *
  *
  * The [predicate] is a [<code>RowFilter</code>][org.jetbrains.kotlinx.dataframe.RowFilter] — a lambda that receives each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] as both `this` and `it`
  * and is expected to return a [<code>Boolean</code>][Boolean] value.
@@ -174,8 +170,8 @@ public fun <T> Grouped<T>.count(resultName: String = "count"): DataFrame<T> =
  * @param resultName The name of the result column containing the group sizes. Defaults to `"count"`.
  * @return A new [<code>DataFrame</code>][DataFrame] with group keys and filtered row counts per group.
  */
-@Refine
 @Interpretable("GroupByCount0")
+@Refine
 public inline fun <T> Grouped<T>.count(
     resultName: String = "count",
     crossinline predicate: RowFilter<T>,
@@ -223,8 +219,6 @@ public fun <T> Pivot<T>.count(): DataRow<*> = delegate { count() }
 /**
  * Aggregates this [<code>Pivot</code>][Pivot] by counting the number of rows in each group
  * that satisfy the given [<code>predicate</code>][predicate].
- *
- *
  *
  * The [predicate] is a [<code>RowFilter</code>][org.jetbrains.kotlinx.dataframe.RowFilter] — a lambda that receives each [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] as both `this` and `it`
  * and is expected to return a [<code>Boolean</code>][Boolean] value.
@@ -305,8 +299,8 @@ public inline fun <T> Pivot<T>.count(crossinline predicate: RowFilter<T>): DataR
  *
  * @return A [<code>DataFrame</code>][DataFrame] with [<code>groupBy</code>][groupBy] rows and pivoted counts as columns.
  */
-@Refine
 @Interpretable("PivotGroupByCount0")
+@Refine
 public fun <T> PivotGroupBy<T>.count(): DataFrame<*> = aggregate { count() default 0 }
 
 /**
@@ -344,8 +338,8 @@ public fun <T> PivotGroupBy<T>.count(): DataFrame<*> = aggregate { count() defau
  *
  * @return A [<code>DataFrame</code>][DataFrame] with [<code>groupBy</code>][groupBy] rows and pivoted counts as columns matching the [<code>predicate</code>][predicate].
  */
-@Refine
 @Interpretable("PivotGroupByCount1")
+@Refine
 public inline fun <T> PivotGroupBy<T>.count(crossinline predicate: RowFilter<T>): DataFrame<*> =
     aggregate {
         count(predicate) default 0

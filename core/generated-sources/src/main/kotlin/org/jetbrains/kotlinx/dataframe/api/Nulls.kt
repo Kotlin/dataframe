@@ -41,13 +41,9 @@ import kotlin.reflect.KProperty
 internal interface FillNulls {
 
     /** ## [<code>**fillNulls**</code>][fillNulls] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**fillNulls**</code>][fillNulls]**`  {  `**[<code>`columns`</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns]**` }`**
      *
@@ -80,22 +76,15 @@ internal interface FillNulls {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      * `| `__`.`__[<code>**`asFrame`**</code>][org.jetbrains.kotlinx.dataframe.api.Update.asFrame]**`  {  `**[<code>`dataFrameExpression`</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenDataFrame.DataFrameExpression.WithExample]**` }`**
-     *
      */
     typealias Grammar = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -109,9 +98,7 @@ internal interface FillNulls {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -122,13 +109,8 @@ internal interface FillNulls {
      *
      * <code>`df`</code>`.`[<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -136,9 +118,6 @@ internal interface FillNulls {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls]`("length", "age")`
-     *
-     *
-     *
      */
     typealias FillNullsSelectingOptions = Nothing
 }
@@ -156,17 +135,11 @@ private typealias SetFillNullsOperationArg = Nothing
  * For more information: [See `fillNulls` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnulls)
  *
  * See also [<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls], which removes rows with `null` values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNulls.FillNullsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill Nulls Overload
- *
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -180,9 +153,7 @@ private typealias SetFillNullsOperationArg = Nothing
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -192,8 +163,6 @@ private typealias SetFillNullsOperationArg = Nothing
  * <code>`df`</code>`.`[<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [columns] The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -212,17 +181,11 @@ public fun <T, C> DataFrame<T>.fillNulls(columns: ColumnsSelector<T, C?>): Updat
  * For more information: [See `fillNulls` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnulls)
  *
  * See also [<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls], which removes rows with `null` values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNulls.FillNullsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill Nulls Overload
- *
- *
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -230,8 +193,6 @@ public fun <T, C> DataFrame<T>.fillNulls(columns: ColumnsSelector<T, C?>): Updat
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls]`("length", "age")`
- *
- *
  *
  * @param [columns] The [<code>Strings</code>][String] corresponding to the names of columns belonging to this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -249,19 +210,16 @@ public fun <T> DataFrame<T>.fillNulls(vararg columns: String): Update<T, Any?> =
  * For more information: [See `fillNulls` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnulls)
  *
  * See also [<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls], which removes rows with `null` values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNulls.FillNullsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill Nulls Overload
  *
- *
  * @param [columns] The [<code>KProperties</code>][KProperty] corresponding to columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNulls(vararg columns: KProperty<C>): Update<T, C?> =
     fillNulls { columns.toColumnSet() }
 
@@ -276,19 +234,16 @@ public fun <T, C> DataFrame<T>.fillNulls(vararg columns: KProperty<C>): Update<T
  * For more information: [See `fillNulls` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnulls)
  *
  * See also [<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls], which removes rows with `null` values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNulls.FillNullsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill Nulls Overload
  *
- *
  * @param [columns] The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNulls(vararg columns: ColumnReference<C>): Update<T, C?> =
     fillNulls { columns.toColumnSet() }
 
@@ -306,8 +261,8 @@ internal inline val Any?.isNaN: Boolean get() = (this is Double && isNaN()) || (
  * @see NA
  */
 @JvmName("isNaWithContract")
-@Suppress("NOTHING_TO_INLINE")
 @OptIn(ExperimentalContracts::class)
+@Suppress("NOTHING_TO_INLINE")
 internal inline fun <T : Any?> T.isNA(): Boolean {
     contract { returns(false) implies (this@isNA != null) }
     return isNA
@@ -365,13 +320,9 @@ internal inline val Float?.isNA: Boolean get() = this == null || this.isNaN()
 internal interface FillNaNs {
 
     /** ## [<code>fillNaNs</code>][fillNaNs] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>fillNaNs</code>][fillNaNs]**`  {  `**[<code>`columns`</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns]**` }`**
      *
@@ -404,22 +355,15 @@ internal interface FillNaNs {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      * `| `__`.`__[<code>**`asFrame`**</code>][org.jetbrains.kotlinx.dataframe.api.Update.asFrame]**`  {  `**[<code>`dataFrameExpression`</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenDataFrame.DataFrameExpression.WithExample]**` }`**
-     *
      */
     typealias Grammar = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -433,9 +377,7 @@ internal interface FillNaNs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -446,13 +388,8 @@ internal interface FillNaNs {
      *
      * <code>`df`</code>`.`[<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -460,9 +397,6 @@ internal interface FillNaNs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs]`("length", "age")`
-     *
-     *
-     *
      */
     typealias FillNaNsSelectingOptions = Nothing
 }
@@ -478,16 +412,11 @@ internal interface FillNaNs {
  * For more information: [See `fillNaNs` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnans)
  *
  * See also [<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs], which removes rows with [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNaNs.FillNaNsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill NaNs Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -501,9 +430,7 @@ internal interface FillNaNs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -513,8 +440,6 @@ internal interface FillNaNs {
  * <code>`df`</code>`.`[<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [columns] The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -533,16 +458,11 @@ public fun <T, C> DataFrame<T>.fillNaNs(columns: ColumnsSelector<T, C>): Update<
  * For more information: [See `fillNaNs` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnans)
  *
  * See also [<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs], which removes rows with [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNaNs.FillNaNsSelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill NaNs Overload
- *
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -550,8 +470,6 @@ public fun <T, C> DataFrame<T>.fillNaNs(columns: ColumnsSelector<T, C>): Update<
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs]`("length", "age")`
- *
- *
  *
  * @param [columns] The [<code>Strings</code>][String] corresponding to the names of columns belonging to this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -569,9 +487,7 @@ public fun <T> DataFrame<T>.fillNaNs(vararg columns: String): Update<T, Any?> = 
  * For more information: [See `fillNaNs` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnans)
  *
  * See also [<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs], which removes rows with [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNaNs.FillNaNsSelectingOptions]
  * for all the selecting options.
  *
@@ -579,8 +495,8 @@ public fun <T> DataFrame<T>.fillNaNs(vararg columns: String): Update<T, Any?> = 
  *
  * @param [columns] The [<code>KProperties</code>][KProperty] corresponding to columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNaNs(vararg columns: KProperty<C>): Update<T, C> = fillNaNs { columns.toColumnSet() }
 
 /**
@@ -594,9 +510,7 @@ public fun <T, C> DataFrame<T>.fillNaNs(vararg columns: KProperty<C>): Update<T,
  * For more information: [See `fillNaNs` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillnans)
  *
  * See also [<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs], which removes rows with [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNaNs.FillNaNsSelectingOptions]
  * for all the selecting options.
  *
@@ -604,8 +518,8 @@ public fun <T, C> DataFrame<T>.fillNaNs(vararg columns: KProperty<C>): Update<T,
  *
  * @param [columns] The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNaNs(vararg columns: ColumnReference<C>): Update<T, C> =
     fillNaNs { columns.toColumnSet() }
 
@@ -628,13 +542,9 @@ public fun <T, C> DataFrame<T>.fillNaNs(vararg columns: ColumnReference<C>): Upd
 internal interface FillNA {
 
     /** ## [<code>fillNA</code>][fillNA] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>fillNA</code>][fillNA]**`  {  `**[<code>`columns`</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns]**` }`**
      *
@@ -667,22 +577,15 @@ internal interface FillNA {
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      * `| `__`.`__[<code>**`asFrame`**</code>][org.jetbrains.kotlinx.dataframe.api.Update.asFrame]**`  {  `**[<code>`dataFrameExpression`</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenDataFrame.DataFrameExpression.WithExample]**` }`**
-     *
      */
     typealias Grammar = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -696,9 +599,7 @@ internal interface FillNA {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -709,13 +610,8 @@ internal interface FillNA {
      *
      * <code>`df`</code>`.`[<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -723,9 +619,6 @@ internal interface FillNA {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA]`("length", "age")`
-     *
-     *
-     *
      */
     typealias FillNASelectingOptions = Nothing
 }
@@ -741,16 +634,11 @@ internal interface FillNA {
  * For more information: [See `fillNA` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillna)
  *
  * See also [<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA], which removes rows with [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNA.FillNASelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill NA Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -764,9 +652,7 @@ internal interface FillNA {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -776,8 +662,6 @@ internal interface FillNA {
  * <code>`df`</code>`.`[<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [columns] The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -796,16 +680,11 @@ public fun <T, C> DataFrame<T>.fillNA(columns: ColumnsSelector<T, C?>): Update<T
  * For more information: [See `fillNA` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillna)
  *
  * See also [<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA], which removes rows with [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNA.FillNASelectingOptions]
  * for all the selecting options.
  *
  * ### This Fill NA Overload
- *
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -813,8 +692,6 @@ public fun <T, C> DataFrame<T>.fillNA(columns: ColumnsSelector<T, C?>): Update<T
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA]`("length", "age")`
- *
- *
  *
  * @param [columns] The [<code>Strings</code>][String] corresponding to the names of columns belonging to this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -832,9 +709,7 @@ public fun <T> DataFrame<T>.fillNA(vararg columns: String): Update<T, Any?> = fi
  * For more information: [See `fillNA` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillna)
  *
  * See also [<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA], which removes rows with [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNA.FillNASelectingOptions]
  * for all the selecting options.
  *
@@ -842,8 +717,8 @@ public fun <T> DataFrame<T>.fillNA(vararg columns: String): Update<T, Any?> = fi
  *
  * @param [columns] The [<code>KProperties</code>][KProperty] corresponding to columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNA(vararg columns: KProperty<C>): Update<T, C?> = fillNA { columns.toColumnSet() }
 
 /**
@@ -857,9 +732,7 @@ public fun <T, C> DataFrame<T>.fillNA(vararg columns: KProperty<C>): Update<T, C
  * For more information: [See `fillNA` on the documentation website.](https://kotlin.github.io/dataframe/fill.html#fillna)
  *
  * See also [<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA], which removes rows with [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of replacing these values.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.FillNA.FillNASelectingOptions]
  * for all the selecting options.
  *
@@ -867,8 +740,8 @@ public fun <T, C> DataFrame<T>.fillNA(vararg columns: KProperty<C>): Update<T, C
  *
  * @param [columns] The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.fillNA(vararg columns: ColumnReference<C>): Update<T, C?> =
     fillNA { columns.toColumnSet() }
 
@@ -893,17 +766,11 @@ public fun <T, C> DataFrame<T>.fillNA(vararg columns: ColumnReference<C>): Updat
 internal interface DropNulls {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -917,9 +784,7 @@ internal interface DropNulls {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -930,13 +795,8 @@ internal interface DropNulls {
      *
      * <code>`df`</code>`.`[<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -944,9 +804,6 @@ internal interface DropNulls {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls]`("length", "age")`
-     *
-     *
-     *
      */
     typealias DropNullsSelectingOptions = Nothing
 }
@@ -966,9 +823,6 @@ internal interface DropNulls {
  * See also [<code>fillNulls</code>][org.jetbrains.kotlinx.dataframe.api.fillNulls], which replaces `null` values instead of removing rows.
  * ### This Drop Nulls Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -981,9 +835,7 @@ internal interface DropNulls {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -994,16 +846,14 @@ internal interface DropNulls {
  *
  * <code>`df`</code>`.`[<code>dropNulls</code>][org.jetbrains.kotlinx.dataframe.api.dropNulls]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
  *
- *
- *
  * `df.`[<code>dropNulls</code>][dropNulls]`(whereAllNull = true) { `[<code>colsOf</code>][colsOf]`<`[<code>Double</code>][Double]`>() }`
  * @param whereAllNull `false` by default.
  *   If `true`, rows are dropped if all selected cells are `null`.
  *   If `false`, rows are dropped if any of the selected cells is `null`.
  * @param columns The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Refine
 @Interpretable("DropNulls0")
+@Refine
 public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> {
     val cols = this[columns]
     return if (whereAllNull) {
@@ -1013,13 +863,13 @@ public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false, columns: Co
     }
 }
 
-@Refine
-@Interpretable("DropNulls0")
 @Deprecated(
     "DataFrame conventional name for filterNot* functions is drop*",
     ReplaceWith("dropNulls(columns = columns)"),
     DeprecationLevel.ERROR,
 )
+@Interpretable("DropNulls0")
+@Refine
 public fun <T> DataFrame<T>.filterNotNull(columns: ColumnsSelector<T, *>): DataFrame<T> = dropNulls(columns = columns)
 
 /**
@@ -1041,8 +891,8 @@ public fun <T> DataFrame<T>.filterNotNull(columns: ColumnsSelector<T, *>): DataF
  *   If `true`, rows are dropped if all selected cells are `null`.
  *   If `false`, rows are dropped if any of the selected cells is `null`.
  */
-@Refine
 @Interpretable("DropNulls1")
+@Refine
 public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false): DataFrame<T> = dropNulls(whereAllNull) { all() }
 
 /**
@@ -1066,8 +916,8 @@ public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false): DataFrame<
  *   If `false`, rows are dropped if any of the selected cells is `null`.
  * @param columns The [<code>KProperties</code>][KProperty] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNulls(vararg columns: KProperty<*>, whereAllNull: Boolean = false): DataFrame<T> =
     dropNulls(whereAllNull) { columns.toColumnSet() }
 
@@ -1118,8 +968,8 @@ public fun <T> DataFrame<T>.dropNulls(vararg columns: String, whereAllNull: Bool
  *   If `false`, rows are dropped if any of the selected cells is `null`.
  * @param columns The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNulls(vararg columns: ColumnReference<*>, whereAllNull: Boolean = false): DataFrame<T> =
     dropNulls(whereAllNull) { columns.toColumnSet() }
 
@@ -1153,17 +1003,11 @@ public fun <T> DataColumn<T?>.dropNulls(): DataColumn<T> =
 internal interface DropNA {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -1177,9 +1021,7 @@ internal interface DropNA {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -1190,13 +1032,8 @@ internal interface DropNA {
      *
      * <code>`df`</code>`.`[<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1204,9 +1041,6 @@ internal interface DropNA {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA]`("length", "age")`
-     *
-     *
-     *
      */
     typealias DropNASelectingOptions = Nothing
 }
@@ -1225,9 +1059,6 @@ internal interface DropNA {
  * See also [<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA], which replaces [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of removing rows.
  * ### This Drop NA Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -1240,9 +1071,7 @@ internal interface DropNA {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -1253,16 +1082,14 @@ internal interface DropNA {
  *
  * <code>`df`</code>`.`[<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
  *
- *
- *
  * `df.`[<code>dropNA</code>][dropNA]`(whereAllNA = true) { `[<code>colsOf</code>][colsOf]`<`[<code>Double</code>][Double]`>() }`
  * @param whereAllNA `false` by default.
  *   If `true`, rows are dropped if all selected cells are [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  * @param columns The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Refine
 @Interpretable("DropNa0")
+@Refine
 public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> {
     val cols = this[columns]
     return if (whereAllNA) {
@@ -1292,8 +1119,8 @@ public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false, columns: Columns
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  * @param columns The [<code>KProperties</code>][KProperty] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNA(vararg columns: KProperty<*>, whereAllNA: Boolean = false): DataFrame<T> =
     dropNA(whereAllNA) { columns.toColumnSet() }
 
@@ -1311,17 +1138,12 @@ public fun <T> DataFrame<T>.dropNA(vararg columns: KProperty<*>, whereAllNA: Boo
  * See also [<code>fillNA</code>][org.jetbrains.kotlinx.dataframe.api.fillNA], which replaces [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA] values instead of removing rows.
  * ### This Drop NA Overload
  *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>dropNA</code>][org.jetbrains.kotlinx.dataframe.api.dropNA]`("length", "age")`
- *
- *
  *
  * `df.`[<code>dropNA</code>][dropNA]`("length", whereAllNA = true)`
  * @param whereAllNA `false` by default.
@@ -1354,8 +1176,8 @@ public fun <T> DataFrame<T>.dropNA(vararg columns: String, whereAllNA: Boolean =
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  * @param columns The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNA(vararg columns: ColumnReference<*>, whereAllNA: Boolean = false): DataFrame<T> =
     dropNA(whereAllNA) { columns.toColumnSet() }
 
@@ -1377,8 +1199,8 @@ public fun <T> DataFrame<T>.dropNA(vararg columns: ColumnReference<*>, whereAllN
  *   If `true`, rows are dropped if all selected cells are [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NA`</code>][org.jetbrains.kotlinx.dataframe.documentation.NA].
  */
-@Refine
 @Interpretable("DropNa1")
+@Refine
 public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false): DataFrame<T> = dropNA(whereAllNA) { all() }
 
 /**
@@ -1414,17 +1236,11 @@ public fun <T> DataColumn<T?>.dropNA(): DataColumn<T> =
 internal interface DropNaNs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -1438,9 +1254,7 @@ internal interface DropNaNs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -1451,13 +1265,8 @@ internal interface DropNaNs {
      *
      * <code>`df`</code>`.`[<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -1465,9 +1274,6 @@ internal interface DropNaNs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs]`("length", "age")`
-     *
-     *
-     *
      */
     typealias DropNaNsSelectingOptions = Nothing
 }
@@ -1486,9 +1292,6 @@ internal interface DropNaNs {
  * See also [<code>fillNaNs</code>][org.jetbrains.kotlinx.dataframe.api.fillNaNs], which replaces [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values instead of removing rows.
  * ### This Drop NaNs Overload
  *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -1501,9 +1304,7 @@ internal interface DropNaNs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -1513,8 +1314,6 @@ internal interface DropNaNs {
  * <code>`df`</code>`.`[<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>dropNaNs</code>][org.jetbrains.kotlinx.dataframe.api.dropNaNs]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * `df.`[<code>dropNaNs</code>][dropNaNs]`(whereAllNaN = true) { `[<code>colsOf</code>][colsOf]`<`[<code>Double</code>][Double]`>() }`
  * @param whereAllNaN `false` by default.
@@ -1551,8 +1350,8 @@ public fun <T> DataFrame<T>.dropNaNs(whereAllNaN: Boolean = false, columns: Colu
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NaN`</code>][Double.isNaN].
  * @param columns The [<code>KProperties</code>][KProperty] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNaNs(vararg columns: KProperty<*>, whereAllNaN: Boolean = false): DataFrame<T> =
     dropNaNs(whereAllNaN) { columns.toColumnSet() }
 
@@ -1599,8 +1398,8 @@ public fun <T> DataFrame<T>.dropNaNs(vararg columns: String, whereAllNaN: Boolea
  *   If `false`, rows are dropped if any of the selected cells is [<code>`NaN`</code>][Double.isNaN].
  * @param columns The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to drop rows in.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.dropNaNs(vararg columns: ColumnReference<*>, whereAllNaN: Boolean = false): DataFrame<T> =
     dropNaNs(whereAllNaN) { columns.toColumnSet() }
 

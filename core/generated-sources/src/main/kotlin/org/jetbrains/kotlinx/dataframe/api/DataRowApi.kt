@@ -32,8 +32,8 @@ import kotlin.reflect.KType
 @Deprecated(MESSAGE_SHORTCUT, ReplaceWith(IS_EMPTY_REPLACE), DeprecationLevel.WARNING)
 public fun DataRow<*>.isEmpty(): Boolean = owner.columns().all { it[index] == null }
 
-@Suppress("DEPRECATION_ERROR")
 @Deprecated(MESSAGE_SHORTCUT, ReplaceWith(IS_NOT_EMPTY_REPLACE), DeprecationLevel.WARNING)
+@Suppress("DEPRECATION_ERROR")
 public fun DataRow<*>.isNotEmpty(): Boolean = !isEmpty()
 
 // region docs
@@ -303,8 +303,6 @@ public fun DataRow<*>.namedValues(): List<NameValuePair<Any?>> =
  * // row.getValue<Int>("height") would throw an IllegalArgumentException instead
  * ```
  *
- *
- *
  * @param [T] the type to cast the value to.
  * @param [columnName] the name of a top-level column of the [<code>DataFrame</code>][DataFrame] this row belongs to.
  * @return The value of the column [<code>columnName</code>][columnName], cast to [<code>T</code>][T].
@@ -312,12 +310,12 @@ public fun DataRow<*>.namedValues(): List<NameValuePair<Any?>> =
  */
 public fun <T> DataRow<*>.getValue(columnName: String): T = get(columnName) as T
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataRow<*>.getValue(column: ColumnReference<T>): T = get(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataRow<*>.getValue(column: KProperty<T>): T = get(column)
 
 /**
@@ -347,16 +345,14 @@ public fun <T> DataRow<*>.getValue(column: KProperty<T>): T = get(column)
  * // row.getValue<Int>("height") would throw an IllegalArgumentException instead
  * ```
  *
- *
- *
  * @param [T] the type to cast the value to.
  * @param [columnName] the name of a top-level column of the [<code>DataFrame</code>][DataFrame] this row belongs to.
  * @return The value of the column [<code>columnName</code>][columnName], cast to [<code>T</code>][T], or `null` if there is no such column.
  */
 public fun <T> DataRow<*>.getValueOrNull(columnName: String): T? = getOrNull(columnName) as T?
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataRow<*>.getValueOrNull(column: KProperty<T>): T? = getValueOrNull<T>(column.columnName)
 
 // endregion
@@ -394,12 +390,12 @@ public fun <T> DataRow<*>.getValueOrNull(column: KProperty<T>): T? = getValueOrN
  */
 public fun DataRow<*>.containsKey(columnName: String): Boolean = owner.containsColumn(columnName)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun DataRow<*>.containsKey(column: ColumnReference<*>): Boolean = owner.containsColumn(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun DataRow<*>.containsKey(column: KProperty<*>): Boolean = owner.containsColumn(column)
 
 /**
@@ -462,12 +458,12 @@ public operator fun DataRow<*>.contains(columnName: String): Boolean = containsK
  */
 public operator fun DataRow<*>.contains(path: ColumnPath): Boolean = owner.containsColumn(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public operator fun DataRow<*>.contains(column: ColumnReference<*>): Boolean = containsKey(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public operator fun DataRow<*>.contains(column: KProperty<*>): Boolean = containsKey(column)
 
 // endregion
@@ -491,7 +487,8 @@ public inline fun <T> DataRow<T>.diff(firstRowResult: Double, expression: RowExp
     prev()?.let { p -> expression(this, this) - expression(p, p) }
         ?: firstRowResult
 
-/** Calculates the difference between the results of a row expression computed on the current and previous [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow].
+/**
+ * Calculates the difference between the results of a row expression computed on the current and previous [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow].
  *
  * The [expression] is evaluated for the current row and then for the previous row;
  * in each call, that row is available as both `this` and `it`.
@@ -503,10 +500,10 @@ public inline fun <T> DataRow<T>.diff(firstRowResult: Double, expression: RowExp
  *
  * @param [firstRowResult] the result returned for the first row, which has no previous row.
  * @param [expression] the [<code>row expression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] computing a numeric value for each row.
- * @return [firstRowResult] for the first row; difference between expression computed for current and previous row for the following rows */
+ * @return [firstRowResult] for the first row; difference between expression computed for current and previous row for the following rows
+ */
 @OptIn(ExperimentalTypeInference::class)
 @OverloadResolutionByLambdaReturnType
-// required to resolve `diff(0) { intValue }`
 public inline fun <T> DataRow<T>.diff(firstRowResult: Int, expression: RowExpression<T, Int>): Int =
     prev()?.let { p -> expression(this, this) - expression(p, p) }
         ?: firstRowResult
@@ -695,8 +692,8 @@ public fun DataRow<*>.columnNames(): List<String> = df().columnNames()
  */
 public fun DataRow<*>.columnTypes(): List<KType> = df().columnTypes()
 
-@Suppress("DEPRECATION_ERROR")
 @Deprecated(MESSAGE_SHORTCUT, ReplaceWith(GET_ROW_REPLACE), DeprecationLevel.WARNING)
+@Suppress("DEPRECATION_ERROR")
 public fun <T> DataRow<T>.getRow(index: Int): DataRow<T> = getRowOrNull(index)!!
 
 @Deprecated(MESSAGE_SHORTCUT, ReplaceWith(GET_ROWS_ITERABLE_REPLACE), DeprecationLevel.WARNING)

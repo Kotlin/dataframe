@@ -35,7 +35,6 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregateGroupBy
  * [<code>AggregateDsl</code>][AggregateDsl] allows you to compute statistics on the columns within groups in [<code>Pivot</code>][Pivot]
  * and store the results as a new column using [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into]. The given [<code>aggregating expression</code>][body] is applied to each group independently.
  *
- *
  * The resulting [<code>DataRow</code>][DataRow] has the same structure as the original
  * [<code>Pivot</code>][Pivot];
  * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into].
@@ -48,11 +47,6 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregateGroupBy
  * to creating a [<code>value column</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn],
  * a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], or a [<code>frame column</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] respectively
  * in the resulting [<code>DataRow</code>][DataRow] while preserving the original structure at higher levels.
- *
- *
- *
- *
- *
  *
  * Check out [<code>`pivot` Grammar</code>][PivotDocs.Grammar] for more information.
  *
@@ -126,7 +120,6 @@ public fun <T, R> Pivot<T>.aggregate(separate: Boolean = false, body: Selector<A
  * [<code>AggregateGroupedDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateGroupedDsl] allows you to compute statistics on the columns within groups in [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy]
  * and store the results as a new column using [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into]. The given [<code>aggregating expression</code>][body] is applied to each group independently.
  *
- *
  * The resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] has the same structure as the original
  * [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy];
  * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into].
@@ -140,11 +133,6 @@ public fun <T, R> Pivot<T>.aggregate(separate: Boolean = false, body: Selector<A
  * a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], or a [<code>frame column</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] respectively
  * in the resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] while preserving the original structure at higher levels.
  *
- *
- *
- *
- *
- *
  * It allows [<code>pivoting</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot] inside [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] via corresponding methods:
  * * [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateGroupedDsl.pivot]
  * * [<code>pivotCounts</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateGroupedDsl.pivotCounts]
@@ -152,7 +140,6 @@ public fun <T, R> Pivot<T>.aggregate(separate: Boolean = false, body: Selector<A
  *
  * Pivoting inside [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] is useful for counting
  * cross-group matrix-like statistics.
- *
  *
  * Check out [<code>`groupBy` Grammar</code>][GroupByDocs.Grammar] for more information.
  *
@@ -220,8 +207,8 @@ public fun <T, R> Pivot<T>.aggregate(separate: Boolean = false, body: Selector<A
  * @param [body] The aggregation logic defined using [<code>AggregateGroupedDsl</code>][AggregateGroupedDsl].
  * @return A new [<code>DataFrame</code>][DataFrame] with one row per group with the results of the aggregation applied to it.
  */
-@Refine
 @Interpretable("Aggregate")
+@Refine
 public fun <T, R> Grouped<T>.aggregate(body: AggregateGroupedBody<T, R>): DataFrame<T> =
     aggregateGroupBy((this as GroupBy<*, *>).toDataFrame(), {
         groups.cast()

@@ -229,7 +229,6 @@ public fun AnyFrame.writeCsv(
     )
 
 /**
- *
  * ### Write [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to CSV Appendable
  *
  * Writes [this][this] [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to a CSV [<code>Appendable</code>][Appendable].

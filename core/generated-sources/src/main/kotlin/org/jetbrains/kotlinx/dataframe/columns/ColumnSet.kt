@@ -26,8 +26,8 @@ internal fun <C> ColumnsResolver<C>.asColumnSet(): ColumnSet<C> =
         }
     }
 
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <C> SingleColumn<C>.asColumnSet(): ColumnSet<C> =
     when (this) {
         is ColumnSet<*> -> this as ColumnSet<C>
