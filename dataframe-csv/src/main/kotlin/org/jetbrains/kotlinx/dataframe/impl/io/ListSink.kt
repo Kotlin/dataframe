@@ -70,45 +70,45 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
     val hasNulls: Boolean
         get() = nullCount > 0
 
-    private fun getValue(src: Any, srcIndex: Int, isNull: BooleanArray): Any? =
-        if (isNull[srcIndex]) {
-            null
-        } else {
-            when (dataType) {
-                BOOLEAN_AS_BYTE -> (src as ByteArray)[srcIndex] == 1.toByte()
+    private fun valueGetterFor(src: Any): (srcIndex: Int) -> Any =
+        when (dataType) {
+            BOOLEAN_AS_BYTE -> { srcIndex -> (src as ByteArray)[srcIndex] == 1.toByte() }
 
-                // unused in Parsers.DEFAULT
-                BYTE -> (src as ByteArray)[srcIndex]
+            // unused in Parsers.DEFAULT
+            BYTE -> (src as ByteArray)::get
 
-                // unused in Parsers.DEFAULT
-                SHORT -> (src as ShortArray)[srcIndex]
+            // unused in Parsers.DEFAULT
+            SHORT -> (src as ShortArray)::get
 
-                INT -> (src as IntArray)[srcIndex]
+            INT -> (src as IntArray)::get
 
-                LONG -> (src as LongArray)[srcIndex]
+            LONG -> (src as LongArray)::get
 
-                // unused in Parsers.COMPLETE and Parsers.DEFAULT
-                FLOAT -> (src as FloatArray)[srcIndex]
+            // unused in Parsers.COMPLETE and Parsers.DEFAULT
+            FLOAT -> (src as FloatArray)::get
 
-                DOUBLE -> (src as DoubleArray)[srcIndex]
+            DOUBLE -> (src as DoubleArray)::get
 
-                CHAR -> (src as CharArray)[srcIndex]
+            CHAR -> (src as CharArray)::get
 
-                STRING -> (src as Array<String>)[srcIndex]
+            STRING -> (src as Array<String>)::get
 
-                DATETIME_AS_LONG -> (src as LongArray)[srcIndex].nanoseconds
+            DATETIME_AS_LONG -> { srcIndex ->
+                (src as LongArray)[srcIndex].nanoseconds
                     .toComponents { seconds, nanoseconds ->
                         LocalDateTime.ofEpochSecond(seconds, nanoseconds, ZoneOffset.UTC)
                     }.toKotlinLocalDateTime()
-
-                // unused in Parsers.COMPLETE and Parsers.DEFAULT
-                TIMESTAMP_AS_LONG -> (src as LongArray)[srcIndex].nanoseconds
-                    .toComponents { seconds, nanoseconds ->
-                        LocalDateTime.ofEpochSecond(seconds, nanoseconds, ZoneOffset.UTC)
-                    }.toKotlinLocalDateTime()
-
-                else -> error("unsupported parser")
             }
+
+            // unused in Parsers.COMPLETE and Parsers.DEFAULT
+            TIMESTAMP_AS_LONG -> { srcIndex ->
+                (src as LongArray)[srcIndex].nanoseconds
+                    .toComponents { seconds, nanoseconds ->
+                        LocalDateTime.ofEpochSecond(seconds, nanoseconds, ZoneOffset.UTC)
+                    }.toKotlinLocalDateTime()
+            }
+
+            else -> error("unsupported parser")
         }
 
     private fun writeAppending(
@@ -121,10 +121,16 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
             data += null
             nullCount++
         }
+
+        val getValue = valueGetterFor(src)
         for ((srcIndex, _) in (destBegin..<destEnd).withIndex()) {
-            val value = getValue(src, srcIndex, isNull)
-            if (value == null) nullCount++
-            data += value
+            data +=
+                if (isNull[srcIndex]) {
+                    nullCount++
+                    null
+                } else {
+                    getValue(srcIndex)
+                }
         }
     }
 
@@ -134,11 +140,16 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
         destEnd: Int,
         isNull: BooleanArray,
     ) {
+        val getValue = valueGetterFor(src)
         for ((srcIndex, destIndex) in (destBegin..<destEnd).withIndex()) {
-            val value = getValue(src, srcIndex, isNull)
             if (data[destIndex] == null) nullCount--
-            if (value == null) nullCount++
-            data[destIndex] = value
+            data[destIndex] =
+                if (isNull[srcIndex]) {
+                    nullCount++
+                    null
+                } else {
+                    getValue(srcIndex)
+                }
         }
     }
 
