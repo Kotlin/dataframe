@@ -41,8 +41,8 @@ class Render : DataFrameSampleHelper("toHTML", "api") {
         "isHappy" to columnOf(true, true, false, true, true, false, true),
     )
 
-    @Test
     @Ignore
+    @Test
     fun useRenderingResult() {
         // SampleStart
         val configuration = DisplayConfiguration(rowsLimit = null)

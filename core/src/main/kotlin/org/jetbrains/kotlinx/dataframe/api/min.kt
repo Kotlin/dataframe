@@ -492,8 +492,8 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMinOf(skipNaN: Boole
  * @include [MinDocs.SkipNanParam]
  * @return A single [DataRow] with the minimum of each suitable column of this [DataFrame].
  */
-@Refine
 @Interpretable("Min0")
+@Refine
 public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minFor(skipNaN, intraComparableColumns())
 
@@ -530,8 +530,8 @@ public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * @include [MinDocs.AggregateColumnsSelectorParam]
  * @return A single [DataRow] with the minimum of each selected column.
  */
-@Refine
 @Interpretable("Min1")
+@Refine
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -571,15 +571,15 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
 public fun <T> DataFrame<T>.minFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minFor(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = minFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -661,15 +661,15 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
 public fun <T> DataFrame<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Comparable<Any> =
     minOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("min")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): C & Any = minOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("min")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -755,15 +755,15 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
 public fun <T> DataFrame<T>.minOrNull(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Comparable<Any>? =
     minOrNull(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): C? = minOrNull(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -930,15 +930,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
 public fun <T> DataFrame<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minByOrNull(column, skipNaN).throwAndSuggestIfNull("minBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = minByOrNull(column, skipNaN).throwAndSuggestIfNull("minBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1016,15 +1016,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
 public fun <T> DataFrame<T>.minByOrNull(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T>? =
     minByOrNull(column.toColumnOf<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = Aggregators.min<C>(skipNaN).aggregateByOrNull(this, column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1067,8 +1067,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
  * @include [MinDocs.SkipNanParam]
  * @return A new [DataFrame] with the group keys and the minimum of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByMin1")
+@Refine
 public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     minFor(skipNaN, intraComparableColumns())
 
@@ -1109,8 +1109,8 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * @include [MinDocs.AggregateColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and the minimum of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByMin0")
+@Refine
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -1156,15 +1156,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
 public fun <T> Grouped<T>.minFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     minFor(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = minFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1209,8 +1209,8 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  * @include [MinDocs.ColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and a single minimum per group.
  */
-@Refine
 @Interpretable("GroupByMin2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1264,16 +1264,16 @@ public fun <T> Grouped<T>.min(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = min(name, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = min(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1317,8 +1317,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  * @include [MinDocs.ExpressionParam]
  * @return A new [DataFrame] with the group keys and a single minimum per group.
  */
-@Refine
 @Interpretable("GroupByMinOf")
+@Refine
 public inline fun <T, reified C : Comparable<C & Any>?> Grouped<T>.minOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1365,8 +1365,8 @@ public inline fun <T, G, reified R : Comparable<R & Any>?> GroupBy<T, G>.minBy(
     crossinline rowExpression: RowExpression<G, R>,
 ): ReducedGroupBy<T, G> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1406,8 +1406,8 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
 public fun <T, G> GroupBy<T, G>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedGroupBy<T, G> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1544,16 +1544,16 @@ public fun <T> Pivot<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = minFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
     vararg columns: ColumnReference<R>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = minFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
     vararg columns: KProperty<R>,
     separate: Boolean = false,
@@ -1638,15 +1638,15 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
 public fun <T> Pivot<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     min(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = min(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1738,8 +1738,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.minBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivot<T> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1782,8 +1782,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
 public fun <T> Pivot<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivot<T> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1830,8 +1830,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  * @include [MinDocs.SkipNanParam]
  * @return A [DataFrame] with the minimum of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMin0")
+@Refine
 public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     minFor(separate, skipNaN, intraComparableColumns())
 
@@ -1875,8 +1875,8 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  * @include [MinDocs.AggregateColumnsSelectorParam]
  * @return A [DataFrame] with the minimum of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMin1")
+@Refine
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -1929,16 +1929,16 @@ public fun <T> PivotGroupBy<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = minFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     vararg columns: ColumnReference<R>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = minFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     vararg columns: KProperty<R>,
     separate: Boolean = false,
@@ -1983,8 +1983,8 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * @return A [DataFrame] with, per group, the smallest value among all the values
  *   in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByMin2")
+@Refine
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, R>,
@@ -2033,15 +2033,15 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
 public fun <T> PivotGroupBy<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     min(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = min(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2087,8 +2087,8 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * @param [rowExpression] The [RowExpression] to evaluate for each row.
  * @return A [DataFrame] with, per group, the minimum of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByMinOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.minOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline rowExpression: RowExpression<T, R>,
@@ -2138,8 +2138,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.minBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivotGroupBy<T> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2183,8 +2183,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
 public fun <T> PivotGroupBy<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivotGroupBy<T> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2194,8 +2194,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
 
 // region binary compatibility
 
-@Suppress("UNCHECKED_CAST")
 @Deprecated(MIN_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@Suppress("UNCHECKED_CAST")
 public fun <T : Comparable<T>> DataColumn<T?>.min(): T = min(skipNaN = skipNaNDefault)
 
 @Deprecated(MIN_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)

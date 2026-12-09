@@ -116,13 +116,13 @@ public fun <T, C> DataFrame<T>.merge(selector: ColumnsSelector<T, C>): Merge<T, 
 @StringApiInterpretable(interpreter = "Merge0", stringArgument = "columns", targetArgument = "selector")
 public fun <T> DataFrame<T>.merge(vararg columns: String): Merge<T, Any?, List<Any?>> = merge { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C> DataFrame<T>.merge(vararg columns: ColumnReference<C>): Merge<T, C, List<C>> =
     merge { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C> DataFrame<T>.merge(vararg columns: KProperty<C>): Merge<T, C, List<C>> =
     merge { columns.toColumnSet() }
 
@@ -210,8 +210,8 @@ public fun <T, C, R> Merge<T, C, R>.notNull(): Merge<T, C & Any, R> = copy(notNu
 /**
  * @include [MergeNotNullSnippet]
  */
-@JvmName("notNullList")
 @Interpretable("MergeId")
+@JvmName("notNullList")
 public fun <T, C, R> Merge<T, C, List<R>>.notNull(): Merge<T, C & Any, List<R & Any>> =
     copy(notNull = true) as Merge<T, C & Any, List<R & Any>>
 
@@ -235,8 +235,8 @@ private typealias MergeIntoNameSnippet = Nothing
  * @param [columnName] The name of the column to store the merged values in.
  * @return A new [DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeInto0")
+@Refine
 public fun <T, C, R> MergeWithTransform<T, C, R>.into(columnName: String): DataFrame<T> = into(pathOf(columnName))
 
 /**
@@ -246,16 +246,16 @@ public fun <T, C, R> MergeWithTransform<T, C, R>.into(columnName: String): DataF
  * @param [columnName] The name of the column to store the merged values in.
  * @return A new [DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeInto0")
+@Refine
 public fun <T, C, R> Merge<T, C, R>.into(columnName: String): DataFrame<T> = into(pathOf(columnName))
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> Merge<T, C, R>.into(column: ColumnAccessor<*>): DataFrame<T> = into(column.path())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> MergeWithTransform<T, C, R>.into(column: ColumnAccessor<*>): DataFrame<T> =
     into(column.path())
 
@@ -331,8 +331,8 @@ private fun <C> List<C>.filterNotNullAndEmptyRows(notNull: Boolean): List<C> =
  * @param [path] The [path][ColumnPath] of the column to store the merged values in.
  * @return A new [DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeWithTransformIntoPath")
+@Refine
 @Suppress("DEPRECATION_ERROR")
 public fun <T, C, R> MergeWithTransform<T, C, R>.into(path: ColumnPath): DataFrame<T> {
     // If target path exists, merge into temp path
@@ -368,8 +368,8 @@ public fun <T, C, R> MergeWithTransform<T, C, R>.into(path: ColumnPath): DataFra
  * @param [path] The [path][ColumnPath] of the column to store the merged values in.
  * @return A new [DataFrame] with the merged column.
  */
-@Refine
 @Interpretable("MergeIntoPath")
+@Refine
 public fun <T, C, R> Merge<T, C, R>.into(path: ColumnPath): DataFrame<T> =
     MergeWithTransform(df, selector, notNull, transform, resultType, infer).into(path)
 
