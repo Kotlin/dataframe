@@ -231,8 +231,8 @@ public fun <T> DataFrame<T>.concat(vararg frames: DataFrame<T>): DataFrame<T> = 
  * @return A [DataFrame] with a schema that represents both input schemas. It contains the rows of this [DataFrame]
  * followed by the rows of [frame].
  */
-@Refine
 @Interpretable("DataFrameConcat")
+@Refine
 public infix fun <T, T1> DataFrame<T>.concat(frame: DataFrame<T1>): DataFrame<Any> =
     concatImpl(listOf(this) + frame).castUnchecked()
 
@@ -346,8 +346,8 @@ public fun <T, G> GroupBy<T, G>.concat(): DataFrame<G> = groups.concat()
  * @param [G] The schema marker type of the groups.
  * @return A [DataFrame] containing the rows from all groups and all missing grouping key columns.
  */
-@Refine
 @Interpretable("ConcatWithKeys")
+@Refine
 public fun <T, G> GroupBy<T, G>.concatWithKeys(): DataFrame<G> =
     mapToFrames {
         val rowsCount = group.rowsCount()

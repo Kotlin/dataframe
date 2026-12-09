@@ -8,8 +8,10 @@ import org.jetbrains.kotlinx.dataframe.codeGen.name
 /** Represents a query to find a [Marker] with certain name. Produces a [MarkerResult]. */
 internal fun interface GetRefMarker {
 
-    /** Produces a [MarkerResult] (either [MarkerResult.CannotFindRefMarker] or [MarkerResult.OpenApiMarker]) for the
-     * given [refName] representing a query to find a marker with that given name. */
+    /**
+     * Produces a [MarkerResult] (either [MarkerResult.CannotFindRefMarker] or [MarkerResult.OpenApiMarker]) for the
+     * given [refName] representing a query to find a marker with that given name.
+     */
     operator fun invoke(refName: String): MarkerResult
 }
 
@@ -82,8 +84,10 @@ internal fun interface RetrievableMarker {
     operator fun invoke(getRefMarker: GetRefMarker, produceAdditionalMarker: ProduceAdditionalMarker): MarkerResult
 }
 
-/** Either an [OpenApiTypeResult.UsingRef], [OpenApiTypeResult.CannotFindRefMarker], [OpenApiTypeResult.OpenApiType],
- * or [OpenApiTypeResult.Enum]. */
+/**
+ * Either an [OpenApiTypeResult.UsingRef], [OpenApiTypeResult.CannotFindRefMarker], [OpenApiTypeResult.OpenApiType],
+ * or [OpenApiTypeResult.Enum].
+ */
 internal sealed interface OpenApiTypeResult {
 
     /** Property is a reference with name [name] and Marker [marker]. Ref cannot be nullable by OpenAPI spec. */

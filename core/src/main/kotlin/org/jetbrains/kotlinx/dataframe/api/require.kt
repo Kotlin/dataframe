@@ -52,7 +52,7 @@ import kotlin.reflect.typeOf
  * @throws [IllegalArgumentException] if the runtime type of the resolved column is not a subtype of [C].
  * @return This [DataFrame] with [column] added to the compile-time schema.
  */
-@Refine
 @Interpretable("Require0")
+@Refine
 public inline fun <T, reified C> DataFrame<T>.requireColumn(noinline column: ColumnSelector<T, C>): DataFrame<T> =
     requireImpl(column, typeOf<C>())

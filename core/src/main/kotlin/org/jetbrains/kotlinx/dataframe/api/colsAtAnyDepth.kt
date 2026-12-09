@@ -131,12 +131,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colGroups][ColumnsSelectionDsl.colGroups]`().`[colsAtAnyDepth][ColumnsSelectionDsl.colsAtAnyDepth]`  { "Alice"  `[in][kotlin.collections.contains]` it.`[values][DataColumn.values]`() } }`
      */
-    @Interpretable("ColsAtAnyDepth0")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth0")
     public fun ColumnSet<*>.colsAtAnyDepth(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         colsAtAnyDepthInternal(predicate)
 
@@ -157,12 +157,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[colsAtAnyDepth][ColumnsSelectionDsl.colsAtAnyDepth]` { !it.`[isColumnGroup][DataColumn.isColumnGroup]` } }`
      */
-    @Interpretable("ColsAtAnyDepth1")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth1")
     public fun ColumnsSelectionDsl<*>.colsAtAnyDepth(
         predicate: (ColumnWithPath<*>) -> Boolean = { true },
     ): ColumnSet<*> = asSingleColumn().colsAtAnyDepthInternal(predicate)
@@ -184,12 +184,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { myColGroup.`[colsAtAnyDepth][SingleColumn.colsAtAnyDepth]`  { "Alice"  `[in][kotlin.collections.contains]` it.`[values][DataColumn.values]`() } }`
      */
-    @Interpretable("ColsAtAnyDepth2")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth2")
     public fun SingleColumn<DataRow<*>>.colsAtAnyDepth(
         predicate: (ColumnWithPath<*>) -> Boolean = { true },
     ): ColumnSet<*> = ensureIsColumnGroup().colsAtAnyDepthInternal(predicate)
@@ -232,8 +232,8 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { Type::myColumnGroup.`[colsAtAnyDepth][KProperty.colsAtAnyDepth]`  { "Alice"  `[in][kotlin.collections.contains]` it.`[values][DataColumn.values]`() } }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsAtAnyDepth(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).colsAtAnyDepth(predicate)
 
