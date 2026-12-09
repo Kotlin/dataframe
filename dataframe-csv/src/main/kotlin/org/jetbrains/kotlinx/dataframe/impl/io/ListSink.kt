@@ -136,9 +136,9 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
     ) {
         for ((srcIndex, destIndex) in (destBegin..<destEnd).withIndex()) {
             val value = getValue(src, srcIndex, isNull)
-            if (data[destIndex] == null) nullCount--
+            val oldValue = data.set(destIndex, value)
+            if (oldValue == null) nullCount--
             if (value == null) nullCount++
-            data[destIndex] = value
         }
     }
 
