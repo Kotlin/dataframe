@@ -114,18 +114,22 @@ public object Aggregators {
         statisticsParameters = statisticsParameters,
     )
 
-    /** Wrapper around an [<code>aggregator factory</code>][org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.AggregatorProvider] for aggregators that require a single parameter.
+    /**
+     * Wrapper around an [<code>aggregator factory</code>][org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.AggregatorProvider] for aggregators that require a single parameter.
      *
      * Aggregators are cached by their parameter value.
-     * @see AggregatorOptionSwitch2 */
+     * @see AggregatorOptionSwitch2
+     */
     private fun <Param1, Value : Any, Return : Any?> withOneOption(
         getAggregator: (Param1) -> AggregatorProvider<Value, Return>,
     ) = AggregatorOptionSwitch1.Factory(getAggregator)
 
-    /** Wrapper around an [<code>aggregator factory</code>][org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.AggregatorProvider] for aggregators that require two parameters.
+    /**
+     * Wrapper around an [<code>aggregator factory</code>][org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.AggregatorProvider] for aggregators that require two parameters.
      *
      * Aggregators are cached by their parameter values.
-     * @see AggregatorOptionSwitch1 */
+     * @see AggregatorOptionSwitch1
+     */
     private fun <Param1, Param2, Value : Any, Return : Any?> withTwoOptions(
         getAggregator: (Param1, Param2) -> AggregatorProvider<Value, Return>,
     ) = AggregatorOptionSwitch2.Factory(getAggregator)

@@ -49,8 +49,6 @@ import kotlin.reflect.typeOf
  *
  * This operation is the reverse of [<code>pivot</code>][pivot].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `gather` on the documentation website.](https://kotlin.github.io/dataframe/gather.html)
@@ -61,13 +59,9 @@ internal interface GatherDocs {
 
     /**
      * ## [<code>gather</code>][gather] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`gather`**</code>][gather]**`  {  `**`columnsSelector: `[<code>`ColumnsSelector`</code>][ColumnsSelector]**` }`**
      *
@@ -128,15 +122,12 @@ internal interface GatherDocs {
  *
  * This operation is the reverse of [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `gather` on the documentation website.](https://kotlin.github.io/dataframe/gather.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GatherDocs.Grammar].
  * ### This Gather Overload
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -150,9 +141,7 @@ internal interface GatherDocs {
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  * ### Examples
  * ```kotlin
@@ -205,15 +194,12 @@ public fun <T, C> DataFrame<T>.gather(selector: ColumnsSelector<T, C>): Gather<T
  *
  * This operation is the reverse of [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot].
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information: [See `gather` on the documentation website.](https://kotlin.github.io/dataframe/gather.html)
  *
  * See [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.GatherDocs.Grammar].
  * ### This Gather Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -227,13 +213,13 @@ public fun <T, C> DataFrame<T>.gather(selector: ColumnsSelector<T, C>): Gather<T
 public fun <T> DataFrame<T>.gather(vararg columns: String): Gather<T, Any?, String, Any?> =
     gather { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.gather(vararg columns: ColumnReference<C>): Gather<T, C, String, C> =
     gather { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.gather(vararg columns: KProperty<C>): Gather<T, C, String, C> =
     gather { columns.toColumnSet() }
 
@@ -381,8 +367,8 @@ public fun <T, C, K, R> Gather<T, C, K, R>.explodeLists(): Gather<T, C, K, R> =
  * @see [explode]
  * @return A new [<code>Gather</code>][Gather] instance with exploded list values.
  */
-@JvmName("explodeListsTyped")
 @Interpretable("GatherExplodeLists")
+@JvmName("explodeListsTyped")
 public fun <T, C, K, R> Gather<T, List<C>, K, R>.explodeLists(): Gather<T, C, K, R> =
     Gather(
         df = df,
@@ -570,20 +556,20 @@ public class Gather<T, C, K, R>(
  * @param valueColumn The name of the column to store gathered values.
  * @return A new [<code>DataFrame</code>][DataFrame] with reshaped columns.
  */
-@Refine
 @Interpretable("GatherInto")
+@Refine
 public fun <T, C, K, R> Gather<T, C, K, R>.into(keyColumn: String, valueColumn: String): DataFrame<T> =
     gatherImpl(keyColumn, valueColumn)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.into(
     keyColumn: ColumnAccessor<K>,
     valueColumn: ColumnAccessor<R>,
 ): DataFrame<T> = into(keyColumn.name(), valueColumn.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.into(keyColumn: KProperty<K>, valueColumn: KProperty<R>): DataFrame<T> =
     into(keyColumn.columnName, valueColumn.columnName)
 
@@ -617,17 +603,17 @@ public fun <T, C, K, R> Gather<T, C, K, R>.into(keyColumn: KProperty<K>, valueCo
  * @return A new [<code>DataFrame</code>][DataFrame] with reshaped columns.
  * @see [valuesInto]
  */
-@Refine
 @Interpretable("GatherKeysInto")
+@Refine
 public fun <T, C, K, R> Gather<T, C, K, R>.keysInto(keyColumn: String): DataFrame<T> = gatherImpl(keyColumn, null)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.keysInto(keyColumn: ColumnAccessor<K>): DataFrame<T> =
     keysInto(keyColumn.name())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.keysInto(keyColumn: KProperty<K>): DataFrame<T> =
     keysInto(keyColumn.columnName)
 
@@ -662,17 +648,17 @@ public fun <T, C, K, R> Gather<T, C, K, R>.keysInto(keyColumn: KProperty<K>): Da
  * @return A new [<code>DataFrame</code>][DataFrame] with reshaped columns.
  * @see [keysInto]
  */
-@Refine
 @Interpretable("GatherValuesInto")
+@Refine
 public fun <T, C, K, R> Gather<T, C, K, R>.valuesInto(valueColumn: String): DataFrame<T> = gatherImpl(null, valueColumn)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.valuesInto(valueColumn: ColumnAccessor<K>): DataFrame<T> =
     valuesInto(valueColumn.name())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, K, R> Gather<T, C, K, R>.valuesInto(valueColumn: KProperty<K>): DataFrame<T> =
     valuesInto(valueColumn.columnName)
 

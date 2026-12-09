@@ -4,8 +4,6 @@ import org.jetbrains.kotlinx.dataframe.api.dropNaNs
 import org.jetbrains.kotlinx.dataframe.api.fillNaNs
 
 /**
- *
- *
  * ## `NaN`
  *
  * [<code>Floats</code>][Float] or [<code>Doubles</code>][Double] can be represented as [<code>Float.NaN</code>][Float.NaN] or [<code>Double.NaN</code>][Double.NaN], respectively,

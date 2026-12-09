@@ -33,80 +33,42 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * ## Frame Col Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `index: `[<code>`Int`</code>][Int]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `T: Column type`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`frameCol`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.frameCol]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`frameCol`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.frameCol]**`(`**[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`frameCol`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.frameCol]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -124,10 +86,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -159,12 +118,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         frameCol.ensureIsFrameColumn()
 
@@ -180,10 +138,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -215,12 +170,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.frameCol(
         frameCol: ColumnAccessor<DataFrame<C>>,
     ): SingleColumn<DataFrame<C>> =
@@ -245,10 +199,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -280,12 +231,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(
         frameCol: ColumnAccessor<DataFrame<C>>,
     ): ColumnAccessor<DataFrame<C>> = this.ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
@@ -302,10 +252,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -337,12 +284,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
@@ -358,10 +304,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -393,12 +336,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
@@ -414,10 +356,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -449,12 +388,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [frameCol] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
@@ -474,10 +412,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -511,11 +446,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameColumn<Any?>(name).ensureIsFrameColumn()
 
     /**
@@ -530,10 +464,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -566,7 +497,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -585,10 +515,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -622,11 +549,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(name: String): SingleColumn<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -641,10 +567,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -677,7 +600,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -702,10 +624,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -739,11 +658,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -758,10 +676,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -794,7 +709,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -814,10 +728,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -851,11 +762,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -870,10 +780,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -906,7 +813,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -926,10 +832,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -963,11 +866,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -982,10 +884,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1018,7 +917,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -1038,10 +936,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1075,11 +970,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [name] The name of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -1094,10 +988,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1130,7 +1021,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [name] The name of the frame column.
      * @param [C] The type of the frame column.
@@ -1154,10 +1044,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1191,11 +1078,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameColumn<Any?>(path).ensureIsFrameColumn()
 
     /**
@@ -1210,10 +1096,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1246,7 +1129,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1265,10 +1147,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1302,11 +1181,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(path: ColumnPath): SingleColumn<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -1321,10 +1199,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1357,7 +1232,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1382,10 +1256,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1419,11 +1290,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> =
         frameCol<Any?>(path)
 
@@ -1439,10 +1309,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1475,7 +1342,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1495,10 +1361,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1532,11 +1395,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -1551,10 +1413,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1587,7 +1446,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1607,10 +1465,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1644,11 +1499,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -1663,10 +1517,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1699,7 +1550,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1719,10 +1569,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1756,11 +1603,10 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [path] The path to the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -1775,10 +1621,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1811,7 +1654,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [path] The path to the frame column.
      * @param [C] The type of the frame column.
@@ -1835,10 +1677,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1870,14 +1709,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> frameCol(property: KProperty<DataFrame<C>>): SingleColumn<DataFrame<C>> =
         frameColumn(property).ensureIsFrameColumn()
 
@@ -1893,10 +1731,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1928,12 +1763,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> frameCol(property: KProperty<List<C>>): SingleColumn<DataFrame<C>> =
         frameColumn(property).ensureIsFrameColumn()
 
@@ -1949,10 +1783,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -1984,14 +1815,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> SingleColumn<DataRow<*>>.frameCol(property: KProperty<DataFrame<C>>): SingleColumn<DataFrame<C>> =
         frameCol<C>(property.name)
 
@@ -2007,10 +1837,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2042,12 +1869,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.frameCol(property: KProperty<List<C>>): SingleColumn<DataFrame<C>> =
         frameCol<C>(property.name)
 
@@ -2063,10 +1889,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2098,14 +1921,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
-    @Suppress("INAPPLICABLE_JVM_NAME")
+    @Deprecated(DEPRECATED_ACCESS_API)
     @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(
         property: KProperty<DataFrame<C>>,
     ): ColumnAccessor<DataFrame<C>> = this.ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
@@ -2122,10 +1944,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2157,12 +1976,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         this.ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2178,10 +1996,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2213,14 +2028,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> String.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2236,10 +2050,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2271,12 +2082,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2292,10 +2102,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2327,14 +2134,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<*>.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2350,10 +2156,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2385,12 +2188,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2406,10 +2208,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2441,14 +2240,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnPath.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2464,10 +2262,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2499,12 +2294,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the frame column.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -2524,10 +2318,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2559,14 +2350,12 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the frame column.
-     *
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("ColumnSetDataFrameFrameColIndex")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnSet<DataFrame<C>>.frameCol(index: Int): SingleColumn<DataFrame<C>> =
         getAt(index).ensureIsFrameColumn()
 
@@ -2582,10 +2371,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2617,11 +2403,9 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the frame column.
-     *
      */
     public fun ColumnSet<*>.frameCol(index: Int): SingleColumn<DataFrame<*>> =
         getAt(index).cast<DataFrame<*>>().ensureIsFrameColumn()
@@ -2638,10 +2422,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2675,12 +2456,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -2695,10 +2475,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2731,7 +2508,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2752,10 +2528,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2789,12 +2562,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -2809,10 +2581,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2845,7 +2614,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2871,10 +2639,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2908,12 +2673,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -2928,10 +2692,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -2964,7 +2725,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2984,10 +2744,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3021,14 +2778,13 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -3043,10 +2799,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3080,13 +2833,12 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the frame column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(index: Int): SingleColumn<DataFrame<C>> = columnGroup(this).frameCol<C>(index)
 
     /**
@@ -3101,10 +2853,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3138,12 +2887,11 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
      *
-     *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -3158,10 +2906,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * you specify is actually a frame column.
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a frame column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `frameCol` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#value-col-frame-col-col-group)
      *
@@ -3194,7 +2939,6 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.valueCol]
      * @see [ColumnsSelectionDsl.col]
-     *
      *
      * @param [index] The index of the frame column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -3217,9 +2961,11 @@ internal fun <C> SingleColumn<DataFrame<C>>.ensureIsFrameColumn(): SingleColumn<
         }
     }
 
-/** Checks the validity of this [<code>SingleColumn</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn],
+/**
+ * Checks the validity of this [<code>SingleColumn</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn],
  * by adding a check to see if it's a [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] (so, a [<code>SingleColumn</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]<*>)
- * and throwing an [<code>IllegalArgumentException</code>][IllegalArgumentException] if it's not. */
+ * and throwing an [<code>IllegalArgumentException</code>][IllegalArgumentException] if it's not.
+ */
 internal fun <C> ColumnAccessor<DataFrame<C>>.ensureIsFrameColumn(): ColumnAccessor<DataFrame<C>> =
     onResolve { col: ColumnWithPath<*>? ->
         require(col?.isFrameColumn() != false) {
