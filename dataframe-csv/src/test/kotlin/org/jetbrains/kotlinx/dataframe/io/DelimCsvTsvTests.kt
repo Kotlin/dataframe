@@ -621,6 +621,26 @@ class DelimCsvTsvTests {
     }
 
     @Test
+    fun `integers widened to doubles stay non-nullable`() {
+        // Deephaven parses the first value as Int, then re-parses the column as Double,
+        // which used to mark the column as nullable while it has no nulls
+        @Language("csv")
+        val csv =
+            """
+            a,b
+            50,NA
+            0.48,1
+            1.35,2.5
+            """.trimIndent()
+
+        val df = DataFrame.readCsvStr(csv)
+        df["a"].type() shouldBe typeOf<Double>()
+        df["a"].values() shouldBe listOf(50.0, 0.48, 1.35)
+        df["b"].type() shouldBe typeOf<Double?>()
+        df["b"].values() shouldBe listOf(null, 1.0, 2.5)
+    }
+
+    @Test
     fun `NA and custom null string in double column`() {
         val df1 = DataFrame.readCsv(
             msleepCsv,
@@ -639,7 +659,7 @@ class DelimCsvTsvTests {
         df1["sleep_cycle"].type() shouldBe typeOf<Double?>()
         df1["awake"].type() shouldBe typeOf<Double>()
         df1["brainwt"].type() shouldBe typeOf<Double?>()
-        df1["bodywt"].type() shouldBe typeOf<Double?>()
+        df1["bodywt"].type() shouldBe typeOf<Double>()
 
         // Also test the global setting
         DataFrame.parser.addNullString("nothing")

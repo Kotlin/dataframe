@@ -57,12 +57,21 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
     val data: List<Any?>
         field = ArrayList(1000)
 
-    var hasNulls: Boolean = false
-        private set
+    /**
+     * The number of `null` values currently in [data].
+     *
+     * This must be a count instead of a flag, as Deephaven may replace `null` values later on.
+     * For instance, when widening a column from `Int` to `Double`, the rows after the first `Double` are
+     * appended first (padding the rows before it with `null`), after which the padded rows are
+     * overwritten with the converted `Int` values.
+     */
+    private var nullCount: Int = 0
+
+    val hasNulls: Boolean
+        get() = nullCount > 0
 
     private fun getValue(src: Any, srcIndex: Int, isNull: BooleanArray): Any? =
         if (isNull[srcIndex]) {
-            hasNulls = true
             null
         } else {
             when (dataType) {
@@ -110,10 +119,12 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
     ) {
         while (data.size < destBegin) {
             data += null
-            hasNulls = true
+            nullCount++
         }
         for ((srcIndex, _) in (destBegin..<destEnd).withIndex()) {
-            data += getValue(src, srcIndex, isNull)
+            val value = getValue(src, srcIndex, isNull)
+            if (value == null) nullCount++
+            data += value
         }
     }
 
@@ -124,7 +135,10 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
         isNull: BooleanArray,
     ) {
         for ((srcIndex, destIndex) in (destBegin..<destEnd).withIndex()) {
-            data[destIndex] = getValue(src, srcIndex, isNull)
+            val value = getValue(src, srcIndex, isNull)
+            val oldValue = data.set(destIndex, value)
+            if (oldValue == null) nullCount--
+            if (value == null) nullCount++
         }
     }
 
@@ -158,7 +172,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
         when (dataType) {
             BYTE -> {
                 dest as ByteArray
-                for ((srcIndex, destIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Byte?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -167,7 +181,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             SHORT -> {
                 dest as ShortArray
-                for ((srcIndex, destIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Short?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -176,7 +190,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             INT -> {
                 dest as IntArray
-                for ((srcIndex, destIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Int?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -185,7 +199,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             LONG -> {
                 dest as LongArray
-                for ((srcIndex, destIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Long?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
