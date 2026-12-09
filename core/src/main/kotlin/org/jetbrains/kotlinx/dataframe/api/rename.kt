@@ -573,7 +573,7 @@ public interface RenameColumnsSelectionDsl {
      * @param [{@get [PARAM_NAME]}\] A [{@get [PARAM_TYPE]}\] used to specify the new name of the column.
      * @return A [ColumnReference] to the renamed column.
      */
-    @Suppress("ClassName")
+    @ExcludeFromSources
     private interface CommonRenameDocs {
 
         typealias RECEIVER = Nothing
