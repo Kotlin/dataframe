@@ -15,23 +15,23 @@ import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
 @Entity
 @Table(name = "Albums")
 class AlbumsEntity(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "AlbumId")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
     var albumId: Int? = null,
     @Column(name = "Title", length = 160, nullable = false)
     var title: String,
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "ArtistId", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
     var artist: ArtistsEntity,
 )
 
 @Entity
 @Table(name = "Artists")
 class ArtistsEntity(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "ArtistId")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
     var artistId: Int? = null,
     @Column(name = "Name", length = 120, nullable = false)
     var name: String,
@@ -40,9 +40,9 @@ class ArtistsEntity(
 @Entity
 @Table(name = "Customers")
 class CustomersEntity(
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "CustomerId")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Id
     var customerId: Int? = null,
     @Column(name = "FirstName", length = 40, nullable = false)
     var firstName: String,
