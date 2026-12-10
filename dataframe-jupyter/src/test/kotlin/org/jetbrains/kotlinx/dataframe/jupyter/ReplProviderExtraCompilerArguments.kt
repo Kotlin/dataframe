@@ -12,7 +12,7 @@ import org.jetbrains.kotlinx.jupyter.testkit.ClasspathLibraryResolver
 import org.jetbrains.kotlinx.jupyter.testkit.ReplProvider
 import org.jetbrains.kotlinx.jupyter.testkit.ToEmptyLibraryResolver
 
-/**  Mirrors [ReplProvider.forLibrariesTesting] but `extraCompilerArguments` to set opt-in's. */
+/** Mirrors [ReplProvider.forLibrariesTesting] but `extraCompilerArguments` to set opt-in's. */
 @Suppress("unused")
 fun ReplProvider.Companion.forLibrariesTesting(
     libraries: Collection<String>,

@@ -183,8 +183,8 @@ internal fun Iterable<KClass<*>>.unifiedNumberClassOrNull(
  * @throws IllegalStateException if an element cannot be converted to the common number type.
  * @see UnifyingNumbers
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertNullableIterableToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Iterable<Number?>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -203,8 +203,8 @@ internal fun Iterable<Number?>.convertToUnifiedNumberType(
 }
 
 /** @include [Iterable.convertToUnifiedNumberType] */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertIterableToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Iterable<Number>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -213,8 +213,8 @@ internal fun Iterable<Number>.convertToUnifiedNumberType(
         .convertToUnifiedNumberType(options, commonNumberType) as Iterable<Number>
 
 /** @include [Iterable.convertToUnifiedNumberType] */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertNullableSequenceToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Sequence<Number?>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -247,8 +247,8 @@ internal fun Sequence<Number?>.convertToUnifiedNumberType(
 }
 
 /** @include [Iterable.convertToUnifiedNumberType] */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertSequenceToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Sequence<Number>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,

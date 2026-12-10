@@ -33,6 +33,8 @@ import org.jetbrains.kotlinx.dataframe.nrow
 import org.jetbrains.kotlinx.dataframe.values
 
 /**
+ * Implementation for [GroupBy].
+ *
  * @property df DataFrame containing [groups] column and key columns. Represents GroupBy.
  */
 internal class GroupByImpl<T, G>(

@@ -101,8 +101,8 @@ public interface WithoutNullsColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]`  {  `[cols][ColumnsSelectionDsl.cols]` { .. }.`[withoutNulls][ColumnSet.withoutNulls]`() }`
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("WithoutNulls0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C?>.withoutNulls(): ColumnSet<C & Any> =
         transform { cols -> cols.filter { !it.hasNulls() } } as ColumnSet<C & Any>
 
@@ -139,8 +139,8 @@ public interface WithoutNullsColumnsSelectionDsl {
      *
      * `df.`[select][DataFrame.select]` { DataSchemaType::myColumnGroup.`[colsWithoutNulls][KProperty.colsWithoutNulls]`() }`
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsWithoutNulls(): ColumnSet<Any> = columnGroup(this).colsWithoutNulls()
 
     /**

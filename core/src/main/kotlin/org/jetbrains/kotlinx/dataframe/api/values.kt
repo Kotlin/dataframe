@@ -399,8 +399,8 @@ internal const val GROUP_BY_VALUES_EXCEPTION_MESSAGE =
         "This can happen when using `.updateGroups {}`, `.filter {}`, or `.add() {}`. " +
         "Try renaming the columns inside the groups or aggregate them manually."
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Grouped<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -501,8 +501,8 @@ public fun <T> Grouped<T>.values(dropNA: Boolean = false, distinct: Boolean = fa
  */
 public fun <T, G> ReducedGroupBy<T, G>.values(): DataFrame<G> = values(groupBy.remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>): DataFrame<G> =
     values { columns.toColumnSet() }
 
@@ -532,8 +532,8 @@ public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: ColumnReference<*>
  */
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: String): DataFrame<G> = values { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.values(vararg columns: KProperty<*>): DataFrame<G> =
     values { columns.toColumnSet() }
 
@@ -597,8 +597,8 @@ public fun <T> Pivot<T>.values(
     columns: ColumnsForAggregateSelector<T, *>,
 ): DataRow<*> = delegate { values(dropNA, distinct, separate, columns) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -630,8 +630,8 @@ public fun <T> Pivot<T>.values(
     separate: Boolean = false,
 ): DataRow<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> Pivot<T>.values(
     vararg columns: KProperty<*>,
     dropNA: Boolean = false,
@@ -689,8 +689,8 @@ public fun <T> Pivot<T>.values(
 public fun <T> ReducedPivot<T>.values(separate: Boolean = false): DataRow<*> =
     pivot.delegate { reduce(reducer).values(separate = separate) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -718,8 +718,8 @@ public fun <T> ReducedPivot<T>.values(vararg columns: ColumnReference<*>, separa
 public fun <T> ReducedPivot<T>.values(vararg columns: String, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivot<T>.values(vararg columns: KProperty<*>, separate: Boolean = false): DataRow<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -765,16 +765,16 @@ public fun <T> ReducedPivot<T>.values(
  * @include [ValuesInAggregationDocs.SeparateSnippet]
  * @include [ValuesInAggregationDocs.PivotGroupByReturnSnippet]
  */
-@Refine
 @Interpretable("PivotGroupByValues0")
+@Refine
 public fun <T> PivotGroupBy<T>.values(
     dropNA: Boolean = false,
     distinct: Boolean = false,
     separate: Boolean = false,
 ): DataFrame<*> = values(dropNA, distinct, separate, remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> PivotGroupBy<T>.values(
     vararg columns: ColumnReference<*>,
     dropNA: Boolean = false,
@@ -806,8 +806,8 @@ public fun <T> PivotGroupBy<T>.values(
     separate: Boolean = false,
 ): DataFrame<*> = values(dropNA, distinct, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> PivotGroupBy<T>.values(
     vararg columns: KProperty<*>,
     dropNA: Boolean = false,
@@ -830,8 +830,8 @@ public fun <T> PivotGroupBy<T>.values(
  * @include [ValuesInAggregationDocs.SeparateSnippet]
  * @include [ValuesInAggregationDocs.PivotGroupByReturnSnippet]
  */
-@Refine
 @Interpretable("PivotGroupByValues1")
+@Refine
 public fun <T> PivotGroupBy<T>.values(
     dropNA: Boolean = false,
     distinct: Boolean = false,
@@ -858,13 +858,13 @@ public fun <T> PivotGroupBy<T>.values(
  * @include [ValuesInAggregationDocs.SeparateSnippet]
  * @include [ValuesInAggregationDocs.ReducedPivotGroupByReturnSnippet]
  */
-@Refine
 @Interpretable("ReducedPivotGroupByValues0")
+@Refine
 public fun <T> ReducedPivotGroupBy<T>.values(separate: Boolean = false): DataFrame<*> =
     values(separate, pivot.remainingColumnsSelector())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivotGroupBy<T>.values(
     vararg columns: ColumnReference<*>,
     separate: Boolean = false,
@@ -892,8 +892,8 @@ public fun <T> ReducedPivotGroupBy<T>.values(
 public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: String, separate: Boolean = false): DataFrame<*> =
     values(separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: KProperty<*>, separate: Boolean = false): DataFrame<*> =
     values(separate) { columns.toColumnSet() }
 
@@ -910,8 +910,8 @@ public fun <T> ReducedPivotGroupBy<T>.values(vararg columns: KProperty<*>, separ
  * @include [ValuesInAggregationDocs.SeparateSnippet]
  * @include [ValuesInAggregationDocs.ReducedPivotGroupByReturnSnippet]
  */
-@Refine
 @Interpretable("ReducedPivotGroupByValues1")
+@Refine
 public fun <T> ReducedPivotGroupBy<T>.values(
     separate: Boolean = false,
     columns: ColumnsForAggregateSelector<T, *>,
