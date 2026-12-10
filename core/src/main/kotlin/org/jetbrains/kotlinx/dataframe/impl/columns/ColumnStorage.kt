@@ -22,9 +22,11 @@ import kotlin.reflect.KType
  * share their storage (e.g. after `rename` or `changeType`), and [DataColumnImpl.values] doesn't need a defensive
  * copy or wrapper.
  *
- * Columns of non-nullable primitive types ([Int], [Long], [Double], [Boolean], ...) are stored in primitive
+ * Columns of primitive types ([Int], [Long], [Double], [Boolean], ...) are stored in primitive
  * arrays (e.g. [ImmutableIntArray]), which saves the object header and reference of every boxed cell value.
- * All other columns, including nullable primitives, are stored in an [ImmutableArray] of references.
+ * Nullable primitives too: the positions of their `null` values are kept in a [NullMask] (one bit per value),
+ * which storage without `null` values doesn't have at all.
+ * All other columns are stored in an [ImmutableArray] of references.
  *
  * Create it with [toColumnStorage] from an existing list, or with a [ColumnStorageBuilder] to collect values
  * without an intermediate list.
@@ -44,8 +46,11 @@ public sealed class ColumnStorage<out T> :
     public fun slice(range: IntRange): ColumnStorage<T> =
         slice(range, if (range.isEmpty()) 0 else range.last - range.first + 1)
 
-    /** Whether any value is `null`. Primitive storage never contains `null`. */
+    /** Whether any value is `null`. Doesn't search: every storage knows it from when it was created. */
     public abstract fun hasNulls(): Boolean
+
+    /** Whether the value at [index] is `null`; for primitive storage, without boxing the value. */
+    public open fun isNull(index: Int): Boolean = get(index) == null
 }
 
 /**
@@ -74,116 +79,232 @@ public class ObjectColumnStorage<T>(private val array: ImmutableArray<T>, privat
     override fun hasNulls(): Boolean = hasNulls
 }
 
-public class IntColumnStorage(private val array: ImmutableIntArray) : ColumnStorage<Int>() {
+/**
+ * Storage of [Int] values in an [ImmutableIntArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class IntColumnStorage(private val array: ImmutableIntArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Int?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Int = array[index]
+    override fun get(index: Int): Int? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): IntColumnStorage {
         val builder = ImmutableIntArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return IntColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return IntColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class LongColumnStorage(private val array: ImmutableLongArray) : ColumnStorage<Long>() {
+/**
+ * Storage of [Long] values in an [ImmutableLongArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class LongColumnStorage(private val array: ImmutableLongArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Long?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Long = array[index]
+    override fun get(index: Int): Long? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): LongColumnStorage {
         val builder = ImmutableLongArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return LongColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return LongColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class DoubleColumnStorage(private val array: ImmutableDoubleArray) : ColumnStorage<Double>() {
+/**
+ * Storage of [Double] values in an [ImmutableDoubleArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class DoubleColumnStorage(private val array: ImmutableDoubleArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Double?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Double = array[index]
+    override fun get(index: Int): Double? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): DoubleColumnStorage {
         val builder = ImmutableDoubleArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return DoubleColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return DoubleColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class FloatColumnStorage(private val array: ImmutableFloatArray) : ColumnStorage<Float>() {
+/**
+ * Storage of [Float] values in an [ImmutableFloatArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class FloatColumnStorage(private val array: ImmutableFloatArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Float?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Float = array[index]
+    override fun get(index: Int): Float? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): FloatColumnStorage {
         val builder = ImmutableFloatArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return FloatColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return FloatColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class ShortColumnStorage(private val array: ImmutableShortArray) : ColumnStorage<Short>() {
+/**
+ * Storage of [Short] values in an [ImmutableShortArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class ShortColumnStorage(private val array: ImmutableShortArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Short?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Short = array[index]
+    override fun get(index: Int): Short? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): ShortColumnStorage {
         val builder = ImmutableShortArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return ShortColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return ShortColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class ByteColumnStorage(private val array: ImmutableByteArray) : ColumnStorage<Byte>() {
+/**
+ * Storage of [Byte] values in an [ImmutableByteArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class ByteColumnStorage(private val array: ImmutableByteArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Byte?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Byte = array[index]
+    override fun get(index: Int): Byte? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): ByteColumnStorage {
         val builder = ImmutableByteArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return ByteColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return ByteColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class CharColumnStorage(private val array: ImmutableCharArray) : ColumnStorage<Char>() {
+/**
+ * Storage of [Char] values in an [ImmutableCharArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class CharColumnStorage(private val array: ImmutableCharArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Char?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Char = array[index]
+    override fun get(index: Int): Char? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): CharColumnStorage {
         val builder = ImmutableCharArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return CharColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return CharColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
 }
 
-public class BooleanColumnStorage(private val array: ImmutableBooleanArray) : ColumnStorage<Boolean>() {
+/**
+ * Storage of [Boolean] values in an [ImmutableBooleanArray], with the positions of `null` values in [nulls]
+ * (where the array holds a placeholder).
+ */
+public class BooleanColumnStorage(private val array: ImmutableBooleanArray, private val nulls: NullMask? = null) :
+    ColumnStorage<Boolean?>() {
+    init {
+        requireMatchingSize(nulls, array.size)
+    }
+
     override val size: Int get() = array.size
 
-    override fun get(index: Int): Boolean = array[index]
+    override fun get(index: Int): Boolean? {
+        val value = array[index]
+        return if (nulls != null && nulls[index]) null else value
+    }
+
+    override fun isNull(index: Int): Boolean = nulls != null && nulls[index]
 
     override fun slice(indices: Iterable<Int>, size: Int): BooleanColumnStorage {
         val builder = ImmutableBooleanArray.Builder(size)
-        for (i in indices) builder.add(array[i])
-        return BooleanColumnStorage(builder.build())
+        val nulls = nulls.slice(indices, size) { builder.add(array[it]) }
+        return BooleanColumnStorage(builder.build(), nulls)
     }
 
-    override fun hasNulls(): Boolean = false
+    override fun hasNulls(): Boolean = nulls != null
+}
+
+private fun requireMatchingSize(nulls: NullMask?, size: Int) {
+    require(nulls == null || nulls.size == size) { "Null mask of size ${nulls!!.size} for $size values" }
 }
 
 private val emptyStorage: ColumnStorage<Nothing> = ObjectColumnStorage(emptyImmutableArray(), hasNulls = false)
@@ -195,7 +316,8 @@ public fun <T> emptyColumnStorage(): ColumnStorage<T> = emptyStorage
  *
  * Existing [ColumnStorage] is returned as is (it's immutable, so it can be shared); any other list is copied.
  *
- * A primitive array is used when [type] is a non-nullable primitive type and all values actually are of that type.
+ * A primitive array is used when [type] is a primitive type, nullable or not, and all values actually are of that
+ * type (or `null`).
  * The values are checked because the column type is not validated outside debug mode
  * (see [Issue #713](https://github.com/Kotlin/dataframe/issues/713)): in case of a mismatch, the values are
  * stored as references, like before.
@@ -205,20 +327,16 @@ public fun <T> List<T>.toColumnStorage(type: KType): ColumnStorage<T> {
     if (this is ColumnStorage<T>) return this
     if (isEmpty()) return emptyColumnStorage()
 
-    val primitiveStorage = if (type.isMarkedNullable) {
-        null
-    } else {
-        when (type.classifier) {
-            Int::class -> toIntStorageOrNull()
-            Long::class -> toLongStorageOrNull()
-            Double::class -> toDoubleStorageOrNull()
-            Float::class -> toFloatStorageOrNull()
-            Short::class -> toShortStorageOrNull()
-            Byte::class -> toByteStorageOrNull()
-            Char::class -> toCharStorageOrNull()
-            Boolean::class -> toBooleanStorageOrNull()
-            else -> null
-        }
+    val primitiveStorage = when (type.classifier) {
+        Int::class -> toIntStorageOrNull()
+        Long::class -> toLongStorageOrNull()
+        Double::class -> toDoubleStorageOrNull()
+        Float::class -> toFloatStorageOrNull()
+        Short::class -> toShortStorageOrNull()
+        Byte::class -> toByteStorageOrNull()
+        Char::class -> toCharStorageOrNull()
+        Boolean::class -> toBooleanStorageOrNull()
+        else -> null
     }
     return primitiveStorage as ColumnStorage<T>? ?: toObjectStorage()
 }
@@ -235,113 +353,121 @@ private fun <T> List<T>.toObjectStorage(): ColumnStorage<T> {
 }
 
 // region primitive storage
-// Each returns `null` if a value is not of the primitive type, so the caller can fall back to object storage.
+// Each returns `null` if a value is neither `null` nor of the primitive type,
+// so the caller can fall back to object storage.
+
+/**
+ * Calls [addValue] for each value that is not `null` and [addNull] for each `null` value,
+ * and returns the mask of the `null` values.
+ */
+private inline fun List<*>.collectNulls(addNull: () -> Unit, addValue: (Any) -> Unit): NullMask? {
+    var nulls: NullMask.Builder? = null
+    var index = 0
+    for (value in this) {
+        if (value == null) {
+            (nulls ?: NullMask.Builder(size).also { nulls = it }).setNull(index)
+            addNull()
+        } else {
+            addValue(value)
+        }
+        index++
+    }
+    return nulls?.build(size)
+}
 
 public fun List<*>.toIntStorageOrNull(): IntColumnStorage? {
     val builder = ImmutableIntArray.Builder(size)
-    for (value in this) builder.add(value as? Int ?: return null)
-    return IntColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0) }) { value ->
+        builder.add(value as? Int ?: return null)
+    }
+    return IntColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toLongStorageOrNull(): LongColumnStorage? {
     val builder = ImmutableLongArray.Builder(size)
-    for (value in this) builder.add(value as? Long ?: return null)
-    return LongColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0L) }) { value ->
+        builder.add(value as? Long ?: return null)
+    }
+    return LongColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toDoubleStorageOrNull(): DoubleColumnStorage? {
     val builder = ImmutableDoubleArray.Builder(size)
-    for (value in this) builder.add(value as? Double ?: return null)
-    return DoubleColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0.0) }) { value ->
+        builder.add(value as? Double ?: return null)
+    }
+    return DoubleColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toFloatStorageOrNull(): FloatColumnStorage? {
     val builder = ImmutableFloatArray.Builder(size)
-    for (value in this) builder.add(value as? Float ?: return null)
-    return FloatColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0f) }) { value ->
+        builder.add(value as? Float ?: return null)
+    }
+    return FloatColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toShortStorageOrNull(): ShortColumnStorage? {
     val builder = ImmutableShortArray.Builder(size)
-    for (value in this) builder.add(value as? Short ?: return null)
-    return ShortColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0) }) { value ->
+        builder.add(value as? Short ?: return null)
+    }
+    return ShortColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toByteStorageOrNull(): ByteColumnStorage? {
     val builder = ImmutableByteArray.Builder(size)
-    for (value in this) builder.add(value as? Byte ?: return null)
-    return ByteColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(0) }) { value ->
+        builder.add(value as? Byte ?: return null)
+    }
+    return ByteColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toCharStorageOrNull(): CharColumnStorage? {
     val builder = ImmutableCharArray.Builder(size)
-    for (value in this) builder.add(value as? Char ?: return null)
-    return CharColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(Char(0)) }) { value ->
+        builder.add(value as? Char ?: return null)
+    }
+    return CharColumnStorage(builder.build(), nulls)
 }
 
 public fun List<*>.toBooleanStorageOrNull(): BooleanColumnStorage? {
     val builder = ImmutableBooleanArray.Builder(size)
-    for (value in this) builder.add(value as? Boolean ?: return null)
-    return BooleanColumnStorage(builder.build())
+    val nulls = collectNulls({ builder.add(false) }) { value ->
+        builder.add(value as? Boolean ?: return null)
+    }
+    return BooleanColumnStorage(builder.build(), nulls)
 }
 
 // endregion
 
 // region storage from arrays
 // For readers that collect values in (growable) arrays themselves, like the CSV reader.
-// The first `size` values are copied once; when `nulls` has a bit set below `size`, the values are boxed instead,
-// as nullable primitives are stored as references.
+// The first `size` values are copied once, and the `null` values marked in `nulls` go into a NullMask.
+// The values at those indices don't matter.
 
 private fun BitSet?.hasNullsBelow(size: Int): Boolean = this != null && nextSetBit(0) in 0..<size
 
 public fun intColumnStorage(values: IntArray, size: Int, nulls: BitSet?): ColumnStorage<Int?> =
-    if (!nulls.hasNullsBelow(size)) {
-        IntColumnStorage(ImmutableIntArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    IntColumnStorage(ImmutableIntArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun longColumnStorage(values: LongArray, size: Int, nulls: BitSet?): ColumnStorage<Long?> =
-    if (!nulls.hasNullsBelow(size)) {
-        LongColumnStorage(ImmutableLongArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    LongColumnStorage(ImmutableLongArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun doubleColumnStorage(values: DoubleArray, size: Int, nulls: BitSet?): ColumnStorage<Double?> =
-    if (!nulls.hasNullsBelow(size)) {
-        DoubleColumnStorage(ImmutableDoubleArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    DoubleColumnStorage(ImmutableDoubleArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun floatColumnStorage(values: FloatArray, size: Int, nulls: BitSet?): ColumnStorage<Float?> =
-    if (!nulls.hasNullsBelow(size)) {
-        FloatColumnStorage(ImmutableFloatArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    FloatColumnStorage(ImmutableFloatArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun shortColumnStorage(values: ShortArray, size: Int, nulls: BitSet?): ColumnStorage<Short?> =
-    if (!nulls.hasNullsBelow(size)) {
-        ShortColumnStorage(ImmutableShortArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    ShortColumnStorage(ImmutableShortArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun byteColumnStorage(values: ByteArray, size: Int, nulls: BitSet?): ColumnStorage<Byte?> =
-    if (!nulls.hasNullsBelow(size)) {
-        ByteColumnStorage(ImmutableByteArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    ByteColumnStorage(ImmutableByteArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 public fun charColumnStorage(values: CharArray, size: Int, nulls: BitSet?): ColumnStorage<Char?> =
-    if (!nulls.hasNullsBelow(size)) {
-        CharColumnStorage(ImmutableCharArray.copyFrom(values, 0, size))
-    } else {
-        ObjectColumnStorage(ImmutableArray(size) { if (nulls!![it]) null else values[it] }, hasNulls = true)
-    }
+    CharColumnStorage(ImmutableCharArray.copyFrom(values, 0, size), NullMask.of(nulls, size))
 
 /** The values at the indices set in [nulls] are `null`; the other values must not be `null`. */
 public fun <T> objectColumnStorage(values: Array<out T>, size: Int, nulls: BitSet?): ColumnStorage<T?> =

@@ -1,5 +1,6 @@
 package org.jetbrains.kotlinx.dataframe.impl.columns
 
+import com.danrusu.pods4k.immutableArrays.ImmutableIntArray
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -22,7 +23,7 @@ import kotlin.reflect.typeOf
 class ColumnStorageTest {
 
     @Test
-    fun `non-nullable primitive columns are stored in primitive arrays`() {
+    fun `primitive columns are stored in primitive arrays`() {
         columnOf(1, 2, 3).values().shouldBeInstanceOf<IntColumnStorage>()
         columnOf(1L, 2L).values().shouldBeInstanceOf<LongColumnStorage>()
         columnOf(1.0, 2.0).values().shouldBeInstanceOf<DoubleColumnStorage>()
@@ -34,11 +35,95 @@ class ColumnStorageTest {
     }
 
     @Test
-    fun `nullable and non-primitive columns are stored in object arrays`() {
+    fun `nullable primitive columns are stored in primitive arrays with a null mask`() {
         val nullable = columnOf(1, null, 3)
-        nullable.values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        nullable.values().shouldBeInstanceOf<IntColumnStorage>()
         nullable.values() shouldBe listOf(1, null, 3)
+        nullable.storage().hasNulls() shouldBe true
+        nullable.storage().isNull(1) shouldBe true
+        nullable.storage().isNull(0) shouldBe false
+        nullable.hasNulls() shouldBe true
+        nullable.type() shouldBe typeOf<Int?>()
 
+        columnOf(true, null).values().shouldBeInstanceOf<BooleanColumnStorage>()
+        columnOf(true, null).values() shouldBe listOf(true, null)
+        columnOf(null, 'a').values().shouldBeInstanceOf<CharColumnStorage>()
+        columnOf(1.0, null).values().shouldBeInstanceOf<DoubleColumnStorage>()
+        DataColumn.createValueColumn("a", listOf(null, 1L), typeOf<Long?>()).values()
+            .shouldBeInstanceOf<LongColumnStorage>()
+        // nothing to tell the primitive type from
+        DataColumn.createValueColumn("a", listOf(null, null), typeOf<Int?>()).values() shouldBe listOf(null, null)
+    }
+
+    @Test
+    fun `nullable primitive storage behaves like a list with nulls`() {
+        val values = columnOf(null, 2, null, 4).values() as List<Int?>
+        values shouldBe listOf(null, 2, null, 4)
+        values.hashCode() shouldBe listOf(null, 2, null, 4).hashCode()
+        values.indexOf(null) shouldBe 0
+        values.lastIndexOf(null) shouldBe 2
+        values.contains(0) shouldBe false // the placeholder of a null value is not a value
+        values.filterNotNull() shouldBe listOf(2, 4)
+        shouldThrow<IndexOutOfBoundsException> { values[4] }
+        shouldThrow<IndexOutOfBoundsException> { values[-1] }
+    }
+
+    @Test
+    fun `slicing nullable primitive storage keeps the null mask in place`() {
+        val values = (0..<200).map { if (it % 3 == 0) null else it }
+        val col = DataColumn.createValueColumn("a", values, typeOf<Int?>())
+        col.values().shouldBeInstanceOf<IntColumnStorage>()
+
+        val range = col[60..140]
+        range.values().shouldBeInstanceOf<IntColumnStorage>()
+        range.values() shouldBe values.subList(60, 141)
+
+        val indices = listOf(199, 0, 130, 64, 63)
+        col[indices].values() shouldBe indices.map { values[it] }
+
+        // without nulls, the slice gets a non-nullable type and no mask
+        val withoutNulls = col[listOf(1, 2, 4)]
+        withoutNulls.values().shouldBeInstanceOf<IntColumnStorage>()
+        withoutNulls.storage().hasNulls() shouldBe false
+        withoutNulls.type() shouldBe typeOf<Int>()
+
+        val df = dataFrameOf(col named "a", columnOf(*Array(200) { it % 2 }) named "key")
+        val (even, odd) = df.groupBy("key").groups.toList()
+        even["a"].values().shouldBeInstanceOf<IntColumnStorage>()
+        even["a"].values() shouldBe values.filterIndexed { i, _ -> i % 2 == 0 }
+        odd["a"].values() shouldBe values.filterIndexed { i, _ -> i % 2 == 1 }
+        df.sortBy("a")["a"].values() shouldBe values.sortedWith(nullsFirst(naturalOrder())) // nulls first by default
+    }
+
+    @Test
+    fun `null mask tracks the positions and count of nulls`() {
+        val builder = NullMask.Builder()
+        builder.build(10) shouldBe null
+        builder.setNull(0)
+        builder.setNull(64)
+        builder.setNull(64)
+        builder.setNull(129)
+        val mask = builder.build(130)!!
+        mask.size shouldBe 130
+        mask.nullCount shouldBe 3
+        (0..<130).filter { mask[it] } shouldBe listOf(0, 64, 129)
+        shouldThrow<IndexOutOfBoundsException> { mask[130] }
+        shouldThrow<IndexOutOfBoundsException> { mask[-1] }
+
+        // building for fewer values drops the nulls past them
+        builder.build(64)!!.nullCount shouldBe 1
+        builder.build(65)!!.nullCount shouldBe 2
+
+        NullMask.of(BitSet(), 3) shouldBe null
+        NullMask.of(BitSet().apply { set(5) }, 3) shouldBe null
+        NullMask.of(BitSet().apply { set(1) }, 3)!!.nullCount shouldBe 1
+
+        shouldThrow<IllegalArgumentException> { IntColumnStorage(ImmutableIntArray(2) { it }, mask) }
+    }
+
+    @Test
+    fun `non-primitive columns are stored in object arrays`() {
+        columnOf("a", null).values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
         columnOf("a", "b").values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
         columnOf<Number>(1, 2.0).values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
     }
@@ -180,22 +265,51 @@ class ColumnStorageTest {
     }
 
     @Test
-    fun `builder switches to references at a null or a value of another type`() {
+    fun `builder keeps nullable primitive values unboxed`() {
         val withNull = buildColumnStorage<Int?>(1) {
             addInt(1)
             addNull()
-            addInt(3)
+            add(null)
+            addInt(4)
         }
-        withNull.shouldBeInstanceOf<ObjectColumnStorage<*>>()
-        withNull shouldBe listOf(1, null, 3)
+        withNull.shouldBeInstanceOf<IntColumnStorage>()
+        withNull shouldBe listOf(1, null, null, 4)
         withNull.hasNulls() shouldBe true
 
-        val startingWithNull = buildColumnStorage<Int?>(1) {
+        val startingWithNulls = buildColumnStorage<Double?>(1) {
+            addNull()
+            addNull()
+            addDouble(3.0)
+        }
+        startingWithNulls.shouldBeInstanceOf<DoubleColumnStorage>()
+        startingWithNulls shouldBe listOf(null, null, 3.0)
+
+        val onlyNulls = buildColumnStorage<Int?>(1) {
+            addNull()
+            addNull()
+        }
+        onlyNulls shouldBe listOf(null, null)
+        onlyNulls.hasNulls() shouldBe true
+    }
+
+    @Test
+    fun `builder switches to references at a value of another type`() {
+        val withNull = buildColumnStorage<Any?>(1) {
             addNull()
             addInt(2)
+            addNull()
+            add("x")
         }
-        startingWithNull shouldBe listOf(null, 2)
-        startingWithNull.hasNulls() shouldBe true
+        withNull.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        withNull shouldBe listOf(null, 2, null, "x")
+        withNull.hasNulls() shouldBe true
+
+        val nullThenObject = buildColumnStorage<String?>(1) {
+            addNull()
+            add("a")
+        }
+        nullThenObject.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        nullThenObject shouldBe listOf(null, "a")
 
         val mixed = buildColumnStorage<Number>(1) {
             addInt(1)
@@ -217,15 +331,20 @@ class ColumnStorageTest {
         builder.addNull()
         val second = builder.build()
 
+        builder.addInt(3)
+        val third = builder.build()
+
         first shouldBe listOf(1)
-        first.shouldBeInstanceOf<IntColumnStorage>()
+        first.hasNulls() shouldBe false
         second shouldBe listOf(1, null)
         second.hasNulls() shouldBe true
-        builder.size shouldBe 2
+        third shouldBe listOf(1, null, 3)
+        third.shouldBeInstanceOf<IntColumnStorage>()
+        builder.size shouldBe 3
     }
 
     @Test
-    fun `storage from arrays copies the used part and boxes only with nulls`() {
+    fun `storage from arrays copies the used part and the nulls`() {
         val values = intArrayOf(1, 2, 3, 4)
         val noNulls = intColumnStorage(values, 3, BitSet())
         noNulls.shouldBeInstanceOf<IntColumnStorage>()
@@ -234,10 +353,10 @@ class ColumnStorageTest {
         noNulls[0] shouldBe 1
 
         // a null past the size doesn't count
-        intColumnStorage(values, 3, BitSet().apply { set(3) }).shouldBeInstanceOf<IntColumnStorage>()
+        intColumnStorage(values, 3, BitSet().apply { set(3) }).hasNulls() shouldBe false
 
         val withNulls = doubleColumnStorage(doubleArrayOf(1.0, 0.0, 3.0), 3, BitSet().apply { set(1) })
-        withNulls.shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        withNulls.shouldBeInstanceOf<DoubleColumnStorage>()
         withNulls shouldBe listOf(1.0, null, 3.0)
         withNulls.hasNulls() shouldBe true
 
@@ -246,6 +365,8 @@ class ColumnStorageTest {
         strings.hasNulls() shouldBe true
         objectColumnStorage(arrayOf("a"), 1, null).hasNulls() shouldBe false
     }
+
+    private fun DataColumn<*>.storage(): ColumnStorage<*> = values() as ColumnStorage<*>
 
     // compiles to a plain `checkcast`, like a cast in Java, bypassing Kotlin's read-only collection check
     @Suppress("UNCHECKED_CAST")

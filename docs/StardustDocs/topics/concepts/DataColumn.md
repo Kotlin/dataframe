@@ -23,8 +23,9 @@ Represents a sequence of values.
 
 It can store values of primitive (integers, strings, decimals, etc.) or reference types.
 It stores its values in [Immutable Arrays](https://github.com/daniel-rusu/pods4k/tree/main/immutable-arrays):
-values of non-nullable primitive types (`Int`, `Long`, `Double`, `Boolean`, etc.) are kept in primitive arrays without boxing,
-all other values in an array of references.
+values of primitive types (`Int`, `Long`, `Double`, `Boolean`, etc.) are kept in primitive arrays without boxing,
+also when they are nullable (`Int?`, ...), with one bit per value marking the `null` values.
+All other values are kept in an array of references.
 The values are copied into this storage when the column is created,
 so changing the list a column was created from doesn't affect the column.
 `values` returns a read-only [`List`](https://kotlinlang.org/api/latest/jvm/stdlib/kotlin.collections/-list/) view

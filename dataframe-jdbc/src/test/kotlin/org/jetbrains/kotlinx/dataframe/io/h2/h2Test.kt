@@ -466,12 +466,13 @@ class JdbcTest {
     @Test
     fun `columns are read into column storage`() {
         val df = DataFrame.readSqlTable(connection, "Sale")
-        // non-nullable primitive values are stored unboxed
+        // primitive values are stored unboxed
         df["id"].values().shouldBeInstanceOf<IntColumnStorage>()
         df["amount"].values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
 
         val customers = DataFrame.readSqlTable(connection, "Customer")
-        customers["age"].values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
+        // nullable ones too, with the positions of the nulls in a mask
+        customers["age"].values().shouldBeInstanceOf<IntColumnStorage>()
         customers["age"].hasNulls() shouldBe true
     }
 

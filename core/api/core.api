@@ -5863,6 +5863,115 @@ public final class org/jetbrains/kotlinx/dataframe/impl/codeGen/SchemaReaderKt {
 	public static final fun getUrlDfReader (Lorg/jetbrains/kotlinx/dataframe/codeGen/CodeGenerator$Companion;)Lkotlin/jvm/functions/Function2;
 }
 
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([ZLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([ZLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Boolean;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Boolean;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Boolean;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Boolean;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnStorage;
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([BLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([BLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Byte;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Byte;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Byte;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Byte;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorage;
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([CLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([CLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Character;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Character;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Character;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Character;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorage;
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+}
+
+public abstract class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage : kotlin/collections/AbstractList, java/util/RandomAccess {
+	public abstract fun hasNulls ()Z
+	public fun isNull (I)Z
+	public abstract fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public final fun slice (Ljava/util/Collection;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public final fun slice (Lkotlin/ranges/IntRange;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageBuilder {
+	public static final field DEFAULT_CAPACITY I
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun add (Ljava/lang/Object;)V
+	public final fun addAll (Ljava/lang/Iterable;)V
+	public final fun addBoolean (Z)V
+	public final fun addByte (B)V
+	public final fun addChar (C)V
+	public final fun addDouble (D)V
+	public final fun addFloat (F)V
+	public final fun addInt (I)V
+	public final fun addLong (J)V
+	public final fun addNull ()V
+	public final fun addShort (S)V
+	public final fun build ()Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public final fun getHasNulls ()Z
+	public final fun getSize ()I
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageBuilderKt {
+	public static final fun buildColumnStorage (ILkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun mapToColumnStorage (Ljava/lang/Iterable;Lkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageKt {
+	public static final fun byteColumnStorage ([BILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun charColumnStorage ([CILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun doubleColumnStorage ([DILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun emptyColumnStorage ()Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun floatColumnStorage ([FILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun intColumnStorage ([IILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun longColumnStorage ([JILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun objectColumnStorage ([Ljava/lang/Object;ILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun shortColumnStorage ([SILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun toBooleanStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnStorage;
+	public static final fun toByteStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorage;
+	public static final fun toCharStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorage;
+	public static final fun toColumnStorage (Ljava/util/List;Lkotlin/reflect/KType;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun toDoubleStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/DoubleColumnStorage;
+	public static final fun toFloatStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStorage;
+	public static final fun toIntStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage;
+	public static final fun toLongStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorage;
+	public static final fun toShortStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStorage;
+}
+
 public abstract interface class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnsList : org/jetbrains/kotlinx/dataframe/columns/ColumnSet {
 	public abstract fun getColumns ()Ljava/util/List;
 }
@@ -5897,6 +6006,125 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ConstructorsKt {
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/DataColumnInternalKt {
 	public static final fun forceResolve (Lorg/jetbrains/kotlinx/dataframe/DataColumn;)Lorg/jetbrains/kotlinx/dataframe/DataColumn;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/DoubleColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([DLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([DLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Double;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Double;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Double;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Double;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/DoubleColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([FLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([FLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Float;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Float;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Float;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Float;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Integer;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Integer;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Integer;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Integer;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([JLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([JLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun contains (Ljava/lang/Long;)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Long;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public fun indexOf (Ljava/lang/Long;)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun isNull (I)Z
+	public fun lastIndexOf (Ljava/lang/Long;)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/NullMask {
+	public static final field Companion Lorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask$Companion;
+	public synthetic fun <init> ([JIILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun get (I)Z
+	public final fun getNullCount ()I
+	public final fun getSize ()I
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/NullMask$Builder {
+	public fun <init> ()V
+	public fun <init> (I)V
+	public synthetic fun <init> (IILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun build (I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;
+	public final fun setNull (I)V
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/NullMask$Companion {
+	public final fun of (Ljava/util/BitSet;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ObjectColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([Ljava/lang/Object;ZLkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ObjectColumnStorage;
+}
+
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage {
+	public synthetic fun <init> ([SLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public synthetic fun <init> ([SLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun contains (Ljava/lang/Short;)Z
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun get (I)Ljava/lang/Short;
+	public fun getSize ()I
+	public fun hasNulls ()Z
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun indexOf (Ljava/lang/Short;)I
+	public fun isNull (I)Z
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public fun lastIndexOf (Ljava/lang/Short;)I
+	public synthetic fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public fun slice (Ljava/lang/Iterable;I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStorage;
 }
 
 public abstract interface class org/jetbrains/kotlinx/dataframe/impl/columns/TransformableColumnSet : org/jetbrains/kotlinx/dataframe/columns/ColumnSet {

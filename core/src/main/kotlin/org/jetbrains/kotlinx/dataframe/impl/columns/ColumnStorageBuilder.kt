@@ -13,12 +13,13 @@ import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 /**
  * Collects the values of a column straight into [ColumnStorage], without an intermediate list.
  *
- * The values are kept in a primitive array as long as they are all non-null values of the same primitive type,
- * decided by the first value. Readers that know the type of their values can add them without boxing,
+ * The values are kept in a primitive array as long as they all are of the same primitive type (or `null`),
+ * decided by the first value that is not `null`; the positions of `null` values are kept in a [NullMask].
+ * Readers that know the type of their values can add them without boxing,
  * using [addInt], [addLong], [addDouble], etc.
- * At the first `null` or value of another type, the values collected so far are boxed once
+ * At the first value of another type, the values collected so far are boxed once
  * and the builder continues with references.
- * The result matches [toColumnStorage]: non-nullable primitive values get primitive storage,
+ * The result matches [toColumnStorage]: primitive values, nullable or not, get primitive storage,
  * anything else reference storage.
  *
  * Values can still be added after [build]; the storage that was already built is not affected.
@@ -30,8 +31,12 @@ import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 @Suppress("UNCHECKED_CAST")
 public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_CAPACITY) {
 
+    // Without either, all values so far (if any) are `null`.
     private var primitive: PrimitiveBuffer? = null
     private var objects: ImmutableArray.Builder<Any?>? = null
+
+    /** The positions of the `null` values, unless they are stored in [objects]. */
+    private var nulls: NullMask.Builder? = null
 
     /** The number of values added so far. */
     public var size: Int = 0
@@ -47,14 +52,21 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
             addObject(objects, value)
             return
         }
+        if (value == null) {
+            addNull()
+            return
+        }
         val primitive = primitive
         if (primitive != null) {
             if (primitive.tryAdd(value)) size++ else addObject(switchToObjects(primitive), value)
             return
         }
-        // the first value decides whether the values can be primitive
-        val buffer = value?.let { primitiveBufferFor(it, initialCapacity) }
-        if (buffer != null && buffer.tryAdd(value)) {
+        // the first value that is not `null` decides whether the values can be primitive
+        val buffer = primitiveBufferFor(value, maxOf(initialCapacity, size + 1))
+        if (buffer != null) {
+            // placeholders for the `null` values before it, which are already in `nulls`
+            repeat(size) { buffer.addPlaceholder() }
+            buffer.tryAdd(value)
             this.primitive = buffer
             size++
         } else {
@@ -62,7 +74,17 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
         }
     }
 
-    public fun addNull(): Unit = add(null as T)
+    public fun addNull() {
+        val objects = objects
+        if (objects != null) {
+            addObject(objects, null as T)
+            return
+        }
+        hasNulls = true
+        (nulls ?: NullMask.Builder(initialCapacity).also { nulls = it }).setNull(size)
+        primitive?.addPlaceholder()
+        size++
+    }
 
     public fun addAll(values: Iterable<T>) {
         for (value in values) add(value)
@@ -154,8 +176,10 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
 
     public fun build(): ColumnStorage<T> {
         objects?.let { return ObjectColumnStorage(it.build(), hasNulls) as ColumnStorage<T> }
-        primitive?.let { return it.build() as ColumnStorage<T> }
-        return emptyColumnStorage()
+        primitive?.let { return it.build(nulls?.build(size)) as ColumnStorage<T> }
+        if (size == 0) return emptyColumnStorage()
+        // only `null` values: there's no primitive type to store them as
+        return ObjectColumnStorage(ImmutableArray<T>(size) { null as T }, hasNulls = true)
     }
 
     private fun addObject(objects: ImmutableArray.Builder<Any?>, value: T) {
@@ -164,14 +188,20 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
         size++
     }
 
-    /** Boxes the values collected in [primitive] (if any) into reference storage, which is used from now on. */
+    /**
+     * Boxes the values collected so far (in [primitive], if any, else they're all `null`) into reference storage,
+     * which is used from now on.
+     */
     private fun switchToObjects(primitive: PrimitiveBuffer?): ImmutableArray.Builder<Any?> {
         val objects = ImmutableArray.Builder<Any?>(maxOf(initialCapacity, size * 2))
         if (primitive != null) {
-            for (value in primitive.build()) objects.add(value)
+            for (value in primitive.build(nulls?.build(size))) objects.add(value)
+        } else {
+            repeat(size) { objects.add(null) }
         }
         this.objects = objects
         this.primitive = null
+        this.nulls = null
         return objects
     }
 
@@ -186,7 +216,10 @@ private sealed class PrimitiveBuffer {
     /** Adds [value] if it's of this primitive type (so not `null`). */
     abstract fun tryAdd(value: Any?): Boolean
 
-    abstract fun build(): ColumnStorage<*>
+    /** Adds a value at the position of a `null` value. */
+    abstract fun addPlaceholder()
+
+    abstract fun build(nulls: NullMask?): ColumnStorage<*>
 }
 
 private fun primitiveBufferFor(value: Any, capacity: Int): PrimitiveBuffer? =
@@ -211,7 +244,11 @@ private class IntBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = IntColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0)
+    }
+
+    override fun build(nulls: NullMask?) = IntColumnStorage(builder.build(), nulls)
 }
 
 private class LongBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -223,7 +260,11 @@ private class LongBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = LongColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0L)
+    }
+
+    override fun build(nulls: NullMask?) = LongColumnStorage(builder.build(), nulls)
 }
 
 private class DoubleBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -235,7 +276,11 @@ private class DoubleBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = DoubleColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0.0)
+    }
+
+    override fun build(nulls: NullMask?) = DoubleColumnStorage(builder.build(), nulls)
 }
 
 private class FloatBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -247,7 +292,11 @@ private class FloatBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = FloatColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0f)
+    }
+
+    override fun build(nulls: NullMask?) = FloatColumnStorage(builder.build(), nulls)
 }
 
 private class ShortBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -259,7 +308,11 @@ private class ShortBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = ShortColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0)
+    }
+
+    override fun build(nulls: NullMask?) = ShortColumnStorage(builder.build(), nulls)
 }
 
 private class ByteBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -271,7 +324,11 @@ private class ByteBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = ByteColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(0)
+    }
+
+    override fun build(nulls: NullMask?) = ByteColumnStorage(builder.build(), nulls)
 }
 
 private class CharBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -283,7 +340,11 @@ private class CharBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = CharColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(Char(0))
+    }
+
+    override fun build(nulls: NullMask?) = CharColumnStorage(builder.build(), nulls)
 }
 
 private class BooleanBuffer(capacity: Int) : PrimitiveBuffer() {
@@ -295,7 +356,11 @@ private class BooleanBuffer(capacity: Int) : PrimitiveBuffer() {
         return true
     }
 
-    override fun build() = BooleanColumnStorage(builder.build())
+    override fun addPlaceholder() {
+        builder.add(false)
+    }
+
+    override fun build(nulls: NullMask?) = BooleanColumnStorage(builder.build(), nulls)
 }
 
 // endregion

@@ -18,6 +18,7 @@ import io.deephaven.csv.sinks.Source
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toKotlinLocalDateTime
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.NullMask
 import org.jetbrains.kotlinx.dataframe.impl.columns.buildColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.byteColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.charColumnStorage
@@ -43,7 +44,7 @@ internal interface SinkSource<T : Any> :
  * Deephaven's chunks have this same array type, so writing and reading them is a plain [System.arraycopy].
  *
  * [toColumnStorage] turns the values into the storage of a column with a single copy:
- * primitive storage if the column has no `null` values, reference storage otherwise.
+ * primitive storage, with the positions of the `null` values (if any) in a [NullMask].
  *
  * The implementation is based on [Writing Your Own Data Sinks](https://github.com/deephaven/deephaven-csv/blob/main/ADVANCED.md).
  */

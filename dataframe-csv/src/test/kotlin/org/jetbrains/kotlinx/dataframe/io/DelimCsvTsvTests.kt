@@ -699,6 +699,7 @@ class DelimCsvTsvTests {
         df["string"].values() shouldBe listOf("xx", "yy")
         df["nullableInt"].type() shouldBe typeOf<Int?>()
         df["nullableInt"].values() shouldBe listOf(1, null)
+        df["nullableInt"].values().shouldBeInstanceOf<IntColumnStorage>()
     }
 
     @Test
