@@ -20,8 +20,8 @@ internal object NoElementAtIndex
  *
  * @param V is used to infer whether there are nulls in the values fed to the aggregator!
  */
-@Suppress("UNCHECKED_CAST", "ktlint:standard:comment-wrapping")
 @PublishedApi
+@Suppress("UNCHECKED_CAST", "ktlint:standard:comment-wrapping")
 internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregateBy(
     values: Sequence<T>,
     crossinline selector: (T) -> V,
@@ -49,8 +49,8 @@ internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregat
  *
  * @param V is used to infer whether there are nulls in the values fed to the aggregator!
  */
-@Suppress("UNCHECKED_CAST", "ktlint:standard:comment-wrapping")
 @PublishedApi
+@Suppress("UNCHECKED_CAST", "ktlint:standard:comment-wrapping")
 internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregateBy(
     values: Iterable<T>,
     crossinline selector: (T) -> V,

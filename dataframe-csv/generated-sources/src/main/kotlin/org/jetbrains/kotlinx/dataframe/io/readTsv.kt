@@ -694,7 +694,6 @@ public fun DataFrame.Companion.readTsv(
     }
 
 /**
- *
  * ### Read TSV InputStream to [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]
  *
  * Reads any TSV input stream to a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame].

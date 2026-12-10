@@ -89,8 +89,8 @@ internal val defaultCountColumnName: String = ValueCount::count.name
  * a number to it (for example, `"count"` becomes `"count1"`).
  * @return A [<code>DataFrame</code>][DataFrame] with the distinct values of this [<code>DataColumn</code>][DataColumn] and their counts.
  */
-@Refine
 @Interpretable("DataColumnValueCounts")
+@Refine
 @RequiredByIntellijPlugin
 public fun <T> DataColumn<T>.valueCounts(
     sort: Boolean = true,
@@ -130,8 +130,6 @@ public fun <T> DataColumn<T>.valueCounts(
  * Rows are compared by the values in the selected [columns]. If no columns are selected, values from
  * all columns are used.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * The resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] contains:
@@ -155,7 +153,6 @@ public fun <T> DataColumn<T>.valueCounts(
  *
  * ### This `valueCounts` Overload
  *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -168,9 +165,7 @@ public fun <T> DataColumn<T>.valueCounts(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### Example
@@ -198,8 +193,8 @@ public fun <T> DataColumn<T>.valueCounts(
  * are counted. If `null` or omitted, all columns are used.
  * @return A [<code>DataFrame</code>][DataFrame] with the distinct value combinations and their counts.
  */
-@Refine
 @Interpretable("ValueCounts")
+@Refine
 public fun <T> DataFrame<T>.valueCounts(
     sort: Boolean = true,
     ascending: Boolean = false,
@@ -226,8 +221,6 @@ public fun <T> DataFrame<T>.valueCounts(
  * Rows are compared by the values in the selected [columns]. If no columns are selected, values from
  * all columns are used.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * The resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] contains:
@@ -250,7 +243,6 @@ public fun <T> DataFrame<T>.valueCounts(
  * All summary statistics: [See "Summary statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html)
  *
  * ### This `valueCounts` Overload
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -286,8 +278,8 @@ public fun <T> DataFrame<T>.valueCounts(
     resultColumn: String = defaultCountColumnName,
 ): DataFrame<T> = valueCounts(sort, ascending, dropNA, resultColumn) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.valueCounts(
     vararg columns: ColumnReference<*>,
     sort: Boolean = true,
@@ -296,8 +288,8 @@ public fun <T> DataFrame<T>.valueCounts(
     resultColumn: String = defaultCountColumnName,
 ): DataFrame<T> = valueCounts(sort, ascending, dropNA, resultColumn) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.valueCounts(
     vararg columns: KProperty<*>,
     sort: Boolean = true,
