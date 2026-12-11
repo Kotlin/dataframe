@@ -3,11 +3,13 @@ package org.jetbrains.kotlinx.dataframe.math
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.asIterable
 import org.jetbrains.kotlinx.dataframe.api.cast
-import org.jetbrains.kotlinx.dataframe.api.isNA
-import org.jetbrains.kotlinx.dataframe.api.map
 import org.jetbrains.kotlinx.dataframe.api.toColumn
+import org.jetbrains.kotlinx.dataframe.api.toList
 import org.jetbrains.kotlinx.dataframe.impl.UnifiedNumberTypeOptions
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.convertToUnifiedNumberType
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.impl.nullableNothingType
@@ -27,33 +29,11 @@ import kotlin.reflect.typeOf
  */
 internal fun DataColumn<Number?>.cumSumImpl(type: KType, skipNA: Boolean): DataColumn<Number?> =
     when (type) {
-        typeOf<Double>() -> cast<Double>().cumSumImpl(skipNA)
-
-        typeOf<Double?>() -> cast<Double?>().cumSumImpl(skipNA)
-
-        typeOf<Float>() -> cast<Float>().cumSumImpl(skipNA)
-
-        typeOf<Float?>() -> cast<Float?>().cumSumImpl(skipNA)
-
-        typeOf<Int>() -> cast<Int>().cumSumImpl()
-
-        // Note: returns Int
-        typeOf<Byte>() -> cast<Byte>().cumSumImpl()
-
-        // Note: returns Int
-        typeOf<Short>() -> cast<Short>().cumSumImpl()
-
-        typeOf<Int?>() -> cast<Int?>().cumSumImpl(skipNA)
-
-        // Note: returns Int
-        typeOf<Byte?>() -> cast<Byte?>().cumSumImpl(skipNA)
-
-        // Note: returns Int
-        typeOf<Short?>() -> cast<Short?>().cumSumImpl(skipNA)
-
-        typeOf<Long>() -> cast<Long>().cumSumImpl()
-
-        typeOf<Long?>() -> cast<Long?>().cumSumImpl(skipNA)
+        typeOf<Double>(), typeOf<Double?>(), typeOf<Float>(), typeOf<Float?>(),
+        typeOf<Int>(), typeOf<Int?>(), typeOf<Long>(), typeOf<Long?>(),
+        // Note: return Int
+        typeOf<Short>(), typeOf<Short?>(), typeOf<Byte>(), typeOf<Byte?>(),
+        -> primitiveCumSum(type, skipNA)
 
         typeOf<BigInteger>(), typeOf<BigInteger?>(), typeOf<BigDecimal>(), typeOf<BigDecimal?>() ->
             throw IllegalArgumentException(
@@ -82,208 +62,27 @@ internal fun DataColumn<Number?>.cumSumImpl(type: KType, skipNA: Boolean): DataC
         else -> error("CumSum for type ${type()} is not supported")
     }
 
-@JvmName("doubleCumsum")
-internal fun DataColumn<Double>.cumSumImpl(skipNA: Boolean): DataColumn<Double> {
-    var sum = .0
-    var fillNaN = false
-    return map {
-        when {
-            it.isNaN() -> {
-                if (!skipNA) fillNaN = true
-                Double.NaN
-            }
+/** [cumSumImpl] of a column of a primitive number [type]. */
+private fun DataColumn<Number?>.primitiveCumSum(type: KType, skipNA: Boolean): DataColumn<Number?> {
+    val returnType = cumSumTypeConversion(type, false).withNullability(false)
+    // storage of a column of another type, like the `Number` column of unified numbers, holds references
+    val values = (values() as? ColumnStorage<Number?>)?.takeIf { it.isStorageOf(type) }
+        ?: toList().toColumnStorage(type)
+    val sums = when {
+        values.isStorageOf(type) -> (values as NumberColumnStorage<*>).cumSum(skipNA)
 
-            fillNaN -> Double.NaN
+        // empty columns share empty reference storage
+        values.isEmpty() -> values
 
-            else -> {
-                sum += it
-                sum
-            }
-        }
+        else -> throw IllegalArgumentException(
+            "Column ${name()} has values that are not of its type ${renderType(type)}",
+        )
     }
+    return DataColumn.createValueColumn(name(), sums, returnType.withNullability(sums.hasNulls())).cast()
 }
 
-@JvmName("cumsumDoubleNullable")
-internal fun DataColumn<Double?>.cumSumImpl(skipNA: Boolean): DataColumn<Double> {
-    var sum = .0
-    var fillNaN = false
-    return map {
-        when {
-            it.isNA() -> {
-                if (!skipNA) fillNaN = true
-                Double.NaN
-            }
-
-            fillNaN -> Double.NaN
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-@JvmName("floatCumsum")
-internal fun DataColumn<Float>.cumSumImpl(skipNA: Boolean): DataColumn<Float> {
-    var sum = .0f
-    var fillNaN = false
-    return map {
-        when {
-            it.isNaN() -> {
-                if (!skipNA) fillNaN = true
-                Float.NaN
-            }
-
-            fillNaN -> Float.NaN
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-internal fun DataColumn<Float?>.cumSumImpl(skipNA: Boolean): DataColumn<Float> {
-    var sum = .0f
-    var fillNaN = false
-    return map {
-        when {
-            it.isNA() -> {
-                if (!skipNA) fillNaN = true
-                Float.NaN
-            }
-
-            fillNaN -> Float.NaN
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-@JvmName("intCumsum")
-internal fun DataColumn<Int>.cumSumImpl(): DataColumn<Int> {
-    var sum = 0
-    return map {
-        sum += it
-        sum
-    }
-}
-
-@JvmName("intCumsum")
-internal fun DataColumn<Int?>.cumSumImpl(skipNA: Boolean): DataColumn<Int?> {
-    var sum = 0
-    var fillNull = false
-    return map {
-        when {
-            it == null -> {
-                if (!skipNA) fillNull = true
-                null
-            }
-
-            fillNull -> null
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-@JvmName("byteCumsum")
-internal fun DataColumn<Byte>.cumSumImpl(): DataColumn<Int> {
-    var sum = 0
-    return map {
-        sum += it
-        sum
-    }
-}
-
-@JvmName("cumsumByteNullable")
-internal fun DataColumn<Byte?>.cumSumImpl(skipNA: Boolean): DataColumn<Int?> {
-    var sum = 0
-    var fillNull = false
-    return map {
-        when {
-            it == null -> {
-                if (!skipNA) fillNull = true
-                null
-            }
-
-            fillNull -> null
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-@JvmName("shortCumsum")
-internal fun DataColumn<Short>.cumSumImpl(): DataColumn<Int> {
-    var sum = 0
-    return map {
-        sum += it
-        sum
-    }
-}
-
-@JvmName("cumsumShortNullable")
-internal fun DataColumn<Short?>.cumSumImpl(skipNA: Boolean): DataColumn<Int?> {
-    var sum = 0
-    var fillNull = false
-    return map {
-        when {
-            it == null -> {
-                if (!skipNA) fillNull = true
-                null
-            }
-
-            fillNull -> null
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
-
-@JvmName("longCumsum")
-internal fun DataColumn<Long>.cumSumImpl(): DataColumn<Long> {
-    var sum = 0L
-    return map {
-        sum += it
-        sum
-    }
-}
-
-@JvmName("cumsumLongNullable")
-internal fun DataColumn<Long?>.cumSumImpl(skipNA: Boolean): DataColumn<Long?> {
-    var sum = 0L
-    var fillNull = false
-    return map {
-        when {
-            it == null -> {
-                if (!skipNA) fillNull = true
-                null
-            }
-
-            fillNull -> null
-
-            else -> {
-                sum += it
-                sum
-            }
-        }
-    }
-}
+private fun ColumnStorage<*>.isStorageOf(type: KType): Boolean =
+    this is NumberColumnStorage<*> && valueClass == type.classifier
 
 /**
  * Double(?) -> Double
