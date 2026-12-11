@@ -37,6 +37,13 @@ are copied once; existing `ColumnStorage` is shared as is. When building a colum
 `ColumnStorage.slice` (no intermediate list, no boxing).
 When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
 `mapToColumnStorage`), which keeps primitives unboxed; `DataColumnImpl` and its subclasses only accept `ColumnStorage`.
+Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
+storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
+the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
+the only `when` over the kinds of number storage; see `math/numberStorageStatistics.kt`. An `Aggregator` gets such a
+fast path via `columnFastPath`, used by `aggregateSingleColumn` when the storage matches the column type. Fast paths
+must give **exactly** the result of the sequence path (same value, `-0.0`/`NaN` included, and same class), so they do
+the same arithmetic in the same order; `ColumnFastPathTest` and `CumSumStorageTest` check that for every number type.
 The I/O modules (`dataframe-csv`, `-json`, `-excel`, `-arrow`, `-jdbc`) use these internals via `friendPaths` into
 `:core`, which also makes `:core`'s other `internal` declarations visible there, so watch for overload ambiguities.
 

@@ -12,11 +12,16 @@ import kotlinx.benchmark.Scope
 import kotlinx.benchmark.Setup
 import kotlinx.benchmark.State
 import kotlinx.benchmark.Warmup
+import org.jetbrains.kotlinx.dataframe.api.cumSum
 import org.jetbrains.kotlinx.dataframe.api.filter
 import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.map
+import org.jetbrains.kotlinx.dataframe.api.max
 import org.jetbrains.kotlinx.dataframe.api.mean
+import org.jetbrains.kotlinx.dataframe.api.median
+import org.jetbrains.kotlinx.dataframe.api.min
 import org.jetbrains.kotlinx.dataframe.api.sortBy
+import org.jetbrains.kotlinx.dataframe.api.std
 import org.jetbrains.kotlinx.dataframe.api.sum
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import kotlin.random.Random
@@ -45,6 +50,7 @@ open class ColumnStorageBenchmark {
     private lateinit var intCol: DataColumn<Int>
     private lateinit var doubleCol: DataColumn<Double>
     private lateinit var nullableIntCol: DataColumn<Int?>
+    private lateinit var nullableDoubleCol: DataColumn<Double?>
 
     @Setup
     fun setup() {
@@ -55,6 +61,7 @@ open class ColumnStorageBenchmark {
             "int" from { intValues[it] }
             "double" from { doubleValues[it] }
             "nullableInt" from { if (it % 10 == 0) null else intValues[it] }
+            "nullableDouble" from { if (it % 10 == 0) null else doubleValues[it] }
             "category" from { "c${it % 100}" }
         }
         @Suppress("UNCHECKED_CAST")
@@ -65,7 +72,17 @@ open class ColumnStorageBenchmark {
 
         @Suppress("UNCHECKED_CAST")
         nullableIntCol = df["nullableInt"] as DataColumn<Int?>
+
+        @Suppress("UNCHECKED_CAST")
+        nullableDoubleCol = df["nullableDouble"] as DataColumn<Double?>
     }
+
+    /**
+     * A new column with the same values: statistics are cached per column, so each invocation aggregates a fresh one.
+     * `values()` of a column is a `List`, which `createValueColumn` reuses without copying.
+     */
+    private fun <T> DataColumn<T>.fresh(): DataColumn<T> =
+        DataColumn.createValueColumn(name(), values() as List<T>, type())
 
     @Benchmark
     fun createIntColumn(): DataColumn<Int> = DataColumn.createValueColumn("x", intValues, typeOf<Int>())
@@ -85,14 +102,35 @@ open class ColumnStorageBenchmark {
         for (value in nullableIntCol.values()) bh.consume(value)
     }
 
-    // Statistics are cached per column, so each invocation aggregates a fresh column over the same values.
-    // `values()` of a column is a `List`, which `createValueColumn` reuses without copying.
     @Benchmark
-    fun sumInt(): Number = DataColumn.createValueColumn("x", intCol.values() as List<Int>, typeOf<Int>()).sum()
+    fun sumInt(): Number = intCol.fresh().sum()
 
     @Benchmark
-    fun meanDouble(): Double =
-        DataColumn.createValueColumn("x", doubleCol.values() as List<Double>, typeOf<Double>()).mean()
+    fun sumNullableInt(): Number = nullableIntCol.fresh().sum()
+
+    @Benchmark
+    fun meanDouble(): Double = doubleCol.fresh().mean()
+
+    @Benchmark
+    fun meanNullableDouble(): Double = nullableDoubleCol.fresh().mean()
+
+    @Benchmark
+    fun stdDouble(): Double = doubleCol.fresh().std()
+
+    @Benchmark
+    fun minInt(): Int = intCol.fresh().min()
+
+    @Benchmark
+    fun maxNullableDouble(): Double = nullableDoubleCol.fresh().max()
+
+    @Benchmark
+    fun medianDouble(): Double = doubleCol.fresh().median()
+
+    @Benchmark
+    fun cumSumInt(): DataColumn<Int> = intCol.cumSum()
+
+    @Benchmark
+    fun cumSumNullableDouble(): DataColumn<Double> = nullableDoubleCol.cumSum()
 
     @Benchmark
     fun mapInt(): DataColumn<Int> = intCol.map { it / 2 }
