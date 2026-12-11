@@ -40,11 +40,17 @@ When collecting new values, build the storage directly with `ColumnStorageBuilde
 Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
-the only `when` over the kinds of number storage. Each fast path lives next to the regular implementation of its
-operation (e.g. `math/mean.kt`). An `Aggregator` gets such a
-fast path via `columnFastPath`, used by `aggregateSingleColumn` when the storage matches the column type. Fast paths
-must give **exactly** the result of the sequence path (same value, `-0.0`/`NaN` included, and same class), so they do
-the same arithmetic in the same order; `ColumnFastPathTest` and `CumSumStorageTest` check that for every number type.
+the only `when` over the kinds of number storage, and put this fast path next to the regular implementation of its
+operation (e.g. `math/mean.kt`, `api/Nulls.kt`). Use `DataColumn.numberStorageOrNull()` to get the storage: it's only
+the storage of a column if its values are of the column's type, which isn't checked outside debug mode.
+An `Aggregator` gets fast paths via `columnFastPath` (one column, used by `aggregateSingleColumn`), `columnsFastPath`
+(the flattened values of multiple columns, used by `FlatteningMultipleColumnsHandler`) and `indexOfResultFastPath`
+(the index of the selected value, used by `minBy`/`maxBy`). Fast paths must give **exactly** the result of the regular
+path (same value, `-0.0`/`NaN` included, and same class), so they do the same arithmetic in the same order:
+`ColumnFastPathTest` and `CumSumStorageTest` check that for every number type, and `PrimitiveStorageFastPathTest`
+compares other operations on primitive storage with the same values in reference storage.
+To select rows, pass `RowIndices` (e.g. from `rowIndicesWhere`, as `filter` and `dropNulls` do) instead of a
+`List<Int>`: `ColumnStorage.slice` reads its `IntArray` directly instead of unboxing each index.
 The I/O modules (`dataframe-csv`, `-json`, `-excel`, `-arrow`, `-jdbc`) use these internals via `friendPaths` into
 `:core`, which also makes `:core`'s other `internal` declarations visible there, so watch for overload ambiguities.
 

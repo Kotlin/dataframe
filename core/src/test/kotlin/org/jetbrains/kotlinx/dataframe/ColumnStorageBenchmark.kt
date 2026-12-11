@@ -12,11 +12,15 @@ import kotlinx.benchmark.Scope
 import kotlinx.benchmark.Setup
 import kotlinx.benchmark.State
 import kotlinx.benchmark.Warmup
+import org.jetbrains.kotlinx.dataframe.api.corr
 import org.jetbrains.kotlinx.dataframe.api.cumSum
+import org.jetbrains.kotlinx.dataframe.api.dropNA
+import org.jetbrains.kotlinx.dataframe.api.dropNulls
 import org.jetbrains.kotlinx.dataframe.api.filter
 import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.map
 import org.jetbrains.kotlinx.dataframe.api.max
+import org.jetbrains.kotlinx.dataframe.api.maxBy
 import org.jetbrains.kotlinx.dataframe.api.mean
 import org.jetbrains.kotlinx.dataframe.api.median
 import org.jetbrains.kotlinx.dataframe.api.min
@@ -24,6 +28,9 @@ import org.jetbrains.kotlinx.dataframe.api.sortBy
 import org.jetbrains.kotlinx.dataframe.api.std
 import org.jetbrains.kotlinx.dataframe.api.sum
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
+import org.jetbrains.kotlinx.dataframe.api.toDoubleArray
+import org.jetbrains.kotlinx.dataframe.api.values
+import org.jetbrains.kotlinx.dataframe.api.withItself
 import kotlin.random.Random
 import kotlin.reflect.typeOf
 
@@ -131,6 +138,31 @@ open class ColumnStorageBenchmark {
 
     @Benchmark
     fun cumSumNullableDouble(): DataColumn<Double> = nullableDoubleCol.cumSum()
+
+    // statistics of multiple columns, and these operations, are not cached
+    @Benchmark
+    fun stdOfTwoColumns(): Double = df.std("double", "int")
+
+    @Benchmark
+    fun medianOfTwoColumns(): Any = df.median("double", "nullableDouble")
+
+    @Benchmark
+    fun maxByDouble(): DataRow<*> = df.maxBy("double")
+
+    @Benchmark
+    fun groupByMaxBy(): DataFrame<*> = df.groupBy("category").maxBy("double").values()
+
+    @Benchmark
+    fun corrFrame(): DataFrame<*> = df.corr("int", "double").withItself()
+
+    @Benchmark
+    fun dropNullsFrame(): DataFrame<*> = df.dropNulls()
+
+    @Benchmark
+    fun dropNANullableDouble(): DataColumn<Double> = nullableDoubleCol.dropNA()
+
+    @Benchmark
+    fun toDoubleArray(): DoubleArray = doubleCol.toDoubleArray()
 
     @Benchmark
     fun mapInt(): DataColumn<Int> = intCol.map { it / 2 }
