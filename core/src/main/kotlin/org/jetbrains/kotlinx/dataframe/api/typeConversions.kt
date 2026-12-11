@@ -25,7 +25,14 @@ import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
 import org.jetbrains.kotlinx.dataframe.impl.anyNull
 import org.jetbrains.kotlinx.dataframe.impl.asList
 import org.jetbrains.kotlinx.dataframe.impl.columnName
+import org.jetbrains.kotlinx.dataframe.impl.columns.ByteColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnAccessorImpl
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ShortColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.asAnyFrameColumn
 import org.jetbrains.kotlinx.dataframe.impl.columns.asValues
 import org.jetbrains.kotlinx.dataframe.impl.columns.forceResolve
@@ -289,37 +296,52 @@ public inline fun <reified T> DataColumn<T>.toTypedArray(): Array<T> = toList().
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Float
  */
-public fun DataColumn<Number>.toFloatArray(): FloatArray = convertToFloat().toList().toFloatArray()
+public fun DataColumn<Number>.toFloatArray(): FloatArray =
+    convertToFloat().let { it.storageWithoutNulls<FloatColumnStorage>()?.toFloatArray() ?: it.toList().toFloatArray() }
 
 /**
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Double
  */
-public fun DataColumn<Number>.toDoubleArray(): DoubleArray = convertToDouble().toList().toDoubleArray()
+public fun DataColumn<Number>.toDoubleArray(): DoubleArray =
+    convertToDouble().let {
+        it.storageWithoutNulls<DoubleColumnStorage>()?.toDoubleArray()
+            ?: it.toList().toDoubleArray()
+    }
 
 /**
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Int
  */
-public fun DataColumn<Number>.toIntArray(): IntArray = convertToInt().toList().toIntArray()
+public fun DataColumn<Number>.toIntArray(): IntArray =
+    convertToInt().let { it.storageWithoutNulls<IntColumnStorage>()?.toIntArray() ?: it.toList().toIntArray() }
 
 /**
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Long
  */
-public fun DataColumn<Number>.toLongArray(): LongArray = convertToLong().toList().toLongArray()
+public fun DataColumn<Number>.toLongArray(): LongArray =
+    convertToLong().let { it.storageWithoutNulls<LongColumnStorage>()?.toLongArray() ?: it.toList().toLongArray() }
 
 /**
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Short
  */
-public fun DataColumn<Number>.toShortArray(): ShortArray = convertTo<Short>().toList().toShortArray()
+public fun DataColumn<Number>.toShortArray(): ShortArray =
+    convertTo<Short>().let {
+        it.storageWithoutNulls<ShortColumnStorage>()?.toShortArray() ?: it.toList().toShortArray()
+    }
 
 /**
  * @include [ToArrayDocs]
  * @set [ToArrayDocs.TYPE] Byte
  */
-public fun DataColumn<Number>.toByteArray(): ByteArray = convertTo<Byte>().toList().toByteArray()
+public fun DataColumn<Number>.toByteArray(): ByteArray =
+    convertTo<Byte>().let { it.storageWithoutNulls<ByteColumnStorage>()?.toByteArray() ?: it.toList().toByteArray() }
+
+/** The values of this column if they're stored in [S] without `null` values, which can be copied as they are. */
+private inline fun <reified S : PrimitiveColumnStorage<*>> AnyCol.storageWithoutNulls(): S? =
+    (values() as? S)?.takeUnless { it.hasNulls() }
 
 // endregion
 

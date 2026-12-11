@@ -79,6 +79,10 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 import org.jetbrains.kotlinx.dataframe.columns.ColumnKind
 import org.jetbrains.kotlinx.dataframe.columns.FrameColumn
 import org.jetbrains.kotlinx.dataframe.impl.asList
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
+import org.jetbrains.kotlinx.dataframe.impl.columns.buildColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.mapToColumnStorage
 import java.io.File
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -112,7 +116,9 @@ internal fun <T> Iterable<DataFrame<T>>.concatKeepingSchema(): DataFrame<T> {
 
     val totalRows = dataFrames.sumOf { it.count() }
     val columns = columnPaths.map { path ->
-        val values = dataFrames.flatMapTo(ArrayList(totalRows)) { it.getColumn(path).values() }
+        val values = buildColumnStorage<Any?>(totalRows) {
+            for (df in dataFrames) addAll(df.getColumn(path).values())
+        }
         val hasNulls = dataFrames.any { it.getColumn(path).hasNulls() }
         val col = dataFrames[0][path]
         if (col.isFrameColumn()) {
@@ -124,114 +130,113 @@ internal fun <T> Iterable<DataFrame<T>>.concatKeepingSchema(): DataFrame<T> {
     return columns.toDataFrameFromPairs()
 }
 
-private fun BitVector.values(range: IntRange): List<Boolean?> = range.map { getObject(it) }
+/**
+ * Collects the values at the indices in this range straight into the storage of a column,
+ * so primitive values can be added without boxing.
+ */
+private inline fun <T> IntRange.collectValues(
+    crossinline addValue: ColumnStorageBuilder<T>.(index: Int) -> Unit,
+): ColumnStorage<T> {
+    val range = this
+    return buildColumnStorage(if (range.isEmpty()) 0 else range.last - range.first + 1) {
+        for (index in range) addValue(index)
+    }
+}
 
-private fun UInt1Vector.values(range: IntRange): List<Short?> = range.map { getObjectNoOverflow(it) }
+private fun BitVector.values(range: IntRange): List<Boolean?> =
+    range.collectValues { if (isNull(it)) addNull() else addBoolean(get(it) != 0) }
 
-private fun UInt2Vector.values(range: IntRange): List<Int?> = range.map { getObject(it)?.code }
+private fun UInt1Vector.values(range: IntRange): List<Short?> = range.collectValues { add(getObjectNoOverflow(it)) }
 
-private fun UInt4Vector.values(range: IntRange): List<Long?> = range.map { getObjectNoOverflow(it) }
+private fun UInt2Vector.values(range: IntRange): List<Int?> =
+    range.collectValues { if (isNull(it)) addNull() else addInt(get(it).code) }
 
-private fun UInt8Vector.values(range: IntRange): List<BigInteger?> = range.map { getObjectNoOverflow(it) }
+private fun UInt4Vector.values(range: IntRange): List<Long?> = range.collectValues { add(getObjectNoOverflow(it)) }
 
-private fun TinyIntVector.values(range: IntRange): List<Byte?> = range.map { getObject(it) }
+private fun UInt8Vector.values(range: IntRange): List<BigInteger?> =
+    range.collectValues { add(getObjectNoOverflow(it)) }
 
-private fun SmallIntVector.values(range: IntRange): List<Short?> = range.map { getObject(it) }
+private fun TinyIntVector.values(range: IntRange): List<Byte?> =
+    range.collectValues { if (isNull(it)) addNull() else addByte(get(it)) }
 
-private fun IntVector.values(range: IntRange): List<Int?> = range.map { getObject(it) }
+private fun SmallIntVector.values(range: IntRange): List<Short?> =
+    range.collectValues { if (isNull(it)) addNull() else addShort(get(it)) }
 
-private fun BigIntVector.values(range: IntRange): List<Long?> = range.map { getObject(it) }
+private fun IntVector.values(range: IntRange): List<Int?> =
+    range.collectValues { if (isNull(it)) addNull() else addInt(get(it)) }
 
-private fun DecimalVector.values(range: IntRange): List<BigDecimal?> = range.map { getObject(it) }
+private fun BigIntVector.values(range: IntRange): List<Long?> =
+    range.collectValues { if (isNull(it)) addNull() else addLong(get(it)) }
 
-private fun Decimal256Vector.values(range: IntRange): List<BigDecimal?> = range.map { getObject(it) }
+private fun DecimalVector.values(range: IntRange): List<BigDecimal?> = range.collectValues { add(getObject(it)) }
 
-private fun Float4Vector.values(range: IntRange): List<Float?> = range.map { getObject(it) }
+private fun Decimal256Vector.values(range: IntRange): List<BigDecimal?> = range.collectValues { add(getObject(it)) }
 
-private fun Float8Vector.values(range: IntRange): List<Double?> = range.map { getObject(it) }
+private fun Float4Vector.values(range: IntRange): List<Float?> =
+    range.collectValues { if (isNull(it)) addNull() else addFloat(get(it)) }
+
+private fun Float8Vector.values(range: IntRange): List<Double?> =
+    range.collectValues { if (isNull(it)) addNull() else addDouble(get(it)) }
 
 // `getObject` returns `null` for an unset slot, so it must be navigated safely — every neighbouring helper
 // guards against nulls, and omitting it here threw a NullPointerException on any nullable duration column.
-private fun DurationVector.values(range: IntRange): List<Duration?> = range.map { getObject(it)?.toKotlinDuration() }
+private fun DurationVector.values(range: IntRange): List<Duration?> =
+    range.collectValues { add(getObject(it)?.toKotlinDuration()) }
 
 private fun DateDayVector.values(range: IntRange): List<LocalDate?> =
-    range.map {
-        if (getObject(it) == null) {
-            null
+    range.collectValues {
+        if (isNull(it)) {
+            addNull()
         } else {
-            DateUtility.getLocalDateTimeFromEpochMilli(getObject(it).toLong() * DateUtility.daysToStandardMillis)
-                .toLocalDate()
-                .toKotlinLocalDate()
+            add(
+                DateUtility.getLocalDateTimeFromEpochMilli(get(it).toLong() * DateUtility.daysToStandardMillis)
+                    .toLocalDate()
+                    .toKotlinLocalDate(),
+            )
         }
     }
 
 private fun DateMilliVector.values(range: IntRange): List<LocalDateTime?> =
-    range.map { getObject(it)?.toKotlinLocalDateTime() }
+    range.collectValues { add(getObject(it)?.toKotlinLocalDateTime()) }
 
 private fun TimeNanoVector.values(range: IntRange): List<LocalTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            JavaLocalTime.ofNanoOfDay(get(it)).toKotlinLocalTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(JavaLocalTime.ofNanoOfDay(get(it)).toKotlinLocalTime())
     }
 
 private fun TimeMicroVector.values(range: IntRange): List<LocalTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            JavaLocalTime.ofNanoOfDay(getObject(it) * 1000).toKotlinLocalTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(JavaLocalTime.ofNanoOfDay(getObject(it) * 1000).toKotlinLocalTime())
     }
 
 private fun TimeMilliVector.values(range: IntRange): List<LocalTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            JavaLocalTime.ofNanoOfDay(get(it).toLong() * 1000_000).toKotlinLocalTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(JavaLocalTime.ofNanoOfDay(get(it).toLong() * 1000_000).toKotlinLocalTime())
     }
 
 private fun TimeSecVector.values(range: IntRange): List<LocalTime?> =
-    range.map { getObject(it)?.let { JavaLocalTime.ofSecondOfDay(it.toLong()).toKotlinLocalTime() } }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(JavaLocalTime.ofSecondOfDay(get(it).toLong()).toKotlinLocalTime())
+    }
 
 private fun TimeStampNanoVector.values(range: IntRange): List<LocalDateTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            getObject(it).toKotlinLocalDateTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(getObject(it).toKotlinLocalDateTime())
     }
 
 private fun TimeStampMicroVector.values(range: IntRange): List<LocalDateTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            getObject(it).toKotlinLocalDateTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(getObject(it).toKotlinLocalDateTime())
     }
 
 private fun TimeStampMilliVector.values(range: IntRange): List<LocalDateTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            getObject(it).toKotlinLocalDateTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(getObject(it).toKotlinLocalDateTime())
     }
 
 private fun TimeStampSecVector.values(range: IntRange): List<LocalDateTime?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            getObject(it).toKotlinLocalDateTime()
-        }
+    range.collectValues {
+        if (isNull(it)) addNull() else add(getObject(it).toKotlinLocalDateTime())
     }
 
 /**
@@ -249,7 +254,7 @@ private fun TimeStampSecVector.values(range: IntRange): List<LocalDateTime?> =
  */
 private fun TimeStampVector.instantValues(range: IntRange): List<Instant?> {
     val unitsPerSecond = (field.type as ArrowType.Timestamp).unit.perSecond
-    return range.map { if (isNull(it)) null else epochToInstant(get(it), unitsPerSecond) }
+    return range.collectValues { if (isNull(it)) addNull() else add(epochToInstant(get(it), unitsPerSecond)) }
 }
 
 /**
@@ -263,64 +268,25 @@ private fun epochToInstant(value: Long, unitsPerSecond: Long): Instant =
         nanosecondAdjustment = value.mod(unitsPerSecond) * (NANOS_PER_SECOND / unitsPerSecond),
     )
 
-private fun NullVector.values(range: IntRange): List<Nothing?> =
-    range.map {
-        getObject(it) as Nothing?
-    }
+private fun NullVector.values(range: IntRange): List<Nothing?> = range.collectValues { addNull() }
 
 private fun VarCharVector.values(range: IntRange): List<String?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            String(get(it))
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun LargeVarCharVector.values(range: IntRange): List<String?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            String(get(it))
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun ViewVarCharVector.values(range: IntRange): List<String?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            String(get(it))
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun VarBinaryVector.values(range: IntRange): List<ByteArray?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            get(it)
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(get(it)) }
 
 private fun LargeVarBinaryVector.values(range: IntRange): List<ByteArray?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            get(it)
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(get(it)) }
 
 private fun ViewVarBinaryVector.values(range: IntRange): List<ByteArray?> =
-    range.map {
-        if (isNull(it)) {
-            null
-        } else {
-            get(it)
-        }
-    }
+    range.collectValues { if (isNull(it)) addNull() else add(get(it)) }
 
 internal fun nothingType(nullable: Boolean): KType =
     if (nullable) {
@@ -374,7 +340,9 @@ private fun AnyBaseCol.injectNullsAt(isNull: BooleanArray): AnyBaseCol =
             val emptyFrame = DataFrame.empty(frameColumn.schema.value)
             DataColumn.createFrameColumn(
                 name = name(),
-                groups = frameColumn.toList().mapIndexed { i, frame -> if (isNull[i]) emptyFrame else frame },
+                groups = frameColumn.values().withIndex().mapToColumnStorage { (i, frame) ->
+                    if (isNull[i]) emptyFrame else frame
+                },
                 schema = frameColumn.schema,
             )
         }
@@ -382,7 +350,7 @@ private fun AnyBaseCol.injectNullsAt(isNull: BooleanArray): AnyBaseCol =
         ColumnKind.Value ->
             DataColumn.createValueColumn(
                 name = name(),
-                values = toList().mapIndexed { i, value -> if (isNull[i]) null else value },
+                values = values().withIndex().mapToColumnStorage { (i, value) -> if (isNull[i]) null else value },
                 type = type().withNullability(true),
                 infer = Infer.None,
             )
@@ -526,7 +494,7 @@ private fun readListVector(
         val maskFirst = if (range.isEmpty()) 0 else accessor.getElementStartIndex(range.first)
         val maskLast = if (range.isEmpty()) 0 else minOf(accessor.getElementEndIndex(range.last), dataVector.valueCount)
         val batchNullMask = dataVector.nullMaskOrNull(maskFirst until maskLast)
-        val frames = range.map { i ->
+        val frames = range.mapToColumnStorage { i ->
             val start = accessor.getElementStartIndex(i)
             val end = accessor.getElementEndIndex(i)
             val columns = structField.children.map { childField ->
@@ -544,7 +512,7 @@ private fun readListVector(
         DataColumn.createFrameColumn(field.name, frames)
     } else {
         val elementField = field.children.single()
-        val fieldsData = range.map { i ->
+        val fieldsData = range.mapToColumnStorage { i ->
             if (accessor.isNull(i)) {
                 null
             } else {
@@ -563,7 +531,7 @@ private fun readListVector(
             nullable = listNullable,
         )
 
-        DataColumn.createValueColumn(field.name, fieldsData.map { it?.values() }, listType)
+        DataColumn.createValueColumn(field.name, fieldsData.mapToColumnStorage { it?.values() }, listType)
     }
 }
 

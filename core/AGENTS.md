@@ -29,6 +29,31 @@ Top-level public interfaces, each in its own file at `…/`:
   `DataFrame`. This is how nested/JSON-like structures are represented.
 - `FrameColumn<T>` (`columns/FrameColumn.kt`) — each cell is itself a `DataFrame` (produced by `groupBy`).
 
+Value and frame columns (`impl/columns/DataColumnImpl.kt`) keep their values in **`ColumnStorage`**
+(`impl/columns/ColumnStorage.kt`): an immutable `List` view over a pods4k Immutable Array, with primitive arrays
+for primitive types; for nullable ones (`Int?`, …) a `NullMask` bitmap marks the `null` values, and storage
+without `null` values has no mask. `ColumnStorage.isNull(index)` checks without boxing. Lists passed to a column
+are copied once; existing `ColumnStorage` is shared as is. When building a column from another column's rows, use
+`ColumnStorage.slice` (no intermediate list, no boxing).
+When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
+`mapToColumnStorage`), which keeps primitives unboxed; `DataColumnImpl` and its subclasses only accept `ColumnStorage`.
+Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
+storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
+the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
+the only `when` over the kinds of number storage, and put this fast path next to the regular implementation of its
+operation (e.g. `math/mean.kt`, `api/Nulls.kt`). Use `DataColumn.numberStorageOrNull()` to get the storage: it's only
+the storage of a column if its values are of the column's type, which isn't checked outside debug mode.
+An `Aggregator` gets fast paths via `columnFastPath` (one column, used by `aggregateSingleColumn`), `columnsFastPath`
+(the flattened values of multiple columns, used by `FlatteningMultipleColumnsHandler`) and `indexOfResultFastPath`
+(the index of the selected value, used by `minBy`/`maxBy`). Fast paths must give **exactly** the result of the regular
+path (same value, `-0.0`/`NaN` included, and same class), so they do the same arithmetic in the same order:
+`ColumnFastPathTest` and `CumSumStorageTest` check that for every number type, and `PrimitiveStorageFastPathTest`
+compares other operations on primitive storage with the same values in reference storage.
+To select rows, pass `RowIndices` (e.g. from `rowIndicesWhere`, as `filter` and `dropNulls` do) instead of a
+`List<Int>`: `ColumnStorage.slice` reads its `IntArray` directly instead of unboxing each index.
+The I/O modules (`dataframe-csv`, `-json`, `-excel`, `-arrow`, `-jdbc`) use these internals via `friendPaths` into
+`:core`, which also makes `:core`'s other `internal` declarations visible there, so watch for overload ambiguities.
+
 Type aliases in `aliases.kt`: `AnyFrame`/`AnyRow`/`AnyCol` and the DSL lambda aliases `ColumnsSelector<T,C>`,
 `ColumnSelector<T,C>`, `RowFilter<T>`, `RowExpression`, etc. The `columns/` package holds the lower-level
 abstractions the DSL resolves against: `BaseColumn`, `ColumnReference`, `ColumnAccessor`, `ColumnSet`,

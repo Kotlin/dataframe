@@ -8,6 +8,7 @@ import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.types.shouldBeInstanceOf
 import kotlinx.datetime.LocalDateTime
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlinx.dataframe.DataFrame
@@ -24,6 +25,11 @@ import org.jetbrains.kotlinx.dataframe.api.parser
 import org.jetbrains.kotlinx.dataframe.api.print
 import org.jetbrains.kotlinx.dataframe.api.schema
 import org.jetbrains.kotlinx.dataframe.api.toStr
+import org.jetbrains.kotlinx.dataframe.impl.columns.BooleanColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.CharColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.io.FastDoubleParser
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
 import org.junit.After
@@ -671,6 +677,29 @@ class DelimCsvTsvTests {
         df2 shouldBe df1
 
         DataFrame.parser.resetToDefault()
+    }
+
+    @Test
+    fun `columns are read into primitive storage`() {
+        @Language("csv")
+        val csv =
+            """
+            int,long,double,boolean,char,string,nullableInt
+            1,3000000000,1.5,true,a,xx,1
+            2,4000000000,2.5,false,b,yy,
+            """.trimIndent()
+
+        val df = DataFrame.readCsvStr(csv)
+        df["int"].values().shouldBeInstanceOf<IntColumnStorage>()
+        df["long"].values().shouldBeInstanceOf<LongColumnStorage>()
+        df["double"].values().shouldBeInstanceOf<DoubleColumnStorage>()
+        df["boolean"].values().shouldBeInstanceOf<BooleanColumnStorage>()
+        df["char"].values().shouldBeInstanceOf<CharColumnStorage>()
+        df["char"].values() shouldBe listOf('a', 'b')
+        df["string"].values() shouldBe listOf("xx", "yy")
+        df["nullableInt"].type() shouldBe typeOf<Int?>()
+        df["nullableInt"].values() shouldBe listOf(1, null)
+        df["nullableInt"].values().shouldBeInstanceOf<IntColumnStorage>()
     }
 
     @Test

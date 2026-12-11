@@ -8,15 +8,20 @@ import org.jetbrains.kotlinx.dataframe.impl.isArray
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveArray
 import org.jetbrains.kotlinx.dataframe.io.renderToString
 import org.jetbrains.kotlinx.dataframe.kind
-import java.util.Collections
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
 import kotlin.reflect.full.isSubclassOf
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.typeOf
 
+/**
+ * @param values the values of this column. Taking [ColumnStorage] instead of any [List] makes internal code
+ *   build storage directly (e.g. with [ColumnStorageBuilder] or [ColumnStorage.slice]) instead of a list that would
+ *   need to be copied. Lists from the outside are converted with [toColumnStorage] by the public factories,
+ *   like [DataColumn.createValueColumn].
+ */
 internal abstract class DataColumnImpl<T>(
-    protected val values: List<T>,
+    protected val values: ColumnStorage<T>,
     val name: String,
     val type: KType,
     distinct: Lazy<Set<T>>? = null,
@@ -57,8 +62,8 @@ internal abstract class DataColumnImpl<T>(
     override fun name() = name
 
     @RequiredByIntellijPlugin
-    // a read-only view: a downcast to MutableList can no longer mutate the column storage
-    override fun values(): List<T> = Collections.unmodifiableList(values)
+    // ColumnStorage is immutable: a downcast to MutableList cannot mutate it, so no read-only wrapper is needed
+    override fun values(): List<T> = values
 
     @RequiredByIntellijPlugin
     override fun type() = type
@@ -82,10 +87,12 @@ internal abstract class DataColumnImpl<T>(
 
     override fun hashCode() = hashCode
 
-    override operator fun get(range: IntRange) =
-        createWithValues(
-            if (range.isEmpty()) emptyList() else values.subList(range.first, range.last + 1),
-        )
+    override operator fun get(range: IntRange): DataColumn<T> {
+        if (!range.isEmpty() && (range.first < 0 || range.last >= values.size)) {
+            throw IndexOutOfBoundsException("Range $range is out of bounds for column '$name' of size ${values.size}")
+        }
+        return createWithValues(values.slice(range))
+    }
 
-    protected abstract fun createWithValues(values: List<T>, hasNulls: Boolean? = null): DataColumn<T>
+    protected abstract fun createWithValues(values: ColumnStorage<T>): DataColumn<T>
 }

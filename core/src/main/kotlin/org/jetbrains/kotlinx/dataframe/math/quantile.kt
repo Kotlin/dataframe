@@ -2,6 +2,8 @@ package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.api.isNaN
 import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -9,6 +11,7 @@ import org.jetbrains.kotlinx.dataframe.impl.renderType
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.round
+import kotlin.random.Random
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
@@ -283,13 +286,8 @@ internal sealed interface QuantileEstimationMethod<Value : Comparable<Value>, In
         }
 
         private interface PieceWiseLinear : Interpolating {
-            override fun quantile(p: Double, values: List<Double>): Double {
-                val h = oneBasedIndexOfQuantile(p, values.size)
-                return values.quickSelect(floor(h).toInt() - 1) + (h - floor(h)) * (
-                    values.quickSelect(ceil(h).toInt() - 1) -
-                        values.quickSelect(floor(h).toInt() - 1)
-                )
-            }
+            override fun quantile(p: Double, values: List<Double>): Double =
+                quantile(p, values.size) { k -> values.quickSelect(k) }
         }
     }
 
@@ -301,6 +299,22 @@ internal sealed interface QuantileEstimationMethod<Value : Comparable<Value>, In
         val R7 = Interpolating.R7
         val R8 = Interpolating.R8
     }
+}
+
+/**
+ * The [p]-quantile of [count] values, given the [k]th smallest of them (zero-based): interpolated linearly
+ * between the two values around the index of the quantile. All [QuantileEstimationMethod.Interpolating] methods do so.
+ */
+internal inline fun QuantileEstimationMethod.Interpolating.quantile(
+    p: Double,
+    count: Int,
+    kthSmallest: (k: Int) -> Double,
+): Double {
+    val h = oneBasedIndexOfQuantile(p, count)
+    return kthSmallest(floor(h).toInt() - 1) + (h - floor(h)) * (
+        kthSmallest(ceil(h).toInt() - 1) -
+            kthSmallest(floor(h).toInt() - 1)
+    )
 }
 
 // overload to get the right comparable type
@@ -372,7 +386,67 @@ internal fun <T : Comparable<T>> List<T>.quickSelect(k: Int): T {
     return list[0]
 }
 
+/**
+ * The [k]th smallest (zero-based) of the first [size] values, by the total order of [Double.compareTo]
+ * (so `-0.0 < 0.0`), like [List.quickSelect] for boxed values. Reorders the values.
+ */
+internal fun DoubleArray.quickSelect(k: Int, size: Int = this.size): Double {
+    if (k < 0 || k >= size) throw IndexOutOfBoundsException("k = $k, size = $size")
+    var from = 0
+    var to = size - 1
+    while (from < to) {
+        // partition around a random pivot: values < pivot, then values == pivot, then values > pivot
+        val pivot = this[Random.nextInt(from, to + 1)]
+        var lessEnd = from
+        var greaterStart = to + 1
+        var i = from
+        while (i < greaterStart) {
+            val comparison = this[i].compareTo(pivot)
+            when {
+                comparison < 0 -> swap(i++, lessEnd++)
+                comparison > 0 -> swap(i, --greaterStart)
+                else -> i++
+            }
+        }
+        when {
+            k < lessEnd -> to = lessEnd - 1
+            k < greaterStart -> return pivot
+            else -> from = greaterStart
+        }
+    }
+    return this[from]
+}
+
+private fun DoubleArray.swap(i: Int, j: Int) {
+    val value = this[i]
+    this[i] = this[j]
+    this[j] = value
+}
+
 internal data class IndexedComparable<T : Comparable<T>>(val index: Int, val value: T) :
     Comparable<IndexedComparable<T>> {
     override fun compareTo(other: IndexedComparable<T>): Int = value.compareTo(other.value)
+}
+
+/**
+ * Fast path of [Sequence.quantileOrNull] for the values of number storages, as [Double]s, with the method used for
+ * primitive numbers: the storages of one or more columns, as if their values were flattened.
+ */
+internal fun List<NumberColumnStorage<*>>.quantileOrNull(p: Double, skipNaN: Boolean): Double? {
+    if (p !in 0.0..1.0) error("Quantile must be in range [0, 1]")
+    val values = DoubleArray(sumOf { it.size - (it.nulls?.nullCount ?: 0) })
+    var count = 0
+    forEachDouble { value ->
+        when {
+            !value.isNaN() -> values[count++] = value
+
+            // propagate NaN if they are not to be skipped
+            !skipNaN -> return Double.NaN
+        }
+    }
+    return when (count) {
+        0 -> null
+        1 -> values[0]
+        else -> QuantileEstimationMethod.R8.quantile(p, count) { k -> values.quickSelect(k, count) }
+    }
 }

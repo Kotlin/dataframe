@@ -3,8 +3,10 @@ package org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.asSequence
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.aggregationHandlers.SelectingAggregationHandler
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.StatisticResult
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnInternal
+import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
 import kotlin.reflect.KType
 
 /**
@@ -28,8 +30,9 @@ public interface AggregatorAggregationHandler<in Value : Any, out Return : Any?>
 
     /**
      * Aggregates the data in the given column and computes a single resulting value.
-     * Calls [aggregateSequence]. It tries to exploit a cache for statistics which can be accessed by
-     * [ValueColumnInternal]
+     * Calls the [columnFastPath][Aggregator.columnFastPath] if the column's values are stored in matching
+     * [NumberColumnStorage], else [aggregateSequence]. It tries to exploit a cache for statistics which can be
+     * accessed by [ValueColumnInternal]
      */
     public fun aggregateSingleColumn(column: DataColumn<Value?>): Return {
         if (column is ValueColumnInternal<*>) {
@@ -42,13 +45,17 @@ public interface AggregatorAggregationHandler<in Value : Any, out Return : Any?>
             if (desiredStatistic != null) {
                 return desiredStatistic.value as Return
             }
-            val statisticValue = aggregateSequence(
-                values = column.asSequence(),
-                valueType = column.type().toValueType(),
-            )
+            val statisticValue = aggregateColumnValues(column)
             column.putStatisticCache(statisticName, parameters, StatisticResult(statisticValue))
             return aggregateSingleColumn(column)
         }
+        return aggregateColumnValues(column)
+    }
+
+    private fun aggregateColumnValues(column: DataColumn<Value?>): Return {
+        val fastPath = aggregator?.columnFastPath
+        val values = column.numberStorageOrNull()
+        if (fastPath != null && values != null) return fastPath(values)
         return aggregateSequence(
             values = column.asSequence(),
             valueType = column.type().toValueType(),

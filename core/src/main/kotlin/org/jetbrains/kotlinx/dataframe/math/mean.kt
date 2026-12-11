@@ -2,6 +2,8 @@ package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.api.skipNaNDefault
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.impl.renderType
 import java.math.BigDecimal
@@ -63,6 +65,20 @@ internal fun Sequence<Double>.mean(skipNaN: Boolean = skipNaNDefault): Double {
             }
         }
         sum += element
+        count++
+    }
+    return if (count > 0) sum / count else Double.NaN
+}
+
+/** Fast path of [Sequence.mean] for the values of number storage, as [Double]s. */
+internal fun NumberColumnStorage<*>.mean(skipNaN: Boolean): Double {
+    var count = 0
+    var sum = 0.0
+    forEachDouble { _, value ->
+        if (value.isNaN()) {
+            if (skipNaN) return@forEachDouble else return Double.NaN
+        }
+        sum += value
         count++
     }
     return if (count > 0) sum / count else Double.NaN

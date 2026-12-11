@@ -16,6 +16,7 @@ import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.toColumn
 import org.jetbrains.kotlinx.dataframe.api.toInt
 import org.jetbrains.kotlinx.dataframe.impl.DataFrameSize
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
 import org.jetbrains.kotlinx.dataframe.size
 import org.jetbrains.kotlinx.dataframe.type
 import org.junit.Test
@@ -124,6 +125,13 @@ class XlsxTest {
         val readExcel = DataFrame.readExcel(testResource("empty_cell.xls"), "Sheet1")
         readExcel shouldBe dataFrameOf("col1", "col2")(1.0, null)
         readExcel["col2"].hasNulls() shouldBe true
+    }
+
+    @Test
+    fun `numerical columns are read into primitive storage`() {
+        val df = DataFrame.readExcel(testResource("sample.xls"), "Sheet1")
+        df["col1"].values().shouldBeInstanceOf<DoubleColumnStorage>()
+        df["col2"].values().shouldBeInstanceOf<DoubleColumnStorage>()
     }
 
     @Test

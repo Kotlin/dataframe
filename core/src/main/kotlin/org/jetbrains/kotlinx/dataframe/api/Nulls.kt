@@ -21,6 +21,11 @@ import org.jetbrains.kotlinx.dataframe.documentation.NA
 import org.jetbrains.kotlinx.dataframe.documentation.`NaN`
 import org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns
 import org.jetbrains.kotlinx.dataframe.get
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IndexPredicate
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.rowIndicesWhere
 import org.jetbrains.kotlinx.dataframe.typeClass
 import org.jetbrains.kotlinx.dataframe.util.DEPRECATED_ACCESS_API
 import kotlin.contracts.ExperimentalContracts
@@ -141,6 +146,56 @@ internal inline val Any?.isNA: Boolean
     }
 
 internal inline val AnyCol.canHaveNaN: Boolean get() = typeClass.let { it == Double::class || it == Float::class }
+
+// region missing values by index, without boxing primitive values
+
+/** Tests whether the value at an index of this column is `null`, like `this[index] == null`. */
+private fun AnyCol.isNullAt(): IndexPredicate =
+    when (val values = values()) {
+        is PrimitiveColumnStorage<*> -> IndexPredicate(values::isNull)
+        else -> IndexPredicate { this[it] == null }
+    }
+
+/** Tests whether the value at an index of this column is [`NaN`][NaN], like `this[index].isNaN`. */
+private fun AnyCol.isNaNAt(): IndexPredicate =
+    when (val values = values()) {
+        is DoubleColumnStorage -> IndexPredicate { !values.isNull(it) && values.getDouble(it).isNaN() }
+        is FloatColumnStorage -> IndexPredicate { !values.isNull(it) && values.getFloat(it).isNaN() }
+        is PrimitiveColumnStorage<*> -> IndexPredicate { false }
+        else -> IndexPredicate { this[it].isNaN }
+    }
+
+/** Tests whether the value at an index of this column is [`NA`][NA], like `this[index].isNA`. */
+private fun AnyCol.isNAAt(): IndexPredicate =
+    when (val values = values()) {
+        is PrimitiveColumnStorage<*> -> isNaNAt().let { isNaN ->
+            IndexPredicate { values.isNull(it) || isNaN.test(it) }
+        }
+
+        else -> IndexPredicate { this[it].isNA }
+    }
+
+/**
+ * Like [drop][DataFrame.drop] of the rows where [isMissing] holds for any of [columns],
+ * or, [whereAll], for all of them.
+ */
+private fun <T> DataFrame<T>.dropMissing(
+    columns: List<AnyCol>,
+    whereAll: Boolean,
+    isMissing: (AnyCol) -> IndexPredicate,
+): DataFrame<T> {
+    val tests = columns.map(isMissing).toTypedArray()
+    val kept = rowIndicesWhere(rowsCount()) { index ->
+        if (whereAll) tests.any { !it.test(index) } else tests.none { it.test(index) }
+    }
+    return get(kept)
+}
+
+/** Like [filter][DataColumn.filter] of the values for which [isMissing] doesn't hold. */
+private fun <T> DataColumn<T>.dropMissing(isMissing: IndexPredicate): DataColumn<T> =
+    get(rowIndicesWhere(size()) { !isMissing.test(it) })
+
+// endregion
 
 /**
  * Is `true` when [this] column can have [`NA`] values.
@@ -384,14 +439,8 @@ private typealias CommonDropNullsFunctionDoc = Nothing
  */
 @Refine
 @Interpretable("DropNulls0")
-public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> {
-    val cols = this[columns]
-    return if (whereAllNull) {
-        drop { row -> cols.all { col -> col[row] == null } }
-    } else {
-        drop { row -> cols.any { col -> col[row] == null } }
-    }
-}
+public fun <T> DataFrame<T>.dropNulls(whereAllNull: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> =
+    dropMissing(this[columns], whereAllNull) { it.isNullAt() }
 
 @Refine
 @Interpretable("DropNulls0")
@@ -455,7 +504,7 @@ public fun <T> DataFrame<T>.dropNulls(vararg columns: ColumnReference<*>, whereA
  * For more information: {@include [DocumentationUrls.Drop.DropNulls]}
  */
 public fun <T> DataColumn<T?>.dropNulls(): DataColumn<T> =
-    (if (!hasNulls()) this else filter { it != null }) as DataColumn<T>
+    (if (!hasNulls()) this else dropMissing(isNullAt())) as DataColumn<T>
 
 // endregion
 
@@ -511,14 +560,8 @@ private typealias CommonDropNAFunctionDoc = Nothing
  */
 @Refine
 @Interpretable("DropNa0")
-public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> {
-    val cols = this[columns]
-    return if (whereAllNA) {
-        drop { cols.all { this[it].isNA } }
-    } else {
-        drop { cols.any { this[it].isNA } }
-    }
-}
+public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> =
+    dropMissing(this[columns], whereAllNA) { it.isNAAt() }
 
 /**
  * @include [CommonDropNAFunctionDoc]
@@ -574,8 +617,8 @@ public fun <T> DataFrame<T>.dropNA(whereAllNA: Boolean = false): DataFrame<T> = 
  */
 public fun <T> DataColumn<T?>.dropNA(): DataColumn<T> =
     when (typeClass) {
-        Double::class, Float::class -> filter { !it.isNA }.cast()
-        else -> (if (!hasNulls()) this else filter { it != null }) as DataColumn<T>
+        Double::class, Float::class -> dropMissing(isNAAt()).cast()
+        else -> (if (!hasNulls()) this else dropMissing(isNullAt())) as DataColumn<T>
     }
 
 // endregion
@@ -630,14 +673,8 @@ private typealias CommonDropNaNsFunctionDoc = Nothing
  * @include [DropNaNs.WhereAllNaNParam]
  * @include [DropDslParam]
  */
-public fun <T> DataFrame<T>.dropNaNs(whereAllNaN: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> {
-    val cols = this[columns]
-    return if (whereAllNaN) {
-        drop { cols.all { this[it].isNaN } }
-    } else {
-        drop { cols.any { this[it].isNaN } }
-    }
-}
+public fun <T> DataFrame<T>.dropNaNs(whereAllNaN: Boolean = false, columns: ColumnsSelector<T, *>): DataFrame<T> =
+    dropMissing(this[columns], whereAllNaN) { it.isNaNAt() }
 
 /**
  * @include [CommonDropNaNsFunctionDoc]
@@ -689,7 +726,7 @@ public fun <T> DataFrame<T>.dropNaNs(whereAllNaN: Boolean = false): DataFrame<T>
  */
 public fun <T> DataColumn<T>.dropNaNs(): DataColumn<T> =
     when (typeClass) {
-        Double::class, Float::class -> filter { !it.isNaN }.cast()
+        Double::class, Float::class -> dropMissing(isNaNAt()).cast()
         else -> this
     }
 

@@ -9,6 +9,7 @@ import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.columnNames
 import org.jetbrains.kotlinx.dataframe.api.columnOf
 import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
+import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.max
 import org.jetbrains.kotlinx.dataframe.api.maxBy
 import org.jetbrains.kotlinx.dataframe.api.maxByOrNull
@@ -17,6 +18,7 @@ import org.jetbrains.kotlinx.dataframe.api.maxOf
 import org.jetbrains.kotlinx.dataframe.api.maxOfOrNull
 import org.jetbrains.kotlinx.dataframe.api.maxOrNull
 import org.jetbrains.kotlinx.dataframe.api.rowMaxOf
+import org.jetbrains.kotlinx.dataframe.api.values
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.junit.Ignore
 import org.junit.Test
@@ -235,6 +237,42 @@ class MaxTests {
         // Test max of all columns as a single value
         // TODO https://github.com/Kotlin/dataframe/issues/1113
         df.max("a", "b", "c") shouldBe 9
+    }
+
+    @Test
+    fun `maxBy with NaN values`() {
+        val df = dataFrameOf("g", "i", "x")(
+            "a",
+            0,
+            1.0,
+            "b",
+            1,
+            Double.NaN,
+            "a",
+            2,
+            5.0,
+            "b",
+            3,
+            Double.NaN,
+            "a",
+            4,
+            2.0,
+            "b",
+            5,
+            7.0,
+        )
+        // the first NaN is selected, unless NaN values are skipped, also when selecting the column by name
+        df.maxBy("x")["i"] shouldBe 1
+        df.maxBy("x", skipNaN = true)["i"] shouldBe 5
+        df.maxBy { "x"<Double>() }["i"] shouldBe 1
+        df.maxBy(skipNaN = true) { "x"<Double>() }["i"] shouldBe 5
+
+        df.groupBy("g").maxBy("x").values()["i"].toList() shouldBe listOf(2, 1)
+        df.groupBy("g").maxBy("x", skipNaN = true).values()["i"].toList() shouldBe listOf(2, 5)
+
+        val onlyNaN = dataFrameOf("x")(Double.NaN, Double.NaN)
+        (onlyNaN.maxByOrNull("x")!!["x"] as Double).shouldBeNaN()
+        onlyNaN.maxByOrNull("x", skipNaN = true).shouldBeNull()
     }
 
     @[Test Suppress("ktlint:standard:argument-list-wrapping")]

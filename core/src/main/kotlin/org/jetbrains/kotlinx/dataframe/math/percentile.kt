@@ -1,6 +1,7 @@
 package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -101,4 +102,14 @@ internal fun <T : Comparable<T & Any>?> Sequence<T>.indexOfPercentile(
         method = QuantileEstimationMethod.R3,
         name = "percentile",
     )
+}
+
+/**
+ * Fast path of [Sequence.percentileOrNull] for the values of number storages, interpolated between [Double]s,
+ * like for any primitive numbers: the storages of one or more columns, as if their values were flattened.
+ */
+internal fun List<NumberColumnStorage<*>>.percentileOrNull(percentile: Double, skipNaN: Boolean): Double? {
+    if (percentile !in 0.0..100.0) error("Percentile must be in range [0, 100]")
+    // percentile of 25.0 means the 25th 100-quantile, so 25 / 100 = 0.25
+    return quantileOrNull(percentile / 100.0, skipNaN)
 }

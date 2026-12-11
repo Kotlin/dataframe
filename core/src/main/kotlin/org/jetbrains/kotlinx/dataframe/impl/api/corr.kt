@@ -1,6 +1,7 @@
 package org.jetbrains.kotlinx.dataframe.impl.api
 
 import org.jetbrains.kotlinx.dataframe.ColumnsSelector
+import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.DataFrame
 import org.jetbrains.kotlinx.dataframe.api.Corr
 import org.jetbrains.kotlinx.dataframe.api.asSequence
@@ -12,16 +13,17 @@ import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.getColumnsWithPaths
 import org.jetbrains.kotlinx.dataframe.api.isColumnGroup
 import org.jetbrains.kotlinx.dataframe.api.isSuitableForCorr
+import org.jetbrains.kotlinx.dataframe.api.skipNaNDefault
 import org.jetbrains.kotlinx.dataframe.api.toValueColumn
 import org.jetbrains.kotlinx.dataframe.columns.ColumnPath
 import org.jetbrains.kotlinx.dataframe.columns.ColumnWithPath
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
+import org.jetbrains.kotlinx.dataframe.indices
 import org.jetbrains.kotlinx.dataframe.math.calculateBasicStatsOrNull
-import org.jetbrains.kotlinx.dataframe.nrow
 import kotlin.math.sqrt
 
 internal fun <T, C, R> Corr<T, C>.corrImpl(otherColumns: ColumnsSelector<T, R>): DataFrame<T> {
-    val len = df.nrow
-
     fun <P> List<ColumnWithPath<P>>.unpackColumnGroups() =
         flatMap {
             // extract nested number columns from ColumnGroups
@@ -54,8 +56,9 @@ internal fun <T, C, R> Corr<T, C>.corrImpl(otherColumns: ColumnsSelector<T, R>):
         }
     }
 
-    val stdMeans = cols.mapValues {
-        it.value.asSequence().calculateBasicStatsOrNull()
+    val stdMeans = cols.mapValues { (_, column) ->
+        column.numberStorageOrNull()?.let { listOf(it).calculateBasicStatsOrNull(skipNaNDefault) }
+            ?: column.asSequence().calculateBasicStatsOrNull()
     }
 
     val cache = mutableMapOf<Pair<ColumnPath, ColumnPath>, Double>()
@@ -70,8 +73,7 @@ internal fun <T, C, R> Corr<T, C>.corrImpl(otherColumns: ColumnsSelector<T, R>):
                 val s2 = stdMeans[c2.path]!!
                 val v1 = cols[c1.path]!!
                 val v2 = cols[c2.path]!!
-                val res = (0 until len)
-                    .sumOf { (v1[it] - s1.mean) * (v2[it] - s2.mean) } / sqrt(s1.variance * s2.variance)
+                val res = productOfDeviationsSum(v1, v2, s1.mean, s2.mean) / sqrt(s1.variance * s2.variance)
                 cache[c1.path to c2.path] = res
                 res
             }
@@ -80,4 +82,24 @@ internal fun <T, C, R> Corr<T, C>.corrImpl(otherColumns: ColumnsSelector<T, R>):
     }
 
     return dataFrameOf(listOf(index) + newColumns).castUnchecked()
+}
+
+/**
+ * The sum of the products of the deviations of the values of [column1] and [column2] from [mean1] and [mean2],
+ * reading the values unboxed if they're stored in [DoubleColumnStorage], in the same order either way.
+ */
+private fun productOfDeviationsSum(
+    column1: DataColumn<Double>,
+    column2: DataColumn<Double>,
+    mean1: Double,
+    mean2: Double,
+): Double {
+    val values1 = column1.values() as? DoubleColumnStorage
+    val values2 = column2.values() as? DoubleColumnStorage
+    if (values1 == null || values2 == null || values1.hasNulls() || values2.hasNulls()) {
+        return column1.indices.sumOf { (column1[it] - mean1) * (column2[it] - mean2) }
+    }
+    var sum = 0.0
+    for (i in column1.indices) sum += (values1.getDouble(i) - mean1) * (values2.getDouble(i) - mean2)
+    return sum
 }
