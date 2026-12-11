@@ -11,6 +11,7 @@ import com.danrusu.pods4k.immutableArrays.ImmutableLongArray
 import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 import com.danrusu.pods4k.immutableArrays.emptyImmutableArray
 import com.danrusu.pods4k.immutableArrays.toImmutableArray
+import com.danrusu.pods4k.immutableArrays.toMutableArray
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import java.util.BitSet
 import kotlin.reflect.KClass
@@ -47,7 +48,8 @@ public sealed class ColumnStorage<out T> :
     public abstract fun slice(range: IntRange): ColumnStorage<T>
 
     /** Copies the values at [indices] into new storage of the same kind, see [slice]. */
-    public fun slice(indices: Collection<Int>): ColumnStorage<T> = slice(indices.toIntArray())
+    public fun slice(indices: Collection<Int>): ColumnStorage<T> =
+        slice(if (indices is RowIndices) indices.array else indices.toIntArray())
 
     /** Whether any value is `null`. Doesn't search: every storage knows it from when it was created. */
     public abstract fun hasNulls(): Boolean
@@ -137,6 +139,34 @@ public sealed class NumberColumnStorage<out T : Number>(nulls: NullMask?) : Prim
 internal fun DataColumn<*>.numberStorageOrNull(): NumberColumnStorage<*>? =
     (values() as? NumberColumnStorage<*>)?.takeIf { it.valueClass == type().classifier }
 
+/**
+ * Row indices in an [IntArray], as a list, to select rows with, like in [DataColumn.get]:
+ * [ColumnStorage.slice] reads them without boxing them.
+ */
+@PublishedApi
+internal class RowIndices(
+    @JvmField val array: IntArray,
+) : AbstractList<Int>(),
+    RandomAccess {
+    override val size: Int get() = array.size
+
+    override fun get(index: Int): Int = array[index]
+}
+
+/** Tests the value at an index, without boxing the index. */
+internal fun interface IndexPredicate {
+    fun test(index: Int): Boolean
+}
+
+/** The indices of `0..<size` for which [predicate] holds, in order. */
+@PublishedApi
+internal inline fun rowIndicesWhere(size: Int, predicate: (index: Int) -> Boolean): RowIndices {
+    val indices = IntArray(size)
+    var count = 0
+    for (i in 0..<size) if (predicate(i)) indices[count++] = i
+    return RowIndices(if (count == size) indices else indices.copyOf(count))
+}
+
 /** Maps an index in new storage to the index of its value in the storage it's copied from. */
 internal fun interface SourceIndex {
     fun of(index: Int): Int
@@ -155,6 +185,9 @@ public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullM
 
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getInt(index: Int): Int = array[index]
+
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toIntArray(): IntArray = array.toMutableArray()
 
     override fun get(index: Int): Int? = array[index].let { if (isNull(index)) null else it }
 
@@ -181,6 +214,9 @@ public class LongColumnStorage(private val array: ImmutableLongArray, nulls: Nul
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getLong(index: Int): Long = array[index]
 
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toLongArray(): LongArray = array.toMutableArray()
+
     override fun get(index: Int): Long? = array[index].let { if (isNull(index)) null else it }
 
     override fun compareAt(index: Int, otherIndex: Int): Int = array[index].compareTo(array[otherIndex])
@@ -205,6 +241,9 @@ public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls:
 
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getDouble(index: Int): Double = array[index]
+
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toDoubleArray(): DoubleArray = array.toMutableArray()
 
     override fun get(index: Int): Double? = array[index].let { if (isNull(index)) null else it }
 
@@ -231,6 +270,9 @@ public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: N
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getFloat(index: Int): Float = array[index]
 
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toFloatArray(): FloatArray = array.toMutableArray()
+
     override fun get(index: Int): Float? = array[index].let { if (isNull(index)) null else it }
 
     override fun compareAt(index: Int, otherIndex: Int): Int = array[index].compareTo(array[otherIndex])
@@ -255,6 +297,9 @@ public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: N
 
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getShort(index: Int): Short = array[index]
+
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toShortArray(): ShortArray = array.toMutableArray()
 
     override fun get(index: Int): Short? = array[index].let { if (isNull(index)) null else it }
 
@@ -281,6 +326,9 @@ public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: Nul
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getByte(index: Int): Byte = array[index]
 
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toByteArray(): ByteArray = array.toMutableArray()
+
     override fun get(index: Int): Byte? = array[index].let { if (isNull(index)) null else it }
 
     override fun compareAt(index: Int, otherIndex: Int): Int = array[index].compareTo(array[otherIndex])
@@ -306,6 +354,9 @@ public class CharColumnStorage(private val array: ImmutableCharArray, nulls: Nul
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getChar(index: Int): Char = array[index]
 
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toCharArray(): CharArray = array.toMutableArray()
+
     override fun get(index: Int): Char? = array[index].let { if (isNull(index)) null else it }
 
     override fun compareAt(index: Int, otherIndex: Int): Int = array[index].compareTo(array[otherIndex])
@@ -330,6 +381,9 @@ public class BooleanColumnStorage(private val array: ImmutableBooleanArray, null
 
     /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
     public fun getBoolean(index: Int): Boolean = array[index]
+
+    /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
+    public fun toBooleanArray(): BooleanArray = array.toMutableArray()
 
     override fun get(index: Int): Boolean? = array[index].let { if (isNull(index)) null else it }
 

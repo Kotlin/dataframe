@@ -5887,6 +5887,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnSto
 	public final fun indexOf (Ljava/lang/Object;)I
 	public fun lastIndexOf (Ljava/lang/Boolean;)I
 	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public final fun toBooleanArray ()[Z
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/NumberColumnStorage {
@@ -5899,6 +5900,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorag
 	public final fun getByte (I)B
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toByteArray ()[B
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage {
@@ -5917,6 +5919,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorag
 	public final fun indexOf (Ljava/lang/Object;)I
 	public fun lastIndexOf (Ljava/lang/Character;)I
 	public final fun lastIndexOf (Ljava/lang/Object;)I
+	public final fun toCharArray ()[C
 }
 
 public abstract class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage : kotlin/collections/AbstractList, java/util/RandomAccess {
@@ -5962,6 +5965,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageKt 
 	public static final fun intColumnStorage ([IILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun longColumnStorage ([JILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun objectColumnStorage ([Ljava/lang/Object;ILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun rowIndicesWhere (ILkotlin/jvm/functions/Function1;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/RowIndices;
 	public static final fun shortColumnStorage ([SILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun toBooleanStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnStorage;
 	public static final fun toByteStorageOrNull (Ljava/util/List;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorage;
@@ -6020,6 +6024,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/DoubleColumnStor
 	public final fun getDouble (I)D
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toDoubleArray ()[D
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/NumberColumnStorage {
@@ -6032,6 +6037,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStora
 	public final fun getFloat (I)F
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toFloatArray ()[F
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/NumberColumnStorage {
@@ -6044,6 +6050,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage
 	public final fun getInt (I)I
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toIntArray ()[I
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/NumberColumnStorage {
@@ -6056,6 +6063,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorag
 	public final fun getLong (I)J
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toLongArray ()[J
 }
 
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/NullMask {
@@ -6116,6 +6124,20 @@ public abstract class org/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColu
 	public final fun slice ([I)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 }
 
+public final class org/jetbrains/kotlinx/dataframe/impl/columns/RowIndices : kotlin/collections/AbstractList, java/util/RandomAccess {
+	public final field array [I
+	public fun <init> ([I)V
+	public fun contains (I)Z
+	public final fun contains (Ljava/lang/Object;)Z
+	public fun get (I)Ljava/lang/Integer;
+	public synthetic fun get (I)Ljava/lang/Object;
+	public fun getSize ()I
+	public fun indexOf (I)I
+	public final fun indexOf (Ljava/lang/Object;)I
+	public fun lastIndexOf (I)I
+	public final fun lastIndexOf (Ljava/lang/Object;)I
+}
+
 public final class org/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStorage : org/jetbrains/kotlinx/dataframe/impl/columns/NumberColumnStorage {
 	public synthetic fun <init> ([SLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
 	public synthetic fun <init> ([SLorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lkotlin/jvm/internal/DefaultConstructorMarker;)V
@@ -6126,6 +6148,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStora
 	public final fun getShort (I)S
 	public fun getSize ()I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
+	public final fun toShortArray ()[S
 }
 
 public abstract interface class org/jetbrains/kotlinx/dataframe/impl/columns/TransformableColumnSet : org/jetbrains/kotlinx/dataframe/columns/ColumnSet {
