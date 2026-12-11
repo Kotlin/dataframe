@@ -6,6 +6,10 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateRet
 import org.jetbrains.kotlinx.dataframe.impl.bestByOrNull
 import org.jetbrains.kotlinx.dataframe.impl.bestNotNaByOrNull
 import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
+import org.jetbrains.kotlinx.dataframe.impl.columns.isFloatingPoint
 import org.jetbrains.kotlinx.dataframe.impl.indexOfBestNotNaBy
 import org.jetbrains.kotlinx.dataframe.impl.indexOfBestNotNullBy
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
@@ -101,5 +105,51 @@ private fun <C : Comparable<C>> Sequence<C?>.indexOfBest(
 
         else -> indexOfBestNotNullBy(isBetterThan)
     }
+
+// endregion
+
+// region fast paths
+
+/** Fast path of [Sequence.minOrNull] for the values of number storage, of the type of the values. */
+internal fun NumberColumnStorage<*>.minOrNull(skipNaN: Boolean): Number? =
+    indexOfBest(skipNaN) { comparison -> comparison < 0 }.let { if (it == -1) null else this[it] }
+
+/** Fast path of [Sequence.maxOrNull] for the values of number storage, of the type of the values. */
+internal fun NumberColumnStorage<*>.maxOrNull(skipNaN: Boolean): Number? =
+    indexOfBest(skipNaN) { comparison -> comparison > 0 }.let { if (it == -1) null else this[it] }
+
+/**
+ * The index of the best value, or -1 if there is none, like [Sequence.minOrNull] selects it:
+ * the first value that [isBetter] than all values before it, given how it compares to the best value so far
+ * (by the total order of [compareTo], so `-0.0 < 0.0`).
+ * `NaN` is the best value unless [skipNaN], so the last `NaN` is selected; with [skipNaN], `NaN` values are ignored.
+ */
+private inline fun NumberColumnStorage<*>.indexOfBest(skipNaN: Boolean, isBetter: (comparison: Int) -> Boolean): Int {
+    var bestIndex = -1
+    if (isFloatingPoint) {
+        // Floats compare the same after converting them to Doubles
+        var best = 0.0
+        forEachDouble { index, value ->
+            val isBest = when {
+                bestIndex == -1 -> !(skipNaN && value.isNaN())
+                value.isNaN() -> !skipNaN
+                else -> !best.isNaN() && isBetter(value.compareTo(best))
+            }
+            if (isBest) {
+                bestIndex = index
+                best = value
+            }
+        }
+    } else {
+        var best = 0L
+        forEachLong { index, value ->
+            if (bestIndex == -1 || isBetter(value.compareTo(best))) {
+                bestIndex = index
+                best = value
+            }
+        }
+    }
+    return bestIndex
+}
 
 // endregion

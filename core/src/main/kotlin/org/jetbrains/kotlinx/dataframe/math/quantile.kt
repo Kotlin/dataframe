@@ -2,6 +2,8 @@ package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.api.isNaN
 import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -424,4 +426,27 @@ private fun DoubleArray.swap(i: Int, j: Int) {
 internal data class IndexedComparable<T : Comparable<T>>(val index: Int, val value: T) :
     Comparable<IndexedComparable<T>> {
     override fun compareTo(other: IndexedComparable<T>): Int = value.compareTo(other.value)
+}
+
+/**
+ * Fast path of [Sequence.quantileOrNull] for the values of number storage, as [Double]s, with the method used for
+ * primitive numbers.
+ */
+internal fun NumberColumnStorage<*>.quantileOrNull(p: Double, skipNaN: Boolean): Double? {
+    if (p !in 0.0..1.0) error("Quantile must be in range [0, 1]")
+    val values = DoubleArray(size - (nulls?.nullCount ?: 0))
+    var count = 0
+    forEachDouble { _, value ->
+        when {
+            !value.isNaN() -> values[count++] = value
+
+            // propagate NaN if they are not to be skipped
+            !skipNaN -> return Double.NaN
+        }
+    }
+    return when (count) {
+        0 -> null
+        1 -> values[0]
+        else -> QuantileEstimationMethod.R8.quantile(p, count) { k -> values.quickSelect(k, count) }
+    }
 }

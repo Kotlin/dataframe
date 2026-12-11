@@ -3,6 +3,8 @@
 package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.api.skipNaNDefault
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 
 internal data class BasicStats(val count: Int, val mean: Double, val variance: Double)
 
@@ -31,6 +33,27 @@ internal fun Sequence<Double>.calculateBasicStatsOrNull(skipNaN: Boolean = skipN
     for (element in this) {
         if (element.isNaN()) continue
         val diff = element - mean
+        variance += diff * diff
+    }
+    return BasicStats(count = count, mean = mean, variance = variance)
+}
+
+/** Fast path of [Sequence.calculateBasicStatsOrNull] for the values of number storage, as [Double]s. */
+internal fun NumberColumnStorage<*>.basicStatsOrNull(skipNaN: Boolean): BasicStats? {
+    var count = 0
+    var sum = .0
+    forEachDouble { _, value ->
+        if (value.isNaN()) {
+            if (skipNaN) return@forEachDouble else return null
+        }
+        sum += value
+        count++
+    }
+    val mean = sum / count
+    var variance = .0
+    forEachDouble { _, value ->
+        if (value.isNaN()) return@forEachDouble
+        val diff = value - mean
         variance += diff * diff
     }
     return BasicStats(count = count, mean = mean, variance = variance)

@@ -5,6 +5,9 @@ package org.jetbrains.kotlinx.dataframe.impl.columns
 // which the JIT can optimize, unlike a single loop calling the accessor of whichever storage it gets.
 // The `when`s below are the only places that list the kinds of number storage:
 // operations are written once, on top of these loops.
+// The fast path of an operation lives next to its regular implementation (like `math/mean.kt` for `mean`),
+// and gives exactly the same result: it does the same arithmetic in the same order,
+// e.g. a sum of Floats is accumulated in a Float.
 
 /** Calls [action] with the index of every value that is not `null`, in order. */
 internal inline fun PrimitiveColumnStorage<*>.forEachNonNullIndex(action: (index: Int) -> Unit) {

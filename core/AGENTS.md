@@ -40,7 +40,8 @@ When collecting new values, build the storage directly with `ColumnStorageBuilde
 Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
-the only `when` over the kinds of number storage; see `math/numberStorageStatistics.kt`. An `Aggregator` gets such a
+the only `when` over the kinds of number storage. Each fast path lives next to the regular implementation of its
+operation (e.g. `math/mean.kt`). An `Aggregator` gets such a
 fast path via `columnFastPath`, used by `aggregateSingleColumn` when the storage matches the column type. Fast paths
 must give **exactly** the result of the sequence path (same value, `-0.0`/`NaN` included, and same class), so they do
 the same arithmetic in the same order; `ColumnFastPathTest` and `CumSumStorageTest` check that for every number type.

@@ -1,5 +1,9 @@
 package org.jetbrains.kotlinx.dataframe.math
 
+import com.danrusu.pods4k.immutableArrays.ImmutableDoubleArray
+import com.danrusu.pods4k.immutableArrays.ImmutableFloatArray
+import com.danrusu.pods4k.immutableArrays.ImmutableIntArray
+import com.danrusu.pods4k.immutableArrays.ImmutableLongArray
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.asIterable
 import org.jetbrains.kotlinx.dataframe.api.cast
@@ -8,7 +12,15 @@ import org.jetbrains.kotlinx.dataframe.api.toList
 import org.jetbrains.kotlinx.dataframe.impl.UnifiedNumberTypeOptions
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.NullMask
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
 import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.convertToUnifiedNumberType
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -18,6 +30,7 @@ import org.jetbrains.kotlinx.dataframe.impl.types
 import org.jetbrains.kotlinx.dataframe.impl.unifiedNumberTypeOrNull
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.util.BitSet
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
@@ -106,5 +119,75 @@ public val cumSumTypeConversion: CalculateReturnType = { type, _ ->
 
         else ->
             error("Unable to compute the cumSum for ${renderType(type)}, Only primitive numbers are supported.")
+    }
+}
+
+/**
+ * The cumulative sums of the values: like the sum, of [Int]s for [Int], [Short], and [Byte] values,
+ * else of the type of the values.
+ * NA values (`null` and `NaN`) give `NaN` for [Double] and [Float] values, and `null` for integers,
+ * and so do all values after the first NA, unless [skipNA].
+ */
+internal fun NumberColumnStorage<*>.cumSum(skipNA: Boolean): PrimitiveColumnStorage<*> =
+    when (this) {
+        is DoubleColumnStorage -> {
+            // NaN where there is no sum
+            val sums = DoubleArray(size) { Double.NaN }
+            var sum = 0.0
+            forEachFloatingPointToSum(skipNA) { index, value ->
+                sum += value
+                sums[index] = sum
+            }
+            DoubleColumnStorage(ImmutableDoubleArray.copyFrom(sums, 0, size))
+        }
+
+        is FloatColumnStorage -> {
+            val sums = FloatArray(size) { Float.NaN }
+            var sum = 0.0f
+            forEachFloatingPointToSum(skipNA) { index, value ->
+                // Floats convert back exactly
+                sum += value.toFloat()
+                sums[index] = sum
+            }
+            FloatColumnStorage(ImmutableFloatArray.copyFrom(sums, 0, size))
+        }
+
+        else -> {
+            // all values from this index on are null
+            val nullFrom = if (skipNA) size else nulls?.firstNull() ?: size
+            val sums = LongArray(size)
+            var sum = 0L
+            forEachLong { index, value ->
+                if (index < nullFrom) {
+                    sum += value
+                    sums[index] = sum
+                }
+            }
+            val nulls = if (skipNA) nulls else NullMask.of(BitSet().apply { set(nullFrom, size) }, size)
+            if (this is LongColumnStorage) {
+                LongColumnStorage(ImmutableLongArray.copyFrom(sums, 0, size), nulls)
+            } else {
+                // overflows like a sum of Ints: the lowest 32 bits are the same
+                IntColumnStorage(ImmutableIntArray(size) { sums[it].toInt() }, nulls)
+            }
+        }
+    }
+
+/**
+ * Calls [add] with each value of floating point storage to add to its cumulative sum, and its index, in order:
+ * the values that are not NA (`null` or `NaN`), and unless [skipNA], only those before the first NA.
+ */
+private inline fun NumberColumnStorage<*>.forEachFloatingPointToSum(
+    skipNA: Boolean,
+    add: (index: Int, value: Double) -> Unit,
+) {
+    // all values from this index on are NA
+    var naFrom = if (skipNA) size else nulls?.firstNull() ?: size
+    forEachDouble { index, value ->
+        when {
+            index >= naFrom -> {}
+            value.isNaN() -> if (!skipNA) naFrom = index
+            else -> add(index, value)
+        }
     }
 }

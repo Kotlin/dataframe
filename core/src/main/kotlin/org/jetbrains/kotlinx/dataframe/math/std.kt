@@ -3,6 +3,7 @@ package org.jetbrains.kotlinx.dataframe.math
 import org.jetbrains.kotlinx.dataframe.api.ddofDefault
 import org.jetbrains.kotlinx.dataframe.api.skipNaNDefault
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.impl.renderType
 import java.math.BigDecimal
@@ -78,3 +79,7 @@ internal fun BasicStats.std(ddof: Int): Double =
     } else {
         sqrt(variance / (count - ddof))
     }
+
+/** Fast path of [Sequence.std] for the values of number storage, as [Double]s. */
+internal fun NumberColumnStorage<*>.std(skipNaN: Boolean, ddof: Int): Double =
+    basicStatsOrNull(skipNaN)?.std(ddof) ?: Double.NaN
