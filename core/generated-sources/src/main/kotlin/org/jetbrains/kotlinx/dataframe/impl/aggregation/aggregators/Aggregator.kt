@@ -8,6 +8,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.inputHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.FlatteningMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.NoMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.TwoStepMultipleColumnsHandler
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 
@@ -44,6 +45,9 @@ import kotlin.reflect.full.withNullability
  * @param Value The non-null type of the values to be aggregated.
  *   The input can always have nulls, they are filtered out.
  * @param Return The type of the resulting value. Can optionally be nullable.
+ * @param columnFastPath Aggregates the values of a column stored as [<code>NumberColumnStorage</code>][NumberColumnStorage] without boxing them,
+ *   giving exactly the same result as the [<code>aggregationHandler</code>][aggregationHandler] would for the column, see [<code>aggregateSingleColumn</code>][aggregateSingleColumn].
+ *   It's only used if the class of the values matches the type of the column.
  * @see [invoke]
  */
 public class Aggregator<in Value : Any, out Return : Any?>(
@@ -52,6 +56,7 @@ public class Aggregator<in Value : Any, out Return : Any?>(
     public val multipleColumnsHandler: AggregatorMultipleColumnsHandler<Value, Return>,
     public val name: String,
     public val statisticsParameters: Map<String, Any>,
+    public val columnFastPath: ((values: NumberColumnStorage<*>) -> Return)? = null,
 ) : AggregatorInputHandler<Value, Return> by inputHandler,
     AggregatorMultipleColumnsHandler<Value, Return> by multipleColumnsHandler,
     AggregatorAggregationHandler<Value, Return> by aggregationHandler {
@@ -86,6 +91,7 @@ public class Aggregator<in Value : Any, out Return : Any?>(
             inputHandler: AggregatorInputHandler<Value, Return>,
             multipleColumnsHandler: AggregatorMultipleColumnsHandler<Value, Return>,
             statisticsParameters: Map<String, Any>,
+            columnFastPath: ((values: NumberColumnStorage<*>) -> Return)? = null,
         ): AggregatorProvider<Value, Return> =
             AggregatorProvider { name ->
                 Aggregator(
@@ -94,6 +100,7 @@ public class Aggregator<in Value : Any, out Return : Any?>(
                     multipleColumnsHandler = multipleColumnsHandler,
                     name = name,
                     statisticsParameters = statisticsParameters,
+                    columnFastPath = columnFastPath,
                 )
             }
     }
