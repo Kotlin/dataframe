@@ -34,7 +34,7 @@ so do familiarize yourself with the following guidelines.
       excluding minor documentation changes, adding unit tests, and fixing typos.
 * If you make any code changes:
     * Follow the [Kotlin Coding Conventions](https://kotlinlang.org/docs/reference/coding-conventions.html). 
-      [Ktlint](https://pinterest.github.io/ktlint/latest/) can help here.
+      [Ktlint](https://ktlint.github.io/ktlint/latest/) can help here.
     * [Build the project](#building) to ensure it all works and passes the tests.
 * If you fix a bug:
     * Write the test that reproduces the bug.
@@ -97,7 +97,7 @@ so do familiarize yourself with the following guidelines.
 has the best support for Kotlin, compiler plugins, Gradle, and [Kotlin Notebook](https://kotlinlang.org/docs/kotlin-notebook-overview.html) of course.
 
 * We recommend using the [Ktlint plugin](https://plugins.jetbrains.com/plugin/15057-ktlint) for [IntelliJ IDEA](https://www.jetbrains.com/idea/download/).
-It is able to read the `.editorconfig` file and apply the same formatting rules as [Ktlint](https://pinterest.github.io/ktlint/latest/) in the CI.
+It is able to read the `.editorconfig` file and apply the same formatting rules as [Ktlint](https://ktlint.github.io/ktlint/latest/) in the CI.
 
 * Check out the [KDoc Preprocessor guide](KODEX_KDOC_PREPROCESSING.md) to understand how to work with
 [KoDEx](https://github.com/Jolanrensen/KoDEx).
