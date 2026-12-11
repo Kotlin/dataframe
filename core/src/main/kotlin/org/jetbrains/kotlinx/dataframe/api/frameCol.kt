@@ -169,16 +169,16 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         frameCol.ensureIsFrameColumn()
 
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.frameCol(
         frameCol: ColumnAccessor<DataFrame<C>>,
     ): SingleColumn<DataFrame<C>> =
@@ -194,8 +194,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(
         frameCol: ColumnAccessor<DataFrame<C>>,
     ): ColumnAccessor<DataFrame<C>> = this.ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
@@ -203,24 +203,24 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
     /**
      * @include [FrameColReferenceDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.frameCol(frameCol: ColumnAccessor<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn<C>(frameCol.path()).ensureIsFrameColumn()
 
@@ -240,8 +240,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameColumn<Any?>(name).ensureIsFrameColumn()
 
     /**
@@ -253,8 +253,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(name: String): SingleColumn<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -272,8 +272,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -286,8 +286,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -300,8 +300,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -314,8 +314,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColNameDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(name: String): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(name)
 
     /**
@@ -341,8 +341,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameColumn<Any?>(path).ensureIsFrameColumn()
 
     /**
@@ -354,8 +354,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(path: ColumnPath): SingleColumn<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -373,8 +373,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> =
         frameCol<Any?>(path)
 
@@ -388,8 +388,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -402,8 +402,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -416,8 +416,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColPathDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(path: ColumnPath): ColumnAccessor<DataFrame<*>> = frameCol<Any?>(path)
 
     /**
@@ -444,46 +444,46 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> frameCol(property: KProperty<DataFrame<C>>): SingleColumn<DataFrame<C>> =
         frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> frameCol(property: KProperty<List<C>>): SingleColumn<DataFrame<C>> =
         frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> SingleColumn<DataRow<*>>.frameCol(property: KProperty<DataFrame<C>>): SingleColumn<DataFrame<C>> =
         frameCol<C>(property.name)
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.frameCol(property: KProperty<List<C>>): SingleColumn<DataFrame<C>> =
         frameCol<C>(property.name)
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
-    @Suppress("INAPPLICABLE_JVM_NAME")
+    @Deprecated(DEPRECATED_ACCESS_API)
     @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(
         property: KProperty<DataFrame<C>>,
     ): ColumnAccessor<DataFrame<C>> = this.ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
@@ -491,62 +491,62 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         this.ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> String.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<*>.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColDataFrameKProperty")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColDataFrameKProperty")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnPath.frameCol(property: KProperty<DataFrame<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
     /**
      * @include [FrameColKPropertyDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.frameCol(property: KProperty<List<C>>): ColumnAccessor<DataFrame<C>> =
         columnGroup(this).ensureIsColumnGroup().frameColumn(property).ensureIsFrameColumn()
 
@@ -569,8 +569,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
      * @include [CommonFrameColDocs.FrameColumnTypeParam]
      * {@set [CommonFrameColDocs.EXAMPLE] {@include [CommonFrameColDocs.SingleExample]}}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("ColumnSetDataFrameFrameColIndex")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> ColumnSet<DataFrame<C>>.frameCol(index: Int): SingleColumn<DataFrame<C>> =
         getAt(index).ensureIsFrameColumn()
 
@@ -585,8 +585,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -599,8 +599,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -618,8 +618,8 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
@@ -631,25 +631,25 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("frameColUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER] Type::myColumnGroup.}
      * @include [CommonFrameColDocs.FrameColumnTypeParam]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.frameCol(index: Int): SingleColumn<DataFrame<C>> = columnGroup(this).frameCol<C>(index)
 
     /**
      * @include [FrameColIndexDocs] {@set [CommonFrameColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("frameColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.frameCol(index: Int): SingleColumn<DataFrame<*>> = frameCol<Any?>(index)
 
     /**

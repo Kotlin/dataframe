@@ -143,7 +143,7 @@ class MinTests {
         } shouldBe 1.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMinOf with dataframe`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -159,7 +159,7 @@ class MinTests {
         df[2].rowMinOf<Int>() shouldBe 8
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMinOf with dataframe and nulls`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -178,7 +178,7 @@ class MinTests {
         df[2].rowMinOf<Int>() shouldBe 8
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMinOf with dataframe and NaNs`() {
         // Min functions should return NaN if any value is NaN
         val dfWithNaN = dataFrameOf(
@@ -199,7 +199,7 @@ class MinTests {
         dfWithNaN[2].rowMinOf<Double>(skipNaN = true) shouldBe 7.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe min`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -222,7 +222,7 @@ class MinTests {
     }
 
     @Ignore
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe min mixed number types`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -237,7 +237,7 @@ class MinTests {
         df.min("a", "b", "c") shouldBe 1
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe minBy and minOf`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -257,7 +257,7 @@ class MinTests {
         df.minOf { "a"<Int>() + "c"<Int>() } shouldBe 4 // 1 + 3 = 4
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `min with NaN values for floating point numbers`() {
         // Test with Float.NaN values
         val floatWithNaN = columnOf(5.0f, 2.0f, Float.NaN, 1.0f, 9.0f)

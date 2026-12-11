@@ -279,8 +279,8 @@ private typealias CommonConvertDocs = Nothing
 @Interpretable("Convert0")
 public fun <T, C> DataFrame<T>.convert(columns: ColumnsSelector<T, C>): Convert<T, C> = Convert(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.convert(vararg columns: KProperty<C>): Convert<T, C> = convert { columns.toColumnSet() }
 
 /**
@@ -296,13 +296,13 @@ public fun <T, C> DataFrame<T>.convert(vararg columns: KProperty<C>): Convert<T,
 @Interpretable("Convert2")
 public fun <T> DataFrame<T>.convert(vararg columns: String): Convert<T, Any?> = convert { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.convert(vararg columns: ColumnReference<C>): Convert<T, C> =
     convert { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> DataFrame<T>.convert(
     firstCol: ColumnReference<C>,
     vararg cols: ColumnReference<C>,
@@ -310,8 +310,8 @@ public inline fun <T, C, reified R> DataFrame<T>.convert(
     noinline expression: RowValueExpression<T, C, R>,
 ): DataFrame<T> = convert(*headPlusArray(firstCol, cols)).with(infer, expression)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, C, reified R> DataFrame<T>.convert(
     firstCol: KProperty<C>,
     vararg cols: KProperty<C>,
@@ -341,8 +341,8 @@ public inline fun <T, C, reified R> DataFrame<T>.convert(
  * It uses [AddDataRow] as its receiver, which provides access to the new value in the preceding row.
  * @return A new [DataFrame] with the converted values.
  */
-@Refine
 @Interpretable("Convert6")
+@Refine
 public inline fun <T, reified R> DataFrame<T>.convert(
     firstCol: String,
     vararg cols: String,
@@ -350,8 +350,8 @@ public inline fun <T, reified R> DataFrame<T>.convert(
     noinline expression: AddDataRow<T>.(Any?) -> R,
 ): DataFrame<T> = convert(*headPlusArray(firstCol, cols)).with(infer, expression)
 
-@Refine
 @Interpretable("ConvertNotNull")
+@Refine
 public inline fun <T, C, reified R> Convert<T, C?>.notNull(
     crossinline expression: RowValueExpression<T, C, R>,
 ): DataFrame<T> =
@@ -408,8 +408,8 @@ public class Convert<T, out C>(
     public fun <R> cast(): Convert<T, R> = Convert(df, columns as ColumnsSelector<T, R>)
 
     @Deprecated(CONVERT_TO_WITHOUT_PARSER_OPTIONS, level = DeprecationLevel.HIDDEN)
-    @Refine
     @Interpretable("To0")
+    @Refine
     public inline fun <reified D> to(): DataFrame<T> = to(typeOf<D>())
 
     /**
@@ -430,9 +430,9 @@ public class Convert<T, out C>(
      * df.convert { dates }.to<java.time.LocalDate>(ParserOptions(dateTime = JavaDateTimeParserOptions.withPattern("yyyy-MM-dd")))
      * ```
      */
-    @Suppress("UNCHECKED_CAST")
-    @Refine
     @Interpretable("To0")
+    @Refine
+    @Suppress("UNCHECKED_CAST")
     public inline fun <reified D> to(parserOptions: ParserOptions? = null): DataFrame<T> =
         to(typeOf<D>(), parserOptions)
 
@@ -528,8 +528,8 @@ private typealias SeeAlsoConvertAsColumn = Nothing
  * It uses [AddDataRow] as its receiver, which provides access to the new value in the preceding row.
  * @return A new [DataFrame] with the converted values.
  */
-@Refine
 @Interpretable("With0")
+@Refine
 public inline fun <T, C, reified R> Convert<T, C>.with(
     infer: Infer = Infer.Nulls,
     noinline rowConverter: AddDataRow<T>.(C) -> R,
@@ -549,8 +549,8 @@ public inline fun <T, C, reified R> Convert<T, C>.with(
  *
  * @param [expression] The {@include [ExpressionsGivenDataFrame.DataFrameExpressionLink]} to replace the selected column group with.
  */
-@Refine
 @Interpretable("ConvertAsFrame")
+@Refine
 public fun <T, C, R> Convert<T, DataRow<C>>.asFrame(
     expression: ColumnsContainer<T>.(ColumnGroup<C>) -> DataFrame<R>,
 ): DataFrame<T> = asColumn { expression(this, it.asColumnGroup()).asColumnGroup(it.name()) }
@@ -587,14 +587,16 @@ public fun <T, C, R> Convert<T, DataRow<C>>.asFrame(
  *
  * @return A new [DataFrame] with the values converted to [type].
  */
-@Refine
 @Interpretable("ConvertAsColumn")
+@Refine
 public inline fun <T, C, R> Convert<T, C>.asColumn(
     crossinline columnConverter: DataFrame<T>.(DataColumn<C>) -> BaseColumn<R>,
 ): DataFrame<T> = df.replace(columns).with { columnConverter(df, it).rename(it.name()) }
 
-/** [Convert with][Convert.with] to provide a new value for every selected cell
- * giving its row and its previous value. */
+/**
+ * [Convert with][Convert.with] to provide a new value for every selected cell
+ * giving its row and its previous value.
+ */
 @ExcludeFromSources
 private typealias SeeAlsoConvertWith = Nothing
 
@@ -623,8 +625,8 @@ private typealias SeeAlsoConvertWith = Nothing
  * Defaults to [Infer.Nulls].
  * @param [expression] The [RowColumnExpression] to provide a new value for every selected cell giving its row and column.
  */
-@Refine
 @Interpretable("PerRowCol")
+@Refine
 public inline fun <T, C, reified R> Convert<T, C>.perRowCol(
     infer: Infer = Infer.Nulls,
     noinline expression: RowColumnExpression<T, C, R>,
@@ -1017,9 +1019,9 @@ public fun <T : Any> DataColumn<T?>.convertToBoolean(): DataColumn<Boolean?> = c
  * @param height Optional height of the iframe in pixels.
  * @return A new [DataFrame] with the values converted to an [IFRAME].
  */
-@Refine
 @Converter(IFRAME::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, URL?>.toIFrame(
     border: Boolean = false,
     width: Int? = null,
@@ -1042,9 +1044,9 @@ public fun <T> Convert<T, URL?>.toIFrame(
  * @param height Optional height of the image in pixels.
  * @return A new [DataFrame] with the values converted to an [IMG].
  */
-@Refine
 @Converter(IMG::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, URL?>.toImg(width: Int? = null, height: Int? = null): DataFrame<T> =
     asColumn { it.map { url -> url?.let { IMG(url.toString(), width, height) } } }
 
@@ -1092,9 +1094,9 @@ public fun DataColumn<String?>.convertToUrl(): DataColumn<URL?> = map { it?.let 
  *
  * @return A new [DataFrame] with the values converted to an [URL].
  */
-@Refine
 @Converter(URL::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, String?>.toUrl(): DataFrame<T> = asColumn { it.convertToUrl() }
 
 // endregion
@@ -1122,12 +1124,12 @@ public fun DataColumn<String>.convertToInstant(): DataColumn<DeprecatedInstant> 
  * Either migrate to [kotlin.time.Instant] and use [convertToStdlibInstant] or use [convertToDeprecatedInstant].
  * This function will be migrated to [kotlin.time.Instant] in 1.1.
  */
-@JvmName("convertToInstantFromStringNullable")
 @Deprecated(
     message = CONVERT_TO_INSTANT,
     replaceWith = ReplaceWith(CONVERT_TO_INSTANT_REPLACE),
     level = DeprecationLevel.ERROR,
 )
+@JvmName("convertToInstantFromStringNullable")
 public fun DataColumn<String?>.convertToInstant(): DataColumn<DeprecatedInstant?> =
     map { it?.let { DeprecatedInstant.parse(it) } }
 
@@ -1244,10 +1246,10 @@ public fun DataColumn<DateTimeComponents?>.convertToStdlibInstant(): DataColumn<
  * For more information: {@include [DocumentationUrls.Convert]}
  */
 
-@Refine
 @Converter(DeprecatedInstant::class, nullable = true)
-@Interpretable("ToSpecificType")
 @Deprecated(message = TO_INSTANT, replaceWith = ReplaceWith(TO_INSTANT_REPLACE), level = DeprecationLevel.ERROR)
+@Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, String?>.toInstant(): DataFrame<T> = asColumn { it.convertToDeprecatedInstant() }
 
 /**
@@ -1266,14 +1268,14 @@ public fun <T> Convert<T, String?>.toInstant(): DataFrame<T> = asColumn { it.con
  *
  * @return A new [DataFrame] with the values converted to [kotlinx.datetime.Instant].
  */
-@Refine
 @Converter(DeprecatedInstant::class, nullable = true)
-@Interpretable("ToSpecificType")
 @Deprecated(
     message = TO_DEPRECATED_INSTANT,
     replaceWith = ReplaceWith(TO_DEPRECATED_INSTANT_REPLACE),
     level = DeprecationLevel.WARNING,
 )
+@Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, String?>.toDeprecatedInstant(): DataFrame<T> = asColumn { it.convertToDeprecatedInstant() }
 
 /**
@@ -1292,10 +1294,10 @@ public fun <T> Convert<T, String?>.toDeprecatedInstant(): DataFrame<T> = asColum
  *
  * @return A new [DataFrame] with the values converted to [kotlin.time.Instant].
  */
-@JvmName("toStdlibInstantFromString")
-@Refine
 @Converter(StdlibInstant::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toStdlibInstantFromString")
+@Refine
 public fun <T> Convert<T, String?>.toStdlibInstant(): DataFrame<T> = asColumn { it.convertToStdlibInstant() }
 
 /**
@@ -1312,10 +1314,10 @@ public fun <T> Convert<T, String?>.toStdlibInstant(): DataFrame<T> = asColumn { 
  *
  * @return A new [DataFrame] with the values converted to [kotlin.time.Instant].
  */
-@JvmName("toStdlibInstantFromDeprecatedInstant")
-@Refine
 @Converter(StdlibInstant::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toStdlibInstantFromDeprecatedInstant")
+@Refine
 public fun <T> Convert<T, DeprecatedInstant?>.toStdlibInstant(): DataFrame<T> = asColumn { it.convertToStdlibInstant() }
 
 /**
@@ -1334,10 +1336,10 @@ public fun <T> Convert<T, DeprecatedInstant?>.toStdlibInstant(): DataFrame<T> = 
  *
  * @return A new [DataFrame] with the values converted to [kotlin.time.Instant].
  */
-@JvmName("toStdlibInstantFromDateTimeComponents")
-@Refine
 @Converter(StdlibInstant::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toStdlibInstantFromDateTimeComponents")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toStdlibInstant(): DataFrame<T> =
     asColumn { it.convertToStdlibInstant() }
 
@@ -1373,9 +1375,9 @@ public fun DataColumn<DateTimeComponents?>.convertToUtcOffset(): DataColumn<UtcO
  *
  * @return A new [DataFrame] with the values converted to [UtcOffset].
  */
-@Refine
 @Converter(UtcOffset::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toUtcOffset(): DataFrame<T> = asColumn { it.convertToUtcOffset() }
 
 // endregion
@@ -1410,9 +1412,9 @@ public fun DataColumn<DateTimeComponents?>.convertToYearMonth(): DataColumn<Year
  *
  * @return A new [DataFrame] with the values converted to [YearMonth].
  */
-@Refine
 @Converter(YearMonth::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toYearMonth(): DataFrame<T> = asColumn { it.convertToYearMonth() }
 
 // endregion
@@ -1543,8 +1545,8 @@ public fun DataColumn<String>.convertToLocalDate(format: DateTimeFormat<LocalDat
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataColumn] with the [LocalDate] values.
  */
-@JvmName("convertToLocalDateFromStringPattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalDateFromStringPattern")
 public fun DataColumn<String>.convertToLocalDate(pattern: String): DataColumn<LocalDate> =
     convertToLocalDate(LocalDate.Format { byUnicodePattern(pattern) })
 
@@ -1578,8 +1580,8 @@ public fun DataColumn<String?>.convertToLocalDate(format: DateTimeFormat<LocalDa
  * @param pattern An optional date pattern to use for parsing. If `null`, a default parser is used.
  * @return A new [DataColumn] with the [LocalDate] nullable values.
  */
-@JvmName("convertToLocalDateFromStringNullablePattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalDateFromStringNullablePattern")
 public fun DataColumn<String?>.convertToLocalDate(pattern: String): DataColumn<LocalDate?> =
     convertToLocalDate(LocalDate.Format { byUnicodePattern(pattern) })
 
@@ -1618,10 +1620,10 @@ public fun DataColumn<DateTimeComponents?>.convertToLocalDate(): DataColumn<Loca
  * @param zone The [TimeZone] used to interpret the [Long] timestamp as a date. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromTLong")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateFromTLong")
+@Refine
 public fun <T> Convert<T, Long?>.toLocalDate(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDate(zone) }
 
@@ -1640,10 +1642,10 @@ public fun <T> Convert<T, Long?>.toLocalDate(zone: TimeZone = defaultTimeZone): 
  * @param zone The [TimeZone] used to interpret the [Int] timestamp as a date. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromTInt")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateFromTInt")
+@Refine
 public fun <T> Convert<T, Int?>.toLocalDate(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDate(zone) }
 
@@ -1660,10 +1662,10 @@ public fun <T> Convert<T, Int?>.toLocalDate(zone: TimeZone = defaultTimeZone): D
  * @param zone The [TimeZone] used to interpret the [kotlin.time.Instant] timestamp as a date. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromTStdlibInstant")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateFromTStdlibInstant")
+@Refine
 public fun <T> Convert<T, StdlibInstant?>.toLocalDate(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDate(zone) }
 
@@ -1680,10 +1682,10 @@ public fun <T> Convert<T, StdlibInstant?>.toLocalDate(zone: TimeZone = defaultTi
  * @param zone The [TimeZone] used to interpret the [kotlinx.datetime.Instant] timestamp as a date. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromTDeprecatedInstant")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateFromTDeprecatedInstant")
+@Refine
 public fun <T> Convert<T, DeprecatedInstant?>.toLocalDate(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDate(zone) }
 
@@ -1705,9 +1707,9 @@ public fun <T> Convert<T, DeprecatedInstant?>.toLocalDate(zone: TimeZone = defau
  * @param [format] An optional [DateTimeFormat] to use when parsing. If `null`, the defaults will be used.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalDate(format: DateTimeFormat<LocalDate>? = null): DataFrame<T> =
     asColumn { it.convertToLocalDate(format) }
 
@@ -1729,10 +1731,10 @@ public fun <T> Convert<T, String?>.toLocalDate(format: DateTimeFormat<LocalDate>
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@Refine
 @Converter(LocalDate::class, nullable = true)
-@Interpretable("ToSpecificTypePattern")
 @FormatStringsInDatetimeFormats
+@Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalDate(pattern: String): DataFrame<T> =
     asColumn { it.convertToLocalDate(pattern) }
 
@@ -1745,10 +1747,10 @@ public fun <T> Convert<T, String?>.toLocalDate(pattern: String): DataFrame<T> =
  *
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromDateTimeComponents")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toLocalDateFromDateTimeComponents")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toLocalDate(): DataFrame<T> = asColumn { it.convertToLocalDate() }
 
 /**
@@ -1765,9 +1767,9 @@ public fun <T> Convert<T, DateTimeComponents?>.toLocalDate(): DataFrame<T> = asC
  *
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@Refine
 @Converter(LocalDate::class, nullable = false)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, *>.toLocalDate(): DataFrame<T> = asColumn { it.convertTo<LocalDate>() }
 
 /**
@@ -1792,10 +1794,10 @@ public fun <T> Convert<T, *>.toLocalDate(): DataFrame<T> = asColumn { it.convert
  * @param zone The [TimeZone] used to interpret zone-dependent timestamps.
  * @return A new [DataFrame] with the values converted to [LocalDate].
  */
-@JvmName("toLocalDateFromTAny")
-@Refine
 @Converter(LocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateFromTAny")
+@Refine
 public fun <T> Convert<T, Any?>.toLocalDate(zone: TimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateInZone(zone) }
 
@@ -1927,8 +1929,8 @@ public fun DataColumn<String>.convertToLocalTime(format: DateTimeFormat<LocalTim
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataColumn] with the [LocalTime] values.
  */
-@JvmName("convertToLocalTimeFromStringPattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalTimeFromStringPattern")
 public fun DataColumn<String>.convertToLocalTime(pattern: String): DataColumn<LocalTime> =
     convertToLocalTime(LocalTime.Format { byUnicodePattern(pattern) })
 
@@ -1962,8 +1964,8 @@ public fun DataColumn<String?>.convertToLocalTime(format: DateTimeFormat<LocalTi
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataColumn] with the [LocalTime] nullable values.
  */
-@JvmName("convertToLocalTimeFromStringNullablePattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalTimeFromStringNullablePattern")
 public fun DataColumn<String?>.convertToLocalTime(pattern: String): DataColumn<LocalTime?> =
     convertToLocalTime(LocalTime.Format { byUnicodePattern(pattern) })
 
@@ -2002,10 +2004,10 @@ public fun DataColumn<DateTimeComponents?>.convertToLocalTime(): DataColumn<Loca
  * @param zone The [TimeZone] used to interpret the [Long] timestamp as a time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromTLong")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalTimeFromTLong")
+@Refine
 public fun <T> Convert<T, Long?>.toLocalTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalTime(zone) }
 
@@ -2024,10 +2026,10 @@ public fun <T> Convert<T, Long?>.toLocalTime(zone: TimeZone = defaultTimeZone): 
  * @param zone The [TimeZone] used to interpret the [Int] timestamp as a time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromTInt")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalTimeFromTInt")
+@Refine
 public fun <T> Convert<T, Int?>.toLocalTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalTime(zone) }
 
@@ -2044,10 +2046,10 @@ public fun <T> Convert<T, Int?>.toLocalTime(zone: TimeZone = defaultTimeZone): D
  * @param zone The [TimeZone] used to interpret the [kotlin.time.Instant] timestamp as a time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromTStdlibInstant")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalTimeFromTStdlibInstant")
+@Refine
 public fun <T> Convert<T, StdlibInstant?>.toLocalTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalTime(zone) }
 
@@ -2064,10 +2066,10 @@ public fun <T> Convert<T, StdlibInstant?>.toLocalTime(zone: TimeZone = defaultTi
  * @param zone The [TimeZone] used to interpret the [kotlinx.datetime.Instant] timestamp as a time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromTDeprecatedInstant")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalTimeFromTDeprecatedInstant")
+@Refine
 public fun <T> Convert<T, DeprecatedInstant?>.toLocalTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalTime(zone) }
 
@@ -2089,9 +2091,9 @@ public fun <T> Convert<T, DeprecatedInstant?>.toLocalTime(zone: TimeZone = defau
  * @param [format] An optional [DateTimeFormat] to use when parsing. If `null`, the defaults will be used.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalTime(format: DateTimeFormat<LocalTime>? = null): DataFrame<T> =
     asColumn { it.convertToLocalTime(format) }
 
@@ -2113,10 +2115,10 @@ public fun <T> Convert<T, String?>.toLocalTime(format: DateTimeFormat<LocalTime>
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@Refine
 @Converter(LocalTime::class, nullable = true)
-@Interpretable("ToSpecificTypePattern")
 @FormatStringsInDatetimeFormats
+@Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalTime(pattern: String): DataFrame<T> =
     asColumn { it.convertToLocalTime(pattern) }
 
@@ -2129,10 +2131,10 @@ public fun <T> Convert<T, String?>.toLocalTime(pattern: String): DataFrame<T> =
  *
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromDateTimeComponents")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toLocalTimeFromDateTimeComponents")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toLocalTime(): DataFrame<T> = asColumn { it.convertToLocalTime() }
 
 /**
@@ -2149,9 +2151,9 @@ public fun <T> Convert<T, DateTimeComponents?>.toLocalTime(): DataFrame<T> = asC
  *
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@Refine
 @Converter(LocalTime::class, nullable = false)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, *>.toLocalTime(): DataFrame<T> = asColumn { it.convertTo<LocalTime>() }
 
 /**
@@ -2176,10 +2178,10 @@ public fun <T> Convert<T, *>.toLocalTime(): DataFrame<T> = asColumn { it.convert
  * @param zone The [TimeZone] used to interpret zone-dependent timestamps.
  * @return A new [DataFrame] with the values converted to [LocalTime].
  */
-@JvmName("toLocalTimeFromTAny")
-@Refine
 @Converter(LocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalTimeFromTAny")
+@Refine
 public fun <T> Convert<T, Any?>.toLocalTime(zone: TimeZone): DataFrame<T> =
     asColumn { it.convertToLocalTimeInZone(zone) }
 
@@ -2324,8 +2326,8 @@ public fun DataColumn<String>.convertToLocalDateTime(
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataColumn] with the [LocalDateTime] values.
  */
-@JvmName("convertToLocalDateTimeFromStringPattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalDateTimeFromStringPattern")
 public fun DataColumn<String>.convertToLocalDateTime(pattern: String): DataColumn<LocalDateTime> =
     convertToLocalDateTime(LocalDateTime.Format { byUnicodePattern(pattern) })
 
@@ -2361,8 +2363,8 @@ public fun DataColumn<String?>.convertToLocalDateTime(
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataColumn] with the [LocalDateTime] nullable values.
  */
-@JvmName("convertToLocalDateTimeFromStringNullablePattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToLocalDateTimeFromStringNullablePattern")
 public fun DataColumn<String?>.convertToLocalDateTime(pattern: String): DataColumn<LocalDateTime?> =
     convertToLocalDateTime(LocalDateTime.Format { byUnicodePattern(pattern) })
 
@@ -2403,10 +2405,10 @@ public fun DataColumn<DateTimeComponents?>.convertToLocalDateTime(): DataColumn<
  * @param zone The [TimeZone] used to interpret the [Long] timestamp as a date-time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromTLong")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateTimeFromTLong")
+@Refine
 public fun <T> Convert<T, Long?>.toLocalDateTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(zone) }
 
@@ -2425,10 +2427,10 @@ public fun <T> Convert<T, Long?>.toLocalDateTime(zone: TimeZone = defaultTimeZon
  * @param zone The [TimeZone] used to interpret the [kotlinx.datetime.Instant] timestamp as a date-time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromTDeprecatedInstant")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateTimeFromTDeprecatedInstant")
+@Refine
 public fun <T> Convert<T, DeprecatedInstant?>.toLocalDateTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(zone) }
 
@@ -2447,10 +2449,10 @@ public fun <T> Convert<T, DeprecatedInstant?>.toLocalDateTime(zone: TimeZone = d
  * @param zone The [TimeZone] used to interpret the [kotlin.time.Instant] timestamp as a date-time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromTStdlibInstant")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateTimeFromTStdlibInstant")
+@Refine
 public fun <T> Convert<T, StdlibInstant?>.toLocalDateTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(zone) }
 
@@ -2469,10 +2471,10 @@ public fun <T> Convert<T, StdlibInstant?>.toLocalDateTime(zone: TimeZone = defau
  * @param zone The [TimeZone] used to interpret the [Int] timestamp as a date-time. Defaults to the system current time zone.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromTInt")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateTimeFromTInt")
+@Refine
 public fun <T> Convert<T, Int?>.toLocalDateTime(zone: TimeZone = defaultTimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(zone) }
 
@@ -2494,9 +2496,9 @@ public fun <T> Convert<T, Int?>.toLocalDateTime(zone: TimeZone = defaultTimeZone
  * @param [format] An optional [DateTimeFormat] to use when parsing. If `null`, the defaults will be used.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalDateTime(format: DateTimeFormat<LocalDateTime>? = null): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(format) }
 
@@ -2518,10 +2520,10 @@ public fun <T> Convert<T, String?>.toLocalDateTime(format: DateTimeFormat<LocalD
  * @param pattern An optional date pattern to use for parsing.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
-@Interpretable("ToSpecificTypePattern")
 @FormatStringsInDatetimeFormats
+@Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toLocalDateTime(pattern: String): DataFrame<T> =
     asColumn { it.convertToLocalDateTime(pattern) }
 
@@ -2534,10 +2536,10 @@ public fun <T> Convert<T, String?>.toLocalDateTime(pattern: String): DataFrame<T
  *
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromDateTimeComponents")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificType")
+@JvmName("toLocalDateTimeFromDateTimeComponents")
+@Refine
 public fun <T> Convert<T, DateTimeComponents?>.toLocalDateTime(): DataFrame<T> =
     asColumn { it.convertToLocalDateTime() }
 
@@ -2555,9 +2557,9 @@ public fun <T> Convert<T, DateTimeComponents?>.toLocalDateTime(): DataFrame<T> =
  *
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@Refine
 @Converter(LocalDateTime::class, nullable = false)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, *>.toLocalDateTime(): DataFrame<T> = asColumn { it.convertTo<LocalDateTime>() }
 
 /**
@@ -2582,10 +2584,10 @@ public fun <T> Convert<T, *>.toLocalDateTime(): DataFrame<T> = asColumn { it.con
  * @param zone The [TimeZone] used to interpret zone-dependent timestamps.
  * @return A new [DataFrame] with the values converted to [LocalDateTime].
  */
-@JvmName("toLocalDateTimeFromTAny")
-@Refine
 @Converter(LocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypeZone")
+@JvmName("toLocalDateTimeFromTAny")
+@Refine
 public fun <T> Convert<T, Any?>.toLocalDateTime(zone: TimeZone): DataFrame<T> =
     asColumn { it.convertToLocalDateTimeInZone(zone) }
 
@@ -2623,8 +2625,8 @@ public fun DataColumn<String>.convertToDateTimeComponents(
  * @param pattern An optional date-time pattern to use for parsing.
  * @return A new [DataColumn] with the [DateTimeComponents] values.
  */
-@JvmName("convertToDateTimeComponentsFromStringPattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToDateTimeComponentsFromStringPattern")
 public fun DataColumn<String>.convertToDateTimeComponents(pattern: String): DataColumn<DateTimeComponents> =
     convertToDateTimeComponents(DateTimeComponents.Format { byUnicodePattern(pattern) })
 
@@ -2660,8 +2662,8 @@ public fun DataColumn<String?>.convertToDateTimeComponents(
  * @param pattern An optional date-time pattern to use for parsing.
  * @return A new [DataColumn] with the [DateTimeComponents] nullable values.
  */
-@JvmName("convertToDateTimeComponentsFromStringNullablePattern")
 @FormatStringsInDatetimeFormats
+@JvmName("convertToDateTimeComponentsFromStringNullablePattern")
 public fun DataColumn<String?>.convertToDateTimeComponents(pattern: String): DataColumn<DateTimeComponents?> =
     convertToDateTimeComponents(DateTimeComponents.Format { byUnicodePattern(pattern) })
 
@@ -2683,9 +2685,9 @@ public fun DataColumn<String?>.convertToDateTimeComponents(pattern: String): Dat
  * @param [format] An optional [DateTimeFormat] to use when parsing. If `null`, the defaults will be used.
  * @return A new [DataFrame] with the values converted to [DateTimeComponents].
  */
-@Refine
 @Converter(DateTimeComponents::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toDateTimeComponents(
     format: DateTimeFormat<DateTimeComponents>? = null,
 ): DataFrame<T> = asColumn { it.convertToDateTimeComponents(format) }
@@ -2708,10 +2710,10 @@ public fun <T> Convert<T, String?>.toDateTimeComponents(
  * @param pattern An optional date-time pattern to use for parsing.
  * @return A new [DataFrame] with the values converted to [DateTimeComponents].
  */
-@Refine
 @Converter(DateTimeComponents::class, nullable = true)
-@Interpretable("ToSpecificTypePattern")
 @FormatStringsInDatetimeFormats
+@Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toDateTimeComponents(pattern: String): DataFrame<T> =
     asColumn { it.convertToDateTimeComponents(pattern) }
 
@@ -2728,9 +2730,9 @@ public fun <T> Convert<T, String?>.toDateTimeComponents(pattern: String): DataFr
  *
  * @return A new [DataFrame] with the values converted to [DateTimeComponents].
  */
-@Refine
 @Converter(DateTimeComponents::class, nullable = false)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, *>.toDateTimeComponents(): DataFrame<T> = asColumn { it.convertTo<DateTimeComponents>() }
 
 // endregion
@@ -2781,9 +2783,9 @@ public fun <T : Any> DataColumn<T?>.convertToDuration(): DataColumn<Duration?> =
  *
  * @return A new [DataFrame] with the values converted to [Duration].
  */
-@Refine
 @Converter(Duration::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toDuration(): DataFrame<T> = to<Duration?>()
 
 // endregion
@@ -2833,9 +2835,9 @@ public fun <T : Any> DataColumn<T?>.convertToJavaInstant(): DataColumn<JavaInsta
  *
  * @return A new [DataFrame] with the values converted to [JavaInstant].
  */
-@Refine
 @Converter(JavaInstant::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toJavaInstant(): DataFrame<T> = to<JavaInstant?>()
 
 // endregion
@@ -2882,9 +2884,9 @@ public fun <T : Any> DataColumn<T?>.convertToJavaDuration(): DataColumn<JavaDura
  *
  * @return A new [DataFrame] with the values converted to [JavaDuration].
  */
-@Refine
 @Converter(JavaDuration::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toJavaDuration(): DataFrame<T> = to<JavaDuration?>()
 
 // endregion
@@ -3034,9 +3036,9 @@ public fun DataColumn<String?>.convertToJavaLocalDate(
  *
  * @return A new [DataFrame] with the values converted to [JavaLocalDate].
  */
-@Refine
 @Converter(JavaLocalDate::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toJavaLocalDate(): DataFrame<T> = to<JavaLocalDate?>()
 
 /**
@@ -3052,10 +3054,10 @@ public fun <T> Convert<T, Any?>.toJavaLocalDate(): DataFrame<T> = to<JavaLocalDa
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDate].
  */
-@JvmName("toJavaLocalDateFromString")
-@Refine
 @Converter(JavaLocalDate::class, nullable = false)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalDateFromString")
+@Refine
 public fun <T> Convert<T, String>.toJavaLocalDate(
     formatter: DateTimeFormatter? = null,
     locale: Locale? = null,
@@ -3074,10 +3076,10 @@ public fun <T> Convert<T, String>.toJavaLocalDate(
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDate].
  */
-@JvmName("toJavaLocalDateFromStringPattern")
-@Refine
 @Converter(JavaLocalDate::class, nullable = false)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalDateFromStringPattern")
+@Refine
 public fun <T> Convert<T, String>.toJavaLocalDate(pattern: String, locale: Locale? = null): DataFrame<T> =
     asColumn { it.convertToJavaLocalDate(pattern, locale) }
 
@@ -3095,10 +3097,10 @@ public fun <T> Convert<T, String>.toJavaLocalDate(pattern: String, locale: Local
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDate].
  */
-@JvmName("toJavaLocalDateFromStringNullable")
-@Refine
 @Converter(JavaLocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalDateFromStringNullable")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalDate(
     formatter: DateTimeFormatter? = null,
     locale: Locale? = null,
@@ -3118,10 +3120,10 @@ public fun <T> Convert<T, String?>.toJavaLocalDate(
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDate].
  */
-@JvmName("toJavaLocalDateFromStringNullablePattern")
-@Refine
 @Converter(JavaLocalDate::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalDateFromStringNullablePattern")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalDate(pattern: String, locale: Locale? = null): DataFrame<T> =
     asColumn { it.convertToJavaLocalDate(pattern, locale) }
 
@@ -3272,9 +3274,9 @@ public fun DataColumn<String?>.convertToJavaLocalTime(
  *
  * @return A new [DataFrame] with the values converted to [JavaLocalTime].
  */
-@Refine
 @Converter(JavaLocalTime::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toJavaLocalTime(): DataFrame<T> = to<JavaLocalTime?>()
 
 /**
@@ -3290,10 +3292,10 @@ public fun <T> Convert<T, Any?>.toJavaLocalTime(): DataFrame<T> = to<JavaLocalTi
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalTime].
  */
-@JvmName("toJavaLocalTimeFromString")
-@Refine
 @Converter(JavaLocalTime::class, nullable = false)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalTimeFromString")
+@Refine
 public fun <T> Convert<T, String>.toJavaLocalTime(
     formatter: DateTimeFormatter? = null,
     locale: Locale? = null,
@@ -3312,10 +3314,10 @@ public fun <T> Convert<T, String>.toJavaLocalTime(
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalTime].
  */
-@JvmName("toJavaLocalTimeFromStringPattern")
-@Refine
 @Converter(JavaLocalTime::class, nullable = false)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalTimeFromStringPattern")
+@Refine
 public fun <T> Convert<T, String>.toJavaLocalTime(pattern: String, locale: Locale? = null): DataFrame<T> =
     asColumn { it.convertToJavaLocalTime(pattern, locale) }
 
@@ -3333,10 +3335,10 @@ public fun <T> Convert<T, String>.toJavaLocalTime(pattern: String, locale: Local
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalTime].
  */
-@JvmName("toJavaLocalTimeFromStringNullable")
-@Refine
 @Converter(JavaLocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalTimeFromStringNullable")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalTime(
     formatter: DateTimeFormatter? = null,
     locale: Locale? = null,
@@ -3356,10 +3358,10 @@ public fun <T> Convert<T, String?>.toJavaLocalTime(
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalTime].
  */
-@JvmName("toJavaLocalTimeFromStringNullablePattern")
-@Refine
 @Converter(JavaLocalTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@JvmName("toJavaLocalTimeFromStringNullablePattern")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalTime(pattern: String, locale: Locale? = null): DataFrame<T> =
     asColumn { it.convertToJavaLocalTime(pattern, locale) }
 
@@ -3510,9 +3512,9 @@ public fun DataColumn<String?>.convertToJavaLocalDateTime(
  *
  * @return A new [DataFrame] with the values converted to [JavaLocalDateTime].
  */
-@Refine
 @Converter(JavaLocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toJavaLocalDateTime(): DataFrame<T> = to<JavaLocalDateTime?>()
 
 /**
@@ -3529,9 +3531,9 @@ public fun <T> Convert<T, Any?>.toJavaLocalDateTime(): DataFrame<T> = to<JavaLoc
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDateTime].
  */
-@Refine
 @Converter(JavaLocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalDateTime(
     formatter: DateTimeFormatter? = null,
     locale: Locale? = null,
@@ -3551,9 +3553,9 @@ public fun <T> Convert<T, String?>.toJavaLocalDateTime(
  * @param locale An optional [Locale] for parsing. If `null`, the default locale is used.
  * @return A new [DataFrame] with the values converted to [JavaLocalDateTime].
  */
-@Refine
 @Converter(JavaLocalDateTime::class, nullable = true)
 @Interpretable("ToSpecificTypePattern")
+@Refine
 public fun <T> Convert<T, String?>.toJavaLocalDateTime(pattern: String, locale: Locale? = null): DataFrame<T> =
     asColumn { it.convertToJavaLocalDateTime(pattern, locale) }
 
@@ -3574,9 +3576,9 @@ public fun <T> Convert<T, String?>.toJavaLocalDateTime(pattern: String, locale: 
  *
  * @return A new [DataFrame] with the values converted to [Int].
  */
-@Refine
 @Converter(Int::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toInt(): DataFrame<T> = to<Int?>()
 
 /**
@@ -3594,9 +3596,9 @@ public fun <T> Convert<T, Any?>.toInt(): DataFrame<T> = to<Int?>()
  *
  * @return A new [DataFrame] with the values converted to [Long].
  */
-@Refine
 @Converter(Long::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toLong(): DataFrame<T> = to<Long?>()
 
 /**
@@ -3614,9 +3616,9 @@ public fun <T> Convert<T, Any?>.toLong(): DataFrame<T> = to<Long?>()
  *
  * @return A new [DataFrame] with the values converted to [String].
  */
-@Refine
 @Converter(String::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toStr(): DataFrame<T> = to<String?>()
 
 /**
@@ -3634,9 +3636,9 @@ public fun <T> Convert<T, Any?>.toStr(): DataFrame<T> = to<String?>()
  *
  * @return A new [DataFrame] with the values converted to [Double].
  */
-@Refine
 @Converter(Double::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toDouble(): DataFrame<T> = to<Double?>()
 
 /**
@@ -3654,9 +3656,9 @@ public fun <T> Convert<T, Any?>.toDouble(): DataFrame<T> = to<Double?>()
  *
  * @return A new [DataFrame] with the values converted to [Float].
  */
-@Refine
 @Converter(Float::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toFloat(): DataFrame<T> = to<Float?>()
 
 /**
@@ -3674,9 +3676,9 @@ public fun <T> Convert<T, Any?>.toFloat(): DataFrame<T> = to<Float?>()
  *
  * @return A new [DataFrame] with the values converted to [BigDecimal].
  */
-@Refine
 @Converter(BigDecimal::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toBigDecimal(): DataFrame<T> = to<BigDecimal?>()
 
 /**
@@ -3694,9 +3696,9 @@ public fun <T> Convert<T, Any?>.toBigDecimal(): DataFrame<T> = to<BigDecimal?>()
  *
  * @return A new [DataFrame] with the values converted to [BigInteger].
  */
-@Refine
 @Converter(BigInteger::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toBigInteger(): DataFrame<T> = to<BigInteger?>()
 
 /**
@@ -3714,9 +3716,9 @@ public fun <T> Convert<T, Any?>.toBigInteger(): DataFrame<T> = to<BigInteger?>()
  *
  * @return A new [DataFrame] with the values converted to [Boolean].
  */
-@Refine
 @Converter(Boolean::class, nullable = true)
 @Interpretable("ToSpecificType")
+@Refine
 public fun <T> Convert<T, Any?>.toBoolean(): DataFrame<T> = to<Boolean?>()
 
 /**

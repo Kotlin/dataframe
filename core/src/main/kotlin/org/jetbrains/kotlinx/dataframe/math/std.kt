@@ -18,8 +18,8 @@ import kotlin.reflect.typeOf
  *   Default is [ddofDefault], so `ddof = 1`, the "unbiased sample standard deviation", but alternatively,
  *   the "population standard deviation", so `ddof = 0`, can be used.
  */
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <T : Number> Sequence<T?>.std(type: KType, skipNaN: Boolean, ddof: Int): Double {
     if (type.isMarkedNullable) {
         error("Encountered nullable type ${renderType(type)} in std function. This should not occur.")

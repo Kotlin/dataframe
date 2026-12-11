@@ -366,12 +366,12 @@ public fun <T, C> DataFrame<T>.split(columns: ColumnsSelector<T, C?>): Split<T, 
 @StringApiInterpretable(interpreter = "Split0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.split(vararg columns: String): Split<T, Any> = split { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.split(vararg columns: ColumnReference<C?>): Split<T, C> = split { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.split(vararg columns: KProperty<C?>): Split<T, C> = split { columns.toColumnSet() }
 
 // endregion
@@ -775,15 +775,15 @@ internal fun <T, C> Split<T, C>.toDataFrame(): DataFrame<T> =
 @ExcludeFromSources
 private typealias CommonSplitIntoDocs = Nothing
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     firstName: ColumnAccessor<*>,
     vararg otherNames: ColumnAccessor<*>,
 ): DataFrame<T> = into(listOf(firstName.name()) + otherNames.map { it.name() })
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     firstName: KProperty<*>,
     vararg otherNames: KProperty<*>,
@@ -806,8 +806,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitWithTransformInto0")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -850,8 +850,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.into(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitIterableInto")
+@Refine
 public fun <T, C : Iterable<*>> Split<T, C>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -869,9 +869,9 @@ public fun <T, C : Iterable<*>> Split<T, C>.into(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by the new column groups.
  */
-@Refine
 @Interpretable("SplitDataFrameInto")
 @JvmName("splitDataFrameInto")
+@Refine
 public fun <T, C> Split<T, DataFrame<C>>.into(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<DataFrame<C>>? = null,
@@ -908,13 +908,13 @@ public fun <T, C> Split<T, DataFrame<C>>.into(
  * @param [secondCol] The name of the new column with the second components.
  * @return A new [DataFrame] with the selected columns replaced by the new columns.
  */
-@Refine
 @Interpretable("SplitPair")
+@Refine
 public fun <T, A, B> Split<T, Pair<A, B>>.into(firstCol: String, secondCol: String): DataFrame<T> =
     by { listOf(it.first, it.second) }.into(firstCol, secondCol)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified A, reified B> Split<T, Pair<A, B>>.into(
     firstCol: ColumnAccessor<A>,
     secondCol: ColumnAccessor<B>,
@@ -994,22 +994,22 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitWithTransformInward0")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
 ): DataFrame<T> = inward(names.toList(), extraNamesGenerator)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     firstName: ColumnAccessor<*>,
     vararg otherNames: ColumnAccessor<*>,
 ): DataFrame<T> = inward(listOf(firstName.name()) + otherNames.map { it.name() })
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
     firstName: KProperty<*>,
     vararg otherNames: KProperty<*>,
@@ -1028,8 +1028,8 @@ public fun <T, C, R> SplitWithTransform<T, C, R>.inward(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitIterableInward")
+@Refine
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inward(
     vararg names: String,
     noinline extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -1048,9 +1048,9 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inward(
  * @include [SplitDocs.NamesParamsSnippet]
  * @return A new [DataFrame] with the selected columns replaced by column groups with the new column groups.
  */
-@Refine
 @Interpretable("SplitDataFrameInward")
 @JvmName("splitDataFrameInward")
+@Refine
 public fun <T, C : DataFrame<R>, R> Split<T, C>.inward(
     vararg names: String,
     extraNamesGenerator: ColumnNamesGenerator<C>? = null,
@@ -1086,13 +1086,13 @@ public fun <T, C : DataFrame<R>, R> Split<T, C>.inward(
  * @param [secondCol] The name of the new column with the second components.
  * @return A new [DataFrame] with the selected columns replaced by column groups with the new columns.
  */
-@Refine
 @Interpretable("SplitPairInward")
+@Refine
 public fun <T, A, B> Split<T, Pair<A, B>>.inward(firstCol: String, secondCol: String): DataFrame<T> =
     by { listOf(it.first, it.second) }.inward(firstCol, secondCol)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified A, reified B> Split<T, Pair<A, B>>.inward(
     firstCol: ColumnAccessor<A>,
     secondCol: ColumnAccessor<B>,
@@ -1133,8 +1133,8 @@ public fun <T> Split<T, String>.inward(
  * @param [C] The [DataFrame] type of the values in the columns selected by [split].
  * @return A new [DataFrame] with the selected columns replaced by column groups.
  */
-@Refine
 @Interpretable("SplitAnyFrameIntoColumns")
+@Refine
 public fun <T, C : DataFrame<*>> Split<T, C>.intoColumns(): DataFrame<T> =
     df.convert(columns).with {
         when {
@@ -1185,9 +1185,9 @@ private typealias CommonSplitIntoRowsDocs = Nothing
  * @include [SplitDocs.DropEmptyParam]
  * @return A new [DataFrame] with a separate row for each element.
  */
+@Interpretable("SplitIntoRows")
 @JvmName("intoRowsTC")
 @Refine
-@Interpretable("SplitIntoRows")
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.intoRows(dropEmpty: Boolean = true): DataFrame<T> =
     by { it }
         .intoRows(dropEmpty)
@@ -1204,9 +1204,9 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.intoRows(dropEmpty
  * @include [SplitDocs.DropEmptyParam]
  * @return A new [DataFrame] with a separate row for each row of the [DataFrame] values.
  */
+@Interpretable("SplitAnyFrameRows")
 @JvmName("intoRowsFrame")
 @Refine
-@Interpretable("SplitAnyFrameRows")
 public fun <T, C : DataFrame<*>> Split<T, C>.intoRows(dropEmpty: Boolean = true): DataFrame<T> =
     by { it.rows() }.intoRows(dropEmpty)
 
@@ -1228,8 +1228,8 @@ internal inline fun <T, C, R> Convert<T, C?>.splitInplace(
  * @include [SplitDocs.DropEmptyParam]
  * @return A new [DataFrame] with a separate row for each part.
  */
-@Refine
 @Interpretable("SplitWithTransformIntoRows")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.intoRows(dropEmpty: Boolean = true): DataFrame<T> {
     val paths = df.getColumnPaths(columns).toColumnSet()
     return df.convert { paths as ColumnSet<C?> }.splitInplace(tartypeOf, transform).explode(dropEmpty) { paths }
@@ -1269,9 +1269,9 @@ private typealias CommonSplitInplaceDocs = Nothing
  * @param [R] The type of the elements of the [Iterable] values.
  * @return A new [DataFrame] with the values of the selected columns converted to [List]s.
  */
+@Interpretable("SplitInplace")
 @JvmName("inplaceTC")
 @Refine
-@Interpretable("SplitInplace")
 public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inplace(): DataFrame<T> = by { it }.inplace()
 
 /**
@@ -1286,8 +1286,8 @@ public inline fun <T, C : Iterable<R>, reified R> Split<T, C>.inplace(): DataFra
  * @include [SplitDocs.TypeParamRSnippet]
  * @return A new [DataFrame] with the values of the selected columns replaced by [List]s of their parts.
  */
-@Refine
 @Interpretable("SplitWithTransformInplace")
+@Refine
 public fun <T, C, R> SplitWithTransform<T, C, R>.inplace(): DataFrame<T> =
     df.convert(columns).splitInplace(tartypeOf, transform)
 

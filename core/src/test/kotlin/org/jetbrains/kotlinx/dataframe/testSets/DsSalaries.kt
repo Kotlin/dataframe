@@ -4,8 +4,8 @@ import org.jetbrains.kotlinx.dataframe.annotations.ColumnName
 import org.jetbrains.kotlinx.dataframe.annotations.DataSchema
 
 // Dataset from https://www.kaggle.com/datasets/ruchi798/data-science-job-salaries
-@Suppress("unused")
 @DataSchema
+@Suppress("unused")
 interface DsSalaries {
     @ColumnName("company_location")
     val companyLocation: String

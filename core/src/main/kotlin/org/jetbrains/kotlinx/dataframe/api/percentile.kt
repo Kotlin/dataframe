@@ -1170,8 +1170,8 @@ public inline fun <reified T> DataRow<*>.rowPercentileOf(
  * @include [PercentileDocs.SkipNanParam]
  * @return A single [DataRow] with the given percentile of each suitable column of this [DataFrame].
  */
-@Refine
 @Interpretable("Percentile0")
+@Refine
 public fun <T> DataFrame<T>.percentile(percentile: Double, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     percentileFor(percentile, skipNaN, intraComparableColumns())
 
@@ -1190,8 +1190,8 @@ public fun <T> DataFrame<T>.percentile(percentile: Double, skipNaN: Boolean = sk
  * @include [PercentileDocs.AggregateColumnsSelectorParam]
  * @return A single [DataRow] with the given percentile of each selected column.
  */
-@Refine
 @Interpretable("Percentile1")
+@Refine
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -1218,16 +1218,16 @@ public fun <T> DataFrame<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileFor(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileFor(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -1497,22 +1497,22 @@ public fun <T> DataFrame<T>.percentileOrNull(
 ): Any? =
     Aggregators.percentileCommon<Comparable<Any>?>(percentile, skipNaN).aggregateAll(this) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
 ): C & Any = percentileOrNull(percentile, *columns).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: ColumnReference<C>,
 ): C? = percentileOrNull<T, C>(percentile) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -1521,8 +1521,8 @@ public fun <T, C> DataFrame<T>.percentile(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, *columns, skipNaN = skipNaN).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -1531,22 +1531,22 @@ public fun <T, C> DataFrame<T>.percentileOrNull(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
 ): C & Any = percentileOrNull(percentile, *columns).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: KProperty<C>,
 ): C? = percentileOrNull<T, C>(percentile) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -1555,8 +1555,8 @@ public fun <T, C> DataFrame<T>.percentile(
     where C : Comparable<C & Any>?, C : Number? =
     percentileOrNull(percentile, *columns, skipNaN = skipNaN).throwAndSuggestIfNull("percentile")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.percentileOrNull(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -1850,16 +1850,16 @@ public fun <T> DataFrame<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileByOrNull(percentile, column, skipNaN).throwAndSuggestIfNull("percentileBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = percentileByOrNull(percentile, column, skipNaN).throwAndSuggestIfNull("percentileBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -1950,16 +1950,16 @@ public fun <T> DataFrame<T>.percentileByOrNull(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = percentileByOrNull(percentile, column.toColumnOf<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileByOrNull(
     percentile: Double,
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = Aggregators.percentileCommon<C>(percentile, skipNaN).aggregateByOrNull(this, column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileByOrNull(
     percentile: Double,
     column: KProperty<C>,
@@ -2005,8 +2005,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.percentileB
  * @include [PercentileDocs.SkipNanParam]
  * @return A new [DataFrame] with the group keys and the given percentile of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByPercentile1")
+@Refine
 public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     percentileFor(percentile, skipNaN, intraComparableColumns())
 
@@ -2023,8 +2023,8 @@ public fun <T> Grouped<T>.percentile(percentile: Double, skipNaN: Boolean = skip
  * @include [PercentileDocs.AggregateColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and the given percentile of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByPercentile0")
+@Refine
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -2055,16 +2055,16 @@ public fun <T> Grouped<T>.percentileFor(
 public fun <T> Grouped<T>.percentileFor(percentile: Double, vararg columns: String): DataFrame<T> =
     this.percentileFor(percentile, *columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentileFor(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2085,8 +2085,8 @@ public fun <T, C : Comparable<*>?> Grouped<T>.percentileFor(
  * @include [PercentileDocs.ColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and a single percentile per group.
  */
-@Refine
 @Interpretable("GroupByPercentile2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     name: String? = null,
@@ -2117,8 +2117,8 @@ public fun <T> Grouped<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentile(percentile, name, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -2126,8 +2126,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = percentile(percentile, name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2176,8 +2176,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.percentile(
  * @include [PercentileDocs.ExpressionParam]
  * @return A new [DataFrame] with the group keys and a single percentile per group.
  */
-@Refine
 @Interpretable("GroupByPercentileOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> Grouped<T>.percentileOf(
     percentile: Double,
     name: String? = null,
@@ -2229,8 +2229,8 @@ public inline fun <T, G, reified R : Comparable<R & Any>?> GroupBy<T, G>.percent
     crossinline rowExpression: RowExpression<G, R>,
 ): ReducedGroupBy<T, G> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -2276,8 +2276,8 @@ public fun <T, G> GroupBy<T, G>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedGroupBy<T, G> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -2374,8 +2374,8 @@ public fun <T> Pivot<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -2383,8 +2383,8 @@ public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Pivot<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2430,16 +2430,16 @@ public fun <T> Pivot<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentile(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = percentile(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Pivot<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2539,8 +2539,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.percentileBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivot<T> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -2588,8 +2588,8 @@ public fun <T> Pivot<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedPivot<T> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
@@ -2637,8 +2637,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.percentileBy(
  * @include [PercentileDocs.SkipNanParam]
  * @return A [DataFrame] with the given percentile of each suitable column per [pivot] and [groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile0")
+@Refine
 public fun <T> PivotGroupBy<T>.percentile(
     percentile: Double,
     separate: Boolean = false,
@@ -2659,8 +2659,8 @@ public fun <T> PivotGroupBy<T>.percentile(
  * @include [PercentileDocs.AggregateColumnsSelectorParam]
  * @return A [DataFrame] with the given percentile of each selected column per [pivot] and [groupBy] group.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile1")
+@Refine
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     separate: Boolean = false,
@@ -2690,8 +2690,8 @@ public fun <T> PivotGroupBy<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     vararg columns: ColumnReference<C>,
@@ -2699,8 +2699,8 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentileFor(percentile, separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2721,8 +2721,8 @@ public fun <T, C : Comparable<*>?> PivotGroupBy<T>.percentileFor(
  * @return A [DataFrame] with, per [pivot] and [groupBy] group, a single given percentile of all the values
  *   in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByPercentile2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -2750,16 +2750,16 @@ public fun <T> PivotGroupBy<T>.percentile(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentile(percentile, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = percentile(percentile, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
     percentile: Double,
     vararg columns: KProperty<C>,
@@ -2807,8 +2807,8 @@ public fun <T, C : Comparable<C & Any>?> PivotGroupBy<T>.percentile(
  * @include [PercentileDocs.ExpressionParam]
  * @return A [DataFrame] with, per [pivot] and [groupBy] group, the given percentile of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByPercentileOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.percentileOf(
     percentile: Double,
     skipNaN: Boolean = skipNaNDefault,
@@ -2864,8 +2864,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.percenti
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivotGroupBy<T> = reduce { percentileByOrNull(percentile, skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.percentileBy(
     percentile: Double,
     column: ColumnReference<C>,
@@ -2915,8 +2915,8 @@ public fun <T> PivotGroupBy<T>.percentileBy(
     skipNaN: Boolean = skipNaNDefault,
 ): ReducedPivotGroupBy<T> = percentileBy(percentile, column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.percentileBy(
     percentile: Double,
     column: KProperty<C>,
