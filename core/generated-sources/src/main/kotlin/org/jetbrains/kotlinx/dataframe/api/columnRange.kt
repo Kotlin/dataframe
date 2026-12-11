@@ -24,38 +24,18 @@ public interface ColumnRangeColumnsSelectionDsl {
     /**
      * ## Range of Columns Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]` `[<code>**`..`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnRangeColumnsSelectionDsl.rangeTo]` `[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -83,7 +63,6 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
     public operator fun String.rangeTo(endInclusive: String): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive.toColumnAccessor())
@@ -112,10 +91,9 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun String.rangeTo(endInclusive: KProperty<*>): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive.toColumnAccessor())
 
@@ -143,7 +121,6 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
     public operator fun String.rangeTo(endInclusive: ColumnReference<*>): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive)
@@ -172,10 +149,9 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.rangeTo(endInclusive: String): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive.toColumnAccessor())
 
@@ -203,10 +179,9 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.rangeTo(endInclusive: KProperty<*>): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive.toColumnAccessor())
 
@@ -234,10 +209,9 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun KProperty<*>.rangeTo(endInclusive: ColumnReference<*>): ColumnSet<*> =
         toColumnAccessor().rangeTo(endInclusive)
 
@@ -265,7 +239,6 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
     public operator fun ColumnReference<*>.rangeTo(endInclusive: String): ColumnSet<*> =
         rangeTo(endInclusive.toColumnAccessor())
@@ -294,7 +267,6 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
     public operator fun ColumnReference<*>.rangeTo(endInclusive: KProperty<*>): ColumnSet<*> =
         rangeTo(endInclusive.toColumnAccessor())
@@ -323,7 +295,6 @@ public interface ColumnRangeColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.allAfter]
      * @see [ColumnsSelectionDsl.allFrom]
      * @see [ColumnsSelectionDsl.allUpTo]
-     *
      */
     @Interpretable("ColumnRange")
     public operator fun ColumnReference<*>.rangeTo(endInclusive: ColumnReference<*>): ColumnSet<*> =
