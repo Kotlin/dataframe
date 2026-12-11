@@ -627,8 +627,8 @@ class ConstructorsTests {
         df["c"].values shouldBe listOf(3, 6)
     }
 
-    @Test
     @Suppress("DEPRECATION")
+    @Test
     fun `dataFrameOf of column references takes their names`() {
         val df = dataFrameOf(column<String>("a"), column<String>("b")).fill(2, 0)
 
@@ -758,8 +758,8 @@ class ConstructorsTests {
         }
     }
 
-    @Test
     @Suppress("EmptyRange")
+    @Test
     fun `builder random functions with zero rows do not throw on an empty range`() {
         // no value is drawn, so the range is never checked
         val ints = dataFrameOf("x").randomInt(0, 5..1)

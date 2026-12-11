@@ -143,7 +143,7 @@ class MaxTests {
         } shouldBe 9.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMaxOf with dataframe`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -159,7 +159,7 @@ class MaxTests {
         df[2].rowMaxOf<Int>() shouldBe 9
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMaxOf with dataframe and nulls`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -178,7 +178,7 @@ class MaxTests {
         df[2].rowMaxOf<Int>() shouldBe 9
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMaxOf with dataframe and NaNs`() {
         // Max functions should return NaN if any value is NaN
         val dfWithNaN = dataFrameOf(
@@ -199,7 +199,7 @@ class MaxTests {
         dfWithNaN[2].rowMaxOf<Double>(skipNaN = true) shouldBe 8.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe max`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -222,7 +222,7 @@ class MaxTests {
     }
 
     @Ignore
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe max mixed number types`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -237,7 +237,7 @@ class MaxTests {
         df.max("a", "b", "c") shouldBe 9
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe maxBy and maxOf`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -257,7 +257,7 @@ class MaxTests {
         df.maxOf { "a"<Int>() + "c"<Int>() } shouldBe 16 // 7 + 9 = 16
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `max with NaN values for floating point numbers`() {
         // Test with Float.NaN values
         val floatWithNaN = columnOf(5.0f, 2.0f, Float.NaN, 1.0f, 9.0f)

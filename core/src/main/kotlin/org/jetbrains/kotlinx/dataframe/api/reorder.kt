@@ -197,13 +197,13 @@ public data class Reorder<T, C>(
 @Interpretable("Reorder")
 public fun <T, C> DataFrame<T>.reorder(selector: ColumnsSelector<T, C>): Reorder<T, C> = Reorder(this, selector, false)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.reorder(vararg columns: ColumnReference<C>): Reorder<T, C> =
     reorder { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.reorder(vararg columns: KProperty<C>): Reorder<T, C> = reorder { columns.toColumnSet() }
 
 /**
@@ -296,8 +296,8 @@ public fun <T, C, V : Comparable<V>> Reorder<T, C>.by(expression: ColumnExpressi
  * @param [desc\] If `true`, the columns are put in descending order. `false` by default.
  * @include [ReorderReturnSnippet]
  */
-@Refine
 @Interpretable("ByName")
+@Refine
 public fun <T, C> Reorder<T, C>.byName(desc: Boolean = false): DataFrame<T> =
     if (desc) byDesc { it.name } else by { it.name }
 
@@ -476,8 +476,8 @@ private interface ReorderColumnsByNameDocs {
  * @include [ReorderColumnsByNameDocs]
  * {@set [ReorderColumnsByNameDocs.FRAME_COLUMNS] {@include [ReorderColumnsKeepFrameColumnsSnippet]}}
  */
-@Refine
 @Interpretable("ReorderColumnsByName")
+@Refine
 public fun <T> DataFrame<T>.reorderColumnsByName(atAnyDepth: Boolean = true, desc: Boolean = false): DataFrame<T> =
     reorderColumnsByName(atAnyDepth, desc, inFrameColumns = false)
 
@@ -488,8 +488,8 @@ public fun <T> DataFrame<T>.reorderColumnsByName(atAnyDepth: Boolean = true, des
  * {@set [ReorderColumnsByNameDocs.FRAME_COLUMNS] {@include [ReorderColumnsInFrameColumnsSnippet]}}
  * @include [ReorderColumnsInFrameColumnsParamSnippet]
  */
-@Refine
 @Interpretable("ReorderColumnsByNameIncludingFrames")
+@Refine
 public fun <T> DataFrame<T>.reorderColumnsByName(
     atAnyDepth: Boolean = true,
     desc: Boolean = false,

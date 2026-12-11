@@ -670,8 +670,8 @@ public fun DataColumn<Byte?>.sum(): Int = Aggregators.sum(false, typeOf<Byte>())
  * @include [SumDocs.SkipNanParam]
  * @return The sum of the values in this column.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumNumber")
+@Suppress("UNCHECKED_CAST")
 public fun <T : Number?> DataColumn<T>.sum(skipNaN: Boolean = skipNaNDefault): T & Any =
     Aggregators.sum(skipNaN, typeOf<Double>()).aggregateSingleColumn(this) as (T & Any)
 
@@ -722,9 +722,9 @@ public inline fun <C, reified V : Byte?> DataColumn<C>.sumOf(crossinline express
  * @include [SumDocs.SkipNanParam]
  * @return The sum of the values [expression] returns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: (C) -> V,
@@ -783,8 +783,8 @@ public fun DataRow<*>.rowSum(skipNaN: Boolean = skipNaNDefault): Number =
  * ```
  * @return The sum of the [Short] values in this row, as an [Int].
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfShort")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short> = Short::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -803,8 +803,8 @@ public inline fun <reified T : Short> DataRow<*>.rowSumOf(_kClass: KClass<Short>
  * ```
  * @return The sum of the [Byte] values in this row, as an [Int].
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfByte")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> = Byte::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -823,8 +823,8 @@ public inline fun <reified T : Byte> DataRow<*>.rowSumOf(_kClass: KClass<Byte> =
  * ```
  * @return The sum of the [Int] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfInt")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = Int::class): Int =
     rowSumOf(typeOf<T>(), false) as Int
 
@@ -843,8 +843,8 @@ public inline fun <reified T : Int> DataRow<*>.rowSumOf(_kClass: KClass<Int> = I
  * ```
  * @return The sum of the [Long] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfLong")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> = Long::class): Long =
     rowSumOf(typeOf<T>(), false) as Long
 
@@ -864,8 +864,8 @@ public inline fun <reified T : Long> DataRow<*>.rowSumOf(_kClass: KClass<Long> =
  * @include [SumDocs.SkipNanParam]
  * @return The sum of the [Float] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfFloat")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Float> DataRow<*>.rowSumOf(
     skipNaN: Boolean = skipNaNDefault,
     _kClass: KClass<Float> = Float::class,
@@ -887,8 +887,8 @@ public inline fun <reified T : Float> DataRow<*>.rowSumOf(
  * @include [SumDocs.SkipNanParam]
  * @return The sum of the [Double] values in this row.
  */
-@Suppress("FINAL_UPPER_BOUND")
 @JvmName("rowSumOfDouble")
+@Suppress("FINAL_UPPER_BOUND")
 public inline fun <reified T : Double> DataRow<*>.rowSumOf(
     skipNaN: Boolean = skipNaNDefault,
     _kClass: KClass<Double> = Double::class,
@@ -952,8 +952,8 @@ public fun DataRow<*>.rowSumOf(type: KType, skipNaN: Boolean = skipNaNDefault): 
  * @include [SumDocs.SkipNanParam]
  * @return A single [DataRow] with the sum of each suitable column of this [DataFrame].
  */
-@Refine
 @Interpretable("Sum0")
+@Refine
 public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     sumFor(skipNaN, primitiveOrMixedNumberColumns())
 
@@ -971,8 +971,8 @@ public fun <T> DataFrame<T>.sum(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * @include [SumDocs.AggregateColumnsSelectorParam]
  * @return A single [DataRow] with the sum of each selected column.
  */
-@Refine
 @Interpretable("Sum1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -994,15 +994,15 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(
 public fun <T> DataFrame<T>.sumFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     sumFor(skipNaN) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = sumFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.sumFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1068,27 +1068,27 @@ public fun <T, C : Byte?> DataFrame<T>.sum(columns: ColumnsSelector<T, C>): Int 
  * @include [SumDocs.ColumnsSelectorParam]
  * @return The sum of all the values in the selected columns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public fun <T, C : Number?> DataFrame<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, C>,
 ): C & Any = Aggregators.sum(skipNaN, typeOf<Double>()).aggregateAll(this, columns) as (C & Any)
 
-@JvmName("sumShort")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumShort")
 public fun <T, C : Short?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumByte")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumByte")
 public fun <T, C : Byte?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumNumber")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumNumber")
 public fun <T, C : Number?> DataFrame<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1114,19 +1114,19 @@ public fun <T, C : Number?> DataFrame<T>.sum(
 public fun <T> DataFrame<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Number =
     sum(skipNaN) { columns.toColumnsSetOf<Number?>() }
 
-@JvmName("sumShort")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumShort")
 public fun <T> DataFrame<T>.sum(vararg columns: KProperty<Short?>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumByte")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumByte")
 public fun <T> DataFrame<T>.sum(vararg columns: KProperty<Byte?>): Int = sum { columns.toColumnSet() }
 
-@JvmName("sumNumber")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("sumNumber")
 public fun <T, C : Number?> DataFrame<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     vararg columns: KProperty<C>,
@@ -1189,9 +1189,9 @@ public inline fun <T, reified C : Byte?> DataFrame<T>.sumOf(crossinline expressi
  * @include [SumDocs.ExpressionParam]
  * @return The sum of the values [expression] returns.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
+@Suppress("UNCHECKED_CAST")
 public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, C>,
@@ -1230,8 +1230,8 @@ public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(
  * @include [SumDocs.SkipNanParam]
  * @return A new [DataFrame] with the group keys and the sum of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupBySum1")
+@Refine
 public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     sumFor(skipNaN, primitiveOrMixedNumberColumns())
 
@@ -1247,8 +1247,8 @@ public fun <T> Grouped<T>.sum(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * @include [SumDocs.AggregateColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and the sum of each selected column per group.
  */
-@Refine
 @Interpretable("GroupBySum0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -1270,15 +1270,15 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
 public fun <T> Grouped<T>.sumFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     sumFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sumFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sumFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sumFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1297,8 +1297,8 @@ public fun <T, C : Number?> Grouped<T>.sumFor(
  * @include [SumDocs.ColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and a single sum per group.
  */
-@Refine
 @Interpretable("GroupBySum2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.sum(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1326,16 +1326,16 @@ public fun <T> Grouped<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sum(name, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sum(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = sum(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.sum(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1375,8 +1375,8 @@ public fun <T, C : Number?> Grouped<T>.sum(
  * @include [SumDocs.ExpressionParam]
  * @return A new [DataFrame] with the group keys and a single sum per group.
  */
-@Refine
 @Interpretable("GroupBySumOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.sumOf(
     resultName: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1460,16 +1460,16 @@ public fun <T> Pivot<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sumFor(separate, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sumFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sumFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1508,15 +1508,15 @@ public fun <T, C : Number?> Pivot<T>.sum(
 public fun <T> Pivot<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     sum(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = sum(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.sum(vararg columns: KProperty<C>, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     sum(skipNaN) { columns.toColumnSet() }
 
@@ -1594,8 +1594,8 @@ public inline fun <T, reified R : Number?> Pivot<T>.sumOf(
  * @include [SumDocs.SkipNanParam]
  * @return A [DataFrame] with the sum of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupBySum0")
+@Refine
 public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     sumFor(separate, skipNaN, primitiveOrMixedNumberColumns())
 
@@ -1612,8 +1612,8 @@ public fun <T> PivotGroupBy<T>.sum(separate: Boolean = false, skipNaN: Boolean =
  * @include [SumDocs.AggregateColumnsSelectorParam]
  * @return A [DataFrame] with the sum of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupBySum1")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.sumFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -1640,16 +1640,16 @@ public fun <T> PivotGroupBy<T>.sumFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sumFor(separate, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sumFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1667,8 +1667,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.sumFor(
  * @include [SumDocs.ColumnsSelectorParam]
  * @return A [DataFrame] with, per group, the sum of all the values in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupBySum2")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, C>,
@@ -1690,15 +1690,15 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
 public fun <T> PivotGroupBy<T>.sum(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     sum(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = sum(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.sum(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1738,8 +1738,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.sum(
  * @include [SumDocs.ExpressionParam]
  * @return A [DataFrame] with, per group, the sum of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupBySumOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.sumOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, R>,
@@ -1749,26 +1749,26 @@ public inline fun <T, reified R : Number?> PivotGroupBy<T>.sumOf(
 
 // region binary compatibility
 
-@Suppress("UNCHECKED_CAST")
-@JvmName("sumNumber")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
+@Suppress("UNCHECKED_CAST")
 public fun <T : Number?> DataColumn<T>.sum(): T = sum(skipNaN = skipNaNDefault)
 
-@JvmName("sumOfNumber")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumOfNumber")
 public inline fun <C, reified V : Number?> DataColumn<C>.sumOf(crossinline expression: (C) -> V): V & Any =
     sumOf(skipNaN = skipNaNDefault, expression = expression)
 
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public fun DataRow<*>.rowSum(): Number = rowSum(skipNaN = skipNaNDefault)
 
-@JvmName("rowSumOfFloat")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("rowSumOfFloat")
 public inline fun <reified T : Float?> DataRow<*>.rowSumOf(_kClass: KClass<Float> = Float::class): Float =
     rowSumOf(typeOf<T>(), skipNaN = skipNaNDefault) as Float
 
-@JvmName("rowSumOfDouble")
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("rowSumOfDouble")
 public inline fun <reified T : Double?> DataRow<*>.rowSumOf(_kClass: KClass<Double> = Double::class): Double =
     rowSumOf(typeOf<T>(), skipNaN = skipNaNDefault) as Double
 
@@ -1796,30 +1796,30 @@ public fun <T, C : Number?> DataFrame<T>.sumFor(vararg columns: ColumnReference<
 public fun <T, C : Number?> DataFrame<T>.sumFor(vararg columns: KProperty<C>): DataRow<T> =
     sumFor(columns = columns, skipNaN = skipNaNDefault)
 
+@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 @JvmName("sumNumber")
 @OverloadResolutionByLambdaReturnType
-@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(noinline columns: ColumnsSelector<T, C>): C =
     sum(skipNaN = skipNaNDefault, columns = columns)
 
-@JvmName("sumNumber")
 @AccessApiOverload
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(vararg columns: ColumnReference<C>): C & Any =
     sum(columns = columns, skipNaN = skipNaNDefault)
 
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public fun <T> DataFrame<T>.sum(vararg columns: String): Number = sum(columns = columns, skipNaN = skipNaNDefault)
 
-@JvmName("sumNumber")
 @AccessApiOverload
 @Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@JvmName("sumNumber")
 public inline fun <T, reified C : Number?> DataFrame<T>.sum(vararg columns: KProperty<C>): C & Any =
     sum(skipNaN = skipNaNDefault, columns = columns)
 
+@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 @JvmName("sumOfNumber")
 @OverloadResolutionByLambdaReturnType
-@Deprecated(SUM_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
 public inline fun <T, reified C : Number?> DataFrame<T>.sumOf(crossinline expression: RowExpression<T, C>): C & Any =
     sumOf(skipNaN = skipNaNDefault, expression = expression)
 

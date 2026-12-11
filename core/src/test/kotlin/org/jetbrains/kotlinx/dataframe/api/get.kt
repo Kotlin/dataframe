@@ -80,8 +80,8 @@ class GetTests {
         df[1][x].a[1] shouldBe 4
     }
 
-    @Test
     @Suppress("ktlint:standard:argument-list-wrapping")
+    @Test
     fun `create typed column group accessor`() {
         val df = dataFrameOf(
             dataFrameOf("a", "b")(
