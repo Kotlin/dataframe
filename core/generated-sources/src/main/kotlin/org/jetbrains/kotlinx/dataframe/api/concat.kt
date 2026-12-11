@@ -263,8 +263,8 @@ public fun <T> DataFrame<T>.concat(vararg frames: DataFrame<T>): DataFrame<T> = 
  * @return A [<code>DataFrame</code>][DataFrame] with a schema that represents both input schemas. It contains the rows of this [<code>DataFrame</code>][DataFrame]
  * followed by the rows of [<code>frame</code>][frame].
  */
-@Refine
 @Interpretable("DataFrameConcat")
+@Refine
 public infix fun <T, T1> DataFrame<T>.concat(frame: DataFrame<T1>): DataFrame<Any> =
     concatImpl(listOf(this) + frame).castUnchecked()
 
@@ -435,8 +435,8 @@ public fun <T, G> GroupBy<T, G>.concat(): DataFrame<G> = groups.concat()
  * @param [G] The schema marker type of the groups.
  * @return A [<code>DataFrame</code>][DataFrame] containing the rows from all groups and all missing grouping key columns.
  */
-@Refine
 @Interpretable("ConcatWithKeys")
+@Refine
 public fun <T, G> GroupBy<T, G>.concatWithKeys(): DataFrame<G> =
     mapToFrames {
         val rowsCount = group.rowsCount()
@@ -453,8 +453,6 @@ public fun <T, G> GroupBy<T, G>.concatWithKeys(): DataFrame<G> =
 /**
  * Returns a [<code>DataFrame</code>][DataFrame] containing the reduced row of every group of this [<code>ReducedGroupBy</code>][ReducedGroupBy], in
  * the order in which the groups appear in the underlying [<code>GroupBy</code>][GroupBy].
- *
- *
  *
  * This is the final step of [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing].
  * A [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy.last],

@@ -83,7 +83,6 @@ internal typealias DataFrameAggregationStatistics = Nothing
  *  allows you to compute statistics on the
  * and store the results as a new column using [<code>into</code>][AggregateDsl.into].
  *
- *
  * The resulting  has the same structure as the original
  * ;
  * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][AggregateDsl.into].
@@ -106,7 +105,6 @@ internal interface AggregateDslDocs
  * [<code>AggregateDsl</code>][AggregateDsl] allows you to compute statistics on the columns of the [<code>DataFrame</code>][DataFrame] or columns within groups in [<code>GroupBy</code>][GroupBy], [<code>Pivot</code>][Pivot], or [<code>PivotGroupBy</code>][PivotGroupBy]
  * and store the results as a new column using [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into]. The given aggregating expression is applied to each group independently.
  *
- *
  * The resulting [<code>DataFrame</code>][DataFrame] or [<code>DataRow</code>][DataRow] has the same structure as the original
  * [<code>DataFrame</code>][DataFrame], [<code>GroupBy</code>][GroupBy], [<code>Pivot</code>][Pivot] or [<code>PivotGroupBy</code>][PivotGroupBy];
  * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into].
@@ -119,11 +117,6 @@ internal interface AggregateDslDocs
  * to creating a [<code>value column</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn],
  * a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], or a [<code>frame column</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] respectively
  * in the resulting [<code>DataFrame</code>][DataFrame] or [<code>DataRow</code>][DataRow] while preserving the original structure at higher levels.
- *
- *
- *
- *
- *
  */
 @HasSchema(schemaArg = 0)
 public abstract class AggregateDsl<out T> :
@@ -146,13 +139,13 @@ public abstract class AggregateDsl<out T> :
     public inline infix fun <reified R> R.into(name: String): NamedValue =
         internal().yield(pathOf(name), this, typeOf<R>())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> R.into(column: ColumnAccessor<R>): NamedValue =
         internal().yield(pathOf(column.name()), this, typeOf<R>())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> R.into(column: KProperty<R>): NamedValue =
         internal().yield(pathOf(column.columnName), this, typeOf<R>())
 

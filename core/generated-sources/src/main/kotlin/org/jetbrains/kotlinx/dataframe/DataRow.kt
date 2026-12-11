@@ -109,20 +109,20 @@ public interface DataRow<out T> {
      */
     public operator fun <R> get(expression: RowExpression<T, R>): R = expression(this, this)
 
-    @Deprecated(DEPRECATED_DATA_ROW_COLUMN_REFERENCE_GET)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_DATA_ROW_COLUMN_REFERENCE_GET)
     public operator fun <R> get(column: ColumnReference<R>): R
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <R> get(columns: List<ColumnReference<R>>): List<R> = columns.map { get(it) }
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <R> get(property: KProperty<R>): R = get(property.columnName) as R
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun get(first: ColumnReference<*>, vararg other: ColumnReference<*>): DataRow<T> =
         owner.get(first, *other)[index]
 
@@ -271,8 +271,8 @@ public interface DataRow<out T> {
      */
     public fun getOrNull(path: ColumnPath): Any? = owner.getColumnOrNull(path)?.get(index)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <R> getValueOrNull(column: ColumnReference<R>): R?
 
     // endregion
@@ -305,8 +305,8 @@ public interface DataRow<out T> {
      */
     public operator fun String.get(vararg path: String): ColumnPath = ColumnPath(listOf(this) + path)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun <R> ColumnReference<R>.invoke(): R = get(this)
 
     /**
@@ -364,108 +364,108 @@ public interface DataRow<out T> {
 
     // region deprecated operators on ColumnReference
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun <R : Comparable<R>> ColumnReference<R>.compareTo(other: R): Int = get(this).compareTo(other)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Int>.plus(a: Int): Int = get(this) + a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.plus(a: Long): Long = get(this) + a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.plus(a: Double): Double = get(this) + a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<String>.plus(a: String): String = get(this) + a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Int.plus(col: ColumnReference<Int>): Int = this + get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Long.plus(col: ColumnReference<Long>): Long = this + get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Double.plus(col: ColumnReference<Double>): Double = this + get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Int>.minus(a: Int): Int = get(this) - a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.minus(a: Long): Long = get(this) - a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.minus(a: Double): Double = get(this) - a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Int.minus(col: ColumnReference<Int>): Int = this - get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Long.minus(col: ColumnReference<Long>): Long = this - get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun Double.minus(col: ColumnReference<Double>): Double = this - get(col)
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Int>.times(a: Int): Int = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.times(a: Long): Long = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.times(a: Double): Double = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.times(a: Int): Double = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.times(a: Int): Long = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.times(a: Long): Double = get(this) * a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Int>.div(a: Int): Int = get(this) / a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.div(a: Long): Long = get(this) / a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.div(a: Double): Double = get(this) / a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.div(a: Int): Double = get(this) / a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Long>.div(a: Int): Long = get(this) / a
 
-    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
     public operator fun ColumnReference<Double>.div(a: Long): Double = get(this) / a
 
     // endregion
