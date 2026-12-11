@@ -26,86 +26,48 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
     /**
      * ## (Cols) Name (Contains / StartsWith / EndsWith) Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `text: `[<code>`String`</code>][String]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `ignoreCase: `[<code>`Boolean`</code>][Boolean]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `regex: `[<code>`Regex`</code>][Regex]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`nameContains`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]**`(`**[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`] | `[<code>`regex`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.RegexDef]**`)`**
      *
      *  `| `__`name`__`(`[<code>**`Starts`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameStartsWith]`|`[<code>**`Ends`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameEndsWith]`)`**`With`**__`(`__[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`]`**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`nameContains`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]**`(`**[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`] | `[<code>`regex`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.RegexDef]**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.name`__`(`[<code>**`Starts`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameStartsWith]`|`[<code>**`Ends`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameEndsWith]`)`**`With`**__`(`__[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`]`**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsNameContains`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnNameFiltersColumnsSelectionDsl.colsNameContains]**`(`**[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`] | `[<code>`regex`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.RegexDef]**`)`**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.colsName`__`(`[<code>**`Starts`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnNameFiltersColumnsSelectionDsl.colsNameStartsWith]`|`[<code>**`Ends`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnNameFiltersColumnsSelectionDsl.colsNameEndsWith]`)`**`With`**__`(`__[<code>`text`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.TextDef]`[`**`, `**[<code>`ignoreCase`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IgnoreCaseDef]`]`**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -146,10 +108,9 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameContains0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.contains(text, ignoreCase) }.cast()
 
@@ -186,7 +147,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     @Interpretable("NameContains1")
     public fun ColumnsSelectionDsl<*>.nameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
@@ -225,7 +185,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     @Interpretable("NameContains2")
     public fun SingleColumn<DataRow<*>>.colsNameContains(
@@ -266,7 +225,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun String.colsNameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameContains(text, ignoreCase)
@@ -304,10 +262,9 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameContains(text, ignoreCase)
 
@@ -344,7 +301,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [text] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun ColumnPath.colsNameContains(text: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameContains(text, ignoreCase)
@@ -384,7 +340,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameContains(regex: Regex): ColumnSet<C> =
@@ -423,7 +378,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun ColumnsSelectionDsl<*>.nameContains(regex: Regex): ColumnSet<*> =
         asSingleColumn().colsNameContains(regex)
@@ -461,7 +415,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun SingleColumn<DataRow<*>>.colsNameContains(regex: Regex): ColumnSet<*> =
         this.ensureIsColumnGroup().colsInternal { it.name.contains(regex) }
@@ -499,7 +452,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun String.colsNameContains(regex: Regex): ColumnSet<*> = columnGroup(this).colsNameContains(regex)
 
@@ -536,10 +488,9 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameContains(regex: Regex): ColumnSet<*> = columnGroup(this).colsNameContains(regex)
 
     /**
@@ -575,7 +526,6 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      *   all columns containing [regex] in their name.
      * @see [nameEndsWith]
      * @see [nameStartsWith]
-     *
      */
     public fun ColumnPath.colsNameContains(regex: Regex): ColumnSet<*> = columnGroup(this).colsNameContains(regex)
 
@@ -618,8 +568,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      * @see [nameEndsWith]
      * @see [nameContains]
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameStartsWith0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameStartsWith(prefix: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.startsWith(prefix, ignoreCase) }.cast()
 
@@ -776,8 +726,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      * @see [nameEndsWith]
      * @see [nameContains]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameStartsWith(prefix: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameStartsWith(prefix, ignoreCase)
 
@@ -858,8 +808,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      * @see [nameStartsWith]
      * @see [nameContains]
      */
-    @Suppress("UNCHECKED_CAST")
     @Interpretable("NameEndsWith0")
+    @Suppress("UNCHECKED_CAST")
     public fun <C> ColumnSet<C>.nameEndsWith(suffix: CharSequence, ignoreCase: Boolean = false): ColumnSet<C> =
         colsInternal { it.name.endsWith(suffix, ignoreCase) }.cast()
 
@@ -1016,8 +966,8 @@ public interface ColumnNameFiltersColumnsSelectionDsl {
      * @see [nameStartsWith]
      * @see [nameContains]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsNameEndsWith(suffix: CharSequence, ignoreCase: Boolean = false): ColumnSet<*> =
         columnGroup(this).colsNameEndsWith(suffix, ignoreCase)
 

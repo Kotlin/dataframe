@@ -79,8 +79,6 @@ public typealias JoinExpression<A, B> = Selector<JoinedDataRow<A, B>, Boolean>
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -105,8 +103,8 @@ public typealias JoinExpression<A, B> = Selector<JoinedDataRow<A, B>, Boolean>
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("JoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.joinWith(
     right: DataFrame<B>,
     type: JoinType = JoinType.Inner,
@@ -137,8 +135,6 @@ public fun <A, B> DataFrame<A>.joinWith(
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -162,8 +158,8 @@ public fun <A, B> DataFrame<A>.joinWith(
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("InnerJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.innerJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Inner, joinExpression)
 
@@ -191,8 +187,6 @@ public fun <A, B> DataFrame<A>.innerJoinWith(right: DataFrame<B>, joinExpression
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -216,8 +210,8 @@ public fun <A, B> DataFrame<A>.innerJoinWith(right: DataFrame<B>, joinExpression
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("LeftJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.leftJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Left, joinExpression)
 
@@ -245,8 +239,6 @@ public fun <A, B> DataFrame<A>.leftJoinWith(right: DataFrame<B>, joinExpression:
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -270,8 +262,8 @@ public fun <A, B> DataFrame<A>.leftJoinWith(right: DataFrame<B>, joinExpression:
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("RightJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.rightJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Right, joinExpression)
 
@@ -299,8 +291,6 @@ public fun <A, B> DataFrame<A>.rightJoinWith(right: DataFrame<B>, joinExpression
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -324,8 +314,8 @@ public fun <A, B> DataFrame<A>.rightJoinWith(right: DataFrame<B>, joinExpression
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("FullJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.fullJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWith(right, JoinType.Full, joinExpression)
 
@@ -353,8 +343,6 @@ public fun <A, B> DataFrame<A>.fullJoinWith(right: DataFrame<B>, joinExpression:
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -378,8 +366,8 @@ public fun <A, B> DataFrame<A>.fullJoinWith(right: DataFrame<B>, joinExpression:
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("FilterJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.filterJoinWith(right: DataFrame<B>, joinExpression: JoinExpression<A, B>): DataFrame<A> =
     joinWithImpl(right, JoinType.Filter, addNewColumns = false, joinExpression)
 
@@ -407,8 +395,6 @@ public fun <A, B> DataFrame<A>.filterJoinWith(right: DataFrame<B>, joinExpressio
  *
  * See also [<code>join</code>][join], which performs a join by exact value equality in the selected columns.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * For more information, [See `joinWith` on the documentation website.](https://kotlin.github.io/dataframe/joinwith.html).
@@ -432,8 +418,8 @@ public fun <A, B> DataFrame<A>.filterJoinWith(right: DataFrame<B>, joinExpressio
  * @param [joinExpression] [<code>JoinExpression</code>][JoinExpression] specifying the rows join condition.
  * @return joined [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("ExcludeJoinWith")
+@Refine
 public fun <A, B> DataFrame<A>.excludeJoinWith(
     right: DataFrame<B>,
     joinExpression: JoinExpression<A, B>,

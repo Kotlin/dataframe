@@ -68,12 +68,12 @@ internal interface ExpressionsGivenRow {
          * `df.`<code>`operation`</code>` { name.firstName + " " + name.lastName }`
          *
          * `df.`<code>`operation`</code>` { 2021 - age }`
-         *
          */
         typealias WithExample = Nothing
     }
 
-    /** Provide a new value for every selected cell given its row and its previous value using a
+    /**
+     * Provide a new value for every selected cell given its row and its previous value using a
      * [<code>row value expression</code>][DfRowValueExpression].
      *
      * For more information, [See RowValueExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowvalueexpression)
@@ -91,7 +91,6 @@ internal interface ExpressionsGivenRow {
          * `df.`<code>`operation`</code>` { name.firstName + " from " + it }`
          *
          * `df.`<code>`operation`</code>` { it.uppercase() }`
-         *
          */
         typealias WithExample = Nothing
     }
