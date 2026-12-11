@@ -34,32 +34,39 @@ public object Aggregators {
 
     // TODO these might need some small refactoring
 
+    /** @param indexOfResultFastPath also gives the fast path of the selected value of a column. */
+    @Suppress("UNCHECKED_CAST")
     private fun <Value : Return & Any, Return : Any?> twoStepSelectingForAny(
         getReturnType: CalculateReturnType,
         indexOfResult: IndexOfResult<Value>,
         stepOneSelector: Selector<Value, Return>,
         statisticsParameters: Map<String, Any>,
-        columnFastPath: ((NumberColumnStorage<*>) -> Return)? = null,
+        indexOfResultFastPath: ((NumberColumnStorage<*>) -> Int)? = null,
     ) = Aggregator(
         aggregationHandler = SelectingAggregationHandler(stepOneSelector, indexOfResult, getReturnType),
         inputHandler = AnyInputHandler(),
         multipleColumnsHandler = TwoStepMultipleColumnsHandler(),
         statisticsParameters = statisticsParameters,
-        columnFastPath = columnFastPath,
+        columnFastPath = indexOfResultFastPath?.let { indexOf ->
+            { values -> indexOf(values).let { if (it == -1) null else values[it] } as Return }
+        },
+        indexOfResultFastPath = indexOfResultFastPath,
     )
 
+    /** @param flattenedFastPath the fast path of both one column and multiple columns. */
     private fun <Value : Any, Return : Any?> flattenHybridForAny(
         getReturnType: CalculateReturnType,
         indexOfResult: IndexOfResult<Value>,
         reducer: Reducer<Value, Return>,
         statisticsParameters: Map<String, Any>,
-        columnFastPath: ((NumberColumnStorage<*>) -> Return)? = null,
+        flattenedFastPath: ((List<NumberColumnStorage<*>>) -> Return)? = null,
     ) = Aggregator(
         aggregationHandler = HybridAggregationHandler(reducer, indexOfResult, getReturnType),
         inputHandler = AnyInputHandler(),
         multipleColumnsHandler = FlatteningMultipleColumnsHandler(),
         statisticsParameters = statisticsParameters,
-        columnFastPath = columnFastPath,
+        columnFastPath = flattenedFastPath?.let { fastPath -> { values -> fastPath(listOf(values)) } },
+        columnsFastPath = flattenedFastPath,
     )
 
     private fun <Value : Any, Return : Any?> twoStepReducingForAny(
@@ -95,18 +102,20 @@ public object Aggregators {
         statisticsParameters = emptyMap(),
     )
 
+    /** @param flattenedFastPath the fast path of both one column and multiple columns. */
     private fun <Return : Number?> flattenReducingForNumbers(
         valueTypeIfEmpty: KType,
         getReturnType: CalculateReturnType,
         statisticsParameters: Map<String, Any>,
-        columnFastPath: ((NumberColumnStorage<*>) -> Return)? = null,
+        flattenedFastPath: ((List<NumberColumnStorage<*>>) -> Return)? = null,
         reducer: Reducer<Number, Return>,
     ) = Aggregator(
         aggregationHandler = ReducingAggregationHandler(reducer, getReturnType),
         inputHandler = NumberInputHandler(valueTypeIfEmpty),
         multipleColumnsHandler = FlatteningMultipleColumnsHandler(),
         statisticsParameters = statisticsParameters,
-        columnFastPath = columnFastPath,
+        columnFastPath = flattenedFastPath?.let { fastPath -> { values -> fastPath(listOf(values)) } },
+        columnsFastPath = flattenedFastPath,
     )
 
     private fun <Return : Number?> twoStepReducingForNumbers(
@@ -137,7 +146,6 @@ public object Aggregators {
     // T : Comparable<T & Any>? -> T?
     public fun <T : Comparable<T & Any>?> min(skipNaN: Boolean): Aggregator<T & Any, T?> = min.invoke(skipNaN).cast2()
 
-    @Suppress("UNCHECKED_CAST")
     public val min: AggregatorOptionSwitch1<Boolean, Comparable<Any>, Comparable<Any>?>
         by withOneOption { skipNaN: Boolean ->
             twoStepSelectingForAny<Comparable<Any>, Comparable<Any>?>(
@@ -145,7 +153,7 @@ public object Aggregators {
                 indexOfResult = { type -> indexOfMin(type, skipNaN) },
                 stepOneSelector = { type -> minOrNull(type, skipNaN) },
                 statisticsParameters = mapOf("skipNaN" to skipNaN),
-                columnFastPath = { it.minOrNull(skipNaN) as Comparable<Any>? },
+                indexOfResultFastPath = { it.indexOfMin(skipNaN) },
             )
         }
 
@@ -153,7 +161,6 @@ public object Aggregators {
     // T : Comparable<T & Any>? -> T?
     public fun <T : Comparable<T & Any>?> max(skipNaN: Boolean): Aggregator<T & Any, T?> = max.invoke(skipNaN).cast2()
 
-    @Suppress("UNCHECKED_CAST")
     public val max: AggregatorOptionSwitch1<Boolean, Comparable<Any>, Comparable<Any>?>
         by withOneOption { skipNaN: Boolean ->
             twoStepSelectingForAny<Comparable<Any>, Comparable<Any>?>(
@@ -161,7 +168,7 @@ public object Aggregators {
                 stepOneSelector = { type -> maxOrNull(type, skipNaN) },
                 indexOfResult = { type -> indexOfMax(type, skipNaN) },
                 statisticsParameters = mapOf("skipNaN" to skipNaN),
-                columnFastPath = { it.maxOrNull(skipNaN) as Comparable<Any>? },
+                indexOfResultFastPath = { it.indexOfMax(skipNaN) },
             )
         }
 
@@ -180,7 +187,7 @@ public object Aggregators {
             reducer = { type ->
                 std(type, skipNaN, ddof)
             },
-            columnFastPath = { it.std(skipNaN, ddof) },
+            flattenedFastPath = { it.std(skipNaN, ddof) },
         )
     }
 
@@ -236,7 +243,7 @@ public object Aggregators {
                     "skipNaN" to skipNaN,
                     "percentile" to percentile,
                 ),
-                columnFastPath = { it.percentileOrNull(percentile, skipNaN) as Comparable<Any>? },
+                flattenedFastPath = { it.percentileOrNull(percentile, skipNaN) as Comparable<Any>? },
             )
         }
 
@@ -266,7 +273,7 @@ public object Aggregators {
                 reducer = { type -> medianOrNull(type, skipNaN) as Comparable<Any>? },
                 indexOfResult = { type -> indexOfMedian(type, skipNaN) },
                 statisticsParameters = mapOf("skipNaN" to skipNaN),
-                columnFastPath = { it.medianOrNull(skipNaN) as Comparable<Any>? },
+                flattenedFastPath = { it.medianOrNull(skipNaN) as Comparable<Any>? },
             )
         }
 

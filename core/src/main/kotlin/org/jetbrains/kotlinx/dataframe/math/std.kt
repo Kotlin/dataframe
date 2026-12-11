@@ -80,6 +80,9 @@ internal fun BasicStats.std(ddof: Int): Double =
         sqrt(variance / (count - ddof))
     }
 
-/** Fast path of [Sequence.std] for the values of number storage, as [Double]s. */
-internal fun NumberColumnStorage<*>.std(skipNaN: Boolean, ddof: Int): Double =
-    basicStatsOrNull(skipNaN)?.std(ddof) ?: Double.NaN
+/**
+ * Fast path of [Sequence.std] for the values of number storages, as [Double]s:
+ * the storages of one or more columns, as if their values were flattened.
+ */
+internal fun List<NumberColumnStorage<*>>.std(skipNaN: Boolean, ddof: Int): Double =
+    calculateBasicStatsOrNull(skipNaN)?.std(ddof) ?: Double.NaN

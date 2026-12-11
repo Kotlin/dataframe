@@ -83,8 +83,8 @@ private fun <T : Comparable<T>> Sequence<T>.bestOrNull(
         // filter out NaNs if requested
         skipNaN && type.canBeNaN -> bestNotNaByOrNull(isBetterThan)
 
-        // make sure that NaN is returned if it's in the sequence
-        type.canBeNaN -> bestByOrNull { this.isNaN || (!it.isNaN && this.isBetterThan(it)) }
+        // make sure that the first NaN is returned if it's in the sequence
+        type.canBeNaN -> bestByOrNull { !it.isNaN && (this.isNaN || this.isBetterThan(it)) }
 
         else -> bestByOrNull(isBetterThan)
     }
@@ -101,7 +101,7 @@ private fun <C : Comparable<C>> Sequence<C?>.indexOfBest(
         skipNaN && type.canBeNaN -> indexOfBestNotNaBy(isBetterThan)
 
         // make sure the index of the first NaN is returned if it's in the sequence
-        type.canBeNaN -> indexOfBestNotNullBy { this.isNaN || (!it.isNaN && this.isBetterThan(it)) }
+        type.canBeNaN -> indexOfBestNotNullBy { !it.isNaN && (this.isNaN || this.isBetterThan(it)) }
 
         else -> indexOfBestNotNullBy(isBetterThan)
     }
@@ -110,19 +110,19 @@ private fun <C : Comparable<C>> Sequence<C?>.indexOfBest(
 
 // region fast paths
 
-/** Fast path of [Sequence.minOrNull] for the values of number storage, of the type of the values. */
-internal fun NumberColumnStorage<*>.minOrNull(skipNaN: Boolean): Number? =
-    indexOfBest(skipNaN) { comparison -> comparison < 0 }.let { if (it == -1) null else this[it] }
+/** Fast path of [Sequence.indexOfMin] for the values of number storage. */
+internal fun NumberColumnStorage<*>.indexOfMin(skipNaN: Boolean): Int =
+    indexOfBest(skipNaN) { comparison -> comparison < 0 }
 
-/** Fast path of [Sequence.maxOrNull] for the values of number storage, of the type of the values. */
-internal fun NumberColumnStorage<*>.maxOrNull(skipNaN: Boolean): Number? =
-    indexOfBest(skipNaN) { comparison -> comparison > 0 }.let { if (it == -1) null else this[it] }
+/** Fast path of [Sequence.indexOfMax] for the values of number storage. */
+internal fun NumberColumnStorage<*>.indexOfMax(skipNaN: Boolean): Int =
+    indexOfBest(skipNaN) { comparison -> comparison > 0 }
 
 /**
- * The index of the best value, or -1 if there is none, like [Sequence.minOrNull] selects it:
+ * The index of the best value, or -1 if there is none, like [Sequence.indexOfMin] selects it:
  * the first value that [isBetter] than all values before it, given how it compares to the best value so far
  * (by the total order of [compareTo], so `-0.0 < 0.0`).
- * `NaN` is the best value unless [skipNaN], so the last `NaN` is selected; with [skipNaN], `NaN` values are ignored.
+ * The first `NaN` is the best value unless [skipNaN]; with [skipNaN], `NaN` values are ignored.
  */
 private inline fun NumberColumnStorage<*>.indexOfBest(skipNaN: Boolean, isBetter: (comparison: Int) -> Boolean): Int {
     var bestIndex = -1
@@ -132,8 +132,9 @@ private inline fun NumberColumnStorage<*>.indexOfBest(skipNaN: Boolean, isBetter
         forEachDouble { index, value ->
             val isBest = when {
                 bestIndex == -1 -> !(skipNaN && value.isNaN())
+                best.isNaN() -> false
                 value.isNaN() -> !skipNaN
-                else -> !best.isNaN() && isBetter(value.compareTo(best))
+                else -> isBetter(value.compareTo(best))
             }
             if (isBest) {
                 bestIndex = index

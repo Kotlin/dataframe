@@ -9,6 +9,7 @@ import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.columnNames
 import org.jetbrains.kotlinx.dataframe.api.columnOf
 import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
+import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.min
 import org.jetbrains.kotlinx.dataframe.api.minBy
 import org.jetbrains.kotlinx.dataframe.api.minByOrNull
@@ -17,6 +18,7 @@ import org.jetbrains.kotlinx.dataframe.api.minOf
 import org.jetbrains.kotlinx.dataframe.api.minOfOrNull
 import org.jetbrains.kotlinx.dataframe.api.minOrNull
 import org.jetbrains.kotlinx.dataframe.api.rowMinOf
+import org.jetbrains.kotlinx.dataframe.api.values
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.junit.Ignore
 import org.junit.Test
@@ -235,6 +237,42 @@ class MinTests {
         // Test min of all columns as a single value
         // TODO https://github.com/Kotlin/dataframe/issues/1113
         df.min("a", "b", "c") shouldBe 1
+    }
+
+    @Test
+    fun `minBy with NaN values`() {
+        val df = dataFrameOf("g", "i", "x")(
+            "a",
+            0,
+            1.0,
+            "b",
+            1,
+            Double.NaN,
+            "a",
+            2,
+            5.0,
+            "b",
+            3,
+            Double.NaN,
+            "a",
+            4,
+            2.0,
+            "b",
+            5,
+            7.0,
+        )
+        // the first NaN is selected, unless NaN values are skipped, also when selecting the column by name
+        df.minBy("x")["i"] shouldBe 1
+        df.minBy("x", skipNaN = true)["i"] shouldBe 0
+        df.minBy { "x"<Double>() }["i"] shouldBe 1
+        df.minBy(skipNaN = true) { "x"<Double>() }["i"] shouldBe 0
+
+        df.groupBy("g").minBy("x").values()["i"].toList() shouldBe listOf(0, 1)
+        df.groupBy("g").minBy("x", skipNaN = true).values()["i"].toList() shouldBe listOf(0, 5)
+
+        val onlyNaN = dataFrameOf("x")(Double.NaN, Double.NaN)
+        (onlyNaN.minByOrNull("x")!!["x"] as Double).shouldBeNaN()
+        onlyNaN.minByOrNull("x", skipNaN = true).shouldBeNull()
     }
 
     @[Test Suppress("ktlint:standard:argument-list-wrapping")]

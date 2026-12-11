@@ -38,11 +38,14 @@ internal fun Sequence<Double>.calculateBasicStatsOrNull(skipNaN: Boolean = skipN
     return BasicStats(count = count, mean = mean, variance = variance)
 }
 
-/** Fast path of [Sequence.calculateBasicStatsOrNull] for the values of number storage, as [Double]s. */
-internal fun NumberColumnStorage<*>.basicStatsOrNull(skipNaN: Boolean): BasicStats? {
+/**
+ * Fast path of [Sequence.calculateBasicStatsOrNull] for the values of number storages, as [Double]s:
+ * the storages of one or more columns, as if their values were flattened.
+ */
+internal fun List<NumberColumnStorage<*>>.calculateBasicStatsOrNull(skipNaN: Boolean): BasicStats? {
     var count = 0
     var sum = .0
-    forEachDouble { _, value ->
+    forEachDouble { value ->
         if (value.isNaN()) {
             if (skipNaN) return@forEachDouble else return null
         }
@@ -51,7 +54,7 @@ internal fun NumberColumnStorage<*>.basicStatsOrNull(skipNaN: Boolean): BasicSta
     }
     val mean = sum / count
     var variance = .0
-    forEachDouble { _, value ->
+    forEachDouble { value ->
         if (value.isNaN()) return@forEachDouble
         val diff = value - mean
         variance += diff * diff

@@ -6,6 +6,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.aggregationH
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.StatisticResult
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnInternal
+import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
 import kotlin.reflect.KType
 
 /**
@@ -53,12 +54,8 @@ public interface AggregatorAggregationHandler<in Value : Any, out Return : Any?>
 
     private fun aggregateColumnValues(column: DataColumn<Value?>): Return {
         val fastPath = aggregator?.columnFastPath
-        val values = column.values()
-        // only if the values are of the type of the column, which isn't checked outside debug mode (#713),
-        // so the fast path gives the same result as for a sequence of that type
-        if (fastPath != null && values is NumberColumnStorage<*> && values.valueClass == column.type().classifier) {
-            return fastPath(values)
-        }
+        val values = column.numberStorageOrNull()
+        if (fastPath != null && values != null) return fastPath(values)
         return aggregateSequence(
             values = column.asSequence(),
             valueType = column.type().toValueType(),

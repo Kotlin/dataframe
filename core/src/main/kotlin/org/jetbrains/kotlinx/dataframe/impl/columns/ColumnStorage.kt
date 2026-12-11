@@ -11,6 +11,7 @@ import com.danrusu.pods4k.immutableArrays.ImmutableLongArray
 import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 import com.danrusu.pods4k.immutableArrays.emptyImmutableArray
 import com.danrusu.pods4k.immutableArrays.toImmutableArray
+import org.jetbrains.kotlinx.dataframe.DataColumn
 import java.util.BitSet
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -127,6 +128,14 @@ public sealed class PrimitiveColumnStorage<out T : Any>(
 
 /** Storage of primitive numbers: [Int], [Long], [Double], [Float], [Short], and [Byte]. */
 public sealed class NumberColumnStorage<out T : Number>(nulls: NullMask?) : PrimitiveColumnStorage<T>(nulls)
+
+/**
+ * The values of this column if they are stored as [NumberColumnStorage] of the type of the column, else `null`.
+ * The type of the values isn't checked outside debug mode (#713), so only then does a fast path over the storage
+ * give the same result as reading the values as a sequence of the column's type.
+ */
+internal fun DataColumn<*>.numberStorageOrNull(): NumberColumnStorage<*>? =
+    (values() as? NumberColumnStorage<*>)?.takeIf { it.valueClass == type().classifier }
 
 /** Maps an index in new storage to the index of its value in the storage it's copied from. */
 internal fun interface SourceIndex {

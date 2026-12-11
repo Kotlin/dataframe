@@ -33,6 +33,14 @@ internal inline fun NumberColumnStorage<*>.forEachDouble(action: (index: Int, va
 }
 
 /**
+ * Calls [action] with every value of these storages that is not `null`, converted to [Double], in order:
+ * as if the values of the storages were flattened.
+ */
+internal inline fun List<NumberColumnStorage<*>>.forEachDouble(action: (value: Double) -> Unit) {
+    for (storage in this) storage.forEachDouble { _, value -> action(value) }
+}
+
+/**
  * Calls [action] with every value that is not `null`, converted to [Long], and its index, in order.
  * Only for integers: fails for [isFloatingPoint] storage.
  */

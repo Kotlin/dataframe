@@ -7,6 +7,7 @@ import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.asSequence
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregator
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregators
+import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.indexOfAggregationResult
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.toValueType
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.junit.Test
@@ -92,9 +93,93 @@ class ColumnFastPathTest {
                     val actual = aggregator.aggregateSingleColumn(column)
 
                     withClue("$name of $case of type $type: $values, expected $expected but was $actual") {
-                        // boxed `equals`: NaN equals NaN, -0.0 doesn't equal 0.0
-                        (actual == expected) shouldBe true
-                        actual?.javaClass shouldBe expected?.javaClass
+                        shouldBeExactly(actual, expected)
+                    }
+                }
+            }
+        }
+    }
+
+    /** Boxed `equals`: `NaN` equals `NaN`, `-0.0` doesn't equal `0.0`; and of the same class. */
+    private fun shouldBeExactly(actual: Any?, expected: Any?) {
+        (actual == expected) shouldBe true
+        actual?.javaClass shouldBe expected?.javaClass
+    }
+
+    private fun column(numberType: NumberType<*>, values: List<Number?>): DataColumn<Number?> =
+        DataColumn.createValueColumn(
+            name = "column",
+            values = values,
+            type = numberType.type.withNullability(values.any { it == null }),
+        ) as DataColumn<Number?>
+
+    /** The aggregators that flatten multiple columns, which have a fast path for them. */
+    private val flatteningAggregators = aggregators.filter { (name, _) ->
+        listOf("median", "percentile", "std").any { name.startsWith(it) }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @Test
+    fun `fast paths of multiple columns give the same results as aggregating their flattened values`() {
+        for (numberType1 in numberTypes) {
+            for (numberType2 in numberTypes) {
+                val cases1 = columns(numberType1).entries.toList()
+                val cases2 = columns(numberType2).entries.toList().reversed()
+                for ((case1, case2) in cases1.zip(cases2)) {
+                    val columns = listOf(
+                        column(numberType1, case1.value),
+                        column(numberType2, case2.value),
+                        column(
+                            numberType1,
+                            case2.value.map {
+                                it?.let { value ->
+                                    numberType1.convert(value.toDouble())
+                                }
+                            },
+                        ),
+                    )
+                    for ((name, getAggregator) in flatteningAggregators) {
+                        val aggregator = getAggregator(numberType1.type) as Aggregator<Number, Any?>
+                        // like FlatteningMultipleColumnsHandler without the fast path
+                        val expected = runCatching {
+                            aggregator.aggregateSequence(
+                                values = columns.asSequence().flatMap { it.asSequence() },
+                                valueType = aggregator.calculateValueType(columns.map { it.type() }.toSet()),
+                            )
+                        }
+                        val actual = runCatching { aggregator.aggregateMultipleColumns(columns.asSequence()) }
+
+                        withClue("$name of ${case1.key}, ${case2.key}: ${columns.map { it.type() }}") {
+                            // e.g. the median of Ints and Doubles fails either way
+                            actual.exceptionOrNull()?.javaClass shouldBe expected.exceptionOrNull()?.javaClass
+                            shouldBeExactly(actual.getOrNull(), expected.getOrNull())
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private val selectingAggregators: List<Pair<String, Aggregator<Comparable<Any>, Comparable<Any>?>>> =
+        listOf(true, false).flatMap { skipNaN ->
+            listOf(
+                "min(skipNaN=$skipNaN)" to Aggregators.min<Comparable<Any>>(skipNaN),
+                "max(skipNaN=$skipNaN)" to Aggregators.max<Comparable<Any>>(skipNaN),
+            )
+        }
+
+    @Suppress("UNCHECKED_CAST")
+    @Test
+    fun `index fast paths give the same index as for the values as a sequence`() {
+        for (numberType in numberTypes) {
+            for ((case, values) in columns(numberType)) {
+                val column = column(numberType, values) as DataColumn<Comparable<Any>?>
+                for ((name, aggregator) in selectingAggregators) {
+                    val expected = aggregator.indexOfAggregationResult(column.asSequence(), column.type())
+                    val actual = aggregator.indexOfAggregationResult(column)
+
+                    withClue("$name of $case of type ${column.type()}: $values") {
+                        actual shouldBe expected
                     }
                 }
             }

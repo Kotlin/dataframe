@@ -111,7 +111,7 @@ internal fun <T : Comparable<T & Any>?> Sequence<T>.indexOfMedian(type: KType, s
 }
 
 /**
- * Fast path of [Sequence.medianOrNull] for the values of number storage: interpolated between [Double]s, like for any
- * primitive numbers.
+ * Fast path of [Sequence.medianOrNull] for the values of number storages, interpolated between [Double]s,
+ * like for any primitive numbers: the storages of one or more columns, as if their values were flattened.
  */
-internal fun NumberColumnStorage<*>.medianOrNull(skipNaN: Boolean): Double? = quantileOrNull(0.5, skipNaN)
+internal fun List<NumberColumnStorage<*>>.medianOrNull(skipNaN: Boolean): Double? = quantileOrNull(0.5, skipNaN)

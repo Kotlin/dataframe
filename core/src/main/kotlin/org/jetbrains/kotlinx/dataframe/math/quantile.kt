@@ -429,14 +429,14 @@ internal data class IndexedComparable<T : Comparable<T>>(val index: Int, val val
 }
 
 /**
- * Fast path of [Sequence.quantileOrNull] for the values of number storage, as [Double]s, with the method used for
- * primitive numbers.
+ * Fast path of [Sequence.quantileOrNull] for the values of number storages, as [Double]s, with the method used for
+ * primitive numbers: the storages of one or more columns, as if their values were flattened.
  */
-internal fun NumberColumnStorage<*>.quantileOrNull(p: Double, skipNaN: Boolean): Double? {
+internal fun List<NumberColumnStorage<*>>.quantileOrNull(p: Double, skipNaN: Boolean): Double? {
     if (p !in 0.0..1.0) error("Quantile must be in range [0, 1]")
-    val values = DoubleArray(size - (nulls?.nullCount ?: 0))
+    val values = DoubleArray(sumOf { it.size - (it.nulls?.nullCount ?: 0) })
     var count = 0
-    forEachDouble { _, value ->
+    forEachDouble { value ->
         when {
             !value.isNaN() -> values[count++] = value
 
