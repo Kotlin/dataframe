@@ -18,8 +18,8 @@ import org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSe
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns
 import org.jetbrains.kotlinx.dataframe.documentation.SelectingRows
+import org.jetbrains.kotlinx.dataframe.impl.columns.rowIndicesWhere
 import org.jetbrains.kotlinx.dataframe.impl.getTrueIndices
-import org.jetbrains.kotlinx.dataframe.indices
 import org.jetbrains.kotlinx.dataframe.util.DEPRECATED_ACCESS_API
 import org.jetbrains.kotlinx.dataframe.util.FILTER_BY
 import org.jetbrains.kotlinx.dataframe.util.FILTER_BY_REPLACE
@@ -36,9 +36,7 @@ import kotlin.reflect.KProperty
  * @return a new DataColumn containing elements that satisfy the predicate.
  */
 public inline fun <T> DataColumn<T>.filter(predicate: Predicate<T>): DataColumn<T> =
-    indices
-        .filter { predicate(get(it)) }
-        .let { get(it) }
+    get(rowIndicesWhere(size()) { predicate(get(it)) })
 
 // endregion
 
@@ -81,10 +79,12 @@ public inline fun <T> DataColumn<T>.filter(predicate: Predicate<T>): DataColumn<
  * @return A new [<code>DataFrame</code>][DataFrame] containing only the rows that satisfy the predicate.
  */
 public inline fun <T> DataFrame<T>.filter(predicate: RowFilter<T>): DataFrame<T> =
-    indices().filter {
-        val row = get(it)
-        predicate(row, row)
-    }.let { get(it) }
+    get(
+        rowIndicesWhere(rowsCount()) {
+            val row = get(it)
+            predicate(row, row)
+        },
+    )
 
 @Deprecated(message = FILTER_BY, replaceWith = ReplaceWith(FILTER_BY_REPLACE), level = DeprecationLevel.ERROR)
 public fun <T> DataFrame<T>.filterBy(column: ColumnSelector<T, Boolean>): DataFrame<T> =

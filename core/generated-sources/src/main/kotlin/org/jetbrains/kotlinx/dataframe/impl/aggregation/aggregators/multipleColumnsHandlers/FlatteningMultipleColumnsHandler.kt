@@ -4,6 +4,8 @@ import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.asSequence
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregator
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.AggregatorMultipleColumnsHandler
+import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
+import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import kotlin.reflect.KType
 
 /**
@@ -19,10 +21,18 @@ internal class FlatteningMultipleColumnsHandler<in Value : Any, out Return : Any
      * Aggregates the data in the multiple given columns and computes a single resulting value.
      * The columns are flattened into a single list of values;
      * then the aggregation function is called with the common type of the columns.
+     * Calls the [<code>columnsFastPath</code>][Aggregator.columnsFastPath] instead if it can.
      */
     override fun aggregateMultipleColumns(columns: Sequence<DataColumn<Value?>>): Return {
-        val allValues = columns.flatMap { it.asSequence() }
         val commonType = aggregator!!.calculateValueType(columns.map { it.type() }.toSet())
+        val fastPath = aggregator!!.columnsFastPath
+        // the fast path reads the values as they are, which gives the same values (as Doubles)
+        // as converting them to their common primitive number type, as that conversion never loses precision
+        if (fastPath != null && commonType.kType.isPrimitiveNumber()) {
+            val values = columns.map { it.numberStorageOrNull() }.toList()
+            if (values.all { it != null }) return fastPath(values.requireNoNulls())
+        }
+        val allValues = columns.flatMap { it.asSequence() }
         return aggregator!!.aggregateSequence(allValues, commonType)
     }
 

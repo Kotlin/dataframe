@@ -1,6 +1,7 @@
 package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -108,3 +109,9 @@ internal fun <T : Comparable<T & Any>?> Sequence<T>.indexOfMedian(type: KType, s
         name = "median",
     )
 }
+
+/**
+ * Fast path of [<code>Sequence.medianOrNull</code>][Sequence.medianOrNull] for the values of number storages, interpolated between [<code>Double</code>][Double]s,
+ * like for any primitive numbers: the storages of one or more columns, as if their values were flattened.
+ */
+internal fun List<NumberColumnStorage<*>>.medianOrNull(skipNaN: Boolean): Double? = quantileOrNull(0.5, skipNaN)

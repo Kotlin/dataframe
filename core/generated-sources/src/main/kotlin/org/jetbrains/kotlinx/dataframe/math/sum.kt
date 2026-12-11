@@ -1,6 +1,12 @@
 package org.jetbrains.kotlinx.dataframe.math
 
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateReturnType
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachNonNullIndex
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import org.jetbrains.kotlinx.dataframe.impl.renderType
 import java.math.BigDecimal
@@ -67,3 +73,35 @@ internal val sumTypeConversion: CalculateReturnType = { type, _ ->
             error("Unable to compute the sum for ${renderType(type)}, Only primitive numbers are supported.")
     }
 }
+
+/**
+ * Fast path of [<code>Sequence.sum</code>][Sequence.sum] for the values of number storage: an [<code>Int</code>][Int] for [<code>Int</code>][Int], [<code>Short</code>][Short], and [<code>Byte</code>][Byte] values, else of
+ * the type of the values.
+ */
+internal fun NumberColumnStorage<*>.sum(skipNaN: Boolean): Number =
+    when (this) {
+        is DoubleColumnStorage -> {
+            var sum = 0.0
+            forEachNonNullIndex {
+                val value = getDouble(it)
+                if (!(skipNaN && value.isNaN())) sum += value
+            }
+            sum
+        }
+
+        is FloatColumnStorage -> {
+            var sum = 0.0f
+            forEachNonNullIndex {
+                val value = getFloat(it)
+                if (!(skipNaN && value.isNaN())) sum += value
+            }
+            sum
+        }
+
+        else -> {
+            // overflows like a sum of Ints: the lowest 32 bits are the same
+            var sum = 0L
+            forEachLong { _, value -> sum += value }
+            if (this is LongColumnStorage) sum else sum.toInt()
+        }
+    }

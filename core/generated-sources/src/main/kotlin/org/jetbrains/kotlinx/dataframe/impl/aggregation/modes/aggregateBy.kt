@@ -1,14 +1,18 @@
 package org.jetbrains.kotlinx.dataframe.impl.aggregation.modes
 
+import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.DataFrame
 import org.jetbrains.kotlinx.dataframe.DataRow
 import org.jetbrains.kotlinx.dataframe.RowExpression
 import org.jetbrains.kotlinx.dataframe.api.asSequence
 import org.jetbrains.kotlinx.dataframe.api.getOrNull
+import org.jetbrains.kotlinx.dataframe.columns.ColumnPath
 import org.jetbrains.kotlinx.dataframe.columns.ColumnReference
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregator
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.indexOfAggregationResult
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnAccessorImpl
+import kotlin.reflect.KType
 import kotlin.reflect.typeOf
 
 @PublishedApi
@@ -109,10 +113,32 @@ internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregat
 internal inline fun <T, reified V : R, R> Aggregator<V & Any, R>.aggregateByOrNull(
     data: DataFrame<T>,
     column: ColumnReference<V>,
-): DataRow<T>? =
-    data.getOrNull(
-        indexOfAggregationResult(
-            values = data.asSequence().map { column.getValue(it) },
-            valueType = typeOf<V>(),
-        ),
-    )
+): DataRow<T>? = data.getOrNull(indexOfAggregationResult(data, column, typeOf<V>()))
+
+/**
+ * Gives the index of the aggregation result in the values of [<code>column</code>][column] in [<code>data</code>][data], which are of type [<code>valueType</code>][valueType].
+ *
+ * A column accessor (like the one of a `column: String` overload) reads the values of the column at its path,
+ * so then that column is aggregated, with its own type: [<code>valueType</code>][valueType] can be erased, like `Comparable<Any>?`,
+ * which would not tell how to handle `NaN`.
+ * This can use the [<code>indexOfResultFastPath</code>][Aggregator.indexOfResultFastPath] of the aggregator.
+ */
+@PublishedApi
+internal fun <Value : Return & Any, Return> Aggregator<Value, Return>.indexOfAggregationResult(
+    data: AnyFrame,
+    column: ColumnReference<Value?>,
+    valueType: KType,
+): Int {
+    val path = when (column) {
+        is ColumnAccessorImpl<*>, is ColumnPath -> column.path()
+        else -> null
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    val resolved = path?.let { data.getColumnOrNull(it) } as DataColumn<Value?>?
+    return if (resolved != null) {
+        indexOfAggregationResult(resolved)
+    } else {
+        indexOfAggregationResult(data.asSequence().map { column.getValue(it) }, valueType)
+    }
+}
