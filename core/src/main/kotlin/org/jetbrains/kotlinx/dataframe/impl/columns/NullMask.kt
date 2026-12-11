@@ -22,8 +22,37 @@ public class NullMask private constructor(
     /** Whether the value at [index] is `null`. */
     public operator fun get(index: Int): Boolean {
         if (index !in 0..<size) throw IndexOutOfBoundsException("Index $index out of bounds for length $size")
+        return isNullUnchecked(index)
+    }
+
+    /** Whether the value at [index] is `null`, without checking the bounds: for loops over `0..<size`. */
+    internal fun isNullUnchecked(index: Int): Boolean =
         // `shl` only uses the lowest 6 bits of `index`
-        return words[index ushr 6] and (1L shl index) != 0L
+        words[index ushr 6] and (1L shl index) != 0L
+
+    /** The index of the first `null` value. */
+    public fun firstNull(): Int {
+        for ((i, word) in words.withIndex()) {
+            if (word != 0L) return i * 64 + word.countTrailingZeroBits()
+        }
+        error("A null mask has at least one null")
+    }
+
+    /** The mask of the values at [indices]; `null` if none of them is `null`. */
+    public fun slice(indices: IntArray): NullMask? = copy(indices.size) { this[indices[it]] }
+
+    /** The mask of the values in [range]; `null` if none of them is `null`. */
+    public fun slice(range: IntRange): NullMask? {
+        if (!range.isEmpty() && (range.first < 0 || range.last >= size)) {
+            throw IndexOutOfBoundsException("Range $range out of bounds for length $size")
+        }
+        return copy(range.length) { isNullUnchecked(range.first + it) }
+    }
+
+    private inline fun copy(size: Int, isNull: (index: Int) -> Boolean): NullMask? {
+        val builder = Builder(size)
+        for (i in 0..<size) if (isNull(i)) builder.setNull(i)
+        return builder.build(size)
     }
 
     /** Collects the indices of `null` values, in any order. Indices can be marked again after [build]. */
@@ -63,23 +92,4 @@ public class NullMask private constructor(
 
         private fun wordsFor(size: Int): Int = (size + 63) ushr 6
     }
-}
-
-/**
- * Calls [addValue] with every index in [indices] (which has [size] elements), returning the mask of the values
- * at those indices that are `null` in [nulls], so primitive storage can slice its values and mask in one pass.
- */
-internal inline fun NullMask?.slice(indices: Iterable<Int>, size: Int, addValue: (index: Int) -> Unit): NullMask? {
-    if (this == null) {
-        for (i in indices) addValue(i)
-        return null
-    }
-    val builder = NullMask.Builder(size)
-    var newIndex = 0
-    for (i in indices) {
-        addValue(i)
-        if (this[i]) builder.setNull(newIndex)
-        newIndex++
-    }
-    return builder.build(size)
 }
