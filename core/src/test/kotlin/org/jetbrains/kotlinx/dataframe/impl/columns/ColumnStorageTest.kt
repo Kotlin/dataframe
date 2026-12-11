@@ -16,6 +16,7 @@ import org.jetbrains.kotlinx.dataframe.api.named
 import org.jetbrains.kotlinx.dataframe.api.sortBy
 import org.jetbrains.kotlinx.dataframe.api.take
 import org.jetbrains.kotlinx.dataframe.columns.ColumnKind
+import org.jetbrains.kotlinx.dataframe.impl.api.createComparator
 import org.junit.Test
 import java.util.BitSet
 import kotlin.reflect.typeOf
@@ -364,6 +365,36 @@ class ColumnStorageTest {
         strings shouldBe listOf("a", null, "c")
         strings.hasNulls() shouldBe true
         objectColumnStorage(arrayOf("a"), 1, null).hasNulls() shouldBe false
+    }
+
+    @Test
+    fun `sorting primitive columns orders like compareTo of the boxed values`() {
+        val doubles = listOf(1.0, null, -0.0, Double.NaN, 0.0, -1.0, null, 0.0, Double.NEGATIVE_INFINITY, -0.0, 1.0)
+        val columns = listOf(
+            doubles,
+            doubles.map { it?.toFloat() },
+            doubles.map { it?.toInt() },
+            doubles.map { it?.toLong() },
+            doubles.map { it?.toInt()?.toShort() },
+            doubles.map { it?.toInt()?.toByte() },
+            doubles.map { it?.let { it > 0 } },
+            doubles.map { it?.let { 'a' + it.toInt().coerceIn(-1, 1) + 1 } },
+        )
+        for (values in columns) {
+            val primitive = DataColumn.createByInference("a", values)
+            primitive.values().shouldBeInstanceOf<PrimitiveColumnStorage<*>>()
+            // the same values in reference storage, compared boxed
+            val boxed = DataColumn.createValueColumn("a", values.toColumnStorage(typeOf<Any?>()), primitive.type())
+            boxed.values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
+
+            for (nullsLast in listOf(false, true)) {
+                // sorting is stable, so the indices also tell whether equal values keep their order
+                val expected = values.indices.sortedWith(boxed.createComparator(nullsLast))
+                values.indices.sortedWith(primitive.createComparator(nullsLast)) shouldBe expected
+                values.indices.sortedWith(primitive.createComparator(nullsLast).reversed()) shouldBe
+                    values.indices.sortedWith(boxed.createComparator(nullsLast).reversed())
+            }
+        }
     }
 
     private fun DataColumn<*>.storage(): ColumnStorage<*> = values() as ColumnStorage<*>

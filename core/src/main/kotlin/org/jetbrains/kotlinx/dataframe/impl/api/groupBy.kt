@@ -50,31 +50,21 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
     // Reuse row membership to redistribute every value column in a sequential pass.
     val rowToGroup = IntArray(nRows)
     val groupMap = LinkedHashMap<Any?, Int>()
-    val groups = ArrayList<MutableList<Int>>()
     if (keyDataColumns.size == 1) {
         val column = keyDataColumns[0]
         for (index in 0 until nRows) {
-            val groupIndex = groupMap.getOrPut(column[index]) {
-                groups.add(ArrayList())
-                groups.lastIndex
-            }
-            groups[groupIndex].add(index)
-            rowToGroup[index] = groupIndex
+            rowToGroup[index] = groupMap.getOrPut(column[index]) { groupMap.size }
         }
     } else {
         for (index in 0 until nRows) {
             val key = ArrayList<Any?>(keyDataColumns.size)
             for (column in keyDataColumns) key.add(column[index])
-            val groupIndex = groupMap.getOrPut(key) {
-                groups.add(ArrayList())
-                groups.lastIndex
-            }
-            groups[groupIndex].add(index)
-            rowToGroup[index] = groupIndex
+            rowToGroup[index] = groupMap.getOrPut(key) { groupMap.size }
         }
     }
 
-    val nGroups = groups.size
+    val nGroups = groupMap.size
+    val groups = groupRows(rowToGroup, nGroups)
 
     val keyIndices = List(nGroups) { groups[it][0] }
 
@@ -107,13 +97,24 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
 
 internal typealias ColumnGroupByResult = Array<AnyCol>
 
+/** The indices of the rows of each group, in order, given the group of each row: unboxed, unlike a list. */
+private fun groupRows(rowToGroup: IntArray, nGroups: Int): Array<IntArray> {
+    val groupSizes = IntArray(nGroups)
+    for (group in rowToGroup) groupSizes[group]++
+    val groups = Array(nGroups) { IntArray(groupSizes[it]) }
+    // the number of rows of each group filled in so far
+    val filled = IntArray(nGroups)
+    for ((row, group) in rowToGroup.withIndex()) groups[group][filled[group]++] = row
+    return groups
+}
+
 private fun distributeColumnValuesIntoGroups(
     column: AnyCol,
     nRows: Int,
     nGroups: Int,
     groupSizes: IntArray,
     rowToGroup: IntArray,
-    groups: List<List<Int>>,
+    groups: Array<IntArray>,
 ): ColumnGroupByResult =
     when (column) {
         is ValueColumn<*> -> distributeColumnValuesIntoGroups(column, nRows, nGroups, groupSizes, rowToGroup, groups)
@@ -130,7 +131,7 @@ private fun distributeColumnValuesIntoGroups(
             }
         }
 
-        else -> Array(nGroups) { groupIndex -> column[groups[groupIndex]] }
+        else -> Array(nGroups) { groupIndex -> column[groups[groupIndex].asList()] }
     }
 
 private fun distributeColumnValuesIntoGroups(
@@ -139,7 +140,7 @@ private fun distributeColumnValuesIntoGroups(
     nGroups: Int,
     groupSizes: IntArray,
     rowToGroup: IntArray,
-    groups: List<List<Int>>,
+    groups: Array<IntArray>,
 ): ColumnGroupByResult {
     val type = column.type()
     val canBecomeFrameColumn = type.isSubtypeOf(typeOf<AnyFrame?>())
