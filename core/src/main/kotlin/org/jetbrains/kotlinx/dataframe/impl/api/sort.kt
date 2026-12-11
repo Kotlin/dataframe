@@ -17,6 +17,7 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnsResolver
 import org.jetbrains.kotlinx.dataframe.columns.UnresolvedColumnsPolicy
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.columns.isEmpty
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnInternal
 import org.jetbrains.kotlinx.dataframe.impl.columns.addPath
 import org.jetbrains.kotlinx.dataframe.impl.columns.assertIsComparable
@@ -86,6 +87,22 @@ internal fun <T, C> DataFrame<T>.sortByImpl(
 @Suppress("UNCHECKED_CAST")
 internal fun AnyCol.createComparator(nullsLast: Boolean): java.util.Comparator<Int> {
     assertIsComparable()
+
+    // primitive values are compared without boxing them, like `compareTo` of the boxed values
+    val values = values()
+    if (values is PrimitiveColumnStorage<*>) {
+        val nullOrder = if (nullsLast) 1 else -1
+        return Comparator { left, right ->
+            val leftIsNull = values.isNull(left)
+            val rightIsNull = values.isNull(right)
+            when {
+                leftIsNull && rightIsNull -> 0
+                leftIsNull -> nullOrder
+                rightIsNull -> -nullOrder
+                else -> values.compareAt(left, right)
+            }
+        }
+    }
 
     val valueComparator = Comparator<Any?> { left, right ->
         (left as Comparable<Any?>).compareTo(right)

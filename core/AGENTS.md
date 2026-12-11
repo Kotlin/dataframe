@@ -29,6 +29,24 @@ Top-level public interfaces, each in its own file at `…/`:
   `DataFrame`. This is how nested/JSON-like structures are represented.
 - `FrameColumn<T>` (`columns/FrameColumn.kt`) — each cell is itself a `DataFrame` (produced by `groupBy`).
 
+Value and frame columns (`impl/columns/DataColumnImpl.kt`) keep their values in **`ColumnStorage`**
+(`impl/columns/ColumnStorage.kt`): an immutable `List` view over a pods4k Immutable Array, with primitive arrays
+for primitive types; for nullable ones (`Int?`, …) a `NullMask` bitmap marks the `null` values, and storage
+without `null` values has no mask. `ColumnStorage.isNull(index)` checks without boxing. Lists passed to a column
+are copied once; existing `ColumnStorage` is shared as is. When building a column from another column's rows, use
+`ColumnStorage.slice` (no intermediate list, no boxing).
+When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
+`mapToColumnStorage`), which keeps primitives unboxed; `DataColumnImpl` and its subclasses only accept `ColumnStorage`.
+Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
+storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
+the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
+the only `when` over the kinds of number storage; see `math/numberStorageStatistics.kt`. An `Aggregator` gets such a
+fast path via `columnFastPath`, used by `aggregateSingleColumn` when the storage matches the column type. Fast paths
+must give **exactly** the result of the sequence path (same value, `-0.0`/`NaN` included, and same class), so they do
+the same arithmetic in the same order; `ColumnFastPathTest` and `CumSumStorageTest` check that for every number type.
+The I/O modules (`dataframe-csv`, `-json`, `-excel`, `-arrow`, `-jdbc`) use these internals via `friendPaths` into
+`:core`, which also makes `:core`'s other `internal` declarations visible there, so watch for overload ambiguities.
+
 Type aliases in `aliases.kt`: `AnyFrame`/`AnyRow`/`AnyCol` and the DSL lambda aliases `ColumnsSelector<T,C>`,
 `ColumnSelector<T,C>`, `RowFilter<T>`, `RowExpression`, etc. The `columns/` package holds the lower-level
 abstractions the DSL resolves against: `BaseColumn`, `ColumnReference`, `ColumnAccessor`, `ColumnSet`,

@@ -7,6 +7,7 @@ import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.assertions.throwables.shouldThrowExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
+import io.kotest.matchers.types.shouldBeInstanceOf
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataFrame
@@ -15,6 +16,8 @@ import org.jetbrains.kotlinx.dataframe.api.add
 import org.jetbrains.kotlinx.dataframe.api.cast
 import org.jetbrains.kotlinx.dataframe.api.filter
 import org.jetbrains.kotlinx.dataframe.api.select
+import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ObjectColumnStorage
 import org.jetbrains.kotlinx.dataframe.io.DbConnectionConfig
 import org.jetbrains.kotlinx.dataframe.io.SqlValidation
 import org.jetbrains.kotlinx.dataframe.io.aliasesNameColumns
@@ -458,6 +461,19 @@ class JdbcTest {
 
         val dataSchema1 = DataFrameSchema.readSqlTable(dbConfig, tableName)
         assertCustomerSchema(dataSchema1)
+    }
+
+    @Test
+    fun `columns are read into column storage`() {
+        val df = DataFrame.readSqlTable(connection, "Sale")
+        // primitive values are stored unboxed
+        df["id"].values().shouldBeInstanceOf<IntColumnStorage>()
+        df["amount"].values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
+
+        val customers = DataFrame.readSqlTable(connection, "Customer")
+        // nullable ones too, with the positions of the nulls in a mask
+        customers["age"].values().shouldBeInstanceOf<IntColumnStorage>()
+        customers["age"].hasNulls() shouldBe true
     }
 
     @Test

@@ -26,9 +26,10 @@ One file per operation family, each a set of `DataFrame.Companion` / `AnyFrame` 
   all of the above (delimiter, header, quoting, compression, etc.). CSV = comma, TSV = tab; both are thin wrappers over
   the generic delim functions.
 
-All the public functions delegate to `impl/io/readDelim.kt` and `impl/io/writeDelim.kt`; `ListSink.kt` and
-`DataFrameCustomDoubleParser.kt` are internal helpers. Reading transparently handles gzip and zip input (see the
-`.gz`/`.zip` fixtures in test resources).
+All the public functions delegate to `impl/io/readDelim.kt` and `impl/io/writeDelim.kt`; `ColumnSink.kt` and
+`DataFrameCustomDoubleParser.kt` are internal helpers. `ColumnSink` stores the parsed values unboxed and turns them
+into `:core`'s internal column storage, which this module can use through `friendPaths` into `:core`.
+Reading transparently handles gzip and zip input (see the `.gz`/`.zip` fixtures in test resources).
 
 `documentationCsv/CommonReadDelimDocs.kt` / `CommonWriteDelimDocs.kt` are KoDEx documentation-only sources: the shared
 KDoc for every read/write function is written once there and `@include`d into the individual operation files. Edit the
