@@ -82,7 +82,7 @@ internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregat
 ): Result<T> = aggregateBy(column.values(), selector)
 
 /**
- * Selects the best matching value in the [dataframe][data]
+ * Selects the best matching row in the [dataframe][data]
  * using the provided [Aggregator] `by` the provided [rowExpression].
  *
  * @param V is used to infer whether there are nulls in the values fed to the aggregator!
@@ -100,7 +100,7 @@ internal inline fun <T, reified V : R, R : Any?> Aggregator<V & Any, R>.aggregat
     )
 
 /**
- * Selects the best matching value in the [dataframe][data]
+ * Selects the best matching row in the [dataframe][data]
  * using the provided [Aggregator] `by` the provided [column].
  *
  * @param V is used to infer whether there are nulls in the values fed to the aggregator!

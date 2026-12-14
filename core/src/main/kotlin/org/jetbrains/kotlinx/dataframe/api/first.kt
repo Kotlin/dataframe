@@ -213,7 +213,7 @@ public inline fun <T> DataFrame<T>.first(predicate: RowFilter<T>): DataRow<T> =
  * [takeLast][DataFrame.takeLast],
  * [singleOrNull][DataFrame.singleOrNull], that returns `null` unless there is exactly one row to return.
  *
- * @param [predicate] A [row filter][RowFilter] used to get the first value
+ * @param [predicate] A [row filter][RowFilter] used to get the first row
  * that satisfies a condition specified in this filter.
  *
  * @return A [DataRow] containing the first row that matches the given [predicate],
@@ -335,7 +335,7 @@ public fun <T> Pivot<T>.first(): ReducedPivot<T> = reduce { firstOrNull() }
  * ```kotlin
  * // In a DataFrame of real estate listings sorted by price,
  * // find the cheapest listing for each type of property (house, apartment, etc.)
- * // with is not yet sold out.
+ * // that is not yet sold out.
  * df.pivot { type }.first { !soldOut }.values()
  * ```
  *

@@ -208,7 +208,7 @@ with the `extensionProperties = true` argument.
 ### Custom extension properties
 
 Sometimes it is also useful to define your own extension properties
-based on a [data schema](schema.md).
+based on a [data schema](dataSchema.md).
 
 ```kotlin
 @DataSchema

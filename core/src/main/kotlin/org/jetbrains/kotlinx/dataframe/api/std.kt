@@ -623,7 +623,7 @@ private typealias SetStdForOperationArg = Nothing
  * ```kotlin
  * // The standard deviation of all ages in the "age" Int column
  * df.age.std()
- * // The population standard deviation of all weights in the "weight" `Double?` column
+ * // The population standard deviation of all weights in the "weight" `Int?` column
  * df.weight.std(ddof = 0)
  * ```
  *

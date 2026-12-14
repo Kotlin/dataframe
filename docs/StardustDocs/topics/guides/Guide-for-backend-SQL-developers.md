@@ -165,7 +165,7 @@ Think of Kotlin DataFrame as a **data analysis/ETL tool**, not an ORM.
 |---------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------|
 | **Create table:**<br>`CREATE TABLE person (name text, age int);`                                              | `@DataSchema`<br>`interface Person {`<br>`    val name: String`<br>`    val age: Int`<br>`}` |
 | **Add column:**<br>`ALTER TABLE sales ADD COLUMN profit numeric GENERATED ALWAYS AS (revenue - cost) STORED;` | `.add("profit") { revenue - cost }`                                                          |
-| **Rename column:**<br>`ALTER TABLE sales RENAME COLUMN old_name TO new_name;`                                 | `.rename { old_name }.into("new_name")`                                                      |
+| **Rename column:**<br>`ALTER TABLE sales RENAME COLUMN old_name TO new_name;`                                 | `.rename { old_name }.to("new_name")`                                                        |
 | **Drop column:**<br>`ALTER TABLE sales DROP COLUMN old_col;`                                                  | `.remove { old_col }`                                                                        |
 | **Modify column type:**<br>`ALTER TABLE sales ALTER COLUMN amount TYPE numeric;`                              | `.convert { amount }.to<Double>()`                                                           |
 

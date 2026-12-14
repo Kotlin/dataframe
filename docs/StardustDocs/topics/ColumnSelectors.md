@@ -377,7 +377,7 @@ or
 
 `df.select { myColGroup.allCols() except { myColGroup.colA and myColGroup.colB } }`
 
-Note the name change, similar to [`allCols`](ColumnSelectors.md#cols), this makes it clearer that you're selecting
+Note the name change, similar to [`allCols`](ColumnSelectors.md#all-cols), this makes it clearer that you're selecting
 columns inside the group, 'lifting' them out.
 
 **On [Column Groups](DataColumn.md#columngroup):** `except {}`
@@ -1024,7 +1024,7 @@ df.select { (colsOf<Int>() and age).distinct() }
 `ColumnsResolver` is the base type used to resolve columns within the **Columns Selection DSL**,  
 as well as the return type of columns selection expressions.
 
-All functions described above for selecting columns in various ways return a `ColumnResolver` of a specific kind:
+All functions described above for selecting columns in various ways return a `ColumnsResolver` of a specific kind:
 
 - **`SingleColumn`** — resolves to a single [`DataColumn`](DataColumn.md).
 - **`ColumnAccessor`** — a specialized `SingleColumn` with a defined path and type argument.  

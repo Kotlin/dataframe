@@ -24,7 +24,7 @@ import kotlin.reflect.typeOf
  * [this] can only be a sequence with primitive number types.
  * The returned value will be [Double].
  *
- * Nulls are not allowed. If NaN is among the values, it will be returned.
+ * Nulls are not allowed. If NaN is among the values and [skipNaN] is `false`, it will be returned.
  *
  * @see QuantileEstimationMethod
  */

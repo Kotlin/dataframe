@@ -357,7 +357,7 @@ public fun <T> FormattedFrame<T>.format(vararg columns: String): FormatClause<T,
  *
  * ### Examples:
  * ```kt
- * df.format { temperature }.with { textColor(linear(-20 to FormattingDsl.blue, 50 to FormattingDsl.red)) }
+ * df.format { temperature }.with { textColor(linear(it, -20 to FormattingDsl.blue, 50 to FormattingDsl.red)) }
  *   .format { age }.notNull().perRowCol { row, col ->
  *     textColor(
  *       linear(col[row], col.min() to green, col.max() to red)

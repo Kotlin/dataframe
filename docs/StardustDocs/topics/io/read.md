@@ -644,7 +644,7 @@ To specify the paths, you can use the `JsonPath` class.
 (The results are wrapped in a [`FrameColumn`](DataColumn.md#framecolumn) instead of a `ColumnGroup` since lengths between "cats" and "dogs" can vary,
 among other reasons.)
 
-For more examples, see the "examples/json" module.
+For more examples, see the [json-openapi example project](https://github.com/Kotlin/dataframe/tree/master/examples/projects/json-openapi).
 
 #### Unlocking Kotlinx Serialization JSON parsing features
 

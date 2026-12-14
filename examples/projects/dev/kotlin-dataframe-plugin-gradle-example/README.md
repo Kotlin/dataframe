@@ -7,7 +7,7 @@ We recommend using an up-to-date IntelliJ IDEA for the best experience,
 as well as the latest Kotlin plugin version.
 
 > [!WARNING]
-> For proper functionality in IntelliJ IDEA requires version 2025.2 or newer.
+> Proper functionality in IntelliJ IDEA requires version 2025.2 or newer.
 
 [Download Kotlin DataFrame Compiler Plugin Gradle Example](https://github.com/Kotlin/dataframe/raw/example-projects-archives/kotlin-dataframe-plugin-gradle-example.zip)
 
