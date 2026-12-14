@@ -45,39 +45,39 @@ import kotlin.reflect.typeOf
 
 // region column
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun <T> column(): ColumnDelegate<T> = ColumnDelegate()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> column(name: String): ColumnAccessor<T> = ColumnAccessorImpl(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> column(path: ColumnPath): ColumnAccessor<T> = ColumnAccessorImpl(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> column(property: KProperty<T>): ColumnAccessor<T> = ColumnAccessorImpl(property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun <T> ColumnReference<DataRow<*>>.column(): ColumnDelegate<T> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.column(name: String): ColumnAccessor<T> = ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.column(path: ColumnPath): ColumnAccessor<T> =
     ColumnAccessorImpl(this.path() + path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.column(property: KProperty<T>): ColumnAccessor<T> =
     ColumnAccessorImpl(this.path() + property.name)
 
@@ -128,79 +128,79 @@ public inline fun <T, reified C> column(
 
 // region valueColumn
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun valueColumn(): ColumnDelegate<Any?> = column()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> valueColumn(): ColumnDelegate<T> = column()
 
-@Suppress("DEPRECATION")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@Suppress("DEPRECATION")
 public fun valueColumn(name: String): ColumnAccessor<Any?> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> valueColumn(name: String): ColumnAccessor<T> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun valueColumn(path: ColumnPath): ColumnAccessor<Any?> = column(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> valueColumn(path: ColumnPath): ColumnAccessor<T> = column(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun <T> valueColumn(property: KProperty<T>): ColumnAccessor<T> = column(property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun ColumnReference<DataRow<*>>.valueColumn(): ColumnDelegate<Any?> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> ColumnReference<DataRow<*>>.valueColumn(): ColumnDelegate<T> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.valueColumn(name: String): ColumnAccessor<Any?> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 public fun <T> ColumnReference<DataRow<*>>.valueColumn(name: String): ColumnAccessor<T> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.valueColumn(path: ColumnPath): ColumnAccessor<Any?> =
     ColumnAccessorImpl(this.path() + path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("valueColumnTyped")
 public fun <T> ColumnReference<DataRow<*>>.valueColumn(path: ColumnPath): ColumnAccessor<T> =
     ColumnAccessorImpl(this.path() + path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.valueColumn(property: KProperty<T>): ColumnAccessor<T> =
     ColumnAccessorImpl(this.path() + property.name)
 
@@ -208,91 +208,91 @@ public fun <T> ColumnReference<DataRow<*>>.valueColumn(property: KProperty<T>): 
 
 // region columnGroup
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun columnGroup(): ColumnDelegate<DataRow<*>> = column()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 @Suppress("DEPRECATION")
 public fun <T> columnGroup(): ColumnDelegate<DataRow<T>> = column()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun columnGroup(name: String): ColumnAccessor<DataRow<*>> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 @Suppress("DEPRECATION")
 public fun <T> columnGroup(name: String): ColumnAccessor<DataRow<T>> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun columnGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> = column(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 @Suppress("DEPRECATION")
 public fun <T> columnGroup(path: ColumnPath): ColumnAccessor<DataRow<T>> = column(path)
 
-@JvmName("columnGroupDataRowKProperty")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("columnGroupDataRowKProperty")
 @Suppress("DEPRECATION")
 public fun <T> columnGroup(property: KProperty<DataRow<T>>): ColumnAccessor<DataRow<T>> = column(property)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun <T> columnGroup(property: KProperty<T>): ColumnAccessor<DataRow<T>> = column(property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun ColumnReference<DataRow<*>>.columnGroup(): ColumnDelegate<DataRow<*>> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 @Suppress("DEPRECATION")
 public fun <T> ColumnReference<DataRow<*>>.columnGroup(): ColumnDelegate<DataRow<T>> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.columnGroup(name: String): ColumnAccessor<DataRow<*>> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 public fun <T> ColumnReference<DataRow<*>>.columnGroup(name: String): ColumnAccessor<DataRow<T>> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.columnGroup(path: ColumnPath): ColumnAccessor<DataRow<*>> =
     ColumnAccessorImpl(this.path() + path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("columnGroupTyped")
 public fun <T> ColumnReference<DataRow<*>>.columnGroup(path: ColumnPath): ColumnAccessor<DataRow<T>> =
     ColumnAccessorImpl(this.path() + path)
 
-@JvmName("columnGroupDataRowKProperty")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("columnGroupDataRowKProperty")
 public fun <T> ColumnReference<DataRow<*>>.columnGroup(property: KProperty<DataRow<T>>): ColumnAccessor<DataRow<T>> =
     ColumnAccessorImpl(this.path() + property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.columnGroup(property: KProperty<T>): ColumnAccessor<DataRow<T>> =
     ColumnAccessorImpl(this.path() + property.name)
 
@@ -300,107 +300,107 @@ public fun <T> ColumnReference<DataRow<*>>.columnGroup(property: KProperty<T>): 
 
 // region frameColumn
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun frameColumn(): ColumnDelegate<DataFrame<*>> = column()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> frameColumn(): ColumnDelegate<DataFrame<T>> = column()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun frameColumn(name: String): ColumnAccessor<DataFrame<*>> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> frameColumn(name: String): ColumnAccessor<DataFrame<T>> = column(name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun frameColumn(path: ColumnPath): ColumnAccessor<DataFrame<*>> = column(path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> frameColumn(path: ColumnPath): ColumnAccessor<DataFrame<T>> = column(path)
 
-@JvmName("frameColumnDataFrameKProperty")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("frameColumnDataFrameKProperty")
 @Suppress("DEPRECATION")
 public fun <T> frameColumn(property: KProperty<DataFrame<T>>): ColumnAccessor<DataFrame<T>> = column(property)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun <T> frameColumn(property: KProperty<List<T>>): ColumnAccessor<DataFrame<T>> = column(property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @Suppress("DEPRECATION")
 public fun ColumnReference<DataRow<*>>.frameColumn(): ColumnDelegate<DataFrame<*>> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 @Suppress("DEPRECATION")
 public fun <T> ColumnReference<DataRow<*>>.frameColumn(): ColumnDelegate<DataFrame<T>> = ColumnDelegate(this)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.frameColumn(name: String): ColumnAccessor<DataFrame<*>> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 public fun <T> ColumnReference<DataRow<*>>.frameColumn(name: String): ColumnAccessor<DataFrame<T>> =
     ColumnAccessorImpl(path() + name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun ColumnReference<DataRow<*>>.frameColumn(path: ColumnPath): ColumnAccessor<DataFrame<*>> =
     ColumnAccessorImpl(this.path() + path)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 @JvmName("frameColumnTyped")
 public fun <T> ColumnReference<DataRow<*>>.frameColumn(path: ColumnPath): ColumnAccessor<DataFrame<T>> =
     ColumnAccessorImpl(this.path() + path)
 
-@JvmName("frameColumnDataFrameKProperty")
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
+@JvmName("frameColumnDataFrameKProperty")
 public fun <T> ColumnReference<DataRow<*>>.frameColumn(
     property: KProperty<DataFrame<T>>,
 ): ColumnAccessor<DataFrame<T>> = ColumnAccessorImpl(this.path() + property.name)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> ColumnReference<DataRow<*>>.frameColumn(property: KProperty<List<T>>): ColumnAccessor<DataFrame<T>> =
     ColumnAccessorImpl(this.path() + property.name)
 
 // endregion
 
-@Suppress("DEPRECATION")
 @Deprecated(DEPRECATED_ACCESS_API)
+@Suppress("DEPRECATION")
 public class ColumnDelegate<T>(private val parent: ColumnReference<DataRow<*>>? = null) {
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public operator fun getValue(thisRef: Any?, property: KProperty<*>): ColumnAccessor<T> = named(property.columnName)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun named(name: String): ColumnAccessor<T> =
         parent?.let { ColumnAccessorImpl(it.path() + name) } ?: ColumnAccessorImpl(name)
 }
@@ -467,8 +467,8 @@ public fun columnOf(vararg values: BaseColumn<*>): DataColumn<DataRow<*>> = colu
  *
  * @param [columns] The name-to-column pairs of the group.
  */
-@Refine
 @Interpretable("ColumnOfPairs")
+@Refine
 public fun columnOf(vararg columns: Pair<String, BaseColumn<*>>): ColumnGroup<*> =
     dataFrameOf(
         columns.map { (name, col) ->
@@ -483,8 +483,8 @@ public fun columnOf(vararg columns: Pair<String, BaseColumn<*>>): ColumnGroup<*>
  *
  * @param [frames] The dataframes that become the values of the column.
  */
-@Refine
 @Interpretable("ColumnOfFrames")
+@Refine
 public fun <T> columnOf(vararg frames: DataFrame<T>): FrameColumn<T> = columnOf(frames.asIterable()).forceResolve()
 
 /**
@@ -556,9 +556,9 @@ public fun dataFrameOf(columns: Iterable<BaseColumn<*>>): DataFrame<*> {
  * @param [columns] The name-to-column pairs of the new [DataFrame].
  * @include [ConstructorsDocs.DataFrameOfThrowsSnippet]
  */
-@Refine
-@JvmName("dataFrameOfColumns")
 @Interpretable("DataFrameOfPairs")
+@JvmName("dataFrameOfColumns")
+@Refine
 public fun dataFrameOf(vararg columns: Pair<String, BaseColumn<*>>): DataFrame<*> =
     dataFrameOf(columns.map { (name, col) -> col.rename(name) })
 
@@ -638,8 +638,8 @@ public fun dataFrameOf(header: Iterable<String>): DataFrameBuilder = DataFrameBu
  * @param [columns] The name-to-values pairs of the new [DataFrame].
  * @include [ConstructorsDocs.DataFrameOfThrowsSnippet]
  */
-@Refine
 @Interpretable("DataFrameOf3")
+@Refine
 public fun dataFrameOf(vararg columns: Pair<String, List<Any?>>): DataFrame<*> =
     columns.map { it.second.toColumn(it.first, Infer.Type) }.toDataFrame()
 
@@ -732,8 +732,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @throws [IllegalArgumentException] if the number of [values] is not divisible by the number of
      * header names — in particular, when the header is empty.
      */
-    @Refine
     @Interpretable("DataFrameBuilderInvoke0")
+    @Refine
     public operator fun invoke(vararg values: Any?): DataFrame<*> = withValues(values.asIterable())
 
     /** Distributes [values] to the columns in row-major order. */
@@ -792,8 +792,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @param [nrow] The number of rows in every column.
      * @param [value] The value of every cell.
      */
-    @Refine
     @Interpretable("DataFrameBuilderFillValue")
+    @Refine
     public inline fun <reified C> fill(nrow: Int, value: C): DataFrame<*> =
         withColumns { name ->
             DataColumn.createValueColumn(
@@ -827,8 +827,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderNulls")
+    @Refine
     public inline fun <reified C> nulls(nrow: Int): DataFrame<*> = fill<C?>(nrow, null)
 
     /**
@@ -840,8 +840,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @param [nrow] The number of rows in every column.
      * @param [init] Produces the value of a cell from its row index and column name.
      */
-    @Refine
     @Interpretable("DataFrameBuilderFillIndexed")
+    @Refine
     public inline fun <reified C> fillIndexed(nrow: Int, crossinline init: (Int, String) -> C): DataFrame<*> =
         withColumns { name ->
             DataColumn.createByInference(
@@ -859,8 +859,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @param [nrow] The number of rows in every column.
      * @param [init] Produces the value of a cell from its row index.
      */
-    @Refine
     @Interpretable("DataFrameBuilderFill")
+    @Refine
     public inline fun <reified C> fill(nrow: Int, crossinline init: (Int) -> C): DataFrame<*> =
         withColumns { name ->
             DataColumn.createByInference(
@@ -886,8 +886,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomInt")
+    @Refine
     public fun randomInt(nrow: Int): DataFrame<*> = fillNotNull(nrow) { Random.nextInt() }
 
     /**
@@ -899,8 +899,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @param [range] The range of the random values (both bounds included).
      * @throws [IllegalArgumentException] if [nrow] is positive and [range] is empty.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomIntRange")
+    @Refine
     public fun randomInt(nrow: Int, range: IntRange): DataFrame<*> = fillNotNull(nrow) { Random.nextInt(range) }
 
     /**
@@ -911,8 +911,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomDouble")
+    @Refine
     public fun randomDouble(nrow: Int): DataFrame<*> = fillNotNull(nrow) { Random.nextDouble() }
 
     /**
@@ -926,8 +926,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @throws [IllegalArgumentException] if [nrow] is positive and [range] is empty or its bounds are equal —
      * no random value can be produced.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomDoubleRange")
+    @Refine
     public fun randomDouble(nrow: Int, range: ClosedRange<Double>): DataFrame<*> =
         fillNotNull(nrow) { Random.nextDouble(range.start, range.endInclusive) }
 
@@ -939,8 +939,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomFloat")
+    @Refine
     public fun randomFloat(nrow: Int): DataFrame<*> = fillNotNull(nrow) { Random.nextFloat() }
 
     /**
@@ -951,8 +951,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomLong")
+    @Refine
     public fun randomLong(nrow: Int): DataFrame<*> = fillNotNull(nrow) { Random.nextLong() }
 
     /**
@@ -965,8 +965,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      * @param [range] The range of the random values (both bounds included).
      * @throws [IllegalArgumentException] if [nrow] is positive and [range] is empty.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomLongRange")
+    @Refine
     public fun randomLong(nrow: Int, range: ClosedRange<Long>): DataFrame<*> {
         val inclusiveRange = range.start..range.endInclusive
         return fillNotNull(nrow) { Random.nextLong(inclusiveRange) }
@@ -980,8 +980,8 @@ public class DataFrameBuilder(private val header: List<String>) {
      *
      * @param [nrow] The number of rows in every column.
      */
-    @Refine
     @Interpretable("DataFrameBuilderRandomBoolean")
+    @Refine
     public fun randomBoolean(nrow: Int): DataFrame<*> = fillNotNull(nrow) { Random.nextBoolean() }
 }
 

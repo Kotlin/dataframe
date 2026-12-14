@@ -191,7 +191,7 @@ class MedianTests {
         } shouldBe 3.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMedianOf with dataframe`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -207,7 +207,7 @@ class MedianTests {
         df[2].rowMedianOf<Int>() shouldBe 8.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMedianOf with dataframe and nulls`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -226,7 +226,7 @@ class MedianTests {
         df[2].rowMedianOf<Int>() shouldBe 8.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowMedianOf with dataframe and NaNs`() {
         // Median functions should return NaN if any value is NaN
         val dfWithNaN = dataFrameOf(
@@ -247,7 +247,7 @@ class MedianTests {
         dfWithNaN[2].rowMedianOf<Double>(skipNaN = true) shouldBe 7.5
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe median`() {
         val df = dataFrameOf(
             "a", "b", "c", "d",
@@ -271,7 +271,7 @@ class MedianTests {
         medianFor["d"] shouldBe 2.toBigInteger() // not interpolated!
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe medianBy and medianOf`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -291,7 +291,7 @@ class MedianTests {
         df.medianOf { "a"<Int>() + "c"<Int>() } shouldBe 10 // 4 + 6 = 10
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `median with NaN values for floating point numbers`() {
         // Test with Float.NaN values
         val floatWithNaN = columnOf(5.0f, 2.0f, Float.NaN, 1.0f, 9.0f)

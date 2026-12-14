@@ -745,8 +745,8 @@ public inline fun <reified T : Number> DataRow<*>.rowMeanOf(skipNaN: Boolean = s
  * @include [MeanDocs.SkipNanParam]
  * @return A single [DataRow] with the mean of each suitable column of this [DataFrame].
  */
-@Refine
 @Interpretable("Mean0")
+@Refine
 public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     meanFor(skipNaN, primitiveOrMixedNumberColumns())
 
@@ -764,8 +764,8 @@ public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> 
  * @include [MeanDocs.AggregateColumnsSelectorParam]
  * @return A single [DataRow] with the mean of each selected column.
  */
-@Refine
 @Interpretable("Mean1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -787,15 +787,15 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
 public fun <T> DataFrame<T>.meanFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     meanFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = meanFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -843,15 +843,15 @@ public fun <T, C : Number?> DataFrame<T>.mean(
 public fun <T> DataFrame<T>.mean(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Double =
     mean(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.mean(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): Double = mean(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.mean(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -912,8 +912,8 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  * @include [MeanDocs.SkipNanParam]
  * @return A new [DataFrame] with the group keys and the mean of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByMean1")
+@Refine
 public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     meanFor(skipNaN, primitiveOrMixedNumberColumns())
 
@@ -929,8 +929,8 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  * @include [MeanDocs.AggregateColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and the mean of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByMean0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -952,15 +952,15 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
 public fun <T> Grouped<T>.meanFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     meanFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = meanFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -979,8 +979,8 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * @include [MeanDocs.ColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and a single mean per group.
  */
-@Refine
 @Interpretable("GroupByMean2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.mean(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1008,16 +1008,16 @@ public fun <T> Grouped<T>.mean(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = mean(name, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.mean(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = mean(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.mean(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1056,8 +1056,8 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * @include [MeanDocs.ExpressionParam]
  * @return A new [DataFrame] with the group keys and a single mean per group.
  */
-@Refine
 @Interpretable("GroupByMeanOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1141,16 +1141,16 @@ public fun <T> Pivot<T>.meanFor(
     separate: Boolean = false,
 ): DataRow<*> = meanFor(skipNaN, separate) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     separate: Boolean = false,
 ): DataRow<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1247,8 +1247,8 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  * @include [MeanDocs.SkipNanParam]
  * @return A [DataFrame] with the mean of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMean0")
+@Refine
 public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     meanFor(skipNaN, separate, primitiveOrMixedNumberColumns())
 
@@ -1265,8 +1265,8 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  * @include [MeanDocs.AggregateColumnsSelectorParam]
  * @return A [DataFrame] with the mean of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMean1")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     separate: Boolean = false,
@@ -1293,16 +1293,16 @@ public fun <T> PivotGroupBy<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = meanFor(skipNaN, separate) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1320,8 +1320,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * @include [MeanDocs.ColumnsSelectorParam]
  * @return A [DataFrame] with, per group, a single mean of means of the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByMean2")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, R>,
@@ -1343,15 +1343,15 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
 public fun <T> PivotGroupBy<T>.mean(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     mean(skipNaN) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = mean(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1391,8 +1391,8 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * @include [MeanDocs.ExpressionParam]
  * @return A [DataFrame] with, per group, the mean of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByMeanOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.meanOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, R>,

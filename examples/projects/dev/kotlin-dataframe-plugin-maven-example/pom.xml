@@ -12,7 +12,7 @@
         <kotlin.version>2.5.0</kotlin.version>
         <dataframe.version>1.0.1-dev</dataframe.version>
         <kandy.version>0.8.6</kandy.version>
-        <ktlint.version>1.8.0</ktlint.version>
+        <ktlint.version>2.0.0</ktlint.version>
 
         <junit.version>5.10.0</junit.version>
         <maven.version>3.9.11</maven.version>
@@ -105,7 +105,7 @@
                                 <argument>-classpath</argument>
                                 <!-- automatically creates the classpath using all project dependencies, also adding the project build directory -->
                                 <classpath/>
-                                <argument>com.pinterest.ktlint.Main</argument>
+                                <argument>io.github.ktlint.core.Main</argument>
                                 <!-- Actual wanted arguments to run ktlint with formatting -->
                                 <argument>--format</argument>
                                 <argument>--relative</argument>
@@ -118,7 +118,7 @@
                 </configuration>
                 <dependencies>
                     <dependency>
-                        <groupId>com.pinterest.ktlint</groupId>
+                        <groupId>io.github.ktlint.core</groupId>
                         <artifactId>ktlint-cli</artifactId>
                         <version>${ktlint.version}</version>
                         <!-- Use fat jar of ktlint-cli -->

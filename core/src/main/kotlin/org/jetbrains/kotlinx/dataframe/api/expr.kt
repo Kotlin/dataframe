@@ -37,6 +37,7 @@ public interface ExprColumnsSelectionDsl {
      * {@set [DslGrammarTemplate.COLUMN_SET_PART]}
      * {@set [DslGrammarTemplate.COLUMN_GROUP_PART]}
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface Grammar {
 
         /** [**`expr`**][ColumnsSelectionDsl.expr] */

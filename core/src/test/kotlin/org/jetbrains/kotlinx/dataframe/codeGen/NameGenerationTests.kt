@@ -41,8 +41,8 @@ class NameGenerationTests {
         code.declarations shouldBe expected
     }
 
-    @Suppress("ktlint:standard:property-naming")
     @DataSchema
+    @Suppress("ktlint:standard:property-naming")
     interface DataRecord {
         @ColumnName("first column")
         val `first column`: Int

@@ -132,7 +132,7 @@ class StdTests {
         } shouldBe 1.8257418583505538
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowStd with dataframe`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -148,7 +148,7 @@ class StdTests {
         df[2].rowStd() shouldBe 1.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowStd with dataframe and nulls`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -164,7 +164,7 @@ class StdTests {
         df[2].rowStd() shouldBe 1.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `rowStd with dataframe and NaNs`() {
         // Std functions should return NaN if any value is NaN
         val dfWithNaN = dataFrameOf(
@@ -185,7 +185,7 @@ class StdTests {
         dfWithNaN[2].rowStd(skipNaN = true) shouldBe 0.7071067811865476 // std of [7.0, 8.0]
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe std`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -207,7 +207,7 @@ class StdTests {
         stdFor["c"] shouldBe 3.0
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `dataframe stdOf`() {
         val df = dataFrameOf(
             "a", "b", "c",
@@ -221,7 +221,7 @@ class StdTests {
         df.stdOf { "a"<Int>() + "c"<Int>() } shouldBe 6.0 // std of [4, 10, 16]
     }
 
-    @[Test Suppress("ktlint:standard:argument-list-wrapping")]
+    @[Suppress("ktlint:standard:argument-list-wrapping") Test]
     fun `std with skipNaN for floating point numbers`() {
         // Test with Float.NaN values
         val floatWithNaN = columnOf(1.0f, 2.0f, Float.NaN, 4.0f, 5.0f)

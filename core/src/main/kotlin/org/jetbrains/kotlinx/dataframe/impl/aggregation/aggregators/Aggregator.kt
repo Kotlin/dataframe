@@ -190,12 +190,12 @@ internal fun <Value : Return & Any, Return : Any?> Aggregator<Value, Return>.ind
     valueType: KType,
 ): Int = indexOfAggregationResultSingleSequence(values, valueType.toValueType(needsFullConversion = false))
 
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <Type : Any?> Aggregator<*, *>.cast(): Aggregator<Type & Any, Type> = this as Aggregator<Type & Any, Type>
 
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun <Value : Any, Return : Any?> Aggregator<*, *>.cast2(): Aggregator<Value, Return> =
     this as Aggregator<Value, Return>
 

@@ -63,8 +63,8 @@ private typealias JoinBehavior = Nothing
 private typealias JoinDocs = Nothing
 
 // `join` method used in the example
-@Suppress("ClassName")
 @ExcludeFromSources
+@Suppress("ClassName")
 private typealias JOIN_METHOD = Nothing
 
 /**
@@ -115,8 +115,8 @@ private typealias SelectingColumnsJoinDsl = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("Join0")
+@Refine
 public fun <A, B> DataFrame<A>.join(
     other: DataFrame<B>,
     type: JoinType = JoinType.Inner,
@@ -181,8 +181,8 @@ private typealias InnerJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("InnerJoin")
+@Refine
 public fun <A, B> DataFrame<A>.innerJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -232,8 +232,8 @@ private typealias LeftJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("LeftJoin")
+@Refine
 public fun <A, B> DataFrame<A>.leftJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -283,8 +283,8 @@ private typealias RightJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("RightJoin")
+@Refine
 public fun <A, B> DataFrame<A>.rightJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -334,8 +334,8 @@ private typealias FullJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("FullJoin")
+@Refine
 public fun <A, B> DataFrame<A>.fullJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -385,8 +385,8 @@ private typealias FilterJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("FilterJoin")
+@Refine
 public fun <A, B> DataFrame<A>.filterJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -436,8 +436,8 @@ private typealias ExcludeJoinDocs = Nothing
  * if `null`, same-name columns are used.
  * @return joined [DataFrame].
  */
-@Refine
 @Interpretable("ExcludeJoin")
+@Refine
 public fun <A, B> DataFrame<A>.excludeJoin(
     other: DataFrame<B>,
     selector: JoinColumnsSelector<A, B>? = null,
@@ -519,18 +519,18 @@ public interface JoinDsl<out A, out B> : ColumnsSelectionDsl<A> {
     public infix fun String.match(other: String): ColumnMatch<Any?> =
         ColumnMatch(toColumnAccessor(), other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.match(other: KProperty<C>): ColumnMatch<C> =
         ColumnMatch(toColumnAccessor(), other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnReference<C>.match(other: KProperty<C>): ColumnMatch<C> =
         ColumnMatch(this, other.toColumnAccessor())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> KProperty<C>.match(other: ColumnReference<C>): ColumnMatch<C> =
         ColumnMatch(toColumnAccessor(), other)
 

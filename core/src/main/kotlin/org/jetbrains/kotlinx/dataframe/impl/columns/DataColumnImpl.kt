@@ -56,8 +56,8 @@ internal abstract class DataColumnImpl<T>(
     @RequiredByIntellijPlugin
     override fun name() = name
 
-    @RequiredByIntellijPlugin
     // a read-only view: a downcast to MutableList can no longer mutate the column storage
+    @RequiredByIntellijPlugin
     override fun values(): List<T> = Collections.unmodifiableList(values)
 
     @RequiredByIntellijPlugin

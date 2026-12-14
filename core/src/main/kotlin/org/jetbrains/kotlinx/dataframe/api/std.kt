@@ -755,8 +755,8 @@ public inline fun <reified T : Number?> DataRow<*>.rowStdOf(
  * @include [StdDocs.DdofParam]
  * @return A single [DataRow] with the standard deviation of each suitable column of this [DataFrame].
  */
-@Refine
 @Interpretable("Std0")
+@Refine
 public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddofDefault): DataRow<T> =
     stdFor(skipNaN, ddof, primitiveOrMixedNumberColumns())
 
@@ -775,8 +775,8 @@ public fun <T> DataFrame<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = d
  * @include [StdDocs.AggregateColumnsSelectorParam]
  * @return A single [DataRow] with the standard deviation of each selected column.
  */
-@Refine
 @Interpretable("Std1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
@@ -803,16 +803,16 @@ public fun <T> DataFrame<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<T> = stdFor(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
 ): DataRow<T> = stdFor(skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.stdFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -844,8 +844,8 @@ public fun <T> DataFrame<T>.std(
     columns: ColumnsSelector<T, Number?>,
 ): Double = Aggregators.std(skipNaN, ddof).aggregateAll(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.std(vararg columns: ColumnReference<C>): Double = std { columns.toColumnSet() }
 
 /**
@@ -876,8 +876,8 @@ public fun <T> DataFrame<T>.std(
 @Deprecated(DF_STD_BINARY_COMPAT, level = DeprecationLevel.HIDDEN)
 public fun <T> DataFrame<T>.std(vararg columns: String): Double = this.std(*columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.std(vararg columns: KProperty<C>): Double = std { columns.toColumnSet() }
 
 /**
@@ -938,8 +938,8 @@ public inline fun <T, reified R : Number?> DataFrame<T>.stdOf(
  * @include [StdDocs.DdofParam]
  * @return A new [DataFrame] with the group keys and the standard deviation of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByStd1")
+@Refine
 public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddofDefault): DataFrame<T> =
     stdFor(skipNaN, ddof, primitiveOrMixedNumberColumns())
 
@@ -956,8 +956,8 @@ public fun <T> Grouped<T>.std(skipNaN: Boolean = skipNaNDefault, ddof: Int = ddo
  * @include [StdDocs.AggregateColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and the standard deviation of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByStd0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.stdFor(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
@@ -984,16 +984,16 @@ public fun <T> Grouped<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<T> = stdFor(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.stdFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
 ): DataFrame<T> = stdFor(skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.stdFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1014,8 +1014,8 @@ public fun <T, C : Number?> Grouped<T>.stdFor(
  * @include [StdDocs.ColumnsSelectorParam]
  * @return A new [DataFrame] with the group keys and a single standard deviation per group.
  */
-@Refine
 @Interpretable("GroupByStd2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.std(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1023,8 +1023,8 @@ public fun <T, C : Number?> Grouped<T>.std(
     columns: ColumnsSelector<T, C>,
 ): DataFrame<T> = Aggregators.std(skipNaN, ddof).aggregateAll(this, name, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.std(
     vararg columns: ColumnReference<C>,
     name: String? = null,
@@ -1055,8 +1055,8 @@ public fun <T> Grouped<T>.std(
     ddof: Int = ddofDefault,
 ): DataFrame<T> = std(name, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.std(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1097,8 +1097,8 @@ public fun <T, C : Number?> Grouped<T>.std(
  * @include [StdDocs.ExpressionParam]
  * @return A new [DataFrame] with the group keys and a single standard deviation per group.
  */
-@Refine
 @Interpretable("GroupByStdOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.stdOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1191,8 +1191,8 @@ public fun <T> Pivot<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.stdFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
@@ -1200,8 +1200,8 @@ public fun <T, C : Number?> Pivot<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataRow<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.stdFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1228,8 +1228,8 @@ public fun <T, C : Number?> Pivot<T>.std(
     columns: ColumnsSelector<T, C>,
 ): DataRow<*> = delegate { std(skipNaN, ddof, columns) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.std(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1255,8 +1255,8 @@ public fun <T> Pivot<T>.std(
     ddof: Int = ddofDefault,
 ): DataRow<*> = std(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.std(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1340,8 +1340,8 @@ public inline fun <T, reified R : Number?> Pivot<T>.stdOf(
  * @include [StdDocs.DdofParam]
  * @return A [DataFrame] with the standard deviation of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByStd0")
+@Refine
 public fun <T> PivotGroupBy<T>.std(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -1362,8 +1362,8 @@ public fun <T> PivotGroupBy<T>.std(
  * @include [StdDocs.AggregateColumnsSelectorParam]
  * @return A [DataFrame] with the standard deviation of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByStd1")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.stdFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -1393,8 +1393,8 @@ public fun <T> PivotGroupBy<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
@@ -1402,8 +1402,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = stdFor(separate, skipNaN, ddof) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -1423,16 +1423,16 @@ public fun <T, C : Number?> PivotGroupBy<T>.stdFor(
  * @include [StdDocs.ColumnsSelectorParam]
  * @return A [DataFrame] with, per group, a single standard deviation of all the values in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByStd2")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,
     columns: ColumnsSelector<T, C>,
 ): DataFrame<*> = Aggregators.std(skipNaN, ddof).aggregateAll(this, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1459,8 +1459,8 @@ public fun <T> PivotGroupBy<T>.std(
     ddof: Int = ddofDefault,
 ): DataFrame<*> = std(skipNaN, ddof) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.std(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1502,8 +1502,8 @@ public fun <T, C : Number?> PivotGroupBy<T>.std(
  * @include [StdDocs.ExpressionParam]
  * @return A [DataFrame] with, per group, the standard deviation of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByStdOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.stdOf(
     skipNaN: Boolean = skipNaNDefault,
     ddof: Int = ddofDefault,

@@ -1,8 +1,8 @@
 [versions]
 kotlin = "2.5.0"
 dataframe = "1.0.0"
-ktlint-gradle = "14.2.0"
-ktlint = "1.8.0"
+ktlint-gradle = "15.0.0"
+ktlint = "2.0.0"
 kandy = "0.8.6"
 log4j = "2.26.1"
 spark4 = "4.3.0"

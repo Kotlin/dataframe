@@ -169,8 +169,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColReferenceDocs] {@set [CommonValueColDocs.RECEIVER]}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> valueCol(valueCol: ColumnAccessor<C>): ColumnAccessor<C> = valueCol.ensureIsValueColumn()
 
     /**
@@ -201,8 +201,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColReferenceDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.valueCol(valueCol: ColumnAccessor<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn<C>(valueCol.path()).ensureIsValueColumn()
 
@@ -228,8 +228,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun valueCol(name: String): ColumnAccessor<*> = valueColumn<Any?>(name).ensureIsValueColumn()
 
     /**
@@ -241,8 +241,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.valueCol(name: String): SingleColumn<*> = valueCol<Any?>(name)
 
     /**
@@ -260,8 +260,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.valueCol(name: String): ColumnAccessor<*> = valueCol<Any?>(name)
 
     /**
@@ -274,8 +274,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.valueCol(name: String): ColumnAccessor<*> = valueCol<Any?>(name)
 
     /**
@@ -288,26 +288,26 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("valueColUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.valueCol(name: String): ColumnAccessor<*> = valueCol<Any?>(name)
 
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      * @include [CommonValueColDocs.ValueColumnTypeParam]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.valueCol(name: String): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn<C>(name).ensureIsValueColumn()
 
     /**
      * @include [ValueColNameDocs] {@set [CommonValueColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.valueCol(name: String): ColumnAccessor<*> = valueCol<Any?>(name)
 
     /**
@@ -333,8 +333,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun valueCol(path: ColumnPath): ColumnAccessor<*> = valueColumn<Any?>(path).ensureIsValueColumn()
 
     /**
@@ -346,8 +346,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.valueCol(path: ColumnPath): SingleColumn<*> = valueCol<Any?>(path)
 
     /**
@@ -365,8 +365,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.valueCol(path: ColumnPath): ColumnAccessor<*> = valueCol<Any?>(path)
 
     /**
@@ -379,8 +379,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.valueCol(path: ColumnPath): ColumnAccessor<*> = valueCol<Any?>(path)
 
     /**
@@ -393,26 +393,26 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("valueColUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.valueCol(path: ColumnPath): ColumnAccessor<*> = valueCol<Any?>(path)
 
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      * @include [CommonValueColDocs.ValueColumnTypeParam]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.valueCol(path: ColumnPath): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn<C>(path).ensureIsValueColumn()
 
     /**
      * @include [ValueColPathDocs] {@set [CommonValueColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.valueCol(path: ColumnPath): ColumnAccessor<*> = valueCol<Any?>(path)
 
     /**
@@ -439,47 +439,47 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER]}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> valueCol(property: KProperty<C>): SingleColumn<C> = valueColumn(property).ensureIsValueColumn()
 
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.valueCol(property: KProperty<C>): SingleColumn<C> =
         valueCol<C>(property.name)
 
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.valueCol(property: KProperty<C>): ColumnAccessor<C> =
         this.ensureIsColumnGroup().valueColumn(property).ensureIsValueColumn()
 
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.valueCol(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn(property).ensureIsValueColumn()
 
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.valueCol(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn(property).ensureIsValueColumn()
 
     /**
      * @include [ValueColKPropertyDocs] {@set [CommonValueColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.valueCol(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().valueColumn(property).ensureIsValueColumn()
 
@@ -507,8 +507,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER]}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.valueCol(index: Int): SingleColumn<*> = valueCol<Any?>(index)
 
     /**
@@ -520,8 +520,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER] myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.valueCol(index: Int): SingleColumn<*> = valueCol<Any?>(index)
 
     /**
@@ -538,8 +538,8 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER] "myColumnGroup".}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.valueCol(index: Int): SingleColumn<*> = valueCol<Any?>(index)
 
     /**
@@ -551,25 +551,25 @@ public interface ValueColColumnsSelectionDsl<out _UNUSED> {
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("valueColUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.valueCol(index: Int): SingleColumn<*> = valueCol<Any?>(index)
 
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER] Type::myColumnGroup.}
      * @include [CommonValueColDocs.ValueColumnTypeParam]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.valueCol(index: Int): SingleColumn<C> = columnGroup(this).valueCol<C>(index)
 
     /**
      * @include [ValueColIndexDocs] {@set [CommonValueColDocs.RECEIVER] "pathTo"["myColumnGroup"].}
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("valueColUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.valueCol(index: Int): SingleColumn<*> = valueCol<Any?>(index)
 
     /**

@@ -39,16 +39,16 @@ import kotlin.reflect.typeOf
  * @return A new [DataFrame] that includes the grouping key columns together
  * with a [FrameColumn] containing the corresponding groups.
  */
-@Refine
 @Interpretable("GroupByInto")
+@Refine
 public fun <T, G> GroupBy<T, G>.into(column: String): DataFrame<T> = toDataFrame(column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> GroupBy<T, *>.into(column: ColumnAccessor<DataFrame<*>>): DataFrame<T> = toDataFrame(column.name())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> GroupBy<T, *>.into(column: KProperty<DataFrame<*>>): DataFrame<T> = toDataFrame(column.columnName)
 
 /**
@@ -85,8 +85,8 @@ public inline fun <T, G, reified V> GroupBy<T, G>.into(
 ): DataFrame<G> = into(pathOf(columnName ?: groups.name()), expression, typeOf<V>())
 
 // @Hide
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified V> GroupBy<T, G>.into(
     column: ColumnAccessor<V>,
     noinline expression: RowExpression<G, V>,
@@ -108,8 +108,8 @@ internal fun <T, G, V> GroupBy<T, G>.into(
         internal().withExpr(type, path, expression)
     }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified V> GroupBy<T, G>.into(
     column: KProperty<V>,
     noinline expression: RowExpression<G, V>,
@@ -170,15 +170,15 @@ public inline fun <T, G, reified V> ReducedGroupBy<T, G>.into(
     }
 }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified V> ReducedGroupBy<T, G>.into(
     column: ColumnAccessor<V>,
     noinline expression: RowExpression<G, V>,
 ): DataFrame<G> = into(column.name(), expression)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified V> ReducedGroupBy<T, G>.into(
     column: KProperty<V>,
     noinline expression: RowExpression<G, V>,
@@ -215,16 +215,16 @@ public inline fun <T, G, reified V> ReducedGroupBy<T, G>.into(
  * @param [columnName] The name of the new column group.
  * @return A new [DataFrame] with the grouping key columns and the column group with the reduced rows.
  */
-@Refine
 @Interpretable("GroupByReduceInto")
+@Refine
 public fun <T, G> ReducedGroupBy<T, G>.into(columnName: String): DataFrame<G> = into(columnName) { this }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.into(column: ColumnAccessor<DataRow<*>>): DataFrame<G> = into(column) { this }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> ReducedGroupBy<T, G>.into(column: KProperty<DataRow<*>>): DataFrame<G> = into(column) { this }
 
 // endregion

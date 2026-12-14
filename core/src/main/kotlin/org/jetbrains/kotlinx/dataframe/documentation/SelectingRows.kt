@@ -132,7 +132,8 @@ internal interface SelectingRows {
     @ExcludeFromSources
     typealias RowValueConditionLink = Nothing
 
-    /** Filter or find rows to operate on after [selecting columns][SelectingColumns] using a
+    /**
+     * Filter or find rows to operate on after [selecting columns][SelectingColumns] using a
      * [row value filter][RowValueFilter].
      */
     interface RowValueCondition {

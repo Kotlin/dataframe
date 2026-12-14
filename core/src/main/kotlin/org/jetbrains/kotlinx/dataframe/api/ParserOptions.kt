@@ -144,12 +144,12 @@ public interface GlobalParserOptions {
      *
      * For more information: {@include [DocumentationUrls.ParsingDateTimeStrings]}
      */
-    @OptIn(FormatStringsInDatetimeFormats::class)
     @Deprecated(
         message = ADD_DATE_TIME_PATTERN,
         replaceWith = ReplaceWith("addDateTimeUnicodePattern<LocalDateTime>(pattern)"),
         level = DeprecationLevel.ERROR,
     )
+    @OptIn(FormatStringsInDatetimeFormats::class)
     public fun addDateTimePattern(pattern: String): Unit = addDateTimeUnicodePattern<LocalDateTime>(pattern)
 
     /**
@@ -226,7 +226,8 @@ public interface GlobalParserOptions {
     /**
      * {@comment Snippet that can be included in functions that import KDocs from functions that use [FORMAT_TYPE].
      *   Including it will set the [FORMAT_TYPE] to [T] and remove the 'If null' message from the KDoc.}
-     * {@set [FORMAT_TYPE] T}{@set [HIDE_FORMAT_TYPE_NULL_MESSAGE]} */
+     * {@set [FORMAT_TYPE] T}{@set [HIDE_FORMAT_TYPE_NULL_MESSAGE]}
+     */
     @ExcludeFromSources
     private typealias SetFormatTypeReified = Nothing
 
@@ -525,11 +526,11 @@ public class ParserOptions(
 
     // region deprecated constructors
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -548,11 +549,11 @@ public class ParserOptions(
         parseExperimentalInstant = null,
     )
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -669,8 +670,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 vararg dateTimeFormats: Pair<KType, DateTimeFormat<out Any>>,
             ): Kotlin = Kotlin(dateTimeFormats = setOf(dateTimeFormat, *dateTimeFormats))
 
-            @JvmName("fromPatterns")
             @FormatStringsInDatetimeFormats
+            @JvmName("fromPatterns")
             public operator fun invoke(
                 unicodePattern: Pair<KType, String>,
                 vararg unicodePatterns: Pair<KType, String>,
@@ -828,8 +829,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 formatType = null,
             )
 
-        @JvmSynthetic
         @JvmName("withDateTimePatternReified")
+        @JvmSynthetic
         public inline fun <reified T : Temporal> withPattern(pattern: String?): Java =
             withPattern(pattern = pattern, formatType = typeOf<T>())
 

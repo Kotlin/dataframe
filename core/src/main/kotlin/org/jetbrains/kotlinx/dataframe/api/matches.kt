@@ -48,8 +48,8 @@ internal typealias PivotGroupByMatchesResultingMatrixDescription = Nothing
  * @return A new [DataFrame] representing a [Boolean] presence matrix — with grouping key columns as rows,
  * pivot key values as columns, and `true`/`false` cells indicating existing combinations.
  */
-@Refine
 @Interpretable("PivotGroupByMatches0")
+@Refine
 public fun <T> PivotGroupBy<T>.matches(): DataFrame<*> = matches(yes = true, no = false)
 
 /**
@@ -77,8 +77,8 @@ public fun <T> PivotGroupBy<T>.matches(): DataFrame<*> = matches(yes = true, no 
  * @return A new [DataFrame] representing a marker matrix — with grouping key columns as rows,
  * pivot key values as columns, and the [yes]/[no] markers in the cells.
  */
-@Refine
 @Interpretable("PivotGroupByMatches1")
+@Refine
 public fun <T, R> PivotGroupBy<T>.matches(yes: R, no: R): DataFrame<*> = aggregate { yes default no }
 
 // endregion

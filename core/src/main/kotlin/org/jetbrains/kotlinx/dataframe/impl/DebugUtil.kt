@@ -8,8 +8,8 @@ import org.jetbrains.kotlinx.dataframe.api.count
 import org.jetbrains.kotlinx.dataframe.api.map
 
 // Needed to attach an expanded node with lazily evaluated expressions to DataFrame debug view
-@Suppress("unused")
 @RequiredByIntellijPlugin
+@Suppress("unused")
 internal class Info(val df: AnyFrame)
 
 internal class Counts(val value: Any?, val count: Int) {

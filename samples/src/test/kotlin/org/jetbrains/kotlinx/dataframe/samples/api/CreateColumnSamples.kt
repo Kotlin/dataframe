@@ -48,8 +48,8 @@ class CreateColumnSamples : DataFrameSampleHelper("createColumn", "api") {
         // SampleEnd
     }
 
-    @Test
     @Suppress("ktlint:standard:argument-list-wrapping") // one row of values per line
+    @Test
     fun createFrameColumn() {
         // SampleStart
         val df1 = dataFrameOf("name", "age")(

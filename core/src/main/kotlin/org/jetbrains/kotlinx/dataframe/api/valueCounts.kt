@@ -129,8 +129,8 @@ internal val defaultCountColumnName: String = ValueCount::count.name
  * @include [ValueCountsParams]
  * @return A [DataFrame] with the distinct values of this [DataColumn] and their counts.
  */
-@Refine
 @Interpretable("DataColumnValueCounts")
+@Refine
 @RequiredByIntellijPlugin
 public fun <T> DataColumn<T>.valueCounts(
     sort: Boolean = true,
@@ -185,8 +185,8 @@ public fun <T> DataColumn<T>.valueCounts(
  * are counted. If `null` or omitted, all columns are used.
  * @return A [DataFrame] with the distinct value combinations and their counts.
  */
-@Refine
 @Interpretable("ValueCounts")
+@Refine
 public fun <T> DataFrame<T>.valueCounts(
     sort: Boolean = true,
     ascending: Boolean = false,
@@ -234,8 +234,8 @@ public fun <T> DataFrame<T>.valueCounts(
     resultColumn: String = defaultCountColumnName,
 ): DataFrame<T> = valueCounts(sort, ascending, dropNA, resultColumn) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.valueCounts(
     vararg columns: ColumnReference<*>,
     sort: Boolean = true,
@@ -244,8 +244,8 @@ public fun <T> DataFrame<T>.valueCounts(
     resultColumn: String = defaultCountColumnName,
 ): DataFrame<T> = valueCounts(sort, ascending, dropNA, resultColumn) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.valueCounts(
     vararg columns: KProperty<*>,
     sort: Boolean = true,

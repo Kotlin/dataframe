@@ -94,6 +94,7 @@ abstract class TestBuildingExampleProjects {
                     isBatchMode = true
                     mavenOpts = "-Xmx2g -XX:MaxMetaspaceSize=512m"
                     getGradleProperty("maven.repo.local")?.let {
+                        println("Maven repo local set to: $it")
                         setLocalRepositoryDirectory(File(it))
                     }
                 },
@@ -127,6 +128,7 @@ abstract class TestBuildingExampleProjects {
                 .apply {
                     // TODO this may stop working if `kotlin` ever stops running on the JVM
                     getGradleProperty("maven.repo.local")?.let {
+                        println("Maven repo local set to: $it")
                         environment()["KOTLIN_CLI_JAVA_OPTIONS"] = "\"-Dmaven.repo.local=$it\""
                     }
                 }

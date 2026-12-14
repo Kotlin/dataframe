@@ -120,8 +120,8 @@ internal interface ImplodeDocs {
  * @include [ImplodeDocs.DropNASnippet]
  * @return A [DataRow] with all values of every column merged into lists.
  */
-@Refine
 @Interpretable("ImplodeDefault")
+@Refine
 public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implode(dropNA) { all() }.single()
 
 /**
@@ -146,8 +146,8 @@ public fun <T> DataFrame<T>.implode(dropNA: Boolean = false): DataRow<T> = implo
  * @param [columns] The [ColumnsSelector] used to select columns to implode.
  * @include [ImplodeDocs.ReturnSnippet]
  */
-@Refine
 @Interpretable("Implode")
+@Refine
 public fun <T, C> DataFrame<T>.implode(dropNA: Boolean = false, columns: ColumnsSelector<T, C>): DataFrame<T> =
     implodeImpl(dropNA, columns)
 
@@ -177,13 +177,13 @@ public fun <T, C> DataFrame<T>.implode(dropNA: Boolean = false, columns: Columns
 public fun <T> DataFrame<T>.implode(vararg columns: String, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.implode(vararg columns: ColumnReference<C>, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.implode(vararg columns: KProperty<C>, dropNA: Boolean = false): DataFrame<T> =
     implode(dropNA) { columns.toColumnSet() }
 

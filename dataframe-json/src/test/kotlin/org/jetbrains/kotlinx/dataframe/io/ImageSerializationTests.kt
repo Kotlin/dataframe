@@ -25,8 +25,8 @@ import javax.imageio.ImageIO
 import kotlin.math.abs
 
 class ImageSerializationTests {
-    @ParameterizedTest
     @MethodSource("imageEncodingOptionsToTest")
+    @ParameterizedTest
     fun `serialize images as base64`(encodingOptions: Base64ImageEncodingOptions?) {
         val images = readImagesFromResources()
         val json = encodeImagesAsJson(images, encodingOptions)

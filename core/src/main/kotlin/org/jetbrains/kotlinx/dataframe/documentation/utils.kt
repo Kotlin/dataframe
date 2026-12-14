@@ -15,9 +15,7 @@ import kotlin.annotation.AnnotationTarget.TYPEALIAS
 import kotlin.annotation.AnnotationTarget.VALUE_PARAMETER
 
 /**
- *
  * {@include [Indent]}
- *
  */
 @ExcludeFromSources
 public typealias LineBreak = Nothing

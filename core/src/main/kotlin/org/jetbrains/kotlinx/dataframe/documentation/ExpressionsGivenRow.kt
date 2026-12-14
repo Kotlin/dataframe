@@ -80,7 +80,8 @@ internal interface ExpressionsGivenRow {
     @ExcludeFromSources
     typealias RowExpressionLink = Nothing
 
-    /** Provide a new value for every selected cell given its row and its previous value using a
+    /**
+     * Provide a new value for every selected cell given its row and its previous value using a
      * [row value expression][DfRowValueExpression].
      *
      * For more information, {@include [DocumentationUrls.DataRow.RowValueExpression]}

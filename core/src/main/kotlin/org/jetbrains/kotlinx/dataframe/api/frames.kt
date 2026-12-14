@@ -71,8 +71,8 @@ public fun <T> Pivot<T>.frames(): DataRow<*> = aggregate { this }
  * @return A [DataFrame] with one row per combination of grouping values, with the pivot groups as
  * [DataFrame] values inside [FrameColumn]s.
  */
-@Refine
 @Interpretable("PivotGroupByFrames")
+@Refine
 public fun <T> PivotGroupBy<T>.frames(): DataFrame<*> = aggregate { this }
 
 // endregion

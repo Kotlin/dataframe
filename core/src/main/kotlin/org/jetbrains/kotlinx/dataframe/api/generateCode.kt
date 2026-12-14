@@ -43,8 +43,8 @@ import org.jetbrains.kotlinx.dataframe.util.GENERATE_INTERFACES
  * @return [CodeString] – A value class wrapper for [String], containing
  *   the generated Kotlin code of data schema declarations (markers).
  */
-@Suppress("ClassName")
 @ExcludeFromSources
+@Suppress("ClassName")
 private interface CommonGenerateCodeDocs {
 
     // "interfaces" or "data classes"

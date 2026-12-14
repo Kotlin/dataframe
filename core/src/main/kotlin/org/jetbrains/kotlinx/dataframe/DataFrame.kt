@@ -51,7 +51,6 @@ public interface DataFrame<out T> :
         /**
          * Creates a DataFrame with empty columns (rows = 0).
          * Can be used as a "null object" in aggregation operations, operations that work on columns (select, reorder, ...)
-         *
          */
         public inline fun <reified T> emptyOf(): DataFrame<T> = createEmptyDataFrameOf(T::class).castUnchecked()
 
@@ -112,8 +111,8 @@ public interface DataFrame<out T> :
      * @param body The aggregation logic defined using [AggregateDsl].
      * @return A new [DataRow] with the results of the aggregation.
      */
-    @Refine
     @Interpretable("AggregateRow")
+    @Refine
     public fun <R> aggregate(body: AggregateGroupedBody<T, R>): DataRow<T>
 
     // region get columns
@@ -164,13 +163,13 @@ public interface DataFrame<out T> :
  */
 public operator fun <T, C> DataFrame<T>.get(columns: ColumnsSelector<T, C>): List<DataColumn<C>> = this.get(columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public operator fun <T> DataFrame<T>.get(first: ColumnReference<*>, vararg other: ColumnReference<*>): DataFrame<T> =
     select { (listOf(first) + other).toColumnSet() }
 
-@Refine
 @Interpretable("DataFrameGetColumns")
+@Refine
 public operator fun <T> DataFrame<T>.get(first: String, vararg other: String): DataFrame<T> =
     select { (listOf(first) + other).toColumnSet() }
 

@@ -71,8 +71,8 @@ private typealias CommonUngroupDocs = Nothing
  * @return A new [DataFrame] with ungrouped columns.
  * @throws IllegalArgumentException if the specified columns are not a [ColumnGroup].
  */
-@Refine
 @Interpretable("Ungroup0")
+@Refine
 public fun <T, C> DataFrame<T>.ungroup(columns: ColumnsSelector<T, C>): DataFrame<T> {
     getColumnsWithPaths(columns).forEach { col ->
         if (!col.isColumnGroup()) {
@@ -94,13 +94,13 @@ public fun <T, C> DataFrame<T>.ungroup(columns: ColumnsSelector<T, C>): DataFram
 @StringApiInterpretable(interpreter = "Ungroup0", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.ungroup(vararg columns: String): DataFrame<T> = ungroup { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.ungroup(vararg columns: ColumnReference<*>): DataFrame<T> =
     ungroup { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.ungroup(vararg columns: KProperty<*>): DataFrame<T> = ungroup { columns.toColumnSet() }
 
 // endregion

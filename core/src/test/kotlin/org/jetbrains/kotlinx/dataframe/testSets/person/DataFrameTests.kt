@@ -2446,8 +2446,8 @@ class DataFrameTests : BaseTest() {
         df.comparableNothing.valuesAreComparable() shouldBe false
     }
 
-    @Suppress("DEPRECATION_ERROR")
     // https://github.com/Kotlin/dataframe/pull/1077#discussion_r1981352374
+    @Suppress("DEPRECATION_ERROR")
     @Test
     fun `values are comparable difficult`() {
         val i = 1

@@ -28,9 +28,9 @@ import org.jetbrains.kotlinx.dataframe.documentation.UnifyingNumbers
  * @param jdbcOptions options to parse data from a database via JDBC. Not used when data is not stored in the database
  * @param enableExperimentalOpenApi Can be set to `true` to enable experimental OpenAPI 3.0.0 types support
  */
+@Repeatable
 @Retention(AnnotationRetention.SOURCE)
 @Target(AnnotationTarget.FILE)
-@Repeatable
 public annotation class ImportDataSchema(
     val name: String,
     val path: String,
@@ -75,7 +75,7 @@ public annotation class JsonOptions(
     /**
      * Allows the choice of how to handle type clashes when reading a JSON file.
      * Must be either [JsonOptions.TypeClashTactics.ARRAY_AND_VALUE_COLUMNS] or [JsonOptions.TypeClashTactics.ANY_COLUMNS]
-     * */
+     */
     public val typeClashTactic: String = TypeClashTactics.ARRAY_AND_VALUE_COLUMNS,
     /**
      * List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>

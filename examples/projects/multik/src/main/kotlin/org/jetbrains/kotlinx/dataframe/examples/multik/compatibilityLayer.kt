@@ -222,8 +222,8 @@ inline fun <reified N> AnyFrame.convertToMultikOf(
  * Helper function to convert a list of same-typed [DataColumn]s to a two-dimensional array ([D2Array]).
  * We cannot enforce all columns have the same type if we require just a [DataFrame].
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertNumberColumnsToMultik")
+@Suppress("UNCHECKED_CAST")
 inline fun <reified N> List<DataColumn<N>>.convertToMultik(): D2Array<N> where N : Number, N : Comparable<N> {
     // to get the list of columns as a list of rows, we need to convert them back to a dataframe first,
     // then we can get the values of each row
@@ -235,8 +235,8 @@ inline fun <reified N> List<DataColumn<N>>.convertToMultik(): D2Array<N> where N
  * Helper function to convert a list of same-typed [DataColumn]s to a two-dimensional array ([D2Array]).
  * We cannot enforce all columns have the same type if we require just a [DataFrame].
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertComplexColumnsToMultik")
+@Suppress("UNCHECKED_CAST")
 inline fun <reified N : Complex> List<DataColumn<N>>.convertToMultik(): D2Array<N> {
     // to get the list of columns as a list of rows, we need to convert them back to a dataframe first,
     // then we can get the values of each row

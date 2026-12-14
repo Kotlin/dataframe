@@ -160,8 +160,8 @@ private typealias XsDocsLink = Nothing
  * @param [keyValues] The values that the key columns must hold.
  * @return A new [DataFrame] with the matching rows and without the key columns.
  */
-@Refine
 @Interpretable("DataFrameXs")
+@Refine
 public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
     xs(*keyValues) {
         colsAtAnyDepth().filter { !it.isColumnGroup() }.take(keyValues.size)
@@ -201,8 +201,8 @@ public fun <T> DataFrame<T>.xs(vararg keyValues: Any?): DataFrame<T> =
  * @param [keyColumns] The [Columns Selector][ColumnsSelector] that defines the key columns.
  * @return A new [DataFrame] with the matching rows and without the key columns.
  */
-@Refine
 @Interpretable("DataFrameXs")
+@Refine
 public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelector<T, C>): DataFrame<T> =
     xsImpl(keyColumns, false, *keyValues)
 
@@ -257,8 +257,8 @@ public fun <T, C> DataFrame<T>.xs(vararg keyValues: C, keyColumns: ColumnsSelect
  * @param [keyValues] The values that the key columns must hold.
  * @return A new [GroupBy] with the matching key–group pairs and without the key columns.
  */
-@Refine
 @Interpretable("GroupByXs")
+@Refine
 public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
     // the selector is resolved against `keys` plus the frame column that holds the groups;
     // that frame column is not part of `keys`, so it must not be counted as a key column
@@ -329,8 +329,8 @@ public fun <T, G> GroupBy<T, G>.xs(vararg keyValues: Any?): GroupBy<T, G> {
  * @param [keyColumns] The [Columns Selector][ColumnsSelector] that defines the key columns.
  * @return A new [GroupBy] with the matching key–group pairs and without the key columns.
  */
-@Refine
 @Interpretable("GroupByXs")
+@Refine
 public fun <T, G, C> GroupBy<T, G>.xs(vararg keyValues: C, keyColumns: ColumnsSelector<T, C>): GroupBy<T, G> =
     xsImpl(*keyValues, keyColumns = keyColumns)
 

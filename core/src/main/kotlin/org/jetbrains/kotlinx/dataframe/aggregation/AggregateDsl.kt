@@ -84,7 +84,6 @@ internal typealias DataFrameAggregationStatistics = Nothing
  * {@get [AGGREGATE_DSL_TYPE]} allows you to compute statistics on the {@get [OPERATING_COLUMNS]}
  * and store the results as a new column using [into][AggregateDsl.into]. {@get [APPLY_NOTE]}
  *
- *
  * The resulting {@get [RESULT_TYPE]} has the same structure as the original
  * {@get [RECEIVER]};
  * instead of the groups, there are new columns of aggregated values created with [into][AggregateDsl.into].
@@ -150,13 +149,13 @@ public abstract class AggregateDsl<out T> :
     public inline infix fun <reified R> R.into(name: String): NamedValue =
         internal().yield(pathOf(name), this, typeOf<R>())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> R.into(column: ColumnAccessor<R>): NamedValue =
         internal().yield(pathOf(column.name()), this, typeOf<R>())
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public inline infix fun <reified R> R.into(column: KProperty<R>): NamedValue =
         internal().yield(pathOf(column.columnName), this, typeOf<R>())
 

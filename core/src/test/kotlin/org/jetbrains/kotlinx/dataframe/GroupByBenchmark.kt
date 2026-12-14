@@ -17,11 +17,11 @@ import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.columns.toColumnSet
 import kotlin.random.Random
 
+@BenchmarkMode(Mode.AverageTime)
+@Measurement(iterations = 5, time = 1)
+@OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
 @State(Scope.Benchmark)
 @Warmup(iterations = 5, time = 1)
-@Measurement(iterations = 5, time = 1)
-@BenchmarkMode(Mode.AverageTime)
-@OutputTimeUnit(BenchmarkTimeUnit.MILLISECONDS)
 open class GroupByBenchmark {
 
     @Param(

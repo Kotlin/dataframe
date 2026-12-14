@@ -19,7 +19,7 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnListImpl
  * Returns `true` if none of the [values] match the given [predicate].
  *
  * For more information: {@include [DocumentationUrls.None]}
- * */
+ */
 public fun <T> DataColumn<T>.none(predicate: Predicate<T>): Boolean = values.none(predicate)
 
 // endregion

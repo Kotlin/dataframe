@@ -23,8 +23,8 @@ class SampleNotebooksTests : DataFrameJupyterTest() {
     /**
      * Skips the test if debug mode is off.
      */
-    @Suppress("KotlinConstantConditions")
     @Before
+    @Suppress("KotlinConstantConditions")
     fun checkDebugMode() = Assume.assumeTrue(BuildConfig.DEBUG)
 
     @Test

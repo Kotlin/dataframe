@@ -90,13 +90,13 @@ public fun <T, C> DataFrame<T>.countDistinct(columns: ColumnsSelector<T, C>): In
  */
 public fun <T> DataFrame<T>.countDistinct(vararg columns: String): Int = countDistinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.countDistinct(vararg columns: KProperty<C>): Int =
     countDistinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.countDistinct(vararg columns: ColumnReference<*>): Int =
     countDistinct { columns.toColumnSet() }
 
@@ -151,8 +151,8 @@ private interface CountDistinctOnGroupByDocs {
  * // a new DataFrame with columns "city" and "countDistinct"
  * df.groupBy { city }.countDistinct()
  */
-@Refine
 @Interpretable("GroupByCountDistinct0")
+@Refine
 public fun <T> Grouped<T>.countDistinct(resultName: String = "countDistinct"): DataFrame<T> =
     countDistinct(resultName) { all() }
 
@@ -168,8 +168,8 @@ public fun <T> Grouped<T>.countDistinct(resultName: String = "countDistinct"): D
  * @set [COLUMNS_PARAM] @param [columns\] The [ColumnsSelector] used to select columns
  * that will be considered for evaluating whether the rows are distinct.
  */
-@Refine
 @Interpretable("GroupByCountDistinct0")
+@Refine
 public fun <T, C> Grouped<T>.countDistinct(
     resultName: String = "countDistinct",
     columns: ColumnsSelector<T, C>,

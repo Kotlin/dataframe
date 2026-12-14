@@ -577,13 +577,13 @@ public inline fun <reified T> Iterable<T>.toValueColumn(name: String = ""): Valu
  *
  * See also [Iterable.toValueColumn].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toValueColumn(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toValueColumn(column.name())"))
 public inline fun <reified T> Iterable<T>.toValueColumn(column: ColumnAccessor<T>): ValueColumn<T> =
     toValueColumn(column.name())
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <reified T> Iterable<T>.toValueColumn(column: KProperty<T>): ValueColumn<T> =
     toValueColumn(column.columnName)
 
@@ -735,13 +735,13 @@ public inline fun <reified T> Iterable<*>.toColumnOf(name: String = ""): DataCol
  *
  * See also [Iterable.toColumn].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumn(ref.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumn(ref.name())"))
 public inline fun <reified T> Iterable<T>.toColumn(ref: ColumnReference<T>): DataColumn<T> =
     DataColumn.createByType(ref.name(), asList()).forceResolve()
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <reified T> Iterable<T>.toColumn(property: KProperty<T>): DataColumn<T> =
     DataColumn.createByType(property.columnName, asList()).forceResolve()
 
@@ -765,8 +765,8 @@ public fun Iterable<BaseColumn<*>>.toColumnGroup(name: String): ColumnGroup<*> =
  *
  * See also [Iterable.toColumnGroup].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumnGroupOf(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("toColumnGroupOf(column.name())"))
 public fun <T> Iterable<BaseColumn<*>>.toColumnGroup(column: ColumnGroupAccessor<T>): ColumnGroup<T> =
     dataFrameOf(this).castUnchecked<T>().asColumnGroup(column)
 
@@ -811,8 +811,8 @@ public fun <T> DataFrame<T>.asColumnGroup(name: String = ""): ColumnGroup<T> =
  * Wraps this [DataFrame] into a [ColumnGroup] named as [column],
  * equivalent to [asColumnGroup] with the [name][ColumnGroupAccessor.name] of [column].
  */
-@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("asColumnGroup(column.name())"))
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API, ReplaceWith("asColumnGroup(column.name())"))
 public fun <T> DataFrame<T>.asColumnGroup(column: ColumnGroupAccessor<T>): ColumnGroup<T> = asColumnGroup(column.name)
 
 // region as GroupedDataFrame
@@ -839,8 +839,8 @@ public fun <T> DataFrame<T>.asGroupBy(groupedColumnName: String): GroupBy<T, T> 
     return asGroupBy { groups.cast() }
 }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> DataFrame<T>.asGroupBy(groupedColumn: ColumnReference<DataFrame<G>>): GroupBy<T, G> {
     val groups = getFrameColumn(groupedColumn.name()).castFrameColumn<G>()
     return asGroupBy { groups }
@@ -858,8 +858,8 @@ public fun <T, G> DataFrame<T>.asGroupBy(groupedColumn: ColumnReference<DataFram
  * @throws [NoSuchElementException] if this DataFrame has no frame column.
  * @throws [IllegalArgumentException] if this DataFrame has more than one frame column.
  */
-@Refine
 @Interpretable("AsGroupByDefault")
+@Refine
 public fun <T> DataFrame<T>.asGroupBy(): GroupBy<T, T> {
     val groupCol = columns().single { it.isFrameColumn() }.asAnyFrameColumn().castFrameColumn<T>()
     return asGroupBy { groupCol }
@@ -878,8 +878,8 @@ public fun <T> DataFrame<T>.asGroupBy(): GroupBy<T, T> {
  * df.asGroupBy { data } // convert dataframe to GroupBy by interpreting the 'data' column as groups
  * ```
  */
-@Refine
 @Interpretable("AsGroupBy")
+@Refine
 public fun <T, G> DataFrame<T>.asGroupBy(selector: ColumnSelector<T, DataFrame<G>>): GroupBy<T, G> {
     val column = getColumn(selector).asFrameColumn()
     return GroupByImpl(this.move { column }.toEnd(), column) { none() }

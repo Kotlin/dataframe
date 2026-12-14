@@ -124,8 +124,8 @@ public inline fun <T> DataFrame<T>.count(predicate: RowFilter<T>): Int = rows().
  * @param resultName The name of the result column that will store the group sizes. Defaults to `"count"`.
  * @return A new [DataFrame] with group keys and corresponding group sizes.
  */
-@Refine
 @Interpretable("GroupByCount0")
+@Refine
 public fun <T> Grouped<T>.count(resultName: String = "count"): DataFrame<T> =
     aggregateValue(resultName) { count() default 0 }
 
@@ -157,8 +157,8 @@ public fun <T> Grouped<T>.count(resultName: String = "count"): DataFrame<T> =
  * @param resultName The name of the result column containing the group sizes. Defaults to `"count"`.
  * @return A new [DataFrame] with group keys and filtered row counts per group.
  */
-@Refine
 @Interpretable("GroupByCount0")
+@Refine
 public inline fun <T> Grouped<T>.count(
     resultName: String = "count",
     crossinline predicate: RowFilter<T>,
@@ -279,8 +279,8 @@ public inline fun <T> Pivot<T>.count(crossinline predicate: RowFilter<T>): DataR
  *
  * @return A [DataFrame] with [groupBy] rows and pivoted counts as columns.
  */
-@Refine
 @Interpretable("PivotGroupByCount0")
+@Refine
 public fun <T> PivotGroupBy<T>.count(): DataFrame<*> = aggregate { count() default 0 }
 
 /**
@@ -318,8 +318,8 @@ public fun <T> PivotGroupBy<T>.count(): DataFrame<*> = aggregate { count() defau
  *
  * @return A [DataFrame] with [groupBy] rows and pivoted counts as columns matching the [predicate].
  */
-@Refine
 @Interpretable("PivotGroupByCount1")
+@Refine
 public inline fun <T> PivotGroupBy<T>.count(crossinline predicate: RowFilter<T>): DataFrame<*> =
     aggregate {
         count(predicate) default 0

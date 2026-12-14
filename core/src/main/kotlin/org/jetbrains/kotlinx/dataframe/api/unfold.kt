@@ -194,8 +194,8 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * @param [columns] The [Columns Selector][ColumnsSelector] used to select the columns of this [DataFrame] to unfold.
  * @return A new [DataFrame] with the selected columns unfolded.
  */
-@Refine
 @Interpretable("DataFrameUnfold")
+@Refine
 public fun <T> DataFrame<T>.unfold(
     vararg roots: KCallable<*>,
     maxDepth: Int = 0,
@@ -232,10 +232,10 @@ public fun <T> DataFrame<T>.unfold(
 @StringApiInterpretable(interpreter = "DataFrameUnfold", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.unfold(vararg columns: String): DataFrame<T> = unfold { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.unfold(vararg columns: ColumnReference<*>): DataFrame<T> = unfold { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.unfold(vararg columns: KProperty<*>): DataFrame<T> = unfold { columns.toColumnSet() }

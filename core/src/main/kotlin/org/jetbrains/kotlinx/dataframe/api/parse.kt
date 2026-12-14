@@ -67,8 +67,8 @@ private typealias CommonParseDocs = Nothing
  * @param [options] options for parsing, like providing a locale or a custom date-time formatter.
  * @return a new [DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("ParseDefault")
+@Refine
 public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> =
     parse(options) {
         colsAtAnyDepth().filter { !it.isColumnGroup() }
@@ -91,8 +91,8 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null): DataFrame<T> 
  * @param [columns\] The [Columns Selector][ColumnsSelector] used to select the columns of this [DataFrame] to parse.
  * @return a new [DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("Parse")
+@Refine
 public fun <T> DataFrame<T>.parse(options: ParserOptions? = null, columns: ColumnsSelector<T, Any?>): DataFrame<T> =
     parseImpl(options, columns)
 
@@ -112,18 +112,18 @@ public fun <T> DataFrame<T>.parse(options: ParserOptions? = null, columns: Colum
  * @param [options] options for parsing, like providing a locale or a custom date-time formatter.
  * @return a new [DataFrame] with the parsed columns.
  */
-@Refine
 @Interpretable("ParseString")
+@Refine
 public fun <T> DataFrame<T>.parse(vararg columns: String, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.parse(vararg columns: ColumnReference<C>, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.parse(vararg columns: KProperty<C>, options: ParserOptions? = null): DataFrame<T> =
     parse(options) { columns.toColumnSet() }
 
