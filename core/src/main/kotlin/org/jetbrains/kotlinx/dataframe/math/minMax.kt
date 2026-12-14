@@ -6,9 +6,13 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.CalculateRet
 import org.jetbrains.kotlinx.dataframe.impl.bestByOrNull
 import org.jetbrains.kotlinx.dataframe.impl.bestNotNaByOrNull
 import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
+import org.jetbrains.kotlinx.dataframe.impl.columns.BooleanColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.CharColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachNonNullIndex
 import org.jetbrains.kotlinx.dataframe.impl.columns.isFloatingPoint
 import org.jetbrains.kotlinx.dataframe.impl.indexOfBestNotNaBy
 import org.jetbrains.kotlinx.dataframe.impl.indexOfBestNotNullBy
@@ -110,12 +114,12 @@ private fun <C : Comparable<C>> Sequence<C?>.indexOfBest(
 
 // region fast paths
 
-/** Fast path of [Sequence.indexOfMin] for the values of number storage. */
-internal fun NumberColumnStorage<*>.indexOfMin(skipNaN: Boolean): Int =
+/** Fast path of [Sequence.indexOfMin] for the values of primitive storage. */
+internal fun PrimitiveColumnStorage<*>.indexOfMin(skipNaN: Boolean): Int =
     indexOfBest(skipNaN) { comparison -> comparison < 0 }
 
-/** Fast path of [Sequence.indexOfMax] for the values of number storage. */
-internal fun NumberColumnStorage<*>.indexOfMax(skipNaN: Boolean): Int =
+/** Fast path of [Sequence.indexOfMax] for the values of primitive storage. */
+internal fun PrimitiveColumnStorage<*>.indexOfMax(skipNaN: Boolean): Int =
     indexOfBest(skipNaN) { comparison -> comparison > 0 }
 
 /**
@@ -124,7 +128,56 @@ internal fun NumberColumnStorage<*>.indexOfMax(skipNaN: Boolean): Int =
  * (by the total order of [compareTo], so `-0.0 < 0.0`).
  * The first `NaN` is the best value unless [skipNaN]; with [skipNaN], `NaN` values are ignored.
  */
-private inline fun NumberColumnStorage<*>.indexOfBest(skipNaN: Boolean, isBetter: (comparison: Int) -> Boolean): Int {
+private inline fun PrimitiveColumnStorage<*>.indexOfBest(
+    skipNaN: Boolean,
+    isBetter: (comparison: Int) -> Boolean,
+): Int =
+    when (this) {
+        is CharColumnStorage -> {
+            var best = Char(0)
+            indexOfBestByValue(
+                isBetter,
+                compareToBest = { getChar(it).compareTo(best) },
+                setBest = { best = getChar(it) },
+            )
+        }
+
+        is BooleanColumnStorage -> {
+            var best = false
+            indexOfBestByValue(
+                isBetter,
+                compareToBest = { getBoolean(it).compareTo(best) },
+                setBest = { best = getBoolean(it) },
+            )
+        }
+
+        is NumberColumnStorage<*> -> indexOfBestNumber(skipNaN, isBetter)
+    }
+
+/**
+ * [indexOfBest] for values that can't be `NaN`: [compareToBest] compares the value at an index to the best value so far,
+ * which [setBest] sets to the value at an index. The caller keeps the best value, unboxed.
+ */
+private inline fun PrimitiveColumnStorage<*>.indexOfBestByValue(
+    isBetter: (comparison: Int) -> Boolean,
+    compareToBest: (index: Int) -> Int,
+    setBest: (index: Int) -> Unit,
+): Int {
+    var bestIndex = -1
+    forEachNonNullIndex { index ->
+        if (bestIndex == -1 || isBetter(compareToBest(index))) {
+            bestIndex = index
+            setBest(index)
+        }
+    }
+    return bestIndex
+}
+
+/** [indexOfBest] for numbers: as Doubles if they can be `NaN`, else as Longs. */
+private inline fun NumberColumnStorage<*>.indexOfBestNumber(
+    skipNaN: Boolean,
+    isBetter: (comparison: Int) -> Boolean,
+): Int {
     var bestIndex = -1
     if (isFloatingPoint) {
         // Floats compare the same after converting them to Doubles

@@ -16,8 +16,10 @@ import org.jetbrains.kotlinx.dataframe.api.dropNulls
 import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.maxBy
 import org.jetbrains.kotlinx.dataframe.api.maxByOrNull
+import org.jetbrains.kotlinx.dataframe.api.maxOrNull
 import org.jetbrains.kotlinx.dataframe.api.median
 import org.jetbrains.kotlinx.dataframe.api.minByOrNull
+import org.jetbrains.kotlinx.dataframe.api.minOrNull
 import org.jetbrains.kotlinx.dataframe.api.percentile
 import org.jetbrains.kotlinx.dataframe.api.std
 import org.jetbrains.kotlinx.dataframe.api.toByteArray
@@ -87,6 +89,8 @@ class PrimitiveStorageFastPathTest {
         Triple("short", values { random.nextInt(-100, 100).toShort() }, typeOf<Short>()),
         Triple("byte", values { random.nextInt(-100, 100).toByte() }, typeOf<Byte>()),
         Triple("string", values { if (it % 3 == 0) null else "s${it % 4}" }, typeOf<String?>()),
+        Triple("char", values { 'a' + random.nextInt(26) }, typeOf<Char>()),
+        Triple("nullableBoolean", values { if (it % 6 == 0) null else random.nextBoolean() }, typeOf<Boolean?>()),
     )
 
     /**
@@ -140,6 +144,10 @@ class PrimitiveStorageFastPathTest {
             add("$column.dropNA()" to { it[column].dropNA() })
             add("$column.dropNaNs()" to { it[column].dropNaNs() })
         }
+        for (column in listOf("char", "nullableBoolean")) {
+            add("max($column)" to { it[column].cast<Comparable<Any>?>().maxOrNull() })
+            add("min($column)" to { it[column].cast<Comparable<Any>?>().minOrNull() })
+        }
         add("corr" to { it.corr("int", "long", "plainDouble", "short").withItself() })
         add("toDoubleArray" to { it["int"].cast<Number>().toDoubleArray().toList() })
         add("toDoubleArray of Doubles" to { it["double"].cast<Number>().toDoubleArray().toList() })
@@ -150,6 +158,10 @@ class PrimitiveStorageFastPathTest {
         add("toByteArray" to { it["byte"].cast<Number>().toByteArray().toList() })
         for (skipNaN in listOf(true, false)) {
             for (column in listOf("int", "nullableInt", "long", "double", "nullableDouble", "nullableFloat")) {
+                add("maxBy($column, skipNaN=$skipNaN)" to { it.maxByOrNull(column, skipNaN)?.index() })
+                add("minBy($column, skipNaN=$skipNaN)" to { it.minByOrNull(column, skipNaN)?.index() })
+            }
+            for (column in listOf("char", "nullableBoolean")) {
                 add("maxBy($column, skipNaN=$skipNaN)" to { it.maxByOrNull(column, skipNaN)?.index() })
                 add("minBy($column, skipNaN=$skipNaN)" to { it.minByOrNull(column, skipNaN)?.index() })
             }

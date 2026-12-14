@@ -9,6 +9,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.inputHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.FlatteningMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.TwoStepMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
 import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod
 import org.jetbrains.kotlinx.dataframe.math.indexOfMax
 import org.jetbrains.kotlinx.dataframe.math.indexOfMedian
@@ -35,22 +36,18 @@ public object Aggregators {
 
     // TODO these might need some small refactoring
 
-    /** @param indexOfResultFastPath also gives the fast path of the selected value of a column. */
-    @Suppress("UNCHECKED_CAST")
+    /** @param indexOfResultFastPath also gives the selected value of a column, see [Aggregator.aggregateSingleColumn]. */
     private fun <Value : Return & Any, Return : Any?> twoStepSelectingForAny(
         getReturnType: CalculateReturnType,
         indexOfResult: IndexOfResult<Value>,
         stepOneSelector: Selector<Value, Return>,
         statisticsParameters: Map<String, Any>,
-        indexOfResultFastPath: ((NumberColumnStorage<*>) -> Int)? = null,
+        indexOfResultFastPath: ((PrimitiveColumnStorage<*>) -> Int)? = null,
     ) = Aggregator(
         aggregationHandler = SelectingAggregationHandler(stepOneSelector, indexOfResult, getReturnType),
         inputHandler = AnyInputHandler(),
         multipleColumnsHandler = TwoStepMultipleColumnsHandler(),
         statisticsParameters = statisticsParameters,
-        columnFastPath = indexOfResultFastPath?.let { indexOf ->
-            { values -> indexOf(values).let { if (it == -1) null else values[it] } as Return }
-        },
         indexOfResultFastPath = indexOfResultFastPath,
     )
 

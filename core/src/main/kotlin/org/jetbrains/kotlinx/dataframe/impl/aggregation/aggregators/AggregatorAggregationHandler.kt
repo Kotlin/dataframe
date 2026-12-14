@@ -6,7 +6,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.aggregationH
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.StatisticResult
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnInternal
-import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
+import org.jetbrains.kotlinx.dataframe.impl.columns.primitiveStorageOrNull
 import kotlin.reflect.KType
 
 /**
@@ -31,8 +31,10 @@ public interface AggregatorAggregationHandler<in Value : Any, out Return : Any?>
     /**
      * Aggregates the data in the given column and computes a single resulting value.
      * Calls the [columnFastPath][Aggregator.columnFastPath] if the column's values are stored in matching
-     * [NumberColumnStorage], else [aggregateSequence]. It tries to exploit a cache for statistics which can be
-     * accessed by [ValueColumnInternal]
+     * [NumberColumnStorage], else, for a [SelectingAggregationHandler], selects the value at the index from the
+     * [indexOfResultFastPath][Aggregator.indexOfResultFastPath] if they are stored in matching
+     * [PrimitiveColumnStorage], else calls [aggregateSequence].
+     * It tries to exploit a cache for statistics which can be accessed by [ValueColumnInternal]
      */
     public fun aggregateSingleColumn(column: DataColumn<Value?>): Return {
         if (column is ValueColumnInternal<*>) {
@@ -52,10 +54,15 @@ public interface AggregatorAggregationHandler<in Value : Any, out Return : Any?>
         return aggregateColumnValues(column)
     }
 
+    @Suppress("UNCHECKED_CAST")
     private fun aggregateColumnValues(column: DataColumn<Value?>): Return {
-        val fastPath = aggregator?.columnFastPath
-        val values = column.numberStorageOrNull()
-        if (fastPath != null && values != null) return fastPath(values)
+        val values = column.primitiveStorageOrNull()
+        val columnFastPath = aggregator?.columnFastPath
+        if (columnFastPath != null && values is NumberColumnStorage<*>) return columnFastPath(values)
+        val indexOfResultFastPath = aggregator?.indexOfResultFastPath
+        if (this is SelectingAggregationHandler<*, *> && indexOfResultFastPath != null && values != null) {
+            return indexOfResultFastPath(values).let { if (it == -1) null else values[it] } as Return
+        }
         return aggregateSequence(
             values = column.asSequence(),
             valueType = column.type().toValueType(),

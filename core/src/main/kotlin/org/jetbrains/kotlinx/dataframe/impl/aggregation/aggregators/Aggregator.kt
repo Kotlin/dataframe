@@ -10,7 +10,8 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColu
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.NoMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.TwoStepMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
-import org.jetbrains.kotlinx.dataframe.impl.columns.numberStorageOrNull
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.primitiveStorageOrNull
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 
@@ -47,9 +48,11 @@ import kotlin.reflect.full.withNullability
  *   It's only used if the class of the values of each column matches its type, and that common type is a primitive
  *   number type, so only for statistics that don't depend on it, like those of the values as [Double]s.
  * @param indexOfResultFastPath Gives the index of the result of a selecting aggregator in the values of a column
- *   stored as [NumberColumnStorage] without boxing them, giving exactly the same index as the [aggregationHandler]
+ *   stored as [PrimitiveColumnStorage] without boxing them, giving exactly the same index as the [aggregationHandler]
  *   would for the values of the column, see [indexOfAggregationResult].
  *   It's only used if the class of the values matches the type of the column.
+ *   With a [SelectingAggregationHandler], [aggregateSingleColumn] uses it too, for the value at that index,
+ *   unless [columnFastPath] applies.
  * @see [invoke]
  */
 public class Aggregator<in Value : Any, out Return : Any?>(
@@ -60,7 +63,7 @@ public class Aggregator<in Value : Any, out Return : Any?>(
     public val statisticsParameters: Map<String, Any>,
     public val columnFastPath: ((values: NumberColumnStorage<*>) -> Return)? = null,
     public val columnsFastPath: ((values: List<NumberColumnStorage<*>>) -> Return)? = null,
-    public val indexOfResultFastPath: ((values: NumberColumnStorage<*>) -> Int)? = null,
+    public val indexOfResultFastPath: ((values: PrimitiveColumnStorage<*>) -> Int)? = null,
 ) : AggregatorInputHandler<Value, Return> by inputHandler,
     AggregatorMultipleColumnsHandler<Value, Return> by multipleColumnsHandler,
     AggregatorAggregationHandler<Value, Return> by aggregationHandler {
@@ -97,7 +100,7 @@ public class Aggregator<in Value : Any, out Return : Any?>(
             statisticsParameters: Map<String, Any>,
             columnFastPath: ((values: NumberColumnStorage<*>) -> Return)? = null,
             columnsFastPath: ((values: List<NumberColumnStorage<*>>) -> Return)? = null,
-            indexOfResultFastPath: ((values: NumberColumnStorage<*>) -> Int)? = null,
+            indexOfResultFastPath: ((values: PrimitiveColumnStorage<*>) -> Int)? = null,
         ): AggregatorProvider<Value, Return> =
             AggregatorProvider { name ->
                 Aggregator(
@@ -217,14 +220,14 @@ internal fun <Value : Return & Any, Return : Any?> Aggregator<Value, Return>.ind
 /**
  * Gives the index of the aggregation result in the values of [column], like [indexOfAggregationResult] does
  * for its values and its type.
- * Calls the [indexOfResultFastPath][Aggregator.indexOfResultFastPath] if the values are stored in [NumberColumnStorage]
- * of the type of the column.
+ * Calls the [indexOfResultFastPath][Aggregator.indexOfResultFastPath] if the values are stored in
+ * [PrimitiveColumnStorage] of the type of the column.
  */
 internal fun <Value : Return & Any, Return : Any?> Aggregator<Value, Return>.indexOfAggregationResult(
     column: DataColumn<Value?>,
 ): Int {
     val fastPath = indexOfResultFastPath
-    val values = column.numberStorageOrNull()
+    val values = column.primitiveStorageOrNull()
     return if (fastPath != null && values != null) {
         fastPath(values)
     } else {

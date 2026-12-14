@@ -58,6 +58,7 @@ open class ColumnStorageBenchmark {
     private lateinit var doubleCol: DataColumn<Double>
     private lateinit var nullableIntCol: DataColumn<Int?>
     private lateinit var nullableDoubleCol: DataColumn<Double?>
+    private lateinit var charCol: DataColumn<Char>
 
     @Setup
     fun setup() {
@@ -82,6 +83,10 @@ open class ColumnStorageBenchmark {
 
         @Suppress("UNCHECKED_CAST")
         nullableDoubleCol = df["nullableDouble"] as DataColumn<Double?>
+
+        // not in `df`, so the benchmarks of whole frames stay comparable;
+        // mostly beyond ASCII, as the JVM caches the boxes of ASCII chars
+        charCol = DataColumn.createValueColumn("char", List(size) { Char(random.nextInt(32, 0x3000)) }, typeOf<Char>())
     }
 
     /**
@@ -163,6 +168,9 @@ open class ColumnStorageBenchmark {
 
     @Benchmark
     fun toDoubleArray(): DoubleArray = doubleCol.toDoubleArray()
+
+    @Benchmark
+    fun maxChar(): Char = charCol.fresh().max()
 
     @Benchmark
     fun mapInt(): DataColumn<Int> = intCol.map { it / 2 }

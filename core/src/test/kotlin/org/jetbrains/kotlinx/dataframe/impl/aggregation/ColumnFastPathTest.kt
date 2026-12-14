@@ -10,6 +10,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregators
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.indexOfAggregationResult
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.toValueType
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
 import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod
 import org.jetbrains.kotlinx.dataframe.math.quantileOrNull
 import org.junit.Test
@@ -232,6 +233,35 @@ class ColumnFastPathTest {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+
+    @Suppress("UNCHECKED_CAST")
+    @Test
+    fun `min and max of Char and Boolean columns give the same results as for the values as a sequence`() {
+        val columns = listOf(
+            typeOf<Char>() to listOf('b', 'a', 'c', 'a', 'c'),
+            typeOf<Char?>() to listOf(null, 'z', null, 'a', 'z', 'a'),
+            typeOf<Char?>() to listOf(null, null),
+            typeOf<Boolean>() to listOf(true, false, true, false),
+            typeOf<Boolean?>() to listOf(null, true, null, false, true, false),
+            typeOf<Boolean>() to listOf(true, true),
+        )
+        for ((type, values) in columns) {
+            for ((name, aggregator) in selectingAggregators) {
+                // a new column for every aggregation, as columns cache their statistics
+                val column = DataColumn.createValueColumn("column", values, type) as DataColumn<Comparable<Any>?>
+                val storage = column.values().shouldBeInstanceOf<PrimitiveColumnStorage<*>>()
+
+                withClue("$name of $type: $values") {
+                    val expectedIndex = aggregator.indexOfAggregationResult(column.asSequence(), type)
+                    aggregator.indexOfResultFastPath!!(storage) shouldBe expectedIndex
+                    aggregator.indexOfAggregationResult(column) shouldBe expectedIndex
+
+                    val expected = aggregator.aggregateSequence(column.asSequence(), type.toValueType())
+                    shouldBeExactly(aggregator.aggregateSingleColumn(column), expected)
                 }
             }
         }

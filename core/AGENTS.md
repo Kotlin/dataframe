@@ -41,11 +41,14 @@ Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold
 the only `when` over the kinds of number storage, and put this fast path next to the regular implementation of its
-operation (e.g. `math/mean.kt`, `api/Nulls.kt`). Use `DataColumn.numberStorageOrNull()` to get the storage: it's only
-the storage of a column if its values are of the column's type, which isn't checked outside debug mode.
+operation (e.g. `math/mean.kt`, `api/Nulls.kt`). Use `DataColumn.numberStorageOrNull()` (or `primitiveStorageOrNull()`,
+which includes `Char`/`Boolean` storage) to get the storage: it's only the storage of a column if its values are of the
+column's type, which isn't checked outside debug mode.
 An `Aggregator` gets fast paths via `columnFastPath` (one column, used by `aggregateSingleColumn`), `columnsFastPath`
 (the flattened values of multiple columns, used by `FlatteningMultipleColumnsHandler`) and `indexOfResultFastPath`
-(the index of the selected value, used by `minBy`/`maxBy`). Fast paths must give **exactly** the result of the regular
+(the index of the selected value in primitive storage, used by `minBy`/`maxBy`, and by `aggregateSingleColumn` of a
+selecting aggregator like `min`/`max`). A fast path takes the same options as its regular path, like the
+`QuantileEstimationMethod` of `median`/`percentile`. Fast paths must give **exactly** the result of the regular
 path (same value, `-0.0`/`NaN` included, and same class), so they do the same arithmetic in the same order:
 `ColumnFastPathTest` and `CumSumStorageTest` check that for every number type, and `PrimitiveStorageFastPathTest`
 compares other operations on primitive storage with the same values in reference storage.

@@ -132,12 +132,16 @@ public sealed class PrimitiveColumnStorage<out T : Any>(
 public sealed class NumberColumnStorage<out T : Number>(nulls: NullMask?) : PrimitiveColumnStorage<T>(nulls)
 
 /**
- * The values of this column if they are stored as [NumberColumnStorage] of the type of the column, else `null`.
+ * The values of this column if they are stored as [PrimitiveColumnStorage] of the type of the column, else `null`.
  * The type of the values isn't checked outside debug mode (#713), so only then does a fast path over the storage
  * give the same result as reading the values as a sequence of the column's type.
  */
+internal fun DataColumn<*>.primitiveStorageOrNull(): PrimitiveColumnStorage<*>? =
+    (values() as? PrimitiveColumnStorage<*>)?.takeIf { it.valueClass == type().classifier }
+
+/** The values of this column if they are stored as [NumberColumnStorage] of the type of the column, else `null`. */
 internal fun DataColumn<*>.numberStorageOrNull(): NumberColumnStorage<*>? =
-    (values() as? NumberColumnStorage<*>)?.takeIf { it.valueClass == type().classifier }
+    primitiveStorageOrNull() as? NumberColumnStorage<*>
 
 /**
  * Row indices in an [IntArray], as a list, to select rows with, like in [DataColumn.get]:
