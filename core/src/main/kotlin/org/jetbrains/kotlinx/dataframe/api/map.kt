@@ -16,6 +16,7 @@ import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.documentation.DocumentationUrls
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import org.jetbrains.kotlinx.dataframe.impl.columnName
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
 import org.jetbrains.kotlinx.dataframe.impl.columns.createComputedColumnReference
 import org.jetbrains.kotlinx.dataframe.impl.columns.newColumn
 import org.jetbrains.kotlinx.dataframe.util.DEPRECATED_ACCESS_API
@@ -171,8 +172,9 @@ internal inline fun <C, reified R> ColumnReference<C>.map(
  */
 @Interpretable("DataColumnMap")
 public inline fun <T, reified R> DataColumn<T>.map(infer: Infer = Infer.Nulls, transform: (T) -> R): DataColumn<R> {
-    val newValues = Array(size()) { transform(get(it)) }.asList()
-    return DataColumn.createByType(name(), newValues, typeOf<R>(), infer)
+    val values = ColumnStorageBuilder<R>(size())
+    for (index in 0..<size()) values.add(transform(get(index)))
+    return DataColumn.createByType(name(), values.build(), typeOf<R>(), infer)
 }
 
 /**
@@ -206,8 +208,9 @@ public inline fun <T, R> DataColumn<T>.map(
     infer: Infer = Infer.Nulls,
     transform: (T) -> R,
 ): DataColumn<R> {
-    val values = Array<Any?>(size()) { transform(get(it)) }.asList()
-    return DataColumn.createByType(name(), values, type, infer).cast()
+    val values = ColumnStorageBuilder<R>(size())
+    for (index in 0..<size()) values.add(transform(get(index)))
+    return DataColumn.createByType(name(), values.build(), type, infer)
 }
 
 /**
@@ -243,8 +246,9 @@ public inline fun <T, reified R> DataColumn<T>.mapIndexed(
     infer: Infer = Infer.Nulls,
     transform: (Int, T) -> R,
 ): DataColumn<R> {
-    val newValues = Array(size()) { transform(it, get(it)) }.asList()
-    return DataColumn.createByType(name(), newValues, typeOf<R>(), infer)
+    val values = ColumnStorageBuilder<R>(size())
+    for (index in 0..<size()) values.add(transform(index, get(index)))
+    return DataColumn.createByType(name(), values.build(), typeOf<R>(), infer)
 }
 
 /**
@@ -281,8 +285,9 @@ public inline fun <T, R> DataColumn<T>.mapIndexed(
     infer: Infer = Infer.Nulls,
     transform: (Int, T) -> R,
 ): DataColumn<R> {
-    val values = Array<Any?>(size()) { transform(it, get(it)) }.asList()
-    return DataColumn.createByType(name(), values, type, infer).cast()
+    val values = ColumnStorageBuilder<R>(size())
+    for (index in 0..<size()) values.add(transform(index, get(index)))
+    return DataColumn.createByType(name(), values.build(), type, infer)
 }
 
 // endregion

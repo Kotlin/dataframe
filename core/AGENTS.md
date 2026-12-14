@@ -36,7 +36,8 @@ without `null` values has no mask. `ColumnStorage.isNull(index)` checks without 
 are copied once; existing `ColumnStorage` is shared as is. When building a column from another column's rows, use
 `ColumnStorage.slice` (no intermediate list, no boxing).
 When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
-`mapToColumnStorage`), which keeps primitives unboxed; `DataColumnImpl` and its subclasses only accept `ColumnStorage`.
+`mapToColumnStorage`), which keeps primitives unboxed, like `map` and `convert` do; `DataColumnImpl` and its subclasses
+only accept `ColumnStorage`.
 Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold

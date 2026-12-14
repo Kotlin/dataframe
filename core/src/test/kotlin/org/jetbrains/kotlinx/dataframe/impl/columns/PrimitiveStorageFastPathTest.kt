@@ -7,13 +7,20 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataColumn
+import org.jetbrains.kotlinx.dataframe.api.Infer
 import org.jetbrains.kotlinx.dataframe.api.cast
+import org.jetbrains.kotlinx.dataframe.api.convert
+import org.jetbrains.kotlinx.dataframe.api.convertTo
+import org.jetbrains.kotlinx.dataframe.api.convertToDouble
+import org.jetbrains.kotlinx.dataframe.api.convertToInt
 import org.jetbrains.kotlinx.dataframe.api.corr
 import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.dropNA
 import org.jetbrains.kotlinx.dataframe.api.dropNaNs
 import org.jetbrains.kotlinx.dataframe.api.dropNulls
 import org.jetbrains.kotlinx.dataframe.api.groupBy
+import org.jetbrains.kotlinx.dataframe.api.map
+import org.jetbrains.kotlinx.dataframe.api.mapIndexed
 import org.jetbrains.kotlinx.dataframe.api.maxBy
 import org.jetbrains.kotlinx.dataframe.api.maxByOrNull
 import org.jetbrains.kotlinx.dataframe.api.maxOrNull
@@ -26,6 +33,7 @@ import org.jetbrains.kotlinx.dataframe.api.toByteArray
 import org.jetbrains.kotlinx.dataframe.api.toDoubleArray
 import org.jetbrains.kotlinx.dataframe.api.toFloatArray
 import org.jetbrains.kotlinx.dataframe.api.toIntArray
+import org.jetbrains.kotlinx.dataframe.api.toLong
 import org.jetbrains.kotlinx.dataframe.api.toLongArray
 import org.jetbrains.kotlinx.dataframe.api.toShortArray
 import org.jetbrains.kotlinx.dataframe.api.values
@@ -33,7 +41,9 @@ import org.jetbrains.kotlinx.dataframe.api.withItself
 import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 import org.junit.Test
 import java.util.BitSet
+import kotlin.math.roundToInt
 import kotlin.random.Random
+import kotlin.reflect.KClass
 import kotlin.reflect.KType
 import kotlin.reflect.typeOf
 
@@ -148,6 +158,16 @@ class PrimitiveStorageFastPathTest {
             add("max($column)" to { it[column].cast<Comparable<Any>?>().maxOrNull() })
             add("min($column)" to { it[column].cast<Comparable<Any>?>().minOrNull() })
         }
+        add("map" to { it["int"].map { value -> (value as Int) / 2 } })
+        add("map to nullable" to { it["nullableDouble"].map { value -> (value as Double?)?.toFloat() } })
+        add(
+            "mapIndexed" to
+                { it["char"].mapIndexed<Any?, Any?> { index, value -> if (index % 3 == 0) value else index } },
+        )
+        add("convertToDouble" to { it["nullableInt"].convertToDouble() })
+        add("convertToInt" to { it["plainDouble"].convertToInt() })
+        add("convertTo<String>" to { it["byte"].convertTo<String>() })
+        add("convert.toLong" to { it.convert("int", "short").toLong() })
         add("corr" to { it.corr("int", "long", "plainDouble", "short").withItself() })
         add("toDoubleArray" to { it["int"].cast<Number>().toDoubleArray().toList() })
         add("toDoubleArray of Doubles" to { it["double"].cast<Number>().toDoubleArray().toList() })
@@ -195,6 +215,106 @@ class PrimitiveStorageFastPathTest {
                 actual.exceptionOrNull()?.javaClass shouldBe expected.exceptionOrNull()?.javaClass
                 // boxed `equals`: NaN equals NaN, -0.0 doesn't equal 0.0
                 (actual.getOrNull() == expected.getOrNull()) shouldBe true
+            }
+        }
+    }
+
+    /** How `map` and `convert` used to create a column: from a list of the new values. */
+    private fun oldColumn(
+        name: String,
+        values: List<Any?>,
+        type: KType,
+        infer: Infer = Infer.None,
+    ): DataColumn<*> = DataColumn.createByType(name, values, type, infer)
+
+    @Test
+    fun `map and convert collect the values straight into primitive storage`() {
+        val ints = primitive["int"].cast<Int>()
+        val nullableInts = primitive["nullableInt"].cast<Int?>()
+        val plainDoubles = primitive["plainDouble"].cast<Double>()
+        val anys = DataColumn.createValueColumn("any", ints.toList(), typeOf<Any>())
+
+        // the new column, the column created like before, and the class of the storage of the new column
+        val cases: List<Triple<DataColumn<*>, DataColumn<*>, KClass<*>>> = listOf(
+            Triple(
+                ints.map { it / 2 },
+                oldColumn("int", ints.toList().map { it / 2 }, typeOf<Int>(), Infer.Nulls),
+                IntColumnStorage::class,
+            ),
+            Triple(
+                nullableInts.map { it?.toLong() },
+                oldColumn("nullableInt", nullableInts.toList().map { it?.toLong() }, typeOf<Long?>(), Infer.Nulls),
+                LongColumnStorage::class,
+            ),
+            // the type of the column isn't a primitive, but all values are Doubles
+            Triple(
+                ints.map<Int, Number> { it.toDouble() },
+                oldColumn("int", ints.toList().map { it.toDouble() }, typeOf<Number>(), Infer.Nulls),
+                DoubleColumnStorage::class,
+            ),
+            Triple(
+                ints.map<Int, Any>(Infer.Type) { if (it > 0) it else it.toString() },
+                oldColumn("int", ints.toList().map { if (it > 0) it else it.toString() }, typeOf<Any>(), Infer.Type),
+                ObjectColumnStorage::class,
+            ),
+            Triple(
+                ints.map(typeOf<Double?>()) { if (it > 0) it.toDouble() else null },
+                oldColumn(
+                    "int",
+                    ints.toList().map {
+                        if (it >
+                            0
+                        ) {
+                            it.toDouble()
+                        } else {
+                            null
+                        }
+                    },
+                    typeOf<Double?>(),
+                    Infer.Nulls,
+                ),
+                DoubleColumnStorage::class,
+            ),
+            Triple(
+                ints.mapIndexed { index, value -> index % 2 == 0 || value > 0 },
+                oldColumn(
+                    "int",
+                    ints.toList().mapIndexed {
+                        index,
+                        value,
+                        ->
+                        index % 2 == 0 || value > 0
+                    },
+                    typeOf<Boolean>(),
+                ),
+                BooleanColumnStorage::class,
+            ),
+            Triple(
+                ints.convertToDouble(),
+                oldColumn("int", ints.toList().map { it.toDouble() }, typeOf<Double>()),
+                DoubleColumnStorage::class,
+            ),
+            Triple(
+                nullableInts.convertTo<Long?>(),
+                oldColumn("nullableInt", nullableInts.toList().map { it?.toLong() }, typeOf<Long?>()),
+                LongColumnStorage::class,
+            ),
+            Triple(
+                plainDoubles.convertToInt(),
+                oldColumn("plainDouble", plainDoubles.toList().map { it.roundToInt() }, typeOf<Int>()),
+                IntColumnStorage::class,
+            ),
+            // a converter for each value
+            Triple(
+                anys.convertToDouble(),
+                oldColumn("any", ints.toList().map { it.toDouble() }, typeOf<Double>()),
+                DoubleColumnStorage::class,
+            ),
+        )
+        for ((actual, expected, storageClass) in cases) {
+            withClue("${expected.type()}: $expected") {
+                actual shouldBe expected
+                actual.values()::class shouldBe storageClass
             }
         }
     }

@@ -44,6 +44,7 @@ import org.jetbrains.kotlinx.dataframe.exceptions.CellConversionException
 import org.jetbrains.kotlinx.dataframe.exceptions.ColumnTypeMismatchesColumnValuesException
 import org.jetbrains.kotlinx.dataframe.exceptions.TypeConversionException
 import org.jetbrains.kotlinx.dataframe.exceptions.TypeConverterNotFoundException
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
 import org.jetbrains.kotlinx.dataframe.impl.columns.newColumn
 import org.jetbrains.kotlinx.dataframe.impl.createStarProjectedType
 import org.jetbrains.kotlinx.dataframe.impl.isSubtypeWithNullabilityOf
@@ -125,11 +126,12 @@ internal fun AnyCol.convertToTypeImpl(to: KType, parserOptions: ParserOptions?):
     fun applyConverter(converter: TypeConverter): AnyCol {
         var currentRow = 0
         try {
-            val values = values.mapIndexed { row, value ->
+            val newValues = ColumnStorageBuilder<Any?>(size())
+            values().forEachIndexed { row, value ->
                 currentRow = row
-                value?.let { converter(value) }.checkNulls()
+                newValues.add(value?.let { converter(value) }.checkNulls())
             }
-            return DataColumn.createValueColumn(name, values, to.withNullability(nullsFound))
+            return DataColumn.createValueColumn(name, newValues.build(), to.withNullability(nullsFound))
         } catch (e: TypeConversionException) {
             throw CellConversionException(e.value, e.from, e.to, path, currentRow, e)
         }
@@ -141,17 +143,19 @@ internal fun AnyCol.convertToTypeImpl(to: KType, parserOptions: ParserOptions?):
             return when (from.classifier) {
                 Any::class, Comparable::class, Number::class, java.io.Serializable::class -> {
                     // find converter for every value
-                    val values = values.mapIndexed { row, value ->
+                    val newValues = ColumnStorageBuilder<Any?>(size())
+                    values().forEachIndexed { row, value ->
                         currentRow = row
-                        value?.let {
+                        val converted = value?.let {
                             val clazz = it.javaClass.kotlin
                             val type = clazz.createStarProjectedType(false)
                             val converter = getConverter(type, to, parserOptions)
                                 ?: throw TypeConverterNotFoundException(from, to, path)
                             converter(it)
-                        }.checkNulls()
+                        }
+                        newValues.add(converted.checkNulls())
                     }
-                    DataColumn.createValueColumn(name, values, to.withNullability(nullsFound))
+                    DataColumn.createValueColumn(name, newValues.build(), to.withNullability(nullsFound))
                 }
 
                 else -> throw TypeConverterNotFoundException(from, to, path)

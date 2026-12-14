@@ -12,6 +12,7 @@ import kotlinx.benchmark.Scope
 import kotlinx.benchmark.Setup
 import kotlinx.benchmark.State
 import kotlinx.benchmark.Warmup
+import org.jetbrains.kotlinx.dataframe.api.convertToDouble
 import org.jetbrains.kotlinx.dataframe.api.corr
 import org.jetbrains.kotlinx.dataframe.api.cumSum
 import org.jetbrains.kotlinx.dataframe.api.dropNA
@@ -171,6 +172,9 @@ open class ColumnStorageBenchmark {
 
     @Benchmark
     fun maxChar(): Char = charCol.fresh().max()
+
+    @Benchmark
+    fun convertIntToDouble(): DataColumn<Double> = intCol.convertToDouble()
 
     @Benchmark
     fun mapInt(): DataColumn<Int> = intCol.map { it / 2 }
