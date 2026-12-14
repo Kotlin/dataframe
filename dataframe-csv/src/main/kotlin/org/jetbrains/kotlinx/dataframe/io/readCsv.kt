@@ -28,6 +28,7 @@ import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.QUOTE
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.READ_LINES
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.SKIP_LINES
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.TRIM_INSIDE_QUOTED
+import org.jetbrains.kotlinx.dataframe.impl.io.ColTypes
 import org.jetbrains.kotlinx.dataframe.impl.io.readDelimImpl
 import org.jetbrains.kotlinx.dataframe.util.READ_CSV_BINARY_COMPATIBILITY
 import java.io.File
@@ -75,7 +76,7 @@ public fun DataFrame.Companion.readCsv(
             charset = charset,
             hasFixedWidthColumns = hasFixedWidthColumns,
             fixedColumnWidths = fixedColumnWidths,
-            colTypes = colTypes,
+            colTypes = ColTypes.TypeMap(colTypes),
             skipLines = skipLines,
             readLines = readLines,
             parserOptions = parserOptions,
@@ -128,7 +129,7 @@ public fun DataFrame.Companion.readCsv(
             charset = charset,
             hasFixedWidthColumns = hasFixedWidthColumns,
             fixedColumnWidths = fixedColumnWidths,
-            colTypes = colTypes,
+            colTypes = ColTypes.TypeMap(colTypes),
             skipLines = skipLines,
             readLines = readLines,
             parserOptions = parserOptions,
@@ -181,7 +182,7 @@ public fun DataFrame.Companion.readCsv(
             charset = charset,
             hasFixedWidthColumns = hasFixedWidthColumns,
             fixedColumnWidths = fixedColumnWidths,
-            colTypes = colTypes,
+            colTypes = ColTypes.TypeMap(colTypes),
             skipLines = skipLines,
             readLines = readLines,
             parserOptions = parserOptions,
@@ -234,7 +235,7 @@ public fun DataFrame.Companion.readCsv(
             charset = charset,
             hasFixedWidthColumns = hasFixedWidthColumns,
             fixedColumnWidths = fixedColumnWidths,
-            colTypes = colTypes,
+            colTypes = ColTypes.TypeMap(colTypes),
             skipLines = skipLines,
             readLines = readLines,
             parserOptions = parserOptions,
@@ -289,7 +290,7 @@ public fun DataFrame.Companion.readCsv(
         charset = charset,
         hasFixedWidthColumns = hasFixedWidthColumns,
         fixedColumnWidths = fixedColumnWidths,
-        colTypes = colTypes,
+        colTypes = ColTypes.TypeMap(colTypes),
         skipLines = skipLines,
         readLines = readLines,
         parserOptions = parserOptions,

@@ -20,6 +20,7 @@ import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.READ_LINES
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.SKIP_LINES
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.TEXT_READ
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.TRIM_INSIDE_QUOTED
+import org.jetbrains.kotlinx.dataframe.impl.io.ColTypes
 import org.jetbrains.kotlinx.dataframe.impl.io.readDelimImpl
 
 /**
@@ -56,7 +57,7 @@ public fun DataFrame.Companion.readDelimStr(
         hasFixedWidthColumns = hasFixedWidthColumns,
         fixedColumnWidths = fixedColumnWidths,
         compression = Compression.None, // of course
-        colTypes = colTypes,
+        colTypes = ColTypes.TypeMap(colTypes),
         skipLines = skipLines,
         readLines = readLines,
         parserOptions = parserOptions,

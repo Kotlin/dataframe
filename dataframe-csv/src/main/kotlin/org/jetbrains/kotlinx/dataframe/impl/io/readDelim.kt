@@ -31,7 +31,9 @@ import org.jetbrains.kotlinx.dataframe.api.convertTo
 import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.parse
 import org.jetbrains.kotlinx.dataframe.api.parser
+import org.jetbrains.kotlinx.dataframe.api.pathOf
 import org.jetbrains.kotlinx.dataframe.api.tryParse
+import org.jetbrains.kotlinx.dataframe.columns.ColumnPath
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.ADJUST_CSV_SPECS
 import org.jetbrains.kotlinx.dataframe.documentationCsv.DelimParams.ALLOW_MISSING_COLUMNS
@@ -59,6 +61,7 @@ import org.jetbrains.kotlinx.dataframe.io.DEFAULT_DELIM_NULL_STRINGS
 import org.jetbrains.kotlinx.dataframe.io.skippingBomCharacters
 import org.jetbrains.kotlinx.dataframe.io.toKType
 import org.jetbrains.kotlinx.dataframe.io.useDecompressed
+import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
 import java.io.InputStream
 import java.math.BigDecimal
 import java.math.BigInteger
@@ -101,7 +104,7 @@ internal fun readDelimImpl(
     charset: Charset?,
     hasFixedWidthColumns: Boolean,
     fixedColumnWidths: List<Int>,
-    colTypes: Map<String, ColType>,
+    colTypes: ColTypes,
     skipLines: Long,
     readLines: Long?,
     parserOptions: ParserOptions?,
@@ -165,7 +168,11 @@ internal fun readDelimImpl(
                     return@readDelimImpl DataFrame.empty()
 
                 // provide extra information when an incorrect parser type is supplied
-                INCORRECT_PARSER_TYPE_EXCEPTION_MESSAGE in e.cause?.message.orEmpty() && colTypes.isNotEmpty() ->
+                INCORRECT_PARSER_TYPE_EXCEPTION_MESSAGE in e.cause?.message.orEmpty() &&
+                    when (colTypes) {
+                        is ColTypes.TypeMap -> colTypes.map.isNotEmpty()
+                        is ColTypes.Schema -> colTypes.schema.columns.isNotEmpty()
+                    } ->
                     throw IllegalStateException(
                         "Could not read delimiter-separated data. Check `colTypes`, you may have supplied the wrong type for a column. Cause: ${e.cause?.message}",
                         e,
@@ -180,13 +187,13 @@ internal fun readDelimImpl(
         }
     }
 
-    val defaultColType = colTypes[ColType.DEFAULT]
+    val defaultColType = (colTypes as? ColTypes.TypeMap)?.map?.get(ColType.DEFAULT)
 
     // convert each ResultColumn to a DataColumn
     val cols = csvReaderResult.map {
         it.toDataColumn(
             parserOptions = parserOptions,
-            desiredColType = colTypes[it.name()] ?: defaultColType,
+            desiredColType = colTypes[pathOf(it.name())] ?: defaultColType?.toKType(),
         )
     }
 
@@ -200,10 +207,8 @@ private const val INCORRECT_PARSER_TYPE_EXCEPTION_MESSAGE =
     "Parsing failed on input, with nothing left to fall back to."
 
 @Suppress("UNCHECKED_CAST")
-private fun CsvReader.ResultColumn.toDataColumn(
-    parserOptions: ParserOptions?,
-    desiredColType: ColType?,
-): DataColumn<*> {
+private fun CsvReader.ResultColumn.toDataColumn(parserOptions: ParserOptions?, desiredColType: KType?): DataColumn<*> {
+    // TODO treat desiredColType for Json (column groups and frame columns)
     val listSink = data()!! as ListSink
     val columnData = listSink.data
     val dataType = listSink.dataType
@@ -223,7 +228,7 @@ private fun CsvReader.ResultColumn.toDataColumn(
     return when {
         desiredColType != null ->
             column.convertTo(
-                newType = desiredColType.toKType().withNullability(true),
+                newType = desiredColType.withNullability(true),
                 parserOptions = parserOptions,
             )
 
@@ -309,21 +314,30 @@ private fun CsvSpecs.Builder.skipLines(takeHeaderFromCsv: Boolean, skipLines: Lo
  * Note that `skipTypes` will never skip a type explicitly set by `colTypes`.
  * This is intended.
  */
-private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: Map<String, ColType>): CsvSpecs.Builder {
-    for ((colName, colType) in colTypes) {
-        if (colName == ColType.DEFAULT) continue
-        putParserForName(colName, colType.toCsvParser())
+private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: ColTypes): CsvSpecs.Builder {
+    when (colTypes) {
+        is ColTypes.TypeMap -> {
+            for ((colName, colType) in colTypes.map) {
+                if (colName == ColType.DEFAULT) continue
+                putParserForName(colName, colType.toCsvParser())
+            }
+        }
+
+        is ColTypes.Schema -> {
+            for ((colName, colSchema) in colTypes.schema.columns) {
+                putParserForName(colName, colSchema.type.toColType().toCsvParser())
+            }
+        }
     }
     // BOOLEAN, INT, LONG, DOUBLE, CHAR, STRING
     val defaultParsers = Parsers.DEFAULT - Parsers.DATETIME
     val skipTypes = parserOptions?.skipTypes ?: DataFrame.parser.skipTypes
     val parsersToUse = when {
-        ColType.DEFAULT in colTypes ->
-            listOf(colTypes[ColType.DEFAULT]!!.toCsvParser(), Parsers.STRING)
+        colTypes is ColTypes.TypeMap && ColType.DEFAULT in colTypes.map ->
+            listOf(colTypes.map[ColType.DEFAULT]!!.toCsvParser(), Parsers.STRING)
 
         skipTypes.isNotEmpty() -> {
-            val parsersToSkip = skipTypes
-                .mapNotNull { it.toColType().toCsvParserOrNull() }
+            val parsersToSkip = skipTypes.mapNotNull { it.toColType().toCsvParserOrNull() }
             defaultParsers.toSet() - parsersToSkip.toSet()
         }
 
@@ -331,6 +345,24 @@ private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: Ma
     }
     parsers(parsersToUse)
     return this
+}
+
+/**
+ * There are two supported ways to specify column types:
+ * - [TypeMap]: A map of column names to [ColType]s. This can also specify a default type via [ColType.DEFAULT].
+ * - [Schema]: A [DataFrameSchema] that defines the column types.
+ */
+internal sealed interface ColTypes {
+
+    operator fun get(path: ColumnPath): KType?
+
+    data class TypeMap(val map: Map<String, ColType>) : ColTypes {
+        override operator fun get(path: ColumnPath): KType? = map[path.name()]?.toKType()
+    }
+
+    data class Schema(val schema: DataFrameSchema) : ColTypes {
+        override operator fun get(path: ColumnPath): KType? = DataFrame.empty(schema).getColumnOrNull(path)?.type()
+    }
 }
 
 private fun CsvSpecs.Builder.header(header: List<String>): CsvSpecs.Builder =
