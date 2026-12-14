@@ -13,7 +13,7 @@ This page provides a few examples that you can copy directly to your project.
 import org.jetbrains.kotlinx.dataframe.api.*
 
 fun main() {
-    val df = dataFrameOf("location", "income")(
+    val vendingSales = dataFrameOf("location", "income")(
         "mall", "2.49",
         "university", "2.99",
         "university", "1.49",
@@ -25,15 +25,17 @@ fun main() {
         "hospital", "0.49",
     )
 
-    df
+    val locationRevenues = vendingSales
         .convert { income }.with { it.toDouble() }
         .groupBy { location }.aggregate {
             income.toList() into "allTransactions"
             sumOf { income } into "totalIncome"
-        }.forEach {
-            println(location)
-            println("totalIncome = $totalIncome")
         }
+
+    locationRevenues.forEach {
+        println(location)
+        println("totalIncome = $totalIncome")
+    }
 }
 ```
 
@@ -66,25 +68,26 @@ fun main() {
 
     val lastTimestamp = events.maxOf { timestamp }
 
-    val groupBy = events
+    val toolsStateHistory = events
         .groupBy { toolId }
         .sortBy { timestamp }
         .add("stateDuration") {
             (next()?.timestamp ?: lastTimestamp) - timestamp
         }
 
-    groupBy.updateGroups {
+    val toolsUtilization = toolsStateHistory.aggregate { history ->
         val allStates = State.entries.toDataFrame {
             "state" from { it }
         }
 
-        val df = allStates.leftJoin(it) { state }
+        val historyWithFilledMissedStates = allStates.leftJoin(history) { state }
             .fillNulls { stateDuration }
-            .with { -1 }
+            .with { 0 }
 
-        df.groupBy { state }.sumFor { stateDuration }
+        historyWithFilledMissedStates.groupBy { state }.sumFor { stateDuration } into "pieSegments"
     }
-        .toDataFrame()
+
+    toolsUtilization
         .toStandaloneHtml()
         .openInBrowser()
 }
