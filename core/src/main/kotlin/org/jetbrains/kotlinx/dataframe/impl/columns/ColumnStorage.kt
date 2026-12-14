@@ -10,7 +10,6 @@ import com.danrusu.pods4k.immutableArrays.ImmutableIntArray
 import com.danrusu.pods4k.immutableArrays.ImmutableLongArray
 import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 import com.danrusu.pods4k.immutableArrays.emptyImmutableArray
-import com.danrusu.pods4k.immutableArrays.toImmutableArray
 import com.danrusu.pods4k.immutableArrays.toMutableArray
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import java.util.BitSet
@@ -158,13 +157,11 @@ internal class RowIndices(
 }
 
 /** Tests the value at an index, without boxing the index. */
-internal fun interface IndexPredicate {
-    fun test(index: Int): Boolean
-}
+internal typealias IndexPredicate = (index: Int) -> Boolean
 
 /** The indices of `0..<size` for which [predicate] holds, in order. */
 @PublishedApi
-internal inline fun rowIndicesWhere(size: Int, predicate: (index: Int) -> Boolean): RowIndices {
+internal inline fun rowIndicesWhere(size: Int, predicate: IndexPredicate): RowIndices {
     val indices = IntArray(size)
     var count = 0
     for (i in 0..<size) if (predicate(i)) indices[count++] = i
