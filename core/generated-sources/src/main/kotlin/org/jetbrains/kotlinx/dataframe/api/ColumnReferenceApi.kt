@@ -9,8 +9,8 @@ import kotlin.reflect.typeOf
 
 internal val ColumnReference<*>.name: String get() = name()
 
-@Suppress("DEPRECATION_ERROR")
 @Deprecated(DEPRECATED_ACCESS_API, level = DeprecationLevel.ERROR)
+@Suppress("DEPRECATION_ERROR")
 public inline fun <reified T> ColumnReference<T>.withValues(vararg values: T): ValueColumn<T> =
     withValues(values.asIterable())
 

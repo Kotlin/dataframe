@@ -31,96 +31,53 @@ public interface ColsOfColumnsSelectionDsl {
     /**
      * ## Cols Of Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `singleColumn: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroupReference: `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `condition: `[<code>`ColumnFilter`</code>][org.jetbrains.kotlinx.dataframe.ColumnFilter]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `T: Column type`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `kType: `[<code>`KType`</code>][kotlin.reflect.KType]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**colsOf**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`  [  `**`(`**[<code>`kType`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.KTypeDef]**`)`**`  ] [  `**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**` ]`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsOf`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`  [  `**`(`**[<code>`kType`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.KTypeDef]**`)`**`  ] [  `**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**` ]`
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *  ### On a column group reference:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  [<code>`singleColumn`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.SingleColumnDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsOf`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`  [  `**`(`**[<code>`kType`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.KTypeDef]**`)`**`  ] [  `**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**` ]`
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *
      *  [<code>`columnGroupReference`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupNoSingleColumnDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsOf`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>(`**[<code>`kType`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.KTypeDef]**`)`**`  [  `**`{ `**[<code>`condition`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ConditionDef]**` }`**` ]`
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -146,9 +103,7 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -156,12 +111,9 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
      * This is useful when the type is not known at compile time or when the API function cannot be inlined.
-     *
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
      *
@@ -201,9 +153,7 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -211,12 +161,9 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
      * This is useful when the type is not known at compile time or when the API function cannot be inlined.
-     *
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
      *
@@ -231,8 +178,8 @@ public interface ColsOfColumnsSelectionDsl {
      * @param [filter] an optional filter function that takes a column of type [C] and returns `true` if the column should be included.
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the columns of given type that were included by [filter].
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.colsOf(type: KType, filter: (ColumnWithPath<C>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).colsOf(type, filter)
 
@@ -258,9 +205,7 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -268,12 +213,9 @@ public interface ColsOfColumnsSelectionDsl {
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
      * This is useful when the type is not known at compile time or when the API function cannot be inlined.
-     *
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
      *
@@ -314,9 +256,7 @@ public interface ColsOfColumnsSelectionDsl {
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -324,12 +264,9 @@ public interface ColsOfColumnsSelectionDsl {
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *
@@ -369,9 +306,7 @@ public fun <C> ColumnSet<*>.colsOf(type: KType, filter: (ColumnWithPath<C>) -> B
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -379,12 +314,9 @@ public fun <C> ColumnSet<*>.colsOf(type: KType, filter: (ColumnWithPath<C>) -> B
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *
@@ -426,9 +358,7 @@ public inline fun <reified C> ColumnSet<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -436,12 +366,9 @@ public inline fun <reified C> ColumnSet<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *
@@ -481,9 +408,7 @@ public fun <C> ColumnsSelectionDsl<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -491,12 +416,9 @@ public fun <C> ColumnsSelectionDsl<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *
@@ -536,9 +458,7 @@ public inline fun <reified C> ColumnsSelectionDsl<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -546,12 +466,9 @@ public inline fun <reified C> ColumnsSelectionDsl<*>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *
@@ -593,9 +510,7 @@ public fun <C> SingleColumn<DataRow<*>>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>() }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Alternatively, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also be called on existing columns:
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`>() }`
@@ -603,12 +518,9 @@ public fun <C> SingleColumn<DataRow<*>>.colsOf(
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { "myColumnGroup"<Type>().`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsOf]`<`[<code>Int</code>][Int]`> { it.`[<code>size</code>][org.jetbrains.kotlinx.dataframe.DataColumn.size]` > 10 } }`
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { Type::myColumnGroup.`[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Finally, [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColsOfColumnsSelectionDsl.colsOf] can also take a [<code>KType</code>][KType] argument instead of a reified type.
  * This is useful when the type is not known at compile time or when the API function cannot be inlined.
- *
  *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Int</code>][Int]`>(`[<code>typeOf</code>][typeOf]`<`[<code>Int</code>][Int]`>()) }`
  *

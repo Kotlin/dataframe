@@ -46,7 +46,6 @@ public fun DataFrame<*>.countDistinct(): Int = countDistinct { all() }
  *
  * ### This [<code>countDistinct</code>][org.jetbrains.kotlinx.dataframe.api.countDistinct] overload
  *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -59,9 +58,7 @@ public fun DataFrame<*>.countDistinct(): Int = countDistinct { all() }
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### Example
@@ -93,7 +90,6 @@ public fun <T, C> DataFrame<T>.countDistinct(columns: ColumnsSelector<T, C>): In
  *
  * ### This [<code>countDistinct</code>][org.jetbrains.kotlinx.dataframe.api.countDistinct] overload
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -109,13 +105,13 @@ public fun <T, C> DataFrame<T>.countDistinct(columns: ColumnsSelector<T, C>): In
  */
 public fun <T> DataFrame<T>.countDistinct(vararg columns: String): Int = countDistinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.countDistinct(vararg columns: KProperty<C>): Int =
     countDistinct { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.countDistinct(vararg columns: ColumnReference<*>): Int =
     countDistinct { columns.toColumnSet() }
 
@@ -142,8 +138,6 @@ public fun <T> DataFrame<T>.countDistinct(vararg columns: ColumnReference<*>): I
  *
  * For more information: [See `countDistinct` on the documentation website.](https://kotlin.github.io/dataframe/countdistinct.html)
  *
- *
- *
  * ### Example
  * ```kotlin
  * // Counts the number of distinct rows for each city, returning
@@ -155,8 +149,8 @@ public fun <T> DataFrame<T>.countDistinct(vararg columns: ColumnReference<*>): I
  * of distinct rows in each group. Defaults to `"countDistinct"`.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with group keys and corresponding numbers of distinct rows.
  */
-@Refine
 @Interpretable("GroupByCountDistinct0")
+@Refine
 public fun <T> Grouped<T>.countDistinct(resultName: String = "countDistinct"): DataFrame<T> =
     countDistinct(resultName) { all() }
 
@@ -191,9 +185,7 @@ public fun <T> Grouped<T>.countDistinct(resultName: String = "countDistinct"): D
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * ### Example
@@ -209,8 +201,8 @@ public fun <T> Grouped<T>.countDistinct(resultName: String = "countDistinct"): D
  * that will be considered for evaluating whether the rows are distinct.
  * @return A new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with group keys and corresponding numbers of distinct combinations of values in the selected [<code>columns</code>][columns].
  */
-@Refine
 @Interpretable("GroupByCountDistinct0")
+@Refine
 public fun <T, C> Grouped<T>.countDistinct(
     resultName: String = "countDistinct",
     columns: ColumnsSelector<T, C>,

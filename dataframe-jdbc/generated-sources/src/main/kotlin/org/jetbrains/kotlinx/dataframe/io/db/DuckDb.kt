@@ -105,7 +105,6 @@ public object DuckDb : AdvancedDbType("duckdb") {
      * Returning `null` defers the implementation to the default one (which may not always be correct).
      *
      * Following [<code>org.duckdb.DuckDBVector.getObject</code>][org.duckdb.DuckDBVector.getObject] and converting the result to
-     *
      */
     internal fun parseDuckDbType(sqlTypeName: String, isNullable: Boolean): AnyJdbcToDataFrameConverter =
         duckDbTypeCache.getOrPut(Pair(sqlTypeName, isNullable)) {

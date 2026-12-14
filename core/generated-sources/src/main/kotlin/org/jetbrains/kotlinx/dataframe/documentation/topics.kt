@@ -6,8 +6,6 @@ import org.jetbrains.kotlinx.dataframe.DataFrame
 // Don't exclude from sources!!!
 
 /**
- *
- *
  * ## Auto-renaming columns in [<code>DataFrame</code>][DataFrame]
  *
  * [<code>DataFrame</code>][DataFrame] cannot contain columns with duplicate names.

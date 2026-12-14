@@ -26,8 +26,6 @@ import kotlin.reflect.typeOf
 // region docs
 
 /**
- *
- *
  * ## The Map Operation
  *
  * Computes a new value for every value, row, or key–group pair of the receiver, and collects the results.
@@ -61,8 +59,8 @@ internal interface MapDocs
 
 // region ColumnReference
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 internal inline fun <C, reified R> ColumnReference<C>.map(
     infer: Infer = Infer.Nulls,
     noinline transform: (C) -> R,
@@ -74,8 +72,6 @@ internal inline fun <C, reified R> ColumnReference<C>.map(
 
 /**
  * Returns a new [<code>DataColumn</code>][DataColumn] with the values that [<code>transform</code>][transform] computes from the values of this column.
- *
- *
  *
  * [transform] is called once for every value of this column, from the first one to the last one,
  * so the new column has as many values as this one, in the same order.
@@ -131,8 +127,6 @@ public inline fun <T, reified R> DataColumn<T>.map(infer: Infer = Infer.Nulls, t
 /**
  * Returns a new [<code>DataColumn</code>][DataColumn] of the given [<code>type</code>][type] with the values
  * that [<code>transform</code>][transform] computes from the values of this column.
- *
- *
  *
  * [transform] is called once for every value of this column, from the first one to the last one,
  * so the new column has as many values as this one, in the same order.
@@ -197,8 +191,6 @@ public inline fun <T, R> DataColumn<T>.map(
  * Returns a new [<code>DataColumn</code>][DataColumn] with the values that [<code>transform</code>][transform] computes
  * from the values of this column and their positions.
  *
- *
- *
  * [transform] is called once for every value of this column, from the first one to the last one,
  * so the new column has as many values as this one, in the same order.
  * The new column has the same name as this one.
@@ -256,8 +248,6 @@ public inline fun <T, reified R> DataColumn<T>.mapIndexed(
 /**
  * Returns a new [<code>DataColumn</code>][DataColumn] of the given [<code>type</code>][type] with the values that [<code>transform</code>][transform] computes
  * from the values of this column and their positions.
- *
- *
  *
  * [transform] is called once for every value of this column, from the first one to the last one,
  * so the new column has as many values as this one, in the same order.
@@ -420,16 +410,16 @@ public inline fun <T, reified R> ColumnsContainer<T>.mapToColumn(
     noinline body: AddExpression<T, R>,
 ): DataColumn<R> = mapToColumn(name, typeOf<R>(), infer, body)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified R> ColumnsContainer<T>.mapToColumn(
     column: ColumnReference<R>,
     infer: Infer = Infer.Nulls,
     noinline body: AddExpression<T, R>,
 ): DataColumn<R> = mapToColumn(column, typeOf<R>(), infer, body)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified R> ColumnsContainer<T>.mapToColumn(
     column: KProperty<R>,
     infer: Infer = Infer.Nulls,
@@ -444,8 +434,8 @@ internal fun <T, R> ColumnsContainer<T>.mapToColumn(
     body: AddExpression<T, R>,
 ): DataColumn<R> = newColumn(type, name, infer, body)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R> ColumnsContainer<T>.mapToColumn(
     column: ColumnReference<R>,
     type: KType,
@@ -453,8 +443,8 @@ public fun <T, R> ColumnsContainer<T>.mapToColumn(
     body: AddExpression<T, R>,
 ): DataColumn<R> = mapToColumn(column.name(), type, infer, body)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R> ColumnsContainer<T>.mapToColumn(
     column: KProperty<R>,
     type: KType,
@@ -500,8 +490,8 @@ public fun <T, R> ColumnsContainer<T>.mapToColumn(
  * @param [body] An [<code>AddDsl</code>][AddDsl] expression that describes the columns of the new [<code>DataFrame</code>][DataFrame].
  * @return A new [<code>DataFrame</code>][DataFrame] with the described columns.
  */
-@Refine
 @Interpretable("MapToFrame")
+@Refine
 public inline fun <T> DataFrame<T>.mapToFrame(body: AddDsl<T>.() -> Unit): DataFrame<*> {
     val dsl = AddDsl(this)
     body(dsl)
@@ -514,8 +504,6 @@ public inline fun <T> DataFrame<T>.mapToFrame(body: AddDsl<T>.() -> Unit): DataF
 
 /**
  * Returns a [<code>List</code>][List] with the values that [<code>body</code>][body] computes from the key–group pairs of this [<code>GroupBy</code>][GroupBy].
- *
- *
  *
  * [body] is called once for every key–group pair of this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy],
  * in the order in which the pairs appear in it.
@@ -557,8 +545,6 @@ public inline fun <T, G, R> GroupBy<T, G>.map(body: Selector<GroupWithKey<T, G>,
 /**
  * Returns a [<code>DataFrame</code>][DataFrame] with the rows that [<code>body</code>][body] computes from the key–group pairs of this [<code>GroupBy</code>][GroupBy].
  *
- *
- *
  * [body] is called once for every key–group pair of this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy],
  * in the order in which the pairs appear in it.
  * Each pair is given to [body] as a [<code>GroupWithKey</code>][org.jetbrains.kotlinx.dataframe.api.GroupWithKey], both as the receiver and as the argument,
@@ -595,8 +581,6 @@ public fun <T, G> GroupBy<T, G>.mapToRows(body: Selector<GroupWithKey<T, G>, Dat
 
 /**
  * Returns a [<code>FrameColumn</code>][FrameColumn] with the dataframes that [<code>body</code>][body] computes from the key–group pairs of this [<code>GroupBy</code>][GroupBy].
- *
- *
  *
  * [body] is called once for every key–group pair of this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy],
  * in the order in which the pairs appear in it.

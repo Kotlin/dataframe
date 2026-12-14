@@ -1,8 +1,6 @@
 package org.jetbrains.kotlinx.dataframe.documentation
 
 /**
- *
- *
  * ## DSL Grammar
  *
  * If you've come across notations like **`a(`**` (`**`b`**` | [`**`c, .. `**`] ) `**`)`**
@@ -24,11 +22,10 @@ package org.jetbrains.kotlinx.dataframe.documentation
  * - '`( ... )`' : Indicates grouping, e.g. '`( `**`a`**` | `**`b`**` )` **`c`**'.
  *
  * No other symbols of [EBNF](https://en.wikipedia.org/wiki/Extended_Backus%E2%80%93Naur_form) are used.
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * Note that the grammar is not always 100% accurate to keep the readability acceptable.
  * Always use your common sense reading it and if you're unsure, try out the function yourself or check
  * the source code :).
  */
+@Suppress("ktlint:standard:comma-spacing")
 public typealias DslGrammar = Nothing

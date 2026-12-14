@@ -54,13 +54,9 @@ public class Update<T, C>(
 
     /**
      * ## [<code>**`update`**</code>][update] Operation Grammar
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * [<code>**`update`**</code>][update]**`  {  `**[<code>`columns`</code>][SelectingColumns]**` }`**
      *
@@ -93,8 +89,6 @@ public class Update<T, C>(
      *
      * &nbsp;&nbsp;&nbsp;&nbsp;
      * `| `__`.`__[<code>**`asFrame`**</code>][Update.asFrame]**`  {  `**[<code>`dataFrameExpression`</code>][ExpressionsGivenDataFrame.DataFrameExpression.WithExample]**` }`**
-     *
-     *
      */
     public typealias Grammar = Nothing
 
@@ -110,17 +104,11 @@ public class Update<T, C>(
     }
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -134,9 +122,7 @@ public class Update<T, C>(
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -147,13 +133,8 @@ public class Update<T, C>(
      *
      * <code>`df`</code>`.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -161,9 +142,6 @@ public class Update<T, C>(
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`("length", "age")`
-     *
-     *
-     *
      */
     public typealias UpdateSelectingOptions = Nothing
 
@@ -181,15 +159,10 @@ public class Update<T, C>(
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
- *
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -203,9 +176,7 @@ public class Update<T, C>(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -215,8 +186,6 @@ public class Update<T, C>(
  * <code>`df`</code>`.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
  *
  * @param [columns] The [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
@@ -232,15 +201,10 @@ public fun <T, C> DataFrame<T>.update(columns: ColumnsSelector<T, C>): Update<T,
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
- *
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -248,8 +212,6 @@ public fun <T, C> DataFrame<T>.update(columns: ColumnsSelector<T, C>): Update<T,
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`("length", "age")`
- *
- *
  *
  * ## Optional
  * Combine `df.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`(...).`[<code>with</code>][org.jetbrains.kotlinx.dataframe.api.Update.with]` { ... }`
@@ -268,9 +230,7 @@ public fun <T> DataFrame<T>.update(vararg columns: String): Update<T, Any?> = up
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
@@ -280,8 +240,8 @@ public fun <T> DataFrame<T>.update(vararg columns: String): Update<T, Any?> = up
  * into `df.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`(...) { ... }`
  * @param [columns] The [<code>KProperties</code>][KProperty] corresponding to columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.update(vararg columns: KProperty<C>): Update<T, C> = update { columns.toColumnSet() }
 
 /**
@@ -293,9 +253,7 @@ public fun <T, C> DataFrame<T>.update(vararg columns: KProperty<C>): Update<T, C
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
@@ -305,14 +263,15 @@ public fun <T, C> DataFrame<T>.update(vararg columns: KProperty<C>): Update<T, C
  * into `df.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]`(...) { ... }`
  * @param [columns] The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.update(vararg columns: ColumnReference<C>): Update<T, C> =
     update { columns.toColumnSet() }
 
 // endregion
 
-/** ## Where
+/**
+ * ## Where
  * Filter or find rows to operate on after [<code>selecting columns</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns] using a
  * [<code>row value filter</code>][org.jetbrains.kotlinx.dataframe.RowValueFilter].
  *
@@ -322,9 +281,6 @@ public fun <T, C> DataFrame<T>.update(vararg columns: ColumnReference<C>): Updat
  *
  * `df.`[<code>update</code>][update]` { `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }.`[<code>where</code>][where]` { `[<code>index</code>][org.jetbrains.kotlinx.dataframe.index]`() > 4 && city != "Paris" }`
  *
- *
- *
- *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
  *
  * @param [predicate] The [<code>row value filter</code>][RowValueFilter] to select the rows to update.
@@ -333,7 +289,8 @@ public fun <T, C> DataFrame<T>.update(vararg columns: ColumnReference<C>): Updat
 public fun <T, C> Update<T, C>.where(predicate: RowValueFilter<T, C>): Update<T, C> =
     Update(df = df, filter = filter and predicate, columns = columns)
 
-/** ## At
+/**
+ * ## At
  * Only update the columns at certain given [<code>row indices</code>][CommonUpdateAtFunctionDoc.RowIndicesParam]:
  *
  * Either a [<code>Collection</code>][Collection]<[<code>Int</code>][Int]>, an [<code>IntRange</code>][IntRange], or just `vararg` indices.
@@ -423,7 +380,8 @@ public fun <T, C> Update<T, C>.at(vararg rowIndices: Int): Update<T, C> = at(row
 @Interpretable("UpdateAt")
 public fun <T, C> Update<T, C>.at(rowRange: IntRange): Update<T, C> = where { index in rowRange }
 
-/** ## Per Row Col
+/**
+ * ## Per Row Col
  * Provide a new value for every selected cell given both its row and column using a [<code>row-column expression</code>][org.jetbrains.kotlinx.dataframe.RowColumnExpression].
  *
  * For example:
@@ -434,9 +392,6 @@ public fun <T, C> Update<T, C>.at(rowRange: IntRange): Update<T, C> = where { in
  *
  * `}`
  *
- *
- *
- *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
  *
  * ## See Also
@@ -445,8 +400,8 @@ public fun <T, C> Update<T, C>.at(rowRange: IntRange): Update<T, C> = where { in
  *  - [<code>Update per col</code>][org.jetbrains.kotlinx.dataframe.api.Update.perCol] to provide a new value for every selected cell giving its column.
  * @param [expression] The [<code>Row Column Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRowAndColumn.RowColumnExpression] to provide a new value for every selected cell giving its row and column.
  */
-@Refine
 @Interpretable("UpdatePerRowCol")
+@Refine
 public inline fun <T, C> Update<T, C>.perRowCol(crossinline expression: RowColumnExpression<T, C, C>): DataFrame<T> =
     updateImpl { row, column, _ -> expression(row, column) }
 
@@ -457,7 +412,8 @@ public inline fun <T, C> Update<T, C>.perRowCol(crossinline expression: RowColum
  */
 public typealias UpdateExpression<T, C, R> = AddDataRow<T>.(C) -> R
 
-/** ## With
+/**
+ * ## With
  * Provide a new value for every selected cell given its row and its previous value using a
  * [<code>row value expression</code>][org.jetbrains.kotlinx.dataframe.RowValueExpression].
  *
@@ -468,8 +424,6 @@ public typealias UpdateExpression<T, C, R> = AddDataRow<T>.(C) -> R
  * `df.`[<code>update</code>][update]` { city }.`[<code>with</code>][with]` { name.firstName + " from " + it }`
  *
  * `df.`[<code>update</code>][update]` { city }.`[<code>with</code>][with]` { it.uppercase() }`
- *
- *
  *
  * ## Note
  * [<code>update with</code>][org.jetbrains.kotlinx.dataframe.api.Update.with]-,
@@ -486,14 +440,15 @@ public typealias UpdateExpression<T, C, R> = AddDataRow<T>.(C) -> R
  * - [<code>Update per row col</code>][org.jetbrains.kotlinx.dataframe.api.Update.perRowCol] to provide a new value for every selected cell giving its row and column.
  * @param [expression] The [<code>Row Value Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRow.RowValueExpression.WithExample] to update the rows with.
  */
-@Refine
 @Interpretable("UpdateWith0")
+@Refine
 public inline fun <T, C, R : C?> Update<T, C>.with(crossinline expression: UpdateExpression<T, C, R>): DataFrame<T> =
     updateImpl { row, _, value ->
         expression(row, value)
     }
 
-/** ## As Frame
+/**
+ * ## As Frame
  *
  * Updates selected [<code>column group</code>][ColumnGroup] as a [<code>DataFrame</code>][DataFrame] with the given [<code>expression</code>][expression].
  *
@@ -503,13 +458,12 @@ public inline fun <T, C, R : C?> Update<T, C>.with(crossinline expression: Updat
  *
  * `df.`[<code>update</code>][update]` { name }.`[<code>asFrame</code>][asFrame]` { `[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { lastName } }`
  *
- *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
  *
  * @param [expression] The [<code>DataFrame Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenDataFrame.DataFrameExpression] to replace the selected column group with.
  */
-@Refine
 @Interpretable("UpdateAsFrame")
+@Refine
 public fun <T, C, R> Update<T, DataRow<C>>.asFrame(expression: DataFrameExpression<C, DataFrame<R>>): DataFrame<T> =
     asFrameImpl(expression)
 
@@ -539,12 +493,11 @@ public fun <T, C, R> Update<T, DataRow<C>>.asFrame(expression: DataFrameExpressi
  *
  * @throws [IllegalArgumentException] if a value for a selected cell's column is not defined in [values].
  *
- *
  * @param [values] The [<code>Map</code>][Map]<[<code>String</code>][String], Value> to provide a new value for every selected cell.
  *   For each selected column, there must be a value in the map with the same name.
  */
-@Refine
 @Interpretable("UpdatePerColMap")
+@Refine
 public fun <T, C> Update<T, C>.perCol(values: Map<String, C>): DataFrame<T> =
     updateWithValuePerColumnImpl {
         values[it.name()] ?: throw IllegalArgumentException("Update value for column ${it.name()} is not defined")
@@ -582,11 +535,10 @@ public fun <T, C> Update<T, C>.perCol(values: Map<String, C>): DataFrame<T> =
  *
  * @throws [IllegalArgumentException] if a value for a selected cell's column is not defined in [values].
  *
- *
  * @param [values] The [<code>DataRow</code>][DataRow] to provide a new value for every selected cell.
  */
-@Refine
 @Interpretable("UpdatePerColRow")
+@Refine
 public fun <T, C> Update<T, C>.perCol(values: DataRow<*>): DataFrame<T> = perCol(values.toMap() as Map<String, C>)
 
 /**
@@ -612,12 +564,10 @@ public fun <T, C> Update<T, C>.perCol(values: DataRow<*>): DataFrame<T> = perCol
  *
  * `df.`[<code>update</code>][update]` { age }.`[<code>perCol</code>][perCol]` { `[<code>count</code>][org.jetbrains.kotlinx.dataframe.DataColumn.count]` { it > 10 } }`
  *
- *
- *
  * @param [valueSelector] The [<code>Column Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenColumn.ColumnExpression] to provide a new value for every selected cell giving its column.
  */
-@Refine
 @Interpretable("UpdatePerCol")
+@Refine
 public fun <T, C> Update<T, C>.perCol(valueSelector: ColumnExpression<C, C>): DataFrame<T> =
     updateWithValuePerColumnImpl(valueSelector)
 
@@ -644,8 +594,8 @@ internal infix fun <T, C> RowValueFilter<T, C>?.and(other: RowValueFilter<T, C>)
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
  */
-@Suppress("UNCHECKED_CAST")
 @Interpretable("UpdateNotNullDefault")
+@Suppress("UNCHECKED_CAST")
 public fun <T, C> Update<T, C?>.notNull(): Update<T, C> = where { it != null } as Update<T, C>
 
 /**
@@ -671,8 +621,8 @@ public fun <T, C> Update<T, C?>.notNull(): Update<T, C> = where { it != null } a
  *
  * @param expression Optional [<code>Row Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRow.RowExpression.WithExample] to update the rows with.
  */
-@Refine
 @Interpretable("UpdateNotNull")
+@Refine
 public fun <T, C> Update<T, C?>.notNull(expression: UpdateExpression<T, C, C>): DataFrame<T> =
     notNull().with(expression)
 
@@ -685,9 +635,7 @@ public fun <T, C> Update<T, C?>.notNull(expression: UpdateExpression<T, C, C>): 
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
@@ -704,13 +652,11 @@ public fun <T, C> Update<T, C?>.notNull(expression: UpdateExpression<T, C, C>): 
  *
  * `df.`[<code>update</code>][update]<code>`("city")`</code>` { it.uppercase() }`
  *
- *
- *
  * @param [columns] The [<code>Column References</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnReference] of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  * @param [expression] The [<code>Row Value Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRow.RowValueExpression.WithExample] to update the rows with.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.update(
     firstCol: ColumnReference<C>,
     vararg cols: ColumnReference<C>,
@@ -726,9 +672,7 @@ public fun <T, C> DataFrame<T>.update(
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
@@ -745,13 +689,11 @@ public fun <T, C> DataFrame<T>.update(
  *
  * `df.`[<code>update</code>][update]<code>`("city")`</code>` { it.uppercase() }`
  *
- *
- *
  * @param [columns] The [<code>KProperties</code>][KProperty] corresponding to columns of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  * @param [expression] The [<code>Row Value Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRow.RowValueExpression.WithExample] to update the rows with.
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.update(
     firstCol: KProperty<C>,
     vararg cols: KProperty<C>,
@@ -767,15 +709,11 @@ public fun <T, C> DataFrame<T>.update(
  * ### Check out: [<code>Grammar</code>][org.jetbrains.kotlinx.dataframe.api.Update.Grammar]
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * The columns to update need to be selected. See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.Update.UpdateSelectingOptions]
  * for all the selecting options.
  * ### This Update Overload
  * This overload is a combination of [<code>update</code>][update] and [<code>with</code>][Update.with].
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -790,8 +728,6 @@ public fun <T, C> DataFrame<T>.update(
  * `df.`[<code>update</code>][update]<code>`("city")`</code>` { name.firstName + " from " + it }`
  *
  * `df.`[<code>update</code>][update]<code>`("city")`</code>` { it.uppercase() }`
- *
- *
  *
  * @param [columns] The [<code>Strings</code>][String] corresponding to the names of columns belonging to this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to update.
  * @param [expression] The [<code>Row Value Expression</code>][org.jetbrains.kotlinx.dataframe.documentation.ExpressionsGivenRow.RowValueExpression.WithExample] to update the rows with.
@@ -811,11 +747,9 @@ public fun <T> DataFrame<T>.update(
  * `df.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]` { id }.`[<code>where</code>][org.jetbrains.kotlinx.dataframe.api.Update.where]` { it < 0 }.`[<code>withNull</code>][withNull]`()`
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
- *
  */
-@Refine
 @Interpretable("UpdateWithNull")
+@Refine
 public fun <T, C> Update<T, C>.withNull(): DataFrame<T> = with { null }
 
 /**
@@ -827,9 +761,7 @@ public fun <T, C> Update<T, C>.withNull(): DataFrame<T> = with { null }
  * `df.`[<code>update</code>][org.jetbrains.kotlinx.dataframe.api.update]` { id }.`[<code>where</code>][org.jetbrains.kotlinx.dataframe.api.Update.where]` { it < 0 }.`[<code>withZero</code>][withZero]`()`
  *
  * For more information: [See `update` on the documentation website.](https://kotlin.github.io/dataframe/update.html)
- *
- *
  */
-@Refine
 @Interpretable("UpdateWithZero")
+@Refine
 public fun <T, C> Update<T, C>.withZero(): DataFrame<T> = updateWithValuePerColumnImpl { 0 as C }

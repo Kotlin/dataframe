@@ -9,9 +9,9 @@ import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
 
-@Suppress("UNCHECKED_CAST")
 @JvmName("sumNullableT")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal fun Sequence<Number?>.sum(type: KType, skipNaN: Boolean): Number {
     if (type.isMarkedNullable) {
         error("Encountered nullable type ${renderType(type)} in sum function. This should not occur.")

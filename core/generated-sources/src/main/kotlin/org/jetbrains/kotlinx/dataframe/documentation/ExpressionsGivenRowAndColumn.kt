@@ -26,8 +26,6 @@ internal interface ExpressionsGivenRowAndColumn {
          * &nbsp;&nbsp;&nbsp;&nbsp;`row.age / col.`[<code>mean</code>][DataColumn.mean]`(skipNA = true)`
          *
          * `}`
-         *
-         *
          */
         typealias WithExample = Nothing
     }

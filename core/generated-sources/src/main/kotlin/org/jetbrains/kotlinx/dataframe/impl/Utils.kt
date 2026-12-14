@@ -393,19 +393,23 @@ internal fun String.toSnakeCase(): String =
             .lowercase()
     }
 
-/** Returns `true` if this callable is a getter-like function.
+/**
+ * Returns `true` if this callable is a getter-like function.
  *
  * A callable is considered getter-like if it is either a property getter,
- * or it's a function with no (type) parameters that starts with "get"/"is". */
+ * or it's a function with no (type) parameters that starts with "get"/"is".
+ */
 internal fun KFunction<*>.isGetterLike(): Boolean =
     (name.startsWith("get") || name.startsWith("is")) &&
         valueParameters.isEmpty() &&
         typeParameters.isEmpty()
 
-/** Returns `true` if this callable is a getter-like function.
+/**
+ * Returns `true` if this callable is a getter-like function.
  *
  * A callable is considered getter-like if it is either a property getter,
- * or it's a function with no (type) parameters that starts with "get"/"is". */
+ * or it's a function with no (type) parameters that starts with "get"/"is".
+ */
 internal fun KProperty<*>.isGetterLike(): Boolean = true
 
 /**
@@ -472,16 +476,20 @@ internal val KClass<*>.recordComponentNames: Set<String>
         return components.mapTo(mutableSetOf()) { getName.invoke(it) as String }
     }
 
-/** Returns the getter name for this callable.
- * The name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction]. */
+/**
+ * Returns the getter name for this callable.
+ * The name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction].
+ */
 internal val KFunction<*>.getterName: String
     get() = name
         .removePrefix("get")
         .removePrefix("is")
         .replaceFirstChar { it.lowercase() }
 
-/** Returns the getter name for this callable.
- * The name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction]. */
+/**
+ * Returns the getter name for this callable.
+ * The name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction].
+ */
 internal val KProperty<*>.getterName: String
     get() = name
 
@@ -496,16 +504,20 @@ internal val KCallable<*>.getterName: String
         else -> name
     }
 
-/** Returns the column name for this callable.
+/**
+ * Returns the column name for this callable.
  * If the callable contains the [<code>ColumnName</code>][org.jetbrains.kotlinx.dataframe.annotations.ColumnName] annotation, its [<code>ColumnName.name</code>][org.jetbrains.kotlinx.dataframe.annotations.ColumnName.name] is returned.
- * Otherwise, the name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction]. */
+ * Otherwise, the name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction].
+ */
 @PublishedApi
 internal val KFunction<*>.columnName: String
     get() = findAnnotation<ColumnName>()?.name ?: getterName
 
-/** Returns the column name for this callable.
+/**
+ * Returns the column name for this callable.
  * If the callable contains the [<code>ColumnName</code>][org.jetbrains.kotlinx.dataframe.annotations.ColumnName] annotation, its [<code>ColumnName.name</code>][org.jetbrains.kotlinx.dataframe.annotations.ColumnName.name] is returned.
- * Otherwise, the name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction]. */
+ * Otherwise, the name of the callable is returned with proper getter-trimming if it's a [<code>KFunction</code>][KFunction].
+ */
 @PublishedApi
 internal val KProperty<*>.columnName: String
     get() = findAnnotation<ColumnName>()?.name ?: getterName

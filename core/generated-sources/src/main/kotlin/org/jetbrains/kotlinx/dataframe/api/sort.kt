@@ -102,8 +102,8 @@ public interface SortDsl<out T> : ColumnsSelectionDsl<T> {
     @Deprecated(DESC_TO_REVERSED, ReplaceWith("reversed()"), DeprecationLevel.WARNING)
     public fun String.desc(): SingleColumn<Comparable<*>?> = invoke<Comparable<*>>().desc()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.desc(): SingleColumn<C> = toColumnAccessor().desc()
 
     /**
@@ -148,8 +148,8 @@ public interface SortDsl<out T> : ColumnsSelectionDsl<T> {
     public fun String.nullsLast(flag: Boolean = true): SingleColumn<Comparable<*>?> =
         invoke<Comparable<*>>().nullsLast(flag)
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C?>.nullsLast(flag: Boolean = true): SingleColumn<C?> = toColumnAccessor().nullsLast(flag)
 }
 
@@ -196,7 +196,8 @@ public fun <T : Comparable<T>> DataColumn<T>.sort(): ValueColumn<T> =
 public fun <T : Comparable<T>> DataColumn<T>.sortDesc(): ValueColumn<T> =
     DataColumn.createValueColumn(name, values().sortedDescending(), type, defaultValue = defaultValue())
 
-/** Returns the sorted version of the current [<code>ValueColumn</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn], [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn], or [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] based
+/**
+ * Returns the sorted version of the current [<code>ValueColumn</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn], [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn], or [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] based
  * on the given [<code>Comparator</code>][Comparator]. The [comparator] can either be given as an instance of [<code>Comparator</code>][Comparator], or directly
  * as a lambda.
  *
@@ -204,9 +205,7 @@ public fun <T : Comparable<T>> DataColumn<T>.sortDesc(): ValueColumn<T> =
  *
  * `df`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.get]`"price"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.get]`.`[<code>sortWith</code>][org.jetbrains.kotlinx.dataframe.api.sortWith]` { a, b -> a - b }`
  *
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` {`
  *
  * &nbsp;&nbsp;&nbsp;&nbsp;`name.`[<code>sortWith</code>][org.jetbrains.kotlinx.dataframe.api.sortWith]`(myComparator) `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` `[<code>allAfter</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allAfter]`(name)`
@@ -219,11 +218,13 @@ public fun <T : Comparable<T>> DataColumn<T>.sortDesc(): ValueColumn<T> =
  *   dictate the return type of the function.
  * @param [comparator] The [<code>Comparator</code>][Comparator] to use for sorting the [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn]. This can either be a [<code>Comparator</code>][Comparator]<[T]> or
  *   a lambda of type `(`[<code>T</code>][T]`, `[<code>T</code>][T]`) -> `[<code>Int</code>][Int].
- * @return The sorted [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn] [this] of the same type as the receiver. */
+ * @return The sorted [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn] [this] of the same type as the receiver.
+ */
 public fun <T, C : DataColumn<T>> C.sortWith(comparator: Comparator<T>): C =
     DataColumn.createByType(name, values().sortedWith(comparator), type) as C
 
-/** Returns the sorted version of the current [<code>ValueColumn</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn], [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn], or [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] based
+/**
+ * Returns the sorted version of the current [<code>ValueColumn</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn], [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn], or [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] based
  * on the given [<code>Comparator</code>][Comparator]. The [comparator] can either be given as an instance of [<code>Comparator</code>][Comparator], or directly
  * as a lambda.
  *
@@ -231,9 +232,7 @@ public fun <T, C : DataColumn<T>> C.sortWith(comparator: Comparator<T>): C =
  *
  * `df`[<code>`[`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.get]`"price"`[<code>`]`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.get]`.`[<code>sortWith</code>][org.jetbrains.kotlinx.dataframe.api.sortWith]` { a, b -> a - b }`
  *
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` {`
  *
  * &nbsp;&nbsp;&nbsp;&nbsp;`name.`[<code>sortWith</code>][org.jetbrains.kotlinx.dataframe.api.sortWith]`(myComparator) `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` `[<code>allAfter</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allAfter]`(name)`
@@ -246,7 +245,8 @@ public fun <T, C : DataColumn<T>> C.sortWith(comparator: Comparator<T>): C =
  *   dictate the return type of the function.
  * @param [comparator] The [<code>Comparator</code>][Comparator] to use for sorting the [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn]. This can either be a [<code>Comparator</code>][Comparator]<[T]> or
  *   a lambda of type `(`[<code>T</code>][T]`, `[<code>T</code>][T]`) -> `[<code>Int</code>][Int].
- * @return The sorted [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn] [this] of the same type as the receiver. */
+ * @return The sorted [<code>DataColumn</code>][org.jetbrains.kotlinx.dataframe.DataColumn] [this] of the same type as the receiver.
+ */
 public fun <T, C : DataColumn<T>> C.sortWith(comparator: (T, T) -> Int): C = sortWith(Comparator(comparator))
 
 // endregion
@@ -304,16 +304,14 @@ public fun <T, C : DataColumn<T>> C.sortWith(comparator: (T, T) -> Int): C = sor
 public fun <T, C> DataFrame<T>.sortBy(columns: SortColumnsSelector<T, C>): DataFrame<T> =
     sortByImpl(UnresolvedColumnsPolicy.Fail, columns)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.sortBy(vararg cols: ColumnReference<*>): DataFrame<T> = sortBy { cols.toColumnSet() }
 
 /**
  * Sorts this [<code>DataFrame</code>][DataFrame] rows by the specified [<code>columns</code>][columns] in ascending order.
  *
  * Returns a new [<code>DataFrame</code>][DataFrame] containing the same rows, sorted according to the selected columns.
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -339,8 +337,8 @@ public fun <T> DataFrame<T>.sortBy(vararg cols: ColumnReference<*>): DataFrame<T
  */
 public fun <T> DataFrame<T>.sortBy(vararg cols: String): DataFrame<T> = sortBy { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.sortBy(vararg cols: KProperty<Comparable<*>?>): DataFrame<T> = sortBy { cols.toColumnSet() }
 
 /**
@@ -453,8 +451,8 @@ public fun <T, C> DataFrame<T>.sortByDesc(columns: SortColumnsSelector<T, C>): D
     return sortByImpl { set.desc() }
 }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C> DataFrame<T>.sortByDesc(vararg columns: KProperty<Comparable<C>?>): DataFrame<T> =
     sortByDesc { columns.toColumnSet() }
 
@@ -462,8 +460,6 @@ public fun <T, C> DataFrame<T>.sortByDesc(vararg columns: KProperty<Comparable<C
  * Sorts this [<code>DataFrame</code>][DataFrame] rows by the specified [<code>columns</code>][columns] in descending order.
  *
  * Returns a new [<code>DataFrame</code>][DataFrame] containing the same rows, sorted according to the selected columns.
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -489,8 +485,8 @@ public fun <T, C> DataFrame<T>.sortByDesc(vararg columns: KProperty<Comparable<C
  */
 public fun <T> DataFrame<T>.sortByDesc(vararg columns: String): DataFrame<T> = sortByDesc { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.sortByDesc(vararg columns: ColumnReference<*>): DataFrame<T> =
     sortByDesc { columns.toColumnSet() }
 
@@ -503,8 +499,6 @@ public fun <T> DataFrame<T>.sortByDesc(vararg columns: ColumnReference<*>): Data
  *
  * Returns a new [<code>GroupBy</code>][GroupBy] containing the same keys and groups,
  * with rows sorted within each group according to the selected columns.
- *
- *
  *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -539,12 +533,12 @@ public fun <T> DataFrame<T>.sortByDesc(vararg columns: ColumnReference<*>): Data
  */
 public fun <T, G> GroupBy<T, G>.sortBy(vararg cols: String): GroupBy<T, G> = sortBy { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.sortBy(vararg cols: ColumnReference<*>): GroupBy<T, G> = sortBy { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.sortBy(vararg cols: KProperty<Comparable<*>?>): GroupBy<T, G> =
     sortBy { cols.toColumnSet() }
 
@@ -617,8 +611,6 @@ public fun <T, G, C> GroupBy<T, G>.sortBy(selector: SortColumnsSelector<G, C>): 
  *
  * Don't confuse this with [<code>sortByGroup</code>][sortByGroup], [<code>sortByCountDesc</code>][sortByCountDesc], and [<code>sortByKey</code>][sortByKey], which sort key-group pairs instead.
  *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -650,13 +642,13 @@ public fun <T, G, C> GroupBy<T, G>.sortBy(selector: SortColumnsSelector<G, C>): 
  */
 public fun <T, G> GroupBy<T, G>.sortByDesc(vararg cols: String): GroupBy<T, G> = sortByDesc { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.sortByDesc(vararg cols: ColumnReference<*>): GroupBy<T, G> =
     sortByDesc { cols.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.sortByDesc(vararg cols: KProperty<Comparable<*>?>): GroupBy<T, G> =
     sortByDesc { cols.toColumnSet() }
 

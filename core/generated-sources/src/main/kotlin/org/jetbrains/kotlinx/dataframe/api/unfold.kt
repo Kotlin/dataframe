@@ -27,17 +27,11 @@ import kotlin.reflect.typeOf
 internal interface UnfoldDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -51,9 +45,7 @@ internal interface UnfoldDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -64,13 +56,8 @@ internal interface UnfoldDocs {
      *
      * <code>`df`</code>`.`[<code>unfold</code>][org.jetbrains.kotlinx.dataframe.api.unfold]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -78,9 +65,6 @@ internal interface UnfoldDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>unfold</code>][org.jetbrains.kotlinx.dataframe.api.unfold]`("length", "age")`
-     *
-     *
-     *
      */
     typealias UnfoldSelectingOptions = Nothing
 }
@@ -90,8 +74,6 @@ internal interface UnfoldDocs {
 /**
  * Returns a [<code>ColumnGroup</code>][ColumnGroup] made from the objects of this column, with a column for every public property
  * of these objects, or this column itself when it cannot be unfolded.
- *
- *
  *
  * The new columns are named after the properties, in the order of the primary constructor
  * (for a class without one, in the order of their names),
@@ -108,21 +90,15 @@ internal interface UnfoldDocs {
  * columns where both `T` and the [<code>type</code>][DataColumn.type] are [<code>Any</code>][Any] (for example, with objects of different classes),
  * [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
  *
- *
- *
- *
  * With the default [maxDepth] `= 0`, the values of the properties stay as they are:
  * a nested object stays an object, and a list stays a list.
  * With [maxDepth] `= 1`, nested objects become [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and lists of objects become [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s;
  * every further step goes one level deeper.
  *
- *
  * Properties of a [<code>DataSchema</code>][org.jetbrains.kotlinx.dataframe.annotations.DataSchema] type, lists of them, [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow]s, and [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s are always unfolded
  * into [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
  *
  * For more information: [See `unfold` on the documentation website.](https://kotlin.github.io/dataframe/unfold.html)
- *
- *
  *
  * See also:
  * - [<code>toDataFrame</code>][kotlin.collections.Iterable.toDataFrame] — builds a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from an [<code>Iterable</code>][Iterable] of objects
@@ -153,13 +129,9 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
     unfoldImpl(typeOf<T>()) { properties(roots = roots, maxDepth) }
 
 /**
- *
- *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] in which the selected columns of objects are turned into [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s,
  * with a column for every public property of these objects.
  * The other columns and the order of the columns stay the same.
- *
- *
  *
  * The new columns are named after the properties, in the order of the primary constructor
  * (for a class without one, in the order of their names),
@@ -174,14 +146,10 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * columns whose [<code>type</code>][org.jetbrains.kotlinx.dataframe.DataColumn.type] is [<code>Any</code>][Any] (for example, with objects of different classes),
  * [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
  *
- *
- *
- *
  * With the default [maxDepth] `= 0`, the values of the properties stay as they are:
  * a nested object stays an object, and a list stays a list.
  * With [maxDepth] `= 1`, nested objects become [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and lists of objects become [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s;
  * every further step goes one level deeper.
- *
  *
  * Properties of a [<code>DataSchema</code>][org.jetbrains.kotlinx.dataframe.annotations.DataSchema] type, lists of them, [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow]s, and [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s are always unfolded
  * into [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
@@ -190,8 +158,6 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * so the result has no typed accessors (#2115).
  *
  * For more information: [See `unfold` on the documentation website.](https://kotlin.github.io/dataframe/unfold.html)
- *
- *
  *
  * See also:
  * - [<code>toDataFrame</code>][kotlin.collections.Iterable.toDataFrame] — builds a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from an [<code>Iterable</code>][Iterable] of objects
@@ -203,8 +169,6 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * Don't confuse this with [<code>explode</code>][org.jetbrains.kotlinx.dataframe.DataFrame.explode], which puts the elements of lists into separate rows.
  *
  * See [<code>Selecting Columns</code>][UnfoldDocs.UnfoldSelectingOptions].
- *
- *
  *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
@@ -218,9 +182,7 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * ### Examples
@@ -245,8 +207,8 @@ public inline fun <reified T> DataColumn<T>.unfold(vararg roots: KCallable<*>, m
  * @param [columns] The [<code>Columns Selector</code>][ColumnsSelector] used to select the columns of this [<code>DataFrame</code>][DataFrame] to unfold.
  * @return A new [<code>DataFrame</code>][DataFrame] with the selected columns unfolded.
  */
-@Refine
 @Interpretable("DataFrameUnfold")
+@Refine
 public fun <T> DataFrame<T>.unfold(
     vararg roots: KCallable<*>,
     maxDepth: Int = 0,
@@ -254,13 +216,9 @@ public fun <T> DataFrame<T>.unfold(
 ): DataFrame<T> = replace(columns).with { it.unfoldImpl(it.type()) { properties(roots = roots, maxDepth) } }
 
 /**
- *
- *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] in which the selected columns of objects are turned into [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s,
  * with a column for every public property of these objects.
  * The other columns and the order of the columns stay the same.
- *
- *
  *
  * The new columns are named after the properties, in the order of the primary constructor
  * (for a class without one, in the order of their names),
@@ -275,9 +233,7 @@ public fun <T> DataFrame<T>.unfold(
  * columns whose [<code>type</code>][org.jetbrains.kotlinx.dataframe.DataColumn.type] is [<code>Any</code>][Any] (for example, with objects of different classes),
  * [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s, and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
  *
- *
  * The values of the properties stay as they are: a nested object stays an object, and a list stays a list.
- *
  *
  * Properties of a [<code>DataSchema</code>][org.jetbrains.kotlinx.dataframe.annotations.DataSchema] type, lists of them, [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow]s, and [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame]s are always unfolded
  * into [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]s and [<code>FrameColumn</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn]s.
@@ -285,8 +241,6 @@ public fun <T> DataFrame<T>.unfold(
  * use the overload with a [<code>Columns Selector</code>][ColumnsSelector] and its `maxDepth` and `roots` parameters.
  *
  * For more information: [See `unfold` on the documentation website.](https://kotlin.github.io/dataframe/unfold.html)
- *
- *
  *
  * See also:
  * - [<code>toDataFrame</code>][kotlin.collections.Iterable.toDataFrame] — builds a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] from an [<code>Iterable</code>][Iterable] of objects
@@ -299,19 +253,12 @@ public fun <T> DataFrame<T>.unfold(
  *
  * See [<code>Selecting Columns</code>][UnfoldDocs.UnfoldSelectingOptions].
  *
- *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>unfold</code>][org.jetbrains.kotlinx.dataframe.api.unfold]`("length", "age")`
- *
- *
- *
  *
  * ### Example
  *
@@ -327,10 +274,10 @@ public fun <T> DataFrame<T>.unfold(
 @StringApiInterpretable(interpreter = "DataFrameUnfold", stringArgument = "columns", targetArgument = "columns")
 public fun <T> DataFrame<T>.unfold(vararg columns: String): DataFrame<T> = unfold { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.unfold(vararg columns: ColumnReference<*>): DataFrame<T> = unfold { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.unfold(vararg columns: KProperty<*>): DataFrame<T> = unfold { columns.toColumnSet() }

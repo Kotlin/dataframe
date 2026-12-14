@@ -22,8 +22,6 @@ import kotlin.reflect.typeOf
 /**
  * Aggregates this [<code>Pivot</code>][Pivot] by evaluating the given [<code>row expression</code>][expression] on every row of each pivot group.
  *
- *
- *
  * For each pivot cell: an empty group yields `null`, a group of exactly one row yields
  * that single value, and a group of several rows yields a `List` of all its values.
  *
@@ -57,8 +55,6 @@ public inline fun <T, reified V> Pivot<T>.with(noinline expression: RowExpressio
  * Returns a [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys of this [<code>ReducedPivot</code>][ReducedPivot] as columns,
  * containing the value of [<code>expression</code>][expression] computed on the reduced row
  * of the corresponding group.
- *
- *
  *
  * This is the final step of [<code>Pivot reducing</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Reducing].
  * A [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] is created by a reducing method, like [<code>first</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.first], [<code>last</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.last],
@@ -115,8 +111,6 @@ public inline fun <T, reified V> ReducedPivot<T>.with(noinline expression: RowEx
  * Aggregates this [<code>PivotGroupBy</code>][PivotGroupBy] by evaluating the given [<code>row expression</code>][expression] on every row
  * in each group defined by the grouping and pivot keys.
  *
- *
- *
  * For each pivot cell: an empty group yields `null`, a group of exactly one row yields
  * that single value, and a group of several rows yields a `List` of all its values.
  *
@@ -134,8 +128,8 @@ public inline fun <T, reified V> ReducedPivot<T>.with(noinline expression: RowEx
  * @return A new [<code>DataFrame</code>][DataFrame] with the grouping key columns, one row per grouping key combination,
  * and pivot keys as columns or column groups containing the computed results.
  */
-@Refine
 @Interpretable("PivotGroupByWith")
+@Refine
 public inline fun <T, reified V> PivotGroupBy<T>.with(noinline expression: RowExpression<T, V>): DataFrame<*> {
     val type = typeOf<V>()
     return aggregate { internal().withExpr(type, emptyPath(), expression) }
@@ -166,8 +160,8 @@ public inline fun <T, reified V> PivotGroupBy<T>.with(noinline expression: RowEx
  * @return A new [<code>DataFrame</code>][DataFrame] with the grouping key columns, one row per grouping key combination,
  * and pivot keys as columns or column groups containing the computed results.
  */
-@Refine
 @Interpretable("ReducedPivotGroupByWith")
+@Refine
 public inline fun <T, reified V> ReducedPivotGroupBy<T>.with(noinline expression: RowExpression<T, V>): DataFrame<*> {
     val type = typeOf<V>()
     return pivot.aggregate {

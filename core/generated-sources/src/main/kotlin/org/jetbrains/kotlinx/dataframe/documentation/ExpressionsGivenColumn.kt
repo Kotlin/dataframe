@@ -23,7 +23,6 @@ internal interface ExpressionsGivenColumn {
          * `df.`operation` { `[<code>mean</code>][DataColumn.mean]`(skipNA = true) }`
          *
          * `df.`operation` { `[<code>count</code>][DataColumn.count]` { it > 10 } }`
-         *
          */
         typealias WithExample = Nothing
     }

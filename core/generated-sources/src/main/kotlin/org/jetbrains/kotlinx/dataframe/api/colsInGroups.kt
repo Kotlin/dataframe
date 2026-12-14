@@ -31,68 +31,36 @@ public interface ColsInGroupsColumnsSelectionDsl {
     /**
      * ## Cols in Groups Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`colsInGroups`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`()`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsInGroups`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`()`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsInGroups`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`()`
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -124,17 +92,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -182,17 +144,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -233,17 +189,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -291,17 +241,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -342,17 +286,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -401,17 +339,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -453,17 +385,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -509,17 +435,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -560,17 +480,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -582,8 +496,8 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * @see [ColumnsSelectionDsl.colGroups]
      * @return A [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] containing the cols.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsInGroups(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).colsInGroups(predicate)
 
@@ -615,17 +529,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *
@@ -671,17 +579,11 @@ public interface ColsInGroupsColumnsSelectionDsl {
      * and
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsInGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("user") }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Similarly, you can take the columns inside all [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] in a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>nameContains</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.nameContains]`("my").`[<code>colsInGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsInGroups]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * #### Examples of this overload:
      *

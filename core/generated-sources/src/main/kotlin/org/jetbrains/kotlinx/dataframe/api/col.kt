@@ -33,80 +33,42 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
     /**
      * ## Col Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `index: `[<code>`Int`</code>][Int]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `T: Column type`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`col`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.col]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`col`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.col]**`(`**[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**`  |  `[<code>**`[`**</code>][ColumnsSelectionDsl.col][`index`][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef][**`]`**][ColumnsSelectionDsl.col]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`col`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.col]`[`**`<`**[<code>`T`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnTypeDef]**`>`**`]`**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]`  |  `[<code>`index`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.IndexDef]**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -123,9 +85,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * NOTE: This overload is an identity function and can be omitted.
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
@@ -157,14 +117,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
-     *
      */
-    @Deprecated(IDENTITY_FUNCTION, ReplaceWith(COL_REPLACE))
     @AccessApiOverload
+    @Deprecated(IDENTITY_FUNCTION, ReplaceWith(COL_REPLACE))
     public fun <C> col(col: ColumnAccessor<C>): ColumnAccessor<C> = col
 
     /**
@@ -178,10 +135,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -212,13 +166,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.col(col: ColumnAccessor<C>): SingleColumn<C> =
         this.ensureIsColumnGroup().transformSingle {
             val child = it.getCol(col)
@@ -237,10 +189,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -271,13 +220,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.col(col: ColumnAccessor<C>): ColumnAccessor<C> =
         this.ensureIsColumnGroup().column(col.path())
 
@@ -292,10 +239,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -326,13 +270,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.col(col: ColumnAccessor<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(col.path())
 
@@ -347,10 +289,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -381,13 +320,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.col(col: ColumnAccessor<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(col.path())
 
@@ -402,10 +339,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -436,13 +370,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [col] The [<code>ColumnAccessor</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor] pointing to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.col(col: ColumnAccessor<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(col.path())
 
@@ -461,10 +393,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -497,13 +426,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
     @Interpretable("ColByStringUntyped")
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun col(name: String): ColumnAccessor<*> = column<Any?>(name)
 
     /**
@@ -517,10 +444,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -552,8 +476,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
@@ -572,10 +494,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -608,13 +527,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
     @Interpretable("SingleColumnNestedColUntyped")
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.col(name: String): SingleColumn<*> = col<Any?>(name)
 
     /**
@@ -628,10 +545,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -663,8 +577,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
@@ -688,10 +600,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -724,12 +633,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.col(name: String): ColumnAccessor<*> = col<Any?>(name)
 
     /**
@@ -743,10 +650,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -778,8 +682,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
@@ -798,10 +700,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -834,13 +733,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
     @Interpretable("StringNestedColUntyped")
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.col(name: String): ColumnAccessor<*> = col<Any?>(name)
 
     /**
@@ -854,10 +751,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -889,8 +783,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
@@ -912,10 +804,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -948,14 +837,12 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.col(name: String): ColumnAccessor<*> = col<Any?>(name)
 
     /**
@@ -969,10 +856,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1005,13 +889,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.col(name: String): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(name)
 
@@ -1026,10 +908,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1062,13 +941,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [name] The name of the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
     @Interpretable("ColumnPathColUntyped")
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.col(name: String): ColumnAccessor<*> = col<Any?>(name)
 
     /**
@@ -1082,10 +959,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1117,8 +991,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [name] The name of the column.
      * @param [C] The type of the column.
@@ -1142,10 +1014,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1178,12 +1047,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun col(path: ColumnPath): ColumnAccessor<*> = column<Any?>(path)
 
     /**
@@ -1197,10 +1064,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1232,8 +1096,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
@@ -1251,10 +1113,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1287,12 +1146,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.col(path: ColumnPath): SingleColumn<*> = col<Any?>(path)
 
     /**
@@ -1306,10 +1163,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1341,8 +1195,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
@@ -1365,10 +1217,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1401,12 +1250,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnAccessor<DataRow<*>>.col(path: ColumnPath): ColumnAccessor<*> = col<Any?>(path)
 
     /**
@@ -1420,10 +1267,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1455,8 +1299,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
@@ -1475,10 +1317,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1511,12 +1350,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.col(path: ColumnPath): ColumnAccessor<*> = col<Any?>(path)
 
     /**
@@ -1530,10 +1367,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1565,8 +1399,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
@@ -1585,10 +1417,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1621,14 +1450,12 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.col(path: ColumnPath): ColumnAccessor<*> = col<Any?>(path)
 
     /**
@@ -1642,10 +1469,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1678,13 +1502,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.col(path: ColumnPath): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(path)
 
@@ -1699,10 +1521,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1735,12 +1554,10 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [path] The path to the column.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.col(path: ColumnPath): ColumnAccessor<*> = col<Any?>(path)
 
     /**
@@ -1754,10 +1571,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1789,8 +1603,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [path] The path to the column.
      * @param [C] The type of the column.
@@ -1813,10 +1625,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1847,13 +1656,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> col(property: KProperty<C>): SingleColumn<C> = column(property)
 
     /**
@@ -1867,10 +1674,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1901,13 +1705,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<*>>.col(property: KProperty<C>): SingleColumn<C> = col<C>(property.name)
 
     /**
@@ -1921,10 +1723,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -1955,13 +1754,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnAccessor<DataRow<*>>.col(property: KProperty<C>): ColumnAccessor<C> =
         this.ensureIsColumnGroup().column(property)
 
@@ -1976,10 +1773,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2010,13 +1804,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> String.col(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(property)
 
@@ -2031,10 +1823,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2065,13 +1854,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.col(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(property)
 
@@ -2086,10 +1873,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2120,13 +1904,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [property] The [<code>KProperty</code>][KProperty] reference to the column.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnPath.col(property: KProperty<C>): ColumnAccessor<C> =
         columnGroup(this).ensureIsColumnGroup().column(property)
 
@@ -2145,9 +1927,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * NOTE: You can use the get-[<code></code>][] operator on [<code>ColumnSets</code>][ColumnSet] as well!
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
@@ -2181,13 +1961,9 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column.
-     *
-     *
      */
     public fun <C> ColumnSet<C>.col(index: Int): SingleColumn<C> = getAt(index)
 
@@ -2202,10 +1978,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2238,12 +2011,9 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column.
-     *
      */
     public operator fun <C> ColumnSet<C>.get(index: Int): SingleColumn<C> = col(index)
 
@@ -2258,10 +2028,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2294,14 +2061,12 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
     @Interpretable("ColByIndexUntyped")
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnsSelectionDsl<*>.col(index: Int): SingleColumn<*> = col<Any?>(index)
 
     /**
@@ -2315,10 +2080,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2350,8 +2112,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2371,10 +2131,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2407,13 +2164,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun SingleColumn<DataRow<*>>.col(index: Int): SingleColumn<*> = col<Any?>(index)
 
     /**
@@ -2427,10 +2182,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2462,8 +2214,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2486,10 +2236,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2522,13 +2269,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun String.col(index: Int): SingleColumn<*> = col<Any?>(index)
 
     /**
@@ -2542,10 +2287,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2577,8 +2319,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
@@ -2597,10 +2337,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2633,15 +2370,13 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("colUnTyped")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun KProperty<*>.col(index: Int): SingleColumn<*> = col<Any?>(index)
 
     /**
@@ -2655,10 +2390,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2691,14 +2423,12 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      * @param [C] The type of the column.
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<*>.col(index: Int): SingleColumn<C> = columnGroup(this).col<C>(index)
 
     /**
@@ -2712,10 +2442,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2748,13 +2475,11 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
      *
-     *
-     *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
     @JvmName("colUnTyped")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun ColumnPath.col(index: Int): SingleColumn<*> = col<Any?>(index)
 
     /**
@@ -2768,10 +2493,7 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * a column name, -path, or index).
      * The function can also be called on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.ColumnGroupReference] to create
      * an accessor for a column inside a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
-     *
      *
      * For more information: [See `col` on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html#col)
      *
@@ -2803,8 +2525,6 @@ public interface ColColumnsSelectionDsl<out _UNUSED> {
      * @see [ColumnsSelectionDsl.colGroup]
      * @see [ColumnsSelectionDsl.frameCol]
      * @see [ColumnsSelectionDsl.valueCol]
-     *
-     *
      *
      * @param [index] The index of the column.
      * @throws [IndexOutOfBoundsException] if the index is out of bounds.

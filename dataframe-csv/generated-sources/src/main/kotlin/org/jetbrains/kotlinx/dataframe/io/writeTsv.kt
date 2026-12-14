@@ -229,7 +229,6 @@ public fun AnyFrame.writeTsv(
     )
 
 /**
- *
  * ### Write [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to TSV Appendable
  *
  * Writes [this][this] [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to a TSV [<code>Appendable</code>][Appendable].

@@ -36,25 +36,16 @@ import kotlin.reflect.KProperty
 // region docs
 
 /**
- *
- *
  * ## The Min Operation
  *
  * Computes the [minimum](https://en.wikipedia.org/wiki/Maximum_and_minimum) of values.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -84,17 +75,11 @@ import kotlin.reflect.KProperty
 internal interface MinDocs : CommonMinMaxDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -108,9 +93,7 @@ internal interface MinDocs : CommonMinMaxDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -121,13 +104,8 @@ internal interface MinDocs : CommonMinMaxDocs {
      *
      * <code>`df`</code>`.`[<code>min</code>][org.jetbrains.kotlinx.dataframe.api.min]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -135,24 +113,15 @@ internal interface MinDocs : CommonMinMaxDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>min</code>][org.jetbrains.kotlinx.dataframe.api.min]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MinSelectingOptions = Nothing
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -166,9 +135,7 @@ internal interface MinDocs : CommonMinMaxDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -179,13 +146,8 @@ internal interface MinDocs : CommonMinMaxDocs {
      *
      * <code>`df`</code>`.`[<code>minFor</code>][org.jetbrains.kotlinx.dataframe.api.minFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -193,9 +155,6 @@ internal interface MinDocs : CommonMinMaxDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>minFor</code>][org.jetbrains.kotlinx.dataframe.api.minFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MinForSelectingOptions = Nothing
 }
@@ -207,30 +166,19 @@ internal interface MinDocs : CommonMinMaxDocs {
 /**
  * Returns the minimum of the values in this [<code>DataColumn</code>][DataColumn].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -266,30 +214,19 @@ public fun <T : Comparable<T>> DataColumn<T?>.min(skipNaN: Boolean = skipNaNDefa
 /**
  * Returns the minimum of the values in this [<code>DataColumn</code>][DataColumn], or `null` if there is nothing to compare.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -326,28 +263,17 @@ public fun <T : Comparable<T>> DataColumn<T?>.minOrNull(skipNaN: Boolean = skipN
  * Returns the first element of this [<code>DataColumn</code>][DataColumn] for which the given [<code>selector</code>][selector]
  * returns the minimum value.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -388,28 +314,17 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.minBy(
  * Returns the first element of this [<code>DataColumn</code>][DataColumn] for which the given [<code>selector</code>][selector]
  * returns the minimum value, or `null` if there is nothing to compare.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -451,34 +366,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.minByOrNul
  * Returns the minimum of the values that the given [<code>selector</code>][selector] returns
  * for each element of this [<code>DataColumn</code>][DataColumn].
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -517,34 +419,21 @@ public inline fun <T, reified R : Comparable<R & Any>?> DataColumn<T>.minOf(
  * Returns the minimum of the values that the given [<code>selector</code>][selector] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], or `null` if there is nothing to compare.
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -600,30 +489,19 @@ public fun DataRow<*>.rowMin(): Nothing = error(ROW_MIN)
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -663,30 +541,19 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMinOfOrNull(skipNaN:
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -732,24 +599,15 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMinOf(skipNaN: Boole
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -778,32 +636,23 @@ public inline fun <reified T : Comparable<T>> DataRow<*>.rowMinOf(skipNaN: Boole
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A single [<code>DataRow</code>][DataRow] with the minimum of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Min0")
+@Refine
 public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minFor(skipNaN, intraComparableColumns())
 
 /**
  * Returns the minimum of the values of each selected column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -812,13 +661,7 @@ public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -829,8 +672,6 @@ public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -859,8 +700,8 @@ public fun <T> DataFrame<T>.min(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
  *   to compute the minimum of.
  * @return A single [<code>DataRow</code>][DataRow] with the minimum of each selected column.
  */
-@Refine
 @Interpretable("Min1")
+@Refine
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -869,24 +710,15 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
 /**
  * Returns the minimum of the values of each selected column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -894,8 +726,6 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -928,15 +758,15 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
 public fun <T> DataFrame<T>.minFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minFor(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = minFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -945,37 +775,24 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
 /**
  * Returns a single minimum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
  *
- *
- *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -989,10 +806,6 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
  *
  * For more information: [See "min / max" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html)
  *
- *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -1005,9 +818,7 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -1017,9 +828,6 @@ public fun <T, C : Comparable<*>?> DataFrame<T>.minFor(
  * <code>`df`</code>`.`[<code>min</code>][org.jetbrains.kotlinx.dataframe.api.min]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>min</code>][org.jetbrains.kotlinx.dataframe.api.min]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
- *
  *
  * ### Example
  * ```kotlin
@@ -1043,37 +851,24 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
 /**
  * Returns a single minimum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
  *
- *
- *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1087,19 +882,12 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
  *
  * For more information: [See "min / max" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html)
  *
- *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>min</code>][org.jetbrains.kotlinx.dataframe.api.min]`("length", "age")`
- *
- *
- *
  *
  * ### Example
  * ```kotlin
@@ -1118,15 +906,15 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
 public fun <T> DataFrame<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Comparable<Any> =
     minOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("min")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): C & Any = minOrNull(*columns, skipNaN = skipNaN).throwAndSuggestIfNull("min")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1136,37 +924,24 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
  * Returns a single minimum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * or `null` if there is nothing to compare.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
  *
- *
- *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1180,10 +955,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
  *
  * For more information: [See "min / max" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html)
  *
- *
- *
- *
- *
  * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
  *
  * This DSL is initiated by a [<code>Columns Selector</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector] lambda,
@@ -1196,9 +967,7 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * #### For example:
@@ -1208,9 +977,6 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.min(
  * <code>`df`</code>`.`[<code>minOrNull</code>][org.jetbrains.kotlinx.dataframe.api.minOrNull]`  {  `[<code>cols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.cols]`(1..5) }`
  *
  * <code>`df`</code>`.`[<code>minOrNull</code>][org.jetbrains.kotlinx.dataframe.api.minOrNull]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
- *
- *
- *
  *
  * ### Example
  * ```kotlin
@@ -1236,37 +1002,24 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
  * Returns a single minimum of all the values in the selected columns of this [<code>DataFrame</code>][DataFrame],
  * or `null` if there is nothing to compare.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
  *
- *
- *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1280,19 +1033,12 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
  *
  * For more information: [See "min / max" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html)
  *
- *
- *
- *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
  * #### For example:
  *
  * <code>`df`</code>`.`[<code>minOrNull</code>][org.jetbrains.kotlinx.dataframe.api.minOrNull]`("length", "age")`
- *
- *
- *
  *
  * ### Example
  * ```kotlin
@@ -1312,15 +1058,15 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
 public fun <T> DataFrame<T>.minOrNull(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Comparable<Any>? =
     minOrNull(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): C? = minOrNull(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1330,42 +1076,27 @@ public fun <T, C : Comparable<C & Any>?> DataFrame<T>.minOrNull(
  * Returns the minimum of the values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -1407,42 +1138,27 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minOf(
  * Returns the minimum of the values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], or `null` if there is nothing to compare.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
- *
- *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
  * (or, if [skipNaN] is `true`, only `null` and [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN]) values.
- *
- *
  *
  * The result has the same type as the input values (minus nullability, if the input values were nullable).
  *
@@ -1484,36 +1200,23 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minOfOrNull
  * Returns the first row of this [<code>DataFrame</code>][DataFrame] for which the given [<code>expression</code>][expression]
  * returns the minimum value.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -1556,24 +1259,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
  * Returns the first row of this [<code>DataFrame</code>][DataFrame] that has the smallest value
  * in the column with the given name.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Throws a [<code>NoSuchElementException</code>][NoSuchElementException] when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -1608,15 +1302,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
 public fun <T> DataFrame<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     minByOrNull(column, skipNaN).throwAndSuggestIfNull("minBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = minByOrNull(column, skipNaN).throwAndSuggestIfNull("minBy")
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1626,36 +1320,23 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minBy(
  * Returns the first row of this [<code>DataFrame</code>][DataFrame] for which the given [<code>expression</code>][expression] returns
  * the minimum value, or `null` if there is nothing to compare.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -1694,24 +1375,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
  * Returns the first row of this [<code>DataFrame</code>][DataFrame] that has the smallest value in the column with
  * the given name, or `null` if there is nothing to compare.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Returns `null` when there is nothing left to compare,
  * for instance when the input is empty or contains only `null`
@@ -1745,15 +1417,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
 public fun <T> DataFrame<T>.minByOrNull(column: String, skipNaN: Boolean = skipNaNDefault): DataRow<T>? =
     minByOrNull(column.toColumnOf<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T>? = Aggregators.min<C>(skipNaN).aggregateByOrNull(this, column)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1775,24 +1447,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -1809,8 +1472,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
  *
- *
- *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
  *
@@ -1825,8 +1486,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> DataFrame<T>.minByOrNull
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the minimum of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByMin1")
+@Refine
 public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     minFor(skipNaN, intraComparableColumns())
 
@@ -1837,24 +1498,15 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the minimum for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -1863,13 +1515,7 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1880,8 +1526,6 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1894,8 +1538,6 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  * - [<code>maxFor</code>][Grouped.maxFor] — the mirror operation.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1913,8 +1555,8 @@ public fun <T> Grouped<T>.min(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
  *   to compute the minimum of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the minimum of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByMin0")
+@Refine
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
@@ -1927,24 +1569,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the minimum for each selected column.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -1952,8 +1585,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1966,8 +1597,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  * - [<code>maxFor</code>][Grouped.maxFor] — the mirror operation.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1991,15 +1620,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
 public fun <T> Grouped<T>.minFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     minFor(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = minFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2014,24 +1643,15 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  * That column is named [<code>name</code>][name], or, if [<code>name</code>][name] is `null`, after the selected column
  * if exactly one column is selected, and `"min"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2039,8 +1659,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2053,8 +1671,6 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  * - [<code>max</code>][Grouped.max] — the mirror operation.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2077,8 +1693,8 @@ public fun <T, C : Comparable<*>?> Grouped<T>.minFor(
  *   to compute the minimum of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single minimum per group.
  */
-@Refine
 @Interpretable("GroupByMin2")
+@Refine
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -2094,24 +1710,15 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  * That column is named [<code>name</code>][name], or, if [<code>name</code>][name] is `null`, after the selected column
  * if exactly one column is selected, and `"min"` otherwise.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2119,8 +1726,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2133,8 +1738,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  * - [<code>max</code>][Grouped.max] — the mirror operation.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2165,16 +1768,16 @@ public fun <T> Grouped<T>.min(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = min(name, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = min(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -2188,36 +1791,23 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the minimum per group, named [<code>name</code>][name] (or `"min"` if [<code>name</code>][name] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2234,8 +1824,6 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  * - [<code>maxOf</code>][Grouped.maxOf] — the mirror operation.
  * - [<code>aggregate</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -2256,8 +1844,8 @@ public fun <T, C : Comparable<C & Any>?> Grouped<T>.min(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single minimum per group.
  */
-@Refine
 @Interpretable("GroupByMinOf")
+@Refine
 public inline fun <T, reified C : Comparable<C & Any>?> Grouped<T>.minOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -2268,8 +1856,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> Grouped<T>.minOf(
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the first row for which the given [<code>rowExpression</code>][rowExpression]
  * returns the minimum value.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -2277,31 +1863,20 @@ public inline fun <T, reified C : Comparable<C & Any>?> Grouped<T>.minOf(
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2336,8 +1911,8 @@ public inline fun <T, G, reified R : Comparable<R & Any>?> GroupBy<T, G>.minBy(
     crossinline rowExpression: RowExpression<G, R>,
 ): ReducedGroupBy<T, G> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2347,8 +1922,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
  * Reduces each group of this [<code>GroupBy</code>][GroupBy] to the first row that has the smallest value
  * in the column with the given name.
  *
- *
- *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy] — an intermediate step which can be finished with
  * [<code>concat</code>][org.jetbrains.kotlinx.dataframe.api.ReducedGroupBy.concat] (to get a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with the selected rows),
@@ -2356,19 +1929,12 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
  *
  * See [<code>GroupBy reducing</code>][org.jetbrains.kotlinx.dataframe.api.GroupByDocs.Reducing] for more details.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2401,8 +1967,8 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
 public fun <T, G> GroupBy<T, G>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedGroupBy<T, G> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2424,24 +1990,15 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2459,8 +2016,6 @@ public inline fun <T, G, reified C : Comparable<C & Any>?> GroupBy<T, G>.minBy(
  * - [<code>max</code>][Pivot.max] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2489,24 +2044,15 @@ public fun <T> Pivot<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNa
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the minimum
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2515,13 +2061,7 @@ public fun <T> Pivot<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNa
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2532,8 +2072,6 @@ public fun <T> Pivot<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNa
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2546,8 +2084,6 @@ public fun <T> Pivot<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNa
  * - [<code>maxFor</code>][Pivot.maxFor] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2583,24 +2119,15 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the minimum
  * of each selected column of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2608,8 +2135,6 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2622,8 +2147,6 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  * - [<code>maxFor</code>][Pivot.maxFor] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2651,16 +2174,16 @@ public fun <T> Pivot<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = minFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
     vararg columns: ColumnReference<R>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = minFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
     vararg columns: KProperty<R>,
     separate: Boolean = false,
@@ -2674,24 +2197,15 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the smallest
  * value among all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2699,8 +2213,6 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2712,8 +2224,6 @@ public fun <T, R : Comparable<*>?> Pivot<T>.minFor(
  * - [<code>max</code>][Pivot.max] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2744,24 +2254,15 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the smallest
  * value among all the values in the selected columns of the corresponding group.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2769,8 +2270,6 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2782,8 +2281,6 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
  * - [<code>max</code>][Pivot.max] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2805,15 +2302,15 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
 public fun <T> Pivot<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<*> =
     min(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<*> = min(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2826,36 +2323,23 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the minimum
  * of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there is nothing left to compare
  * (for instance, because the input was empty or contained only `null` values)
@@ -2875,8 +2359,6 @@ public fun <T, R : Comparable<R & Any>?> Pivot<T>.min(
  * - [<code>maxOf</code>][Pivot.maxOf] — the mirror operation.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2902,38 +2384,25 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.minOf(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the first [<code>row</code>][DataRow]
  * for which the given [<code>rowExpression</code>][rowExpression] returns the minimum value.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
  * Groups that have no values to compare cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -2969,8 +2438,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> Pivot<T>.minBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivot<T> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2980,26 +2449,17 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  * [<code>Reduces</code>][PivotDocs.Reducing] this [<code>Pivot</code>][Pivot] by taking from each group the first [<code>row</code>][DataRow]
  * that has the smallest value in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
  * Groups that have no values to compare cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivot</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivot] — an intermediate step which can be finished with
@@ -3034,8 +2494,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
 public fun <T> Pivot<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivot<T> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3057,24 +2517,15 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the minimum, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3082,8 +2533,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -3097,8 +2546,6 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3117,8 +2564,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> Pivot<T>.minBy(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A [<code>DataFrame</code>][DataFrame] with the minimum of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMin0")
+@Refine
 public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     minFor(separate, skipNaN, intraComparableColumns())
 
@@ -3129,24 +2576,15 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the minimum of each selected column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3155,17 +2593,9 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
- *
- *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -3176,8 +2606,6 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3192,8 +2620,6 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3214,8 +2640,8 @@ public fun <T> PivotGroupBy<T>.min(separate: Boolean = false, skipNaN: Boolean =
  *   to compute the minimum of.
  * @return A [<code>DataFrame</code>][DataFrame] with the minimum of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMin1")
+@Refine
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
@@ -3229,24 +2655,15 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the minimum of each selected column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3255,11 +2672,7 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3274,8 +2687,6 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3305,16 +2716,16 @@ public fun <T> PivotGroupBy<T>.minFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = minFor(separate, skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     vararg columns: ColumnReference<R>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = minFor(separate, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
     vararg columns: KProperty<R>,
     separate: Boolean = false,
@@ -3329,24 +2740,15 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * selected columns of the group corresponding to that [<code>pivot</code>][pivot] key (column)
  * and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3355,11 +2757,7 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3373,8 +2771,6 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3393,8 +2789,8 @@ public fun <T, R : Comparable<*>?> PivotGroupBy<T>.minFor(
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the smallest value among all the values
  *   in the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByMin2")
+@Refine
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, R>,
@@ -3408,24 +2804,15 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * selected columns of the group corresponding to that [<code>pivot</code>][pivot] key (column)
  * and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3434,11 +2821,7 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -3452,8 +2835,6 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -3477,15 +2858,15 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
 public fun <T> PivotGroupBy<T>.min(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     min(skipNaN) { columns.toComparableColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = min(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3498,36 +2879,23 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the minimum of the expression's results for the
  * rows of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
- *
- *
  *
  * Result cells for which there exists a group, but there is nothing left to compare
  * (for instance, because the group was empty or contained only `null` values)
@@ -3535,8 +2903,6 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  *
  * For more information about the resulting types:
  * [See "min / max Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/minmax.html#type-conversion)
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -3553,8 +2919,6 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Min Operation</code>][org.jetbrains.kotlinx.dataframe.api.MinDocs] — an overview of all `min` modes.
  *
- *
- *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
  *
@@ -3570,8 +2934,8 @@ public fun <T, R : Comparable<R & Any>?> PivotGroupBy<T>.min(
  * @param [rowExpression] The [<code>RowExpression</code>][RowExpression] to evaluate for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the minimum of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByMinOf")
+@Refine
 public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.minOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline rowExpression: RowExpression<T, R>,
@@ -3581,38 +2945,25 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.minOf(
  * [<code>Reduces</code>][PivotGroupByDocs.Reducing] this [<code>PivotGroupBy</code>][PivotGroupBy] by taking from each group
  * the first [<code>row</code>][DataRow] for which the given [<code>rowExpression</code>][rowExpression] returns the minimum value.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
- *
- *
- *
  *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
  * Groups that have no values to compare cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -3650,8 +3001,8 @@ public inline fun <T, reified R : Comparable<R & Any>?> PivotGroupBy<T>.minBy(
     crossinline rowExpression: RowExpression<T, R>,
 ): ReducedPivotGroupBy<T> = reduce { minByOrNull(skipNaN, rowExpression) }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
     column: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3661,26 +3012,17 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
  * [<code>Reduces</code>][PivotGroupByDocs.Reducing] this [<code>PivotGroupBy</code>][PivotGroupBy] by taking from each group
  * the first [<code>row</code>][DataRow] that has the smallest value in the given [<code>column</code>][column].
  *
- *
- *
- *
- *
  * Only self-comparable values are supported: values of a type `T : Comparable<T>`
  * that are mutually comparable (like strings, primitive numbers, or dates).
  * This includes all primitive number types, but no mix of different number types,
  * which would result in a [<code>ClassCastException</code>][ClassCastException].
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
  *
  * Groups that have no values to compare cannot select a row, and produce `null` values instead.
- *
- *
  *
  * This operation does not produce a result right away.
  * Instead, it returns a [<code>ReducedPivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.ReducedPivotGroupBy] — an intermediate step which can be finished with
@@ -3716,8 +3058,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
 public fun <T> PivotGroupBy<T>.minBy(column: String, skipNaN: Boolean = skipNaNDefault): ReducedPivotGroupBy<T> =
     minBy(column.toColumnAccessor().cast<Comparable<Any>?>(), skipNaN)
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
     column: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -3727,8 +3069,8 @@ public inline fun <T, reified C : Comparable<C & Any>?> PivotGroupBy<T>.minBy(
 
 // region binary compatibility
 
-@Suppress("UNCHECKED_CAST")
 @Deprecated(MIN_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)
+@Suppress("UNCHECKED_CAST")
 public fun <T : Comparable<T>> DataColumn<T?>.min(): T = min(skipNaN = skipNaNDefault)
 
 @Deprecated(MIN_NO_SKIPNAN, level = DeprecationLevel.HIDDEN)

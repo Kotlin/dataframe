@@ -56,17 +56,11 @@ import kotlin.reflect.KProperty
 internal interface InferTypeDocs {
 
     /**
-     *
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -80,9 +74,7 @@ internal interface InferTypeDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -93,13 +85,8 @@ internal interface InferTypeDocs {
      *
      * <code>`df`</code>`.`[<code>inferType</code>][org.jetbrains.kotlinx.dataframe.api.inferType]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -107,9 +94,6 @@ internal interface InferTypeDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>inferType</code>][org.jetbrains.kotlinx.dataframe.api.inferType]`("length", "age")`
-     *
-     *
-     *
      */
     typealias InferTypeSelectingOptions = Nothing
 }
@@ -285,8 +269,6 @@ public fun <T> DataFrame<T>.inferType(): DataFrame<T> =
  * Among the selected columns, value columns are inferred, including the value columns inside a selected
  * column group; a selected column group stays a column group, and a frame column is returned as it is.
  *
- *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][InferTypeDocs.InferTypeSelectingOptions].
@@ -341,7 +323,6 @@ public fun <T> DataFrame<T>.inferType(columns: ColumnsSelector<T, *>): DataFrame
  * - [<code>convert</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] — also changes the column type, by converting the values with a type converter.
  * - [<code>convertTo</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convertTo] — converts the values of the whole [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] to match a given schema.
  *
- *
  * Select single or multiple columns using their names as [<code>String</code>][String]s.
  * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
  *
@@ -360,13 +341,13 @@ public fun <T> DataFrame<T>.inferType(columns: ColumnsSelector<T, *>): DataFrame
  */
 public fun <T> DataFrame<T>.inferType(vararg columns: String): DataFrame<T> = inferType { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.inferType(vararg columns: ColumnReference<*>): DataFrame<T> =
     inferType { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.inferType(vararg columns: KProperty<*>): DataFrame<T> = inferType { columns.toColumnSet() }
 
 // endregion

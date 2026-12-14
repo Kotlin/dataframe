@@ -40,61 +40,35 @@ public interface AllExceptColumnsSelectionDsl {
     /**
      * ## (All) (Cols) Except Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `colsSelector: `[<code>`ColumnsSelector`</code>][org.jetbrains.kotlinx.dataframe.ColumnsSelector]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `column: `[<code>`ColumnAccessor`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnAccessor]`  |  `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnNoAccessor: `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnsResolver: `[<code>`ColumnsResolver`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnsResolver]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`allExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allExcept]**`   {   `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**` }`**
      *
      *  `| `[<code>**`allExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.allExcept]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**` ..`**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]` [`**`  {  `**`] `[<code>`columnsResolver`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsResolverDef]` [`**`  }  `**`]`
@@ -103,16 +77,10 @@ public interface AllExceptColumnsSelectionDsl {
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `**`.`**[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`column`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnDef]**`,`**` ..`**`)`**
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`allColsExcept`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.allColsExcept]**`  {  `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**`  }  `**
@@ -122,13 +90,8 @@ public interface AllExceptColumnsSelectionDsl {
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`  {  `**[<code>`colsSelector`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnsSelectorDef]**`  }  `**
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;`| `__`.`__[<code>**`except`**</code>][org.jetbrains.kotlinx.dataframe.api.AllExceptColumnsSelectionDsl.except]**`(`**[<code>`columnNoAccessor`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnNoAccessorDef]**`,`**` ..`**`)`**
-     *
-     *
-     *
-     *
-     *
-     *
      */
+    @Suppress("ktlint:standard:comma-spacing")
     public interface Grammar
 
     // region ColumnSet
@@ -152,23 +115,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -188,9 +145,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -202,9 +157,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -235,7 +188,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptSelector")
     public infix fun <C> ColumnSet<C>.except(selector: () -> ColumnsResolver<*>): ColumnSet<C> = except(selector())
@@ -259,23 +211,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -295,9 +241,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -309,9 +253,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -342,7 +284,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnsResolver")
     public infix fun <C> ColumnSet<C>.except(other: ColumnsResolver<*>): ColumnSet<C> = exceptInternal(other)
@@ -366,23 +307,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -402,9 +337,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -416,9 +349,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -449,7 +380,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnsResolvers")
     public fun <C> ColumnSet<C>.except(vararg others: ColumnsResolver<*>): ColumnSet<C> = except(others.toColumnSet())
@@ -473,23 +403,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -509,9 +433,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -523,9 +445,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -556,7 +476,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptString")
     public infix fun <C> ColumnSet<C>.except(other: String): ColumnSet<C> = except(column<Any?>(other))
@@ -580,23 +499,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -616,9 +529,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -630,9 +541,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -663,7 +572,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptStrings")
     public fun <C> ColumnSet<C>.except(vararg others: String): ColumnSet<C> = except(others.toColumnSet())
@@ -687,23 +595,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -723,9 +625,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -737,9 +637,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -770,10 +668,9 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public infix fun <C> ColumnSet<C>.except(other: KProperty<C>): ColumnSet<C> = except(column(other))
 
     /**
@@ -795,23 +692,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -831,9 +722,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -845,9 +734,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -878,10 +765,9 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> ColumnSet<C>.except(vararg others: KProperty<C>): ColumnSet<C> = except(others.toColumnSet())
 
     /**
@@ -903,23 +789,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -939,9 +819,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -953,9 +831,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -986,7 +862,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnPath")
     public infix fun <C> ColumnSet<C>.except(other: ColumnPath): ColumnSet<C> = except(column<Any?>(other))
@@ -1010,23 +885,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1046,9 +915,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1060,9 +927,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1093,7 +958,6 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allAfter
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
-     *
      */
     @Interpretable("ColumnSetExceptColumnPaths")
     public fun <C> ColumnSet<C>.except(vararg others: ColumnPath): ColumnSet<C> = except(others.toColumnSet())
@@ -1121,23 +985,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1157,9 +1015,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1171,9 +1027,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1210,7 +1064,6 @@ public interface AllExceptColumnsSelectionDsl {
         this.asSingleColumn().allColsExcept(selector)
 
     /**
-     *
      * ## (All) (Cols) Except
      *
      * Exclude a selection of columns from the current selection using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1229,23 +1082,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1265,9 +1112,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1279,9 +1124,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1336,23 +1179,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1372,9 +1209,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1386,9 +1221,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1443,23 +1276,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1479,9 +1306,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1493,9 +1318,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1527,8 +1350,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnsSelectionDsl<*>.allExcept(vararg others: KProperty<*>): ColumnSet<*> =
         asSingleColumn().allColsExceptInternal(others.toColumnSet())
 
@@ -1551,23 +1374,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1587,9 +1404,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1601,9 +1416,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1663,23 +1476,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1699,9 +1506,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1713,9 +1518,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1787,23 +1590,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1823,9 +1620,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1837,9 +1632,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1895,23 +1688,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -1931,9 +1718,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -1945,9 +1730,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -1980,8 +1763,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun SingleColumn<DataRow<*>>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         allColsExceptInternal(others.toColumnSet())
 
@@ -2004,23 +1787,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2040,9 +1817,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2054,9 +1829,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2116,23 +1889,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2152,9 +1919,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2166,9 +1931,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2232,23 +1995,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2268,9 +2025,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2282,9 +2037,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2340,23 +2093,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2376,9 +2123,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2390,9 +2135,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2425,8 +2168,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> SingleColumn<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         exceptInternal(others.toColumnSet())
 
@@ -2449,23 +2192,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2485,9 +2222,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2499,9 +2234,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2557,23 +2290,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2593,9 +2320,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2607,9 +2332,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2681,23 +2404,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2717,9 +2434,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2731,9 +2446,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2789,23 +2502,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2825,9 +2532,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2839,9 +2544,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -2874,8 +2577,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -2898,23 +2601,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -2934,9 +2631,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -2948,9 +2643,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3006,23 +2699,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3042,9 +2729,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3056,9 +2741,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3091,26 +2774,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(selector: ColumnsSelector<C, *>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(selector.toColumns())
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(other: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.except(vararg others: ColumnsResolver<*>): SingleColumn<DataRow<*>> =
         except { others.toColumnSet() }
 
@@ -3133,23 +2816,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3169,9 +2846,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3183,9 +2858,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3218,8 +2891,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3242,23 +2915,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3278,9 +2945,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3292,9 +2957,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3327,10 +2990,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: String): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3353,23 +3016,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3389,9 +3046,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3403,9 +3058,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3438,8 +3091,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3462,23 +3115,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3498,9 +3145,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3512,9 +3157,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3547,10 +3190,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: KProperty<*>): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3573,23 +3216,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3609,9 +3246,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3623,9 +3258,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3658,8 +3291,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3682,23 +3315,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3718,9 +3345,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3732,9 +3357,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3767,10 +3390,10 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Suppress("INAPPLICABLE_JVM_NAME")
-    @JvmName("KPropertyDataRowExceptNew")
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
+    @JvmName("KPropertyDataRowExceptNew")
+    @Suppress("INAPPLICABLE_JVM_NAME")
     public fun <C> KProperty<DataRow<C>>.except(vararg others: ColumnPath): SingleColumn<DataRow<C>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -3793,23 +3416,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3829,9 +3446,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3843,9 +3458,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -3917,23 +3530,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -3953,9 +3560,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -3967,9 +3572,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4025,23 +3628,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4061,9 +3658,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4075,9 +3670,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4110,8 +3703,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.except(vararg others: KProperty<*>): SingleColumn<DataRow<*>> =
         columnGroup(this).exceptInternal(others.toColumnSet())
 
@@ -4134,23 +3727,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4170,9 +3757,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4184,9 +3769,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4247,23 +3830,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4283,9 +3860,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4297,9 +3872,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4371,23 +3944,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4407,9 +3974,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4421,9 +3986,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4479,23 +4042,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4515,9 +4072,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4529,9 +4084,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4564,8 +4117,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun String.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -4588,23 +4141,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4624,9 +4171,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4638,9 +4183,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4700,23 +4243,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4736,9 +4273,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4750,9 +4285,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4785,26 +4318,26 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun <C> KProperty<C>.allColsExcept(selector: ColumnsSelector<C, *>): ColumnSet<*> =
         columnGroup(this).allColsExcept(selector)
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(other: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { other }
 
+    @AccessApiOverload
     @Deprecated(
         message = ALL_COLS_EXCEPT,
         replaceWith = ReplaceWith(ALL_COLS_EXCEPT_REPLACE_VARARG),
         level = DeprecationLevel.ERROR,
     ) // present solely to redirect users to the right function
-    @AccessApiOverload
     public fun KProperty<*>.allColsExcept(vararg others: ColumnsResolver<*>): ColumnSet<*> =
         allColsExcept { others.toColumnSet() }
 
@@ -4827,23 +4360,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4863,9 +4390,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4877,9 +4402,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -4912,8 +4435,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: String): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -4936,23 +4459,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -4972,9 +4489,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -4986,9 +4501,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5021,8 +4534,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5045,23 +4558,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -5081,9 +4588,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -5095,9 +4600,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5130,8 +4633,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.allColsExcept(vararg others: ColumnPath): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5158,23 +4661,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -5194,9 +4691,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -5208,9 +4703,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5282,23 +4775,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -5318,9 +4805,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -5332,9 +4817,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5390,23 +4873,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -5426,9 +4903,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -5440,9 +4915,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5475,8 +4948,8 @@ public interface AllExceptColumnsSelectionDsl {
      * @see ColumnsSelectionDsl.allUpTo
      * @see ColumnsSelectionDsl.allFrom
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun ColumnPath.allColsExcept(vararg others: KProperty<*>): ColumnSet<*> =
         columnGroup(this).allColsExceptInternal(others.toColumnSet())
 
@@ -5499,23 +4972,17 @@ public interface AllExceptColumnsSelectionDsl {
      *
      * which will 'subtract' the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by `age `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` height` from the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] created by [<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.colsOf]`<`[<code>Int</code>][Int]`>()`.
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * This operation can also be used to exclude columns from [<code>Column Groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
      *
      * For instance:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`  { "a"  `[<code>in</code>][String.contains]` it.`[<code>name</code>][org.jetbrains.kotlinx.dataframe.DataColumn.name]`() } `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]` userData.age }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      *
      * Note that the selection of columns to exclude from [<code>column sets</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet] is always done relative to the outer
      * scope. Use the [<code>Extension Properties API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.ExtensionPropertiesApi] to prevent scoping issues if possible.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Special case: If a column that needs to be removed appears multiple times in the [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet], it is excepted
      * each time it is encountered (including inside [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]). You could say the receiver [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]
      * is [<code>simplified</code>][org.jetbrains.kotlinx.dataframe.api.SimplifyColumnsSelectionDsl.simplify] before the operation is performed:
@@ -5535,9 +5002,7 @@ public interface AllExceptColumnsSelectionDsl {
      * ### On [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup]: All Cols Except
      * The variant of this function on [<code>ColumnGroups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] is a bit different as it changes the scope relative to
      * the column group.
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * In other words:
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allColsExcept</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.allColsExcept]`  { colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` colB } }`
@@ -5549,9 +5014,7 @@ public interface AllExceptColumnsSelectionDsl {
      * or
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols]`() `[<code>except</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.except]`  { myColGroup.colA  `[<code>and</code>][org.jetbrains.kotlinx.dataframe.api.AndColumnsSelectionDsl.and]` myColGroup.colB } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * Also note the name change, similar to [<code>allCols</code>][org.jetbrains.kotlinx.dataframe.api.AllColumnsSelectionDsl.allCols], this makes it clearer that you're selecting
      * columns inside the group, 'lifting' them out.
      *
@@ -5623,8 +5086,8 @@ internal fun SingleColumn<DataRow<*>>.allColsExceptInternal(other: ColumnsResolv
  * @param other The [<code>ColumnsResolver</code>][ColumnsResolver] to use for excluding columns.
  * @return A new [<code>SingleColumn</code>][SingleColumn] with the filtered columns excluded.
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("exceptInternalSingleColumn")
+@Suppress("UNCHECKED_CAST")
 internal fun <C> SingleColumn<DataRow<C>>.exceptInternal(other: ColumnsResolver<*>): SingleColumn<DataRow<C>> =
     ensureIsColumnGroup().transformSingle { singleCol ->
         val columnsToExcept = singleCol

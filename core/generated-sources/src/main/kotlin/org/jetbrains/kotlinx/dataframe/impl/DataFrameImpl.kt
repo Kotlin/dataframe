@@ -128,13 +128,13 @@ internal open class DataFrameImpl<T>(cols: List<AnyCol>, val nrow: Int) :
             selector = column,
         ).singleOrNull()
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     override fun <R> getColumnOrNull(column: ColumnReference<R>): DataColumn<R>? =
         column.resolveSingle(this, UnresolvedColumnsPolicy.Skip)?.data
 
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     override fun <R> getColumnOrNull(column: KProperty<R>): DataColumn<R>? = getColumnOrNull(column.toColumnAccessor())
 
     override fun getColumnOrNull(path: ColumnPath): AnyCol? =

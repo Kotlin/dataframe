@@ -34,66 +34,36 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
     /**
      * ## Cols At Any Depth Grammar
      *
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [<code>(What is this notation?)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammar]
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### Definitions:
      *  `columnSet: `[<code>`ColumnSet`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]`<*>`
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  `columnGroup: `[<code>`SingleColumn`</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]`<`[<code>`DataRow`</code>][org.jetbrains.kotlinx.dataframe.DataRow]`<*>> | `[<code>`String`</code>][String]`  |  `[<code>`ColumnPath`</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnPath]
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called directly in the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>**`colsAtAnyDepth`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`()`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>ColumnSet</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnSet`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnSetDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsAtAnyDepth`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`()`
      *
-     *
-     *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  ### What can be called on a [<code>Column Group (reference)</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]:
      *
-     *
-     * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
+     *  &nbsp;&nbsp;&nbsp;&nbsp;
      *  [<code>`columnGroup`</code>][org.jetbrains.kotlinx.dataframe.documentation.DslGrammarTemplateColumnsSelectionDsl.DslGrammarTemplate.ColumnGroupDef]
      *
      *  &nbsp;&nbsp;&nbsp;&nbsp;__`.`__[<code>**`colsAtAnyDepth`**</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`()`
-     *
-     *
-     *
-     *
-     *
-     *
      */
     public interface Grammar
 
@@ -112,21 +82,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -152,12 +116,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * @see [DataFrame.flatten]
      * @see [ColumnsSelectionDsl.simplify]
      */
-    @Interpretable("ColsAtAnyDepth0")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth0")
     public fun ColumnSet<*>.colsAtAnyDepth(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         colsAtAnyDepthInternal(predicate)
 
@@ -176,21 +140,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -234,21 +192,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -276,12 +228,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * @see [DataFrame.flatten]
      * @see [ColumnsSelectionDsl.simplify]
      */
-    @Interpretable("ColsAtAnyDepth1")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth1")
     public fun ColumnsSelectionDsl<*>.colsAtAnyDepth(
         predicate: (ColumnWithPath<*>) -> Boolean = { true },
     ): ColumnSet<*> = asSingleColumn().colsAtAnyDepthInternal(predicate)
@@ -301,21 +253,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -361,21 +307,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -401,12 +341,12 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * @see [DataFrame.flatten]
      * @see [ColumnsSelectionDsl.simplify]
      */
-    @Interpretable("ColsAtAnyDepth2")
     @Deprecated(
         message = COLS_AT_ANY_DEPTH,
         replaceWith = ReplaceWith(COLS_AT_ANY_DEPTH_REPLACE),
         level = DeprecationLevel.WARNING,
     )
+    @Interpretable("ColsAtAnyDepth2")
     public fun SingleColumn<DataRow<*>>.colsAtAnyDepth(
         predicate: (ColumnWithPath<*>) -> Boolean = { true },
     ): ColumnSet<*> = ensureIsColumnGroup().colsAtAnyDepthInternal(predicate)
@@ -426,21 +366,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -485,21 +419,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -548,21 +476,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -605,21 +527,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -645,8 +561,8 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * @see [DataFrame.flatten]
      * @see [ColumnsSelectionDsl.simplify]
      */
-    @Deprecated(DEPRECATED_ACCESS_API)
     @AccessApiOverload
+    @Deprecated(DEPRECATED_ACCESS_API)
     public fun KProperty<*>.colsAtAnyDepth(predicate: (ColumnWithPath<*>) -> Boolean = { true }): ColumnSet<*> =
         columnGroup(this).colsAtAnyDepth(predicate)
 
@@ -665,21 +581,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`
@@ -724,21 +634,15 @@ public interface ColsAtAnyDepthColumnsSelectionDsl {
      * `// Depth-first search to a column containing the value "Alice"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { "Alice"  `[<code>in</code>][kotlin.collections.contains]` it.`[<code>values</code>][org.jetbrains.kotlinx.dataframe.DataColumn.values]`() }.`[<code>first</code>][org.jetbrains.kotlinx.dataframe.api.FirstColumnsSelectionDsl.firstCol]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// The columns at any depth excluding the top-level`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colGroups</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colGroups]`().`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnSet.colsAtAnyDepth]`() }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value- and frame columns at any depth`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]`  {  `[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth]`().`[<code>filter</code>][org.jetbrains.kotlinx.dataframe.api.FilterColumnsSelectionDsl.filter]` { !it.`[<code>isColumnGroup</code>][org.jetbrains.kotlinx.dataframe.DataColumn.isColumnGroup]` } }`
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * `// All value columns at any depth nested under a column group named "myColGroup"`
      *
      * `df.`[<code>select</code>][org.jetbrains.kotlinx.dataframe.DataFrame.select]` { myColGroup.`[<code>colsAtAnyDepth</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn.colsAtAnyDepth]`().`[<code>valueCols</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.valueCols]`() }`

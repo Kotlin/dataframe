@@ -32,15 +32,10 @@ import kotlin.reflect.KProperty
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumShort")
 public fun DataColumn<Short>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Int> =
@@ -61,15 +56,10 @@ public fun DataColumn<Short>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): Data
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumNullableShort")
 public fun DataColumn<Short?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Int?> =
@@ -90,15 +80,10 @@ public fun DataColumn<Short?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): Dat
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumByte")
 public fun DataColumn<Byte>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Int> =
@@ -119,15 +104,10 @@ public fun DataColumn<Byte>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataC
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumNullableByte")
 public fun DataColumn<Byte?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Int?> =
@@ -148,15 +128,10 @@ public fun DataColumn<Byte?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): Data
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumDouble")
 public fun DataColumn<Double?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Double> =
@@ -177,15 +152,10 @@ public fun DataColumn<Double?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): Da
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 @JvmName("cumSumFloat")
 public fun DataColumn<Float?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<Float> =
@@ -206,15 +176,10 @@ public fun DataColumn<Float?>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): Dat
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataColumn</code>][DataColumn] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
 public fun <T : Number?> DataColumn<T>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataColumn<T> =
     cumSumImpl(type(), skipNA).cast()
@@ -241,16 +206,14 @@ public fun <T : Number?> DataColumn<T>.cumSum(skipNA: Boolean = defaultCumSumSki
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataFrame</code>][DataFrame] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Refine
 @Interpretable("DataFrameCumSum")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.cumSum(
     skipNA: Boolean = defaultCumSumSkipNA,
     columns: ColumnsSelector<T, C>,
@@ -274,13 +237,11 @@ public fun <T, C : Number?> DataFrame<T>.cumSum(
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataFrame</code>][DataFrame] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
 @Refine
 @StringApiInterpretable(interpreter = "DataFrameCumSum", stringArgument = "columns", targetArgument = "columns")
@@ -305,16 +266,14 @@ public fun <T> DataFrame<T>.cumSum(vararg columns: String, skipNA: Boolean = def
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataFrame</code>][DataFrame] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.cumSum(
     vararg columns: ColumnReference<Number?>,
     skipNA: Boolean = defaultCumSumSkipNA,
@@ -338,16 +297,14 @@ public fun <T> DataFrame<T>.cumSum(
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataFrame</code>][DataFrame] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T> DataFrame<T>.cumSum(
     vararg columns: KProperty<Number?>,
     skipNA: Boolean = defaultCumSumSkipNA,
@@ -368,18 +325,13 @@ public fun <T> DataFrame<T>.cumSum(
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>DataFrame</code>][DataFrame] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
-@Refine
 @Interpretable("DataFrameCumSum0")
+@Refine
 public fun <T> DataFrame<T>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataFrame<T> =
     cumSum(skipNA) {
         colsAtAnyDepth().filter { it.isPrimitiveOrMixedNumber() }.cast()
@@ -407,16 +359,14 @@ public fun <T> DataFrame<T>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): DataF
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>GroupBy</code>][GroupBy] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Refine
 @Interpretable("GroupByCumSum")
+@Refine
 public fun <T, G, C : Number?> GroupBy<T, G>.cumSum(
     skipNA: Boolean = defaultCumSumSkipNA,
     columns: ColumnsSelector<G, C>,
@@ -440,13 +390,11 @@ public fun <T, G, C : Number?> GroupBy<T, G>.cumSum(
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>GroupBy</code>][GroupBy] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
 @Refine
 @StringApiInterpretable("GroupByCumSum", stringArgument = "columns", targetArgument = "columns")
@@ -471,16 +419,14 @@ public fun <T, G> GroupBy<T, G>.cumSum(vararg columns: String, skipNA: Boolean =
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>GroupBy</code>][GroupBy] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.cumSum(
     vararg columns: ColumnReference<Number?>,
     skipNA: Boolean = defaultCumSumSkipNA,
@@ -504,16 +450,14 @@ public fun <T, G> GroupBy<T, G>.cumSum(
  * @param [columns] The selection of the columns to apply the `cumSum` operation to.
  *   If not provided, `cumSum` will be applied to all primitive columns [<code>at any depth</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsAtAnyDepth].
  *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>GroupBy</code>][GroupBy] of the same type with the cumulative sums.
  *
  * @see [Selecting Columns][org.jetbrains.kotlinx.dataframe.api.Select.SelectSelectingOptions].
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
  */
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, G> GroupBy<T, G>.cumSum(
     vararg columns: KProperty<Number?>,
     skipNA: Boolean = defaultCumSumSkipNA,
@@ -534,18 +478,13 @@ public fun <T, G> GroupBy<T, G>.cumSum(
  *
  * Similar to [<code>sum</code>][org.jetbrains.kotlinx.dataframe.api.sum], [<code>Byte</code>][Byte]- and [<code>Short</code>][Short]-columns are converted to [<code>Int</code>][Int].
  *
- *
- *
  * @param [skipNA] Whether to skip `null` and `NaN` values (default: `true`).
  * @return A new [<code>GroupBy</code>][GroupBy] of the same type with the cumulative sums.
  *
- *
  * @see <a href="https://kotlin.github.io/dataframe/cumsum.html">See `cumSum` on the documentation website.</a>
- *
- *
  */
-@Refine
 @Interpretable("GroupByCumSum0")
+@Refine
 public fun <T, G> GroupBy<T, G>.cumSum(skipNA: Boolean = defaultCumSumSkipNA): GroupBy<T, G> =
     cumSum(skipNA) {
         colsAtAnyDepth().filter { it.isPrimitiveOrMixedNumber() }.cast()

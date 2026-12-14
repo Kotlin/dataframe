@@ -18,7 +18,6 @@ import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
  * [<code>AggregateGroupedDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateGroupedDsl] allows you to compute statistics on the columns within groups in [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy]
  * and store the results as a new column using [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into]. The given aggregating expression is applied to each group independently.
  *
- *
  * The resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] has the same structure as the original
  * [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy];
  * instead of the groups, there are new columns of aggregated values created with [<code>into</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateDsl.into].
@@ -31,11 +30,6 @@ import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
  * to creating a [<code>value column</code>][org.jetbrains.kotlinx.dataframe.columns.ValueColumn],
  * a [<code>column group</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup], or a [<code>frame column</code>][org.jetbrains.kotlinx.dataframe.columns.FrameColumn] respectively
  * in the resulting [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] while preserving the original structure at higher levels.
- *
- *
- *
- *
- *
  *
  * It allows [<code>pivoting</code>][org.jetbrains.kotlinx.dataframe.DataFrame.pivot] inside [<code>aggregate</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] via corresponding methods:
  * * [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.aggregation.AggregateGroupedDsl.pivot]

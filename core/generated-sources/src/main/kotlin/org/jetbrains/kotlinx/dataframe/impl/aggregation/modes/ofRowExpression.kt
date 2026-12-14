@@ -47,8 +47,8 @@ internal inline fun <C, reified V : Any?, R : Any?> Aggregator<V & Any, R>.aggre
  *
  * @param V is used to infer whether there are nulls in the values fed to the aggregator!
  */
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal inline fun <T, reified V : Any?, R : Any?> Aggregator<*, R>.aggregateOf(
     frame: DataFrame<T>,
     crossinline expression: RowExpression<T, V>,
@@ -70,8 +70,8 @@ internal fun <T, C, R : Any?> Aggregator<*, R>.aggregateOfDelegated(
  *
  * @param C is used to infer whether there are nulls in the values fed to the aggregator!
  */
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal inline fun <T, reified C : Any?, reified R : Any?> Aggregator<*, R>.aggregateOf(
     data: Grouped<T>,
     resultName: String? = null,
@@ -81,8 +81,8 @@ internal inline fun <T, reified C : Any?, reified R : Any?> Aggregator<*, R>.agg
 /**
  * @param C is used to infer whether there are nulls in the values fed to the aggregator!
  */
-@Suppress("UNCHECKED_CAST")
 @PublishedApi
+@Suppress("UNCHECKED_CAST")
 internal inline fun <T, reified C : Any?, reified R : Any?> Aggregator<*, R>.aggregateOf(
     data: PivotGroupBy<T>,
     crossinline expression: RowExpression<T, C>,

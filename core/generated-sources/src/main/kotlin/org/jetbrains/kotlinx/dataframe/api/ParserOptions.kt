@@ -142,12 +142,12 @@ public interface GlobalParserOptions {
      *
      * For more information: [See Parsing Date-time Strings on the documentation website.](https://kotlin.github.io/dataframe/parse.html#parsing-date-time-strings)
      */
-    @OptIn(FormatStringsInDatetimeFormats::class)
     @Deprecated(
         message = ADD_DATE_TIME_PATTERN,
         replaceWith = ReplaceWith("addDateTimeUnicodePattern<LocalDateTime>(pattern)"),
         level = DeprecationLevel.ERROR,
     )
+    @OptIn(FormatStringsInDatetimeFormats::class)
     public fun addDateTimePattern(pattern: String): Unit = addDateTimeUnicodePattern<LocalDateTime>(pattern)
 
     /**
@@ -336,7 +336,8 @@ public interface GlobalParserOptions {
     public var dateTimeLibrary: ParseDateTimeLibrary?
 }
 
-/** Global counterpart of [<code>ParserOptions</code>][org.jetbrains.kotlinx.dataframe.api.ParserOptions].
+/**
+ * Global counterpart of [<code>ParserOptions</code>][org.jetbrains.kotlinx.dataframe.api.ParserOptions].
  *
  * These options are used to configure how [<code>DataColumns</code>][org.jetbrains.kotlinx.dataframe.DataColumn] of type [<code>String</code>][String] or [<code>String?</code>][String]
  * should be parsed.
@@ -368,7 +369,8 @@ public interface GlobalParserOptions {
  * In addition, if that [<code>DateTimeParserOptions</code>][org.jetbrains.kotlinx.dataframe.api.DateTimeParserOptions] has any custom formats or patterns, the custom- and default
  * global formats will be ignored, allowing you to essentially override them.
  *
- * For more information: [See Global Parser Options on the documentation website.](https://kotlin.github.io/dataframe/parse.html#global-parser-options) */
+ * For more information: [See Global Parser Options on the documentation website.](https://kotlin.github.io/dataframe/parse.html#global-parser-options)
+ */
 public val DataFrame.Companion.parser: GlobalParserOptions
     get() = Parsers
 
@@ -398,7 +400,8 @@ public enum class ParseDateTimeLibrary {
     JAVA,
 }
 
-/** Adds [<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format] to the global parser options of DataFrame.
+/**
+ * Adds [<code>format</code>][org.jetbrains.kotlinx.dataframe.api.format] to the global parser options of DataFrame.
  *
  * DataFrame will attempt to parse [<code>Strings</code>][String] using your provided formats first
  * before falling back to the default (ISO) formats.
@@ -427,7 +430,8 @@ public inline fun <reified T : Any> GlobalParserOptions.addDateTimeFormat(format
     addDateTimeFormat(format = format, formatType = typeOf<T>())
 }
 
-/** Adds a Unicode date-time pattern to the global parser options of DataFrame.
+/**
+ * Adds a Unicode date-time pattern to the global parser options of DataFrame.
  *
  * NOTE: Requires `@OptIn(FormatStringsInDatetimeFormats::class)` to be used, as usage
  * of [<code>addDateTimeFormat</code>][org.jetbrains.kotlinx.dataframe.api.GlobalParserOptions.addDateTimeFormat] is recommended.
@@ -463,7 +467,8 @@ public inline fun <reified T : Any> GlobalParserOptions.addDateTimeUnicodePatter
     addDateTimeUnicodePattern(pattern = pattern, formatType = typeOf<T>())
 }
 
-/** Adds a Java-based date-time formatter to the global parser options of DataFrame.
+/**
+ * Adds a Java-based date-time formatter to the global parser options of DataFrame.
  *
  * DataFrame will attempt to parse [<code>Strings</code>][String] using your provided formatters first
  * before falling back to the default (ISO) formats.
@@ -488,7 +493,8 @@ public inline fun <reified T : Temporal> GlobalParserOptions.addJavaDateTimeForm
     addJavaDateTimeFormatter(formatter = formatter, formatType = typeOf<T>())
 }
 
-/** Adds a Java-based date-time pattern to the global parser options of DataFrame.
+/**
+ * Adds a Java-based date-time pattern to the global parser options of DataFrame.
  *
  * DataFrame will attempt to parse [<code>Strings</code>][String] using your provided patterns first
  * before falling back to the default (ISO) formats.
@@ -673,11 +679,11 @@ public class ParserOptions(
 
     // region deprecated constructors
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -696,11 +702,11 @@ public class ParserOptions(
         parseExperimentalInstant = null,
     )
 
-    @Suppress("DEPRECATION")
     @Deprecated(
         message = PARSER_OPTIONS,
         level = DeprecationLevel.HIDDEN,
     )
+    @Suppress("DEPRECATION")
     public constructor(
         locale: Locale? = null,
         dateTimeFormatter: DateTimeFormatter? = null,
@@ -817,8 +823,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 vararg dateTimeFormats: Pair<KType, DateTimeFormat<out Any>>,
             ): Kotlin = Kotlin(dateTimeFormats = setOf(dateTimeFormat, *dateTimeFormats))
 
-            @JvmName("fromPatterns")
             @FormatStringsInDatetimeFormats
+            @JvmName("fromPatterns")
             public operator fun invoke(
                 unicodePattern: Pair<KType, String>,
                 vararg unicodePatterns: Pair<KType, String>,
@@ -976,8 +982,8 @@ public sealed class DateTimeParserOptions<T>(public open val dateTimeFormats: Se
                 formatType = null,
             )
 
-        @JvmSynthetic
         @JvmName("withDateTimePatternReified")
+        @JvmSynthetic
         public inline fun <reified T : Temporal> withPattern(pattern: String?): Java =
             withPattern(pattern = pattern, formatType = typeOf<T>())
 

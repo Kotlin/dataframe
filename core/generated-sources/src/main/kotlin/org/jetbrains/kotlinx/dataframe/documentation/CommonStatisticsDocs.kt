@@ -20,6 +20,4 @@ import org.jetbrains.kotlinx.dataframe.api.values
 import org.jetbrains.kotlinx.dataframe.api.with
 import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 
-/**
- */
 internal interface CommonStatisticsDocs

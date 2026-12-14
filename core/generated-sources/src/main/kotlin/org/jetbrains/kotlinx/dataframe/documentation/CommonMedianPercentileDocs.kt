@@ -11,9 +11,6 @@ import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolati
 import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Interpolating.R8
 import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod.Selecting.R3
 
-/**
- *
- */
 internal interface CommonMedianPercentileDocs : CommonStatisticsDocs {
 
     /**
@@ -43,8 +40,6 @@ internal interface CommonMedianPercentileDocs : CommonStatisticsDocs {
      *   [<code>R3</code>][R3] selects the value whose rank (its 1-based position among the sorted values) is the closest to `N * p`,
      *   where `N` is the number of values and `p` is the requested quantile, like `0.5` for the median.
      *   Ties are rounded to the even rank. The result is thus always one of the values itself.
-     *
-     *
      *
      * Currently, only the default quantile estimation methods can be used.
      * In the future, it might become possible to choose a different one, see #1121.

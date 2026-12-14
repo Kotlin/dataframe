@@ -33,14 +33,10 @@ import kotlin.reflect.typeOf
 // region docs
 
 /**
- *
- *
  * ## The Mean Operation
  *
  * Computes the [mean (average)](https://en.wikipedia.org/wiki/Arithmetic_mean) of values —
  * the [<code>sum</code>][DataFrame.sum] divided by the number of values.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -50,10 +46,7 @@ import kotlin.reflect.typeOf
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -89,16 +82,11 @@ import kotlin.reflect.typeOf
 internal interface MeanDocs : CommonStatisticsDocs {
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -112,9 +100,7 @@ internal interface MeanDocs : CommonStatisticsDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -125,13 +111,8 @@ internal interface MeanDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>mean</code>][org.jetbrains.kotlinx.dataframe.api.mean]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -139,23 +120,15 @@ internal interface MeanDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>mean</code>][org.jetbrains.kotlinx.dataframe.api.mean]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MeanSelectingOptions = Nothing
 
     /**
-     *
-     *
      * ## Selecting Columns
      *
      * Selecting columns for various [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] operations
      * can be done in the following ways:
      * ### 1. [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample]
-     *
-     *
-     *
      *
      * Select or express columns using the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
      *
@@ -169,9 +142,7 @@ internal interface MeanDocs : CommonStatisticsDocs {
      * for specifying columns type- and name-safe.
      *
      * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
-     *
      * &nbsp;&nbsp;&nbsp;&nbsp;
-     *
      * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
      *
      * #### For example:
@@ -182,13 +153,8 @@ internal interface MeanDocs : CommonStatisticsDocs {
      *
      * <code>`df`</code>`.`[<code>meanFor</code>][org.jetbrains.kotlinx.dataframe.api.meanFor]`  {  `[<code>colsOf</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.colsOf]`<`[<code>Double</code>][Double]`>() }`
      *
-     *
-     *
      * > There's also a 'single column' variant used sometimes: [<code>Column Selection DSL</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnSelectionDsl.ColumnsSelectionDslWithExample].
      * ### 2. [<code>Column names</code>][org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns.ColumnNamesApi.ColumnNamesApiWithExample]
-     *
-     *
-     *
      *
      * Select single or multiple columns using their names as [<code>String</code>][String]s.
      * ([<code>String API</code>][org.jetbrains.kotlinx.dataframe.documentation.AccessApis.StringApi]).
@@ -196,9 +162,6 @@ internal interface MeanDocs : CommonStatisticsDocs {
      * #### For example:
      *
      * <code>`df`</code>`.`[<code>meanFor</code>][org.jetbrains.kotlinx.dataframe.api.meanFor]`("length", "age")`
-     *
-     *
-     *
      */
     typealias MeanForSelectingOptions = Nothing
 }
@@ -210,8 +173,6 @@ internal interface MeanDocs : CommonStatisticsDocs {
 /**
  * Returns the mean of the values in this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -220,10 +181,7 @@ internal interface MeanDocs : CommonStatisticsDocs {
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -233,7 +191,6 @@ internal interface MeanDocs : CommonStatisticsDocs {
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
@@ -266,12 +223,7 @@ public fun DataColumn<Number?>.mean(skipNaN: Boolean = skipNaNDefault): Double =
  * Returns the mean of the values that the given [<code>expression</code>][expression] returns
  * for each element of this [<code>DataColumn</code>][DataColumn], as a [<code>Double</code>][Double].
  *
- *
- *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -281,10 +233,7 @@ public fun DataColumn<Number?>.mean(skipNaN: Boolean = skipNaNDefault): Double =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -294,7 +243,6 @@ public fun DataColumn<Number?>.mean(skipNaN: Boolean = skipNaNDefault): Double =
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
@@ -340,8 +288,6 @@ public inline fun <T, reified R : Number?> DataColumn<T>.meanOf(
  * Since the values of different columns are averaged together, the result is the mean of all those
  * values converted to their common type.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -350,10 +296,7 @@ public inline fun <T, reified R : Number?> DataColumn<T>.meanOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -363,7 +306,6 @@ public inline fun <T, reified R : Number?> DataColumn<T>.meanOf(
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
@@ -402,8 +344,6 @@ public fun DataRow<*>.rowMean(skipNaN: Boolean = skipNaNDefault): Double =
  *
  * [<code>T</code>][T] must be a primitive number type or [<code>Number</code>][Number] itself.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -412,10 +352,7 @@ public fun DataRow<*>.rowMean(skipNaN: Boolean = skipNaNDefault): Double =
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -425,7 +362,6 @@ public fun DataRow<*>.rowMean(skipNaN: Boolean = skipNaNDefault): Double =
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
@@ -468,17 +404,11 @@ public inline fun <reified T : Number> DataRow<*>.rowMeanOf(skipNaN: Boolean = s
 /**
  * Returns the mean of the values of each suitable column of this [<code>DataFrame</code>][DataFrame] separately.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the mean, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -488,10 +418,7 @@ public inline fun <reified T : Number> DataRow<*>.rowMeanOf(skipNaN: Boolean = s
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -501,7 +428,6 @@ public inline fun <reified T : Number> DataRow<*>.rowMeanOf(skipNaN: Boolean = s
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
@@ -526,17 +452,13 @@ public inline fun <reified T : Number> DataRow<*>.rowMeanOf(skipNaN: Boolean = s
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A single [<code>DataRow</code>][DataRow] with the mean of each suitable column of this [<code>DataFrame</code>][DataFrame].
  */
-@Refine
 @Interpretable("Mean0")
+@Refine
 public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     meanFor(skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Returns the mean of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -546,10 +468,7 @@ public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -560,15 +479,10 @@ public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> 
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -579,7 +493,6 @@ public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> 
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -607,19 +520,15 @@ public fun <T> DataFrame<T>.mean(skipNaN: Boolean = skipNaNDefault): DataRow<T> 
  *   to compute the mean of.
  * @return A single [<code>DataRow</code>][DataRow] with the mean of each selected column.
  */
-@Refine
 @Interpretable("Mean1")
+@Refine
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataRow<T> = Aggregators.mean(skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Returns the mean of the values of each selected column of this [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] separately.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -629,10 +538,7 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -643,12 +549,9 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -680,15 +583,15 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
 public fun <T> DataFrame<T>.meanFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataRow<T> =
     meanFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataRow<T> = meanFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -696,8 +599,6 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
 
 /**
  * Returns a single mean of means of the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -710,8 +611,6 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -720,10 +619,7 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -734,10 +630,8 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -761,9 +655,7 @@ public fun <T, C : Number?> DataFrame<T>.meanFor(
  * for specifying columns type- and name-safe.
  *
  * Check out: [<code>Columns Selection DSL Grammar</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl.DslGrammar]
- *
  * &nbsp;&nbsp;&nbsp;&nbsp;
- *
  * [See Column Selectors on the documentation website.](https://kotlin.github.io/dataframe/columnselectors.html)
  *
  * ### Example
@@ -786,8 +678,6 @@ public fun <T, C : Number?> DataFrame<T>.mean(
 /**
  * Returns a single mean of means of the selected columns of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
  * and then the mean of those per-column means is taken.
@@ -799,8 +689,6 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -809,10 +697,7 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -823,10 +708,8 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -857,15 +740,15 @@ public fun <T, C : Number?> DataFrame<T>.mean(
 public fun <T> DataFrame<T>.mean(vararg columns: String, skipNaN: Boolean = skipNaNDefault): Double =
     mean(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.mean(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): Double = mean(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> DataFrame<T>.mean(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -875,18 +758,13 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  * Returns the mean of the values that the given [<code>expression</code>][expression] returns
  * for each row of this [<code>DataFrame</code>][DataFrame], as a [<code>Double</code>][Double].
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -896,10 +774,7 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -909,7 +784,6 @@ public fun <T, C : Number?> DataFrame<T>.mean(
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * When there is nothing to average, for instance, when the input is empty or contains only `null` values,
  * the result is [<code>Double.NaN</code>][Double.NaN].
@@ -949,17 +823,11 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns
  * and a column with the mean for each suitable column.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the mean, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -969,10 +837,7 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -982,7 +847,6 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
@@ -994,8 +858,6 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  * - [<code>`sum`</code>][Grouped.sum] — the sum of each column, per group.
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1011,21 +873,17 @@ public inline fun <T, reified D : Number?> DataFrame<T>.meanOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the mean of each suitable column per group.
  */
-@Refine
 @Interpretable("GroupByMean1")
+@Refine
 public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     meanFor(skipNaN, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the mean for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1035,10 +893,7 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1049,16 +904,11 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  *
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1070,7 +920,6 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
  *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs.MeanForSelectingOptions].
@@ -1081,8 +930,6 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  * - [<code>`sumFor`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.sumFor] — the sum of each selected column, per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1099,23 +946,19 @@ public fun <T> Grouped<T>.mean(skipNaN: Boolean = skipNaNDefault): DataFrame<T> 
  *   to compute the mean of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and the mean of each selected column per group.
  */
-@Refine
 @Interpretable("GroupByMean0")
+@Refine
 public fun <T, C : Number?> Grouped<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsForAggregateSelector<T, C>,
 ): DataFrame<T> = Aggregators.mean(skipNaN).aggregateFor(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns
  * and a column with the mean for each selected column.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1125,10 +968,7 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1139,13 +979,9 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1157,8 +993,6 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * - [<code>`sumFor`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.sumFor] — the sum of each selected column, per group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1181,31 +1015,27 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
 public fun <T> Grouped<T>.meanFor(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<T> =
     meanFor(skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = meanFor(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = meanFor(skipNaN) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single mean of means of the selected columns, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns and
  * a single column with the mean per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"mean"` otherwise.
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -1218,8 +1048,6 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1228,10 +1056,7 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1242,11 +1067,9 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1258,8 +1081,6 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1281,8 +1102,8 @@ public fun <T, C : Number?> Grouped<T>.meanFor(
  *   to compute the mean of.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single mean per group.
  */
-@Refine
 @Interpretable("GroupByMean2")
+@Refine
 public fun <T, C : Number?> Grouped<T>.mean(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1290,16 +1111,12 @@ public fun <T, C : Number?> Grouped<T>.mean(
 ): DataFrame<T> = Aggregators.mean(skipNaN).aggregateAll(this, name, columns)
 
 /**
- *
- *
  * Aggregates this [<code>GroupBy</code>][org.jetbrains.kotlinx.dataframe.api.GroupBy] by computing a single mean of means of the selected columns, per group.
  *
  * Returns a new [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] with one row per group, containing the group key columns and
  * a single column with the mean per group.
  * That column is named [name], or, if [name] is `null`, after the selected column
  * if exactly one column is selected, and `"mean"` otherwise.
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -1312,8 +1129,6 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1322,10 +1137,7 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1336,11 +1148,9 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1352,8 +1162,6 @@ public fun <T, C : Number?> Grouped<T>.mean(
  *   for each row of a group.
  * - [<code>`aggregate`</code>][org.jetbrains.kotlinx.dataframe.api.Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1384,16 +1192,16 @@ public fun <T> Grouped<T>.mean(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = mean(name, skipNaN) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.mean(
     vararg columns: ColumnReference<C>,
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<T> = mean(name, skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Grouped<T>.mean(
     vararg columns: KProperty<C>,
     name: String? = null,
@@ -1407,18 +1215,13 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * Returns a new [<code>DataFrame</code>][DataFrame] with one row per group, containing the group key columns and
  * a single column with the mean per group, named [<code>name</code>][name] (or `"mean"` if [<code>name</code>][name] is `null`).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1428,10 +1231,7 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1442,7 +1242,6 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
@@ -1452,8 +1251,6 @@ public fun <T, C : Number?> Grouped<T>.mean(
  * - [<code>`sumOf`</code>][Grouped.sumOf] — the sum of those values, per group.
  * - [<code>`aggregate`</code>][Grouped.aggregate] — the general way to aggregate groups.
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`groupBy` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#groupby-statistics), and
  * [See "`GroupBy` Aggregation Statistics" on the documentation website.](https://kotlin.github.io/dataframe/groupby.html#aggregation-statistics)
@@ -1474,8 +1271,8 @@ public fun <T, C : Number?> Grouped<T>.mean(
  *   for each row.
  * @return A new [<code>DataFrame</code>][DataFrame] with the group keys and a single mean per group.
  */
-@Refine
 @Interpretable("GroupByMeanOf")
+@Refine
 public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
     name: String? = null,
     skipNaN: Boolean = skipNaNDefault,
@@ -1493,17 +1290,11 @@ public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the mean
  * of each suitable column of the corresponding group.
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the mean, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1513,10 +1304,7 @@ public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1526,7 +1314,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
@@ -1539,8 +1326,6 @@ public inline fun <T, reified R : Number?> Grouped<T>.meanOf(
  * - [<code>`mean`</code>][Pivot.mean]` { columns }` — a single mean of means of the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1563,15 +1348,11 @@ public fun <T> Pivot<T>.mean(skipNaN: Boolean = skipNaNDefault, separate: Boolea
     meanFor(skipNaN, separate, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the mean
  * of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1581,10 +1362,7 @@ public fun <T> Pivot<T>.mean(skipNaN: Boolean = skipNaNDefault, separate: Boolea
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1595,15 +1373,10 @@ public fun <T> Pivot<T>.mean(skipNaN: Boolean = skipNaNDefault, separate: Boolea
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -1615,7 +1388,6 @@ public fun <T> Pivot<T>.mean(skipNaN: Boolean = skipNaNDefault, separate: Boolea
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
  *
- *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
  * See [<code>Selecting Columns</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs.MeanForSelectingOptions], or check out the
@@ -1626,8 +1398,6 @@ public fun <T> Pivot<T>.mean(skipNaN: Boolean = skipNaNDefault, separate: Boolea
  * - [<code>`mean`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.mean]` { columns }` — a single mean of means of the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1656,15 +1426,11 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
 ): DataRow<*> = delegate { meanFor(skipNaN, separate, columns) }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the mean
  * of each selected column of the corresponding group.
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1674,10 +1440,7 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1688,12 +1451,9 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1705,8 +1465,6 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * - [<code>`mean`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.mean]` { columns }` — a single mean of means of the selected columns, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1733,16 +1491,16 @@ public fun <T> Pivot<T>.meanFor(
     separate: Boolean = false,
 ): DataRow<*> = meanFor(skipNaN, separate) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.meanFor(
     vararg columns: ColumnReference<C>,
     skipNaN: Boolean = skipNaNDefault,
     separate: Boolean = false,
 ): DataRow<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> Pivot<T>.meanFor(
     vararg columns: KProperty<C>,
     skipNaN: Boolean = skipNaNDefault,
@@ -1750,14 +1508,10 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
 ): DataRow<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot] by computing a single mean of means of the selected columns, per group.
  *
  * Returns a single [<code>DataRow</code>][org.jetbrains.kotlinx.dataframe.DataRow] with the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] keys as (nested) columns, containing the mean of means
  * of the selected columns of the corresponding group.
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -1770,8 +1524,6 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -1780,10 +1532,7 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1794,11 +1543,9 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -1810,8 +1557,6 @@ public fun <T, C : Number?> Pivot<T>.meanFor(
  * - [<code>`meanFor`</code>][org.jetbrains.kotlinx.dataframe.api.Pivot.meanFor] — the mean of each selected column separately, per group.
  * - [<code>Pivot aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][org.jetbrains.kotlinx.dataframe.api.Pivot].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1840,18 +1585,13 @@ public fun <T, R : Number?> Pivot<T>.mean(
  * Returns a single [<code>DataRow</code>][DataRow] with the [<code>pivot</code>][pivot] keys as (nested) columns, containing the mean
  * of the expression's results for the rows of the corresponding group.
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1861,10 +1601,7 @@ public fun <T, R : Number?> Pivot<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1874,7 +1611,6 @@ public fun <T, R : Number?> Pivot<T>.mean(
  *
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
- *
  *
  * Result cells for which there is nothing to average
  * (for instance, because the input was empty or contained only `null` values)
@@ -1886,8 +1622,6 @@ public fun <T, R : Number?> Pivot<T>.mean(
  * - [<code>`mean`</code>][Pivot.mean]` { columns }` — a single mean of means of the selected columns, per group.
  * - [<code>Pivot aggregation</code>][PivotDocs.Aggregation] — all other ways to aggregate a [<code>Pivot</code>][Pivot].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1921,17 +1655,11 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the mean of each suitable column
  * of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
- *
  * All columns of a primitive number type (and all "mixed" [<code>Number</code>][Number] columns) are taken into account;
  * the other columns are simply left out of the result.
  *
- *
- *
  * Columns inside [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] are also excluded.
  * To include those in the mean, [<code>flatten</code>][org.jetbrains.kotlinx.dataframe.DataFrame.flatten] the DataFrame first.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -1941,10 +1669,7 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -1955,12 +1680,9 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -1973,8 +1695,6 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -1993,21 +1713,17 @@ public inline fun <T, reified R : Number?> Pivot<T>.meanOf(
  *   This only has an effect on [<code>Double</code>][Double] and [<code>Float</code>][Float] values.
  * @return A [<code>DataFrame</code>][DataFrame] with the mean of each suitable column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMean0")
+@Refine
 public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     meanFor(skipNaN, separate, primitiveOrMixedNumberColumns())
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the mean of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2017,10 +1733,7 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2031,19 +1744,12 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  * Select the columns using the [<code>ColumnsForAggregateSelectionDsl</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl].
- *
- *
- *
- *
  *
  * The [<code>Columns For Aggregate Selection DSL</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl] allows selecting columns
  * to aggregate, just like the [<code>Columns Selection DSL</code>][org.jetbrains.kotlinx.dataframe.api.ColumnsSelectionDsl].
@@ -2054,7 +1760,6 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  *   with this name, keeping the names of the columns.
  * - [<code>default</code>][org.jetbrains.kotlinx.dataframe.aggregation.ColumnsForAggregateSelectionDsl.default] sets the value used in [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] aggregations
  *   instead of `null` results, including the [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] cells without any rows.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2068,8 +1773,6 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2089,8 +1792,8 @@ public fun <T> PivotGroupBy<T>.mean(separate: Boolean = false, skipNaN: Boolean 
  *   to compute the mean of.
  * @return A [<code>DataFrame</code>][DataFrame] with the mean of each selected column per group.
  */
-@Refine
 @Interpretable("PivotGroupByMean1")
+@Refine
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
     separate: Boolean = false,
@@ -2098,15 +1801,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
 ): DataFrame<*> = Aggregators.mean(skipNaN).aggregateFor(this, separate, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing the mean of the values of
  * each selected column separately, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the mean of each selected column
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2116,10 +1815,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2130,16 +1826,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2153,8 +1844,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2183,16 +1872,16 @@ public fun <T> PivotGroupBy<T>.meanFor(
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = meanFor(skipNaN, separate) { columns.toNumberColumns() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     vararg columns: ColumnReference<C>,
     separate: Boolean = false,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
     vararg columns: KProperty<C>,
     separate: Boolean = false,
@@ -2200,14 +1889,10 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
 ): DataFrame<*> = meanFor(skipNaN, separate) { columns.toColumnSet() }
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single mean of means of the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the mean of means of the selected columns
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -2220,8 +1905,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -2230,10 +1913,7 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2244,15 +1924,11 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2265,8 +1941,6 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2283,22 +1957,18 @@ public fun <T, C : Number?> PivotGroupBy<T>.meanFor(
  *   to compute the mean of.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, a single mean of means of the selected columns.
  */
-@Refine
 @Interpretable("PivotGroupByMean2")
+@Refine
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     skipNaN: Boolean = skipNaNDefault,
     columns: ColumnsSelector<T, R>,
 ): DataFrame<*> = Aggregators.mean(skipNaN).aggregateAll(this, columns)
 
 /**
- *
- *
  * Aggregates this [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy] by computing a single mean of means of the selected columns, per group.
  *
  * Returns a [<code>DataFrame</code>][org.jetbrains.kotlinx.dataframe.DataFrame] where each cell contains the mean of means of the selected columns
  * of the group corresponding to that [<code>pivot</code>][org.jetbrains.kotlinx.dataframe.api.pivot] key (column) and [<code>groupBy</code>][org.jetbrains.kotlinx.dataframe.api.groupBy] key (row).
- *
- *
  *
  * When multiple columns are selected, the result is a *mean of means*:
  * first, the mean of each selected column is computed separately,
@@ -2311,8 +1981,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * A selected column with nothing to average has [<code>Double.NaN</code>][Double.NaN] as its mean,
  * which makes the whole result [<code>Double.NaN</code>][Double.NaN], unless `skipNaN` is `true`.
  *
- *
- *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
  * its values are then first converted to their common type using
@@ -2321,10 +1989,7 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2335,15 +2000,11 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
  *
- *
- *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
- *
  *
  * This can include [<code>column groups</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] and nested columns.
  *
@@ -2356,8 +2017,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * - [<code>PivotGroupBy aggregation</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2380,15 +2039,15 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
 public fun <T> PivotGroupBy<T>.mean(vararg columns: String, skipNaN: Boolean = skipNaNDefault): DataFrame<*> =
     mean(skipNaN) { columns.toColumnsSetOf() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     vararg columns: ColumnReference<R>,
     skipNaN: Boolean = skipNaNDefault,
 ): DataFrame<*> = mean(skipNaN) { columns.toColumnSet() }
 
-@Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
+@Deprecated(DEPRECATED_ACCESS_API)
 public fun <T, R : Number?> PivotGroupBy<T>.mean(
     vararg columns: KProperty<R>,
     skipNaN: Boolean = skipNaNDefault,
@@ -2401,18 +2060,13 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * Returns a [<code>DataFrame</code>][DataFrame] where each cell contains the mean of the expression's results for the
  * rows of the group corresponding to that [<code>pivot</code>][pivot] key (column) and [<code>groupBy</code>][groupBy] key (row).
  *
- *
- *
  * The given [<code>RowExpression</code>][org.jetbrains.kotlinx.dataframe.RowExpression] is evaluated for each row of the dataframe.
  * The row is both the receiver and the argument (`it`) of the expression,
  * so the values in it can be accessed directly.
  *
  * For more information: [See RowExpression on the documentation website.](https://kotlin.github.io/dataframe/datarow.html#rowexpression)
  *
- *
- *
  * The result of the expression is considered the 'input' of this operation.
- *
  *
  * All primitive number types are supported: [<code>Byte</code>][Byte], [<code>Short</code>][Short], [<code>Int</code>][Int], [<code>Long</code>][Long], [<code>Float</code>][Float], and [<code>Double</code>][Double].
  * "Mixed" [<code>Number</code>][Number] input is supported too, as long as it consists solely of those primitive numbers;
@@ -2422,10 +2076,7 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * Big numbers ([<code>`BigInteger`</code>][java.math.BigInteger], [<code>`BigDecimal`</code>][java.math.BigDecimal]) are not
  * supported; [<code>`convert`</code>][org.jetbrains.kotlinx.dataframe.DataFrame.convert] them to a primitive number type first.
  *
- *
- *
  * `null` values in the input are always ignored.
- *
  *
  * If the input contains [<code>`NaN`</code>][org.jetbrains.kotlinx.dataframe.documentation.NaN] values, the result will be `NaN`,
  * unless [skipNaN] is set to `true`.
@@ -2436,12 +2087,9 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * For more information about the resulting types:
  * [See "`mean` Type Conversion" on the documentation website.](https://kotlin.github.io/dataframe/mean.html#type-conversion)
  *
- *
  * Result cells for which there exists a group, but there is nothing to average
  * (for instance, because the group was empty or contained only `null` values)
  * simply become [<code>Double.NaN</code>][Double.NaN].
- *
- *
  *
  * For empty pivot intersections, `null` or the [<code>set default</code>][org.jetbrains.kotlinx.dataframe.api.PivotGroupBy.default] is used.
  *
@@ -2453,8 +2101,6 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  * - [<code>PivotGroupBy aggregation</code>][PivotGroupByDocs.Aggregation] — all other ways to aggregate
  *   a [<code>PivotGroupBy</code>][PivotGroupBy].
  * - [<code>The Mean Operation</code>][org.jetbrains.kotlinx.dataframe.api.MeanDocs] — an overview of all `mean` modes.
- *
- *
  *
  * For more information: [See "`pivot` statistics" on the documentation website.](https://kotlin.github.io/dataframe/summarystatistics.html#pivot-statistics), and
  * [See "`Pivot` Aggregation statistics" on the documentation website.](https://kotlin.github.io/dataframe/pivot.html#aggregation-statistics)
@@ -2472,8 +2118,8 @@ public fun <T, R : Number?> PivotGroupBy<T>.mean(
  *   for each row.
  * @return A [<code>DataFrame</code>][DataFrame] with, per group, the mean of the expression's results.
  */
-@Refine
 @Interpretable("PivotGroupByMeanOf")
+@Refine
 public inline fun <T, reified R : Number?> PivotGroupBy<T>.meanOf(
     skipNaN: Boolean = skipNaNDefault,
     crossinline expression: RowExpression<T, R>,

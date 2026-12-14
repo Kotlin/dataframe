@@ -107,7 +107,8 @@ internal fun getUnifiedNumberTypeGraph(
         }
     }
 
-/** Number type graph, structured in terms of number complexity.
+/**
+ * Number type graph, structured in terms of number complexity.
  * A number can always be expressed losslessly by a number of a more complex type (any of its parents).
  *
  * ```
@@ -136,7 +137,8 @@ internal fun getUnifiedNumberTypeGraph(
  * @param options See [<code>UnifiedNumberTypeOptions</code>][org.jetbrains.kotlinx.dataframe.impl.UnifiedNumberTypeOptions]
  * @see getUnifiedNumberClassOrNull
  * @see unifiedNumberClassOrNull
- * @see UnifyingNumbers */
+ * @see UnifyingNumbers
+ */
 internal fun getUnifiedNumberClassGraph(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
 ): DirectedAcyclicGraph<KClass<*>> = getUnifiedNumberTypeGraph(options).map { it.classifier as KClass<*> }
@@ -179,7 +181,8 @@ internal fun getUnifiedNumberTypeOrNull(
     }
 }
 
-/** Determines the nearest common numeric type, in terms of complexity, between two given classes/types.
+/**
+ * Determines the nearest common numeric type, in terms of complexity, between two given classes/types.
  *
  * Unsigned types are supported too even though they are not a [<code>Number</code>][Number] instance,
  * but unless two unsigned types are provided in the input, it will never be returned.
@@ -190,7 +193,8 @@ internal fun getUnifiedNumberTypeOrNull(
  * @param options See [<code>UnifiedNumberTypeOptions</code>][org.jetbrains.kotlinx.dataframe.impl.UnifiedNumberTypeOptions]
  * @return The nearest common numeric type between the two input classes.
  *   If no common class is found, [<code>IllegalStateException</code>][IllegalStateException] is thrown.
- * @see UnifyingNumbers */
+ * @see UnifyingNumbers
+ */
 @Suppress("IntroduceWhenSubject")
 internal fun getUnifiedNumberClassOrNull(
     first: KClass<*>?,
@@ -222,7 +226,8 @@ internal fun Iterable<KType>.unifiedNumberTypeOrNull(
         getUnifiedNumberTypeOrNull(a, b, options) ?: return null
     }
 
-/** Determines the nearest common numeric type, in terms of complexity, among all types in [<code>this</code>][this].
+/**
+ * Determines the nearest common numeric type, in terms of complexity, among all types in [<code>this</code>][this].
  *
  * Unsigned types are supported too even though they are not a [<code>Number</code>][Number] instance,
  * but unless the input solely consists of unsigned numbers, it will never be returned.
@@ -231,7 +236,8 @@ internal fun Iterable<KType>.unifiedNumberTypeOrNull(
  * @param options See [<code>UnifiedNumberTypeOptions</code>][org.jetbrains.kotlinx.dataframe.impl.UnifiedNumberTypeOptions]
  * @return The nearest common numeric type between the input types.
  *   If no common type is found, it returns `null`.
- * @see UnifyingNumbers */
+ * @see UnifyingNumbers
+ */
 internal fun Iterable<KClass<*>>.unifiedNumberClassOrNull(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
 ): KClass<*>? =
@@ -250,8 +256,8 @@ internal fun Iterable<KClass<*>>.unifiedNumberClassOrNull(
  * @throws IllegalStateException if an element cannot be converted to the common number type.
  * @see UnifyingNumbers
  */
-@Suppress("UNCHECKED_CAST")
 @JvmName("convertNullableIterableToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Iterable<Number?>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -269,7 +275,8 @@ internal fun Iterable<Number?>.convertToUnifiedNumberType(
     }
 }
 
-/** Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
+/**
+ * Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
  * The common numeric type is determined using the provided [<code>commonNumberType</code>][commonNumberType] parameter
  * or calculated with [<code>Iterable.unifiedNumberTypeOrNull</code>][kotlin.collections.Iterable.unifiedNumberTypeOrNull] from the iterable's elements if not explicitly specified.
  *
@@ -277,9 +284,10 @@ internal fun Iterable<Number?>.convertToUnifiedNumberType(
  *   By default, (or if `null`), this is determined using the types of the elements in the iterable.
  * @return A new iterable of numbers where each element is converted to the specified or inferred common number type.
  * @throws IllegalStateException if an element cannot be converted to the common number type.
- * @see UnifyingNumbers */
-@Suppress("UNCHECKED_CAST")
+ * @see UnifyingNumbers
+ */
 @JvmName("convertIterableToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Iterable<Number>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -287,7 +295,8 @@ internal fun Iterable<Number>.convertToUnifiedNumberType(
     (this as Iterable<Number?>)
         .convertToUnifiedNumberType(options, commonNumberType) as Iterable<Number>
 
-/** Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
+/**
+ * Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
  * The common numeric type is determined using the provided [<code>commonNumberType</code>][commonNumberType] parameter
  * or calculated with [<code>Iterable.unifiedNumberTypeOrNull</code>][kotlin.collections.Iterable.unifiedNumberTypeOrNull] from the iterable's elements if not explicitly specified.
  *
@@ -295,9 +304,10 @@ internal fun Iterable<Number>.convertToUnifiedNumberType(
  *   By default, (or if `null`), this is determined using the types of the elements in the iterable.
  * @return A new iterable of numbers where each element is converted to the specified or inferred common number type.
  * @throws IllegalStateException if an element cannot be converted to the common number type.
- * @see UnifyingNumbers */
-@Suppress("UNCHECKED_CAST")
+ * @see UnifyingNumbers
+ */
 @JvmName("convertNullableSequenceToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Sequence<Number?>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,
@@ -329,7 +339,8 @@ internal fun Sequence<Number?>.convertToUnifiedNumberType(
     }
 }
 
-/** Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
+/**
+ * Converts the elements of the given iterable of numbers into a common numeric type based on complexity.
  * The common numeric type is determined using the provided [<code>commonNumberType</code>][commonNumberType] parameter
  * or calculated with [<code>Iterable.unifiedNumberTypeOrNull</code>][kotlin.collections.Iterable.unifiedNumberTypeOrNull] from the iterable's elements if not explicitly specified.
  *
@@ -337,9 +348,10 @@ internal fun Sequence<Number?>.convertToUnifiedNumberType(
  *   By default, (or if `null`), this is determined using the types of the elements in the iterable.
  * @return A new iterable of numbers where each element is converted to the specified or inferred common number type.
  * @throws IllegalStateException if an element cannot be converted to the common number type.
- * @see UnifyingNumbers */
-@Suppress("UNCHECKED_CAST")
+ * @see UnifyingNumbers
+ */
 @JvmName("convertSequenceToUnifiedNumberType")
+@Suppress("UNCHECKED_CAST")
 internal fun Sequence<Number>.convertToUnifiedNumberType(
     options: UnifiedNumberTypeOptions = UnifiedNumberTypeOptions.DEFAULT,
     commonNumberType: KType? = null,

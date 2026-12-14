@@ -230,13 +230,15 @@ public fun DataColumn<*>.isPrimitiveOrMixedNumber(): Boolean = type().isPrimitiv
  */
 public fun DataColumn<*>.isList(): Boolean = typeClass == List::class
 
-/** Returns `true` if [<code>this</code>][this] column is intra-comparable (mutually comparable), i.e.,
+/**
+ * Returns `true` if [<code>this</code>][this] column is intra-comparable (mutually comparable), i.e.,
  * its values can be compared with each other and thus ordered.
  *
  * If true, operations like [<code>`min()`</code>][org.jetbrains.kotlinx.dataframe.DataColumn.min], [<code>`max()`</code>][org.jetbrains.kotlinx.dataframe.DataColumn.max], [<code>`median()`</code>][org.jetbrains.kotlinx.dataframe.DataColumn.median], etc.
  * will work.
  *
- * Technically, this means the values' common type `T(?)` is a subtype of [<code>Comparable</code>][Comparable]`<in T>(?)` */
+ * Technically, this means the values' common type `T(?)` is a subtype of [<code>Comparable</code>][Comparable]`<in T>(?)`
+ */
 @Deprecated(
     message = IS_COMPARABLE,
     replaceWith = ReplaceWith(IS_COMPARABLE_REPLACE, IS_INTER_COMPARABLE_IMPORT),
