@@ -10,6 +10,8 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.Aggregators
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.indexOfAggregationResult
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.toValueType
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod
+import org.jetbrains.kotlinx.dataframe.math.quantileOrNull
 import org.junit.Test
 import kotlin.random.Random
 import kotlin.reflect.KType
@@ -180,6 +182,55 @@ class ColumnFastPathTest {
 
                     withClue("$name of $case of type ${column.type()}: $values") {
                         actual shouldBe expected
+                    }
+                }
+            }
+        }
+    }
+
+    private val quantileMethods = listOf(
+        QuantileEstimationMethod.R1,
+        QuantileEstimationMethod.R3,
+        QuantileEstimationMethod.R7,
+        QuantileEstimationMethod.R8,
+    )
+
+    @Suppress("UNCHECKED_CAST")
+    @Test
+    fun `the quantile fast path gives the same result as the sequence path with every estimation method`() {
+        for (numberType1 in numberTypes) {
+            for (numberType2 in numberTypes) {
+                val sameType = numberType1 === numberType2
+                val cases1 = columns(numberType1).entries.toList()
+                val cases2 = columns(numberType2).entries.toList().reversed()
+                for ((case1, case2) in cases1.zip(cases2)) {
+                    val columns = listOf(column(numberType1, case1.value), column(numberType2, case2.value))
+                    // (empty columns share empty reference storage)
+                    val storages = columns.mapNotNull { it.values() as? NumberColumnStorage<*> }
+                    val values = columns.flatMap { it.values() }.filterNotNull() as List<Number>
+                    // like the values of a column of their type, or, for different types, as Doubles
+                    val (sequence, type) = when {
+                        sameType -> values.asSequence() to numberType1.type
+                        else -> values.map { it.toDouble() }.asSequence() to typeOf<Double>()
+                    }
+                    for (method in quantileMethods) {
+                        // a selected value is of the type of the values
+                        if (!sameType && method is QuantileEstimationMethod.Selecting) continue
+                        for (skipNaN in listOf(true, false)) {
+                            for (p in listOf(0.0, 0.125, 0.25, 0.5, 0.99, 1.0)) {
+                                val expected = (sequence as Sequence<Any>).quantileOrNull(
+                                    p = p,
+                                    type = type,
+                                    skipNaN = skipNaN,
+                                    method = method as QuantileEstimationMethod<Comparable<Any>, *>,
+                                )
+                                val actual = storages.quantileOrNull(p, skipNaN, method)
+
+                                withClue("$method, p=$p, skipNaN=$skipNaN of ${case1.key}, ${case2.key}: $type") {
+                                    shouldBeExactly(actual, expected)
+                                }
+                            }
+                        }
                     }
                 }
             }

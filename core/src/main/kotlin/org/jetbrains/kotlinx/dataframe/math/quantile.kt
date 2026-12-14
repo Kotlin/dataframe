@@ -4,6 +4,8 @@ import org.jetbrains.kotlinx.dataframe.api.isNaN
 import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
+import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
+import org.jetbrains.kotlinx.dataframe.impl.columns.isFloatingPoint
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -298,6 +300,21 @@ internal sealed interface QuantileEstimationMethod<Value : Comparable<Value>, In
         val R3 = Selecting.R3
         val R7 = Interpolating.R7
         val R8 = Interpolating.R8
+
+        /**
+         * The method of the median and percentiles of primitive numbers, like the values of number storage:
+         * [R8], which interpolates between them.
+         *
+         * TODO make configurable https://github.com/Kotlin/dataframe/issues/1121
+         */
+        val defaultForPrimitiveNumbers: QuantileEstimationMethod<*, *> = R8
+
+        /**
+         * The method of the median and percentiles of values of [type]: [defaultForPrimitiveNumbers] for primitive
+         * numbers, else [R3], which selects one of the values.
+         */
+        fun defaultFor(type: KType): QuantileEstimationMethod<*, *> =
+            if (type.isPrimitiveNumber()) defaultForPrimitiveNumbers else R3
     }
 }
 
@@ -390,37 +407,62 @@ internal fun <T : Comparable<T>> List<T>.quickSelect(k: Int): T {
  * The [k]th smallest (zero-based) of the first [size] values, by the total order of [Double.compareTo]
  * (so `-0.0 < 0.0`), like [List.quickSelect] for boxed values. Reorders the values.
  */
-internal fun DoubleArray.quickSelect(k: Int, size: Int = this.size): Double {
+internal fun DoubleArray.quickSelect(k: Int, size: Int = this.size): Double =
+    this[
+        indexOfKthSmallest(k, size, { i, j -> this[i].compareTo(this[j]) }) { i, j ->
+            val value = this[i]
+            this[i] = this[j]
+            this[j] = value
+        },
+    ]
+
+/** The [k]th smallest (zero-based) of the first [size] values, like [List.quickSelect] for boxed values. Reorders the values. */
+internal fun LongArray.quickSelect(k: Int, size: Int = this.size): Long =
+    this[
+        indexOfKthSmallest(k, size, { i, j -> this[i].compareTo(this[j]) }) { i, j ->
+            val value = this[i]
+            this[i] = this[j]
+            this[j] = value
+        },
+    ]
+
+/**
+ * Reorders the values at the indices `0..<`[size] of an array so that the [k]th smallest (zero-based) is at the
+ * returned index, comparing and swapping the values at two indices with [compare] and [swap].
+ */
+private inline fun indexOfKthSmallest(
+    k: Int,
+    size: Int,
+    compare: (i: Int, j: Int) -> Int,
+    swap: (i: Int, j: Int) -> Unit,
+): Int {
     if (k < 0 || k >= size) throw IndexOutOfBoundsException("k = $k, size = $size")
     var from = 0
     var to = size - 1
     while (from < to) {
-        // partition around a random pivot: values < pivot, then values == pivot, then values > pivot
-        val pivot = this[Random.nextInt(from, to + 1)]
+        // move a random pivot to the end, then partition the values before it:
+        // values < pivot, then values == pivot, then values > pivot
+        swap(Random.nextInt(from, to + 1), to)
         var lessEnd = from
-        var greaterStart = to + 1
+        var greaterStart = to
         var i = from
         while (i < greaterStart) {
-            val comparison = this[i].compareTo(pivot)
+            val comparison = compare(i, to)
             when {
                 comparison < 0 -> swap(i++, lessEnd++)
                 comparison > 0 -> swap(i, --greaterStart)
                 else -> i++
             }
         }
+        // the pivot joins the values equal to it
+        swap(greaterStart++, to)
         when {
             k < lessEnd -> to = lessEnd - 1
-            k < greaterStart -> return pivot
+            k < greaterStart -> return k
             else -> from = greaterStart
         }
     }
-    return this[from]
-}
-
-private fun DoubleArray.swap(i: Int, j: Int) {
-    val value = this[i]
-    this[i] = this[j]
-    this[j] = value
+    return from
 }
 
 internal data class IndexedComparable<T : Comparable<T>>(val index: Int, val value: T) :
@@ -429,24 +471,74 @@ internal data class IndexedComparable<T : Comparable<T>>(val index: Int, val val
 }
 
 /**
- * Fast path of [Sequence.quantileOrNull] for the values of number storages, as [Double]s, with the method used for
- * primitive numbers: the storages of one or more columns, as if their values were flattened.
+ * Fast path of [Sequence.quantileOrNull] for the values of number storages, with [method]:
+ * the storages of one or more columns, as if their values were flattened.
+ * An [Interpolating][QuantileEstimationMethod.Interpolating] method interpolates between the values as [Double]s.
+ * A [Selecting][QuantileEstimationMethod.Selecting] method selects one of the values, so the storages must hold
+ * values of the same type, which is the type of the result, like for the values of a column.
  */
-internal fun List<NumberColumnStorage<*>>.quantileOrNull(p: Double, skipNaN: Boolean): Double? {
+internal fun List<NumberColumnStorage<*>>.quantileOrNull(
+    p: Double,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod<*, *>,
+): Any? {
     if (p !in 0.0..1.0) error("Quantile must be in range [0, 1]")
-    val values = DoubleArray(sumOf { it.size - (it.nulls?.nullCount ?: 0) })
+    if (isEmpty()) return null
+    val valueClass = when (method) {
+        is QuantileEstimationMethod.Interpolating -> null
+
+        is QuantileEstimationMethod.Selecting ->
+            requireNotNull(map { it.valueClass }.distinct().singleOrNull()) {
+                "Cannot select the quantile of values of different types with estimation method $method."
+            }
+    }
+    val size = sumOf { it.size - (it.nulls?.nullCount ?: 0) }
+
+    // integers are selected as Longs, as Doubles can't represent all Longs
+    if (method is QuantileEstimationMethod.Selecting && !first().isFloatingPoint) {
+        val values = LongArray(size)
+        var count = 0
+        for (storage in this) storage.forEachLong { _, value -> values[count++] = value }
+        return when (count) {
+            0 -> null
+
+            // like a single primitive number in the sequence
+            1 -> values[0].toDouble()
+
+            else -> values.quickSelect(method.indexOfQuantile(p, count), count).let {
+                when (valueClass) {
+                    Int::class -> it.toInt()
+                    Short::class -> it.toShort()
+                    Byte::class -> it.toByte()
+                    else -> it
+                }
+            }
+        }
+    }
+
+    val values = DoubleArray(size)
     var count = 0
     forEachDouble { value ->
         when {
             !value.isNaN() -> values[count++] = value
 
-            // propagate NaN if they are not to be skipped
-            !skipNaN -> return Double.NaN
+            // propagate NaN if they are not to be skipped, as Float if a Float is selected
+            !skipNaN -> return if (valueClass == Float::class) Float.NaN else Double.NaN
         }
     }
     return when (count) {
         0 -> null
+
         1 -> values[0]
-        else -> QuantileEstimationMethod.R8.quantile(p, count) { k -> values.quickSelect(k, count) }
+
+        else -> when (method) {
+            is QuantileEstimationMethod.Interpolating -> method.quantile(p, count) { k -> values.quickSelect(k, count) }
+
+            // Floats convert to Doubles and back exactly, and compare the same
+            is QuantileEstimationMethod.Selecting ->
+                values.quickSelect(method.indexOfQuantile(p, count), count).let {
+                    if (valueClass == Float::class) it.toFloat() else it
+                }
+        }
     }
 }

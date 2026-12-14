@@ -9,6 +9,7 @@ import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.inputHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.FlatteningMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.aggregation.aggregators.multipleColumnsHandlers.TwoStepMultipleColumnsHandler
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
+import org.jetbrains.kotlinx.dataframe.math.QuantileEstimationMethod
 import org.jetbrains.kotlinx.dataframe.math.indexOfMax
 import org.jetbrains.kotlinx.dataframe.math.indexOfMedian
 import org.jetbrains.kotlinx.dataframe.math.indexOfMin
@@ -237,13 +238,19 @@ public object Aggregators {
             ->
             flattenHybridForAny<Comparable<Any>, Comparable<Any>?>(
                 getReturnType = percentileConversion,
-                reducer = { type -> percentileOrNull(percentile, type, skipNaN) as Comparable<Any>? },
+                reducer = { type ->
+                    percentileOrNull(percentile, type, skipNaN, QuantileEstimationMethod.defaultFor(type))
+                        as Comparable<Any>?
+                },
                 indexOfResult = { type -> indexOfPercentile(percentile, type, skipNaN) },
                 statisticsParameters = mapOf(
                     "skipNaN" to skipNaN,
                     "percentile" to percentile,
                 ),
-                flattenedFastPath = { it.percentileOrNull(percentile, skipNaN) as Comparable<Any>? },
+                flattenedFastPath = {
+                    it.percentileOrNull(percentile, skipNaN, QuantileEstimationMethod.defaultForPrimitiveNumbers)
+                        as Comparable<Any>?
+                },
             )
         }
 
@@ -270,10 +277,14 @@ public object Aggregators {
         by withOneOption { skipNaN: Boolean ->
             flattenHybridForAny<Comparable<Any>, Comparable<Any>?>(
                 getReturnType = medianConversion,
-                reducer = { type -> medianOrNull(type, skipNaN) as Comparable<Any>? },
+                reducer = { type ->
+                    medianOrNull(type, skipNaN, QuantileEstimationMethod.defaultFor(type)) as Comparable<Any>?
+                },
                 indexOfResult = { type -> indexOfMedian(type, skipNaN) },
                 statisticsParameters = mapOf("skipNaN" to skipNaN),
-                flattenedFastPath = { it.medianOrNull(skipNaN) as Comparable<Any>? },
+                flattenedFastPath = {
+                    it.medianOrNull(skipNaN, QuantileEstimationMethod.defaultForPrimitiveNumbers) as Comparable<Any>?
+                },
             )
         }
 

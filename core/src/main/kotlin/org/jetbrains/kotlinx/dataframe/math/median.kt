@@ -21,7 +21,15 @@ import kotlin.reflect.typeOf
  * uses [QuantileEstimationMethod.R8] for primitive numbers, else [QuantileEstimationMethod.R3].
  */
 @PublishedApi
-internal fun <T : Comparable<T>> Sequence<T>.medianOrNull(type: KType, skipNaN: Boolean): Any? {
+internal fun <T : Comparable<T>> Sequence<T>.medianOrNull(type: KType, skipNaN: Boolean): Any? =
+    medianOrNull(type, skipNaN, QuantileEstimationMethod.defaultFor(type))
+
+/** [medianOrNull] with [method]. */
+internal fun <T : Comparable<T>> Sequence<T>.medianOrNull(
+    type: KType,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod<*, *>,
+): Any? {
     when {
         type.isMarkedNullable ->
             error("Encountered nullable type ${renderType(type)} in median function. This should not occur.")
@@ -39,23 +47,12 @@ internal fun <T : Comparable<T>> Sequence<T>.medianOrNull(type: KType, skipNaN: 
         // TODO kdocs: note about loss of precision for Long
     }
 
-    val p = 0.5
-
-    // TODO make configurable? https://github.com/Kotlin/dataframe/issues/1121
-    val (values, method) =
-        when {
-            type.isPrimitiveNumber() ->
-                this.map { (it as Number).toDouble() } to QuantileEstimationMethod.Interpolating.R8
-
-            else ->
-                this to QuantileEstimationMethod.Selecting.R3
-        }
-
-    return values.quantileOrNull(
-        p = p,
+    @Suppress("UNCHECKED_CAST")
+    return (this as Sequence<Any>).quantileOrNull(
+        p = 0.5,
         type = type,
         skipNaN = skipNaN,
-        method = method,
+        method = method as QuantileEstimationMethod<T, *>,
         name = "median",
     )
 }
@@ -111,7 +108,8 @@ internal fun <T : Comparable<T & Any>?> Sequence<T>.indexOfMedian(type: KType, s
 }
 
 /**
- * Fast path of [Sequence.medianOrNull] for the values of number storages, interpolated between [Double]s,
- * like for any primitive numbers: the storages of one or more columns, as if their values were flattened.
+ * Fast path of [Sequence.medianOrNull] for the values of number storages, with [method]:
+ * the storages of one or more columns, as if their values were flattened. See [List.quantileOrNull].
  */
-internal fun List<NumberColumnStorage<*>>.medianOrNull(skipNaN: Boolean): Double? = quantileOrNull(0.5, skipNaN)
+internal fun List<NumberColumnStorage<*>>.medianOrNull(skipNaN: Boolean, method: QuantileEstimationMethod<*, *>): Any? =
+    quantileOrNull(0.5, skipNaN, method)

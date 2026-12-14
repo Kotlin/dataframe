@@ -11,9 +11,14 @@ import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
 
 /**
- * Uses [QuantileEstimationMethod.R8] for primitive numbers, else [QuantileEstimationMethod.R3]
+ * Uses [method]: by default [QuantileEstimationMethod.R8] for primitive numbers, else [QuantileEstimationMethod.R3].
  */
-internal fun <T : Comparable<T>> Sequence<T>.percentileOrNull(percentile: Double, type: KType, skipNaN: Boolean): Any? {
+internal fun <T : Comparable<T>> Sequence<T>.percentileOrNull(
+    percentile: Double,
+    type: KType,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod<*, *> = QuantileEstimationMethod.defaultFor(type),
+): Any? {
     when {
         percentile !in 0.0..100.0 -> error("Percentile must be in range [0, 100]")
 
@@ -33,24 +38,13 @@ internal fun <T : Comparable<T>> Sequence<T>.percentileOrNull(percentile: Double
         // TODO kdocs: note about loss of precision for Long
     }
 
-    // percentile of 25.0 means the 25th 100-quantile, so 25 / 100 = 0.25
-    val p = percentile / 100.0
-
-    // TODO make configurable https://github.com/Kotlin/dataframe/issues/1121
-    val (values, method) =
-        when {
-            type.isPrimitiveNumber() ->
-                this.map { (it as Number).toDouble() } to QuantileEstimationMethod.Interpolating.R8
-
-            else ->
-                this to QuantileEstimationMethod.Selecting.R3
-        }
-
-    return values.quantileOrNull(
-        p = p,
+    @Suppress("UNCHECKED_CAST")
+    return (this as Sequence<Any>).quantileOrNull(
+        // percentile of 25.0 means the 25th 100-quantile, so 25 / 100 = 0.25
+        p = percentile / 100.0,
         type = type,
         skipNaN = skipNaN,
-        method = method,
+        method = method as QuantileEstimationMethod<T, *>,
         name = "percentile",
     )
 }
@@ -105,11 +99,15 @@ internal fun <T : Comparable<T & Any>?> Sequence<T>.indexOfPercentile(
 }
 
 /**
- * Fast path of [Sequence.percentileOrNull] for the values of number storages, interpolated between [Double]s,
- * like for any primitive numbers: the storages of one or more columns, as if their values were flattened.
+ * Fast path of [Sequence.percentileOrNull] for the values of number storages, with [method]:
+ * the storages of one or more columns, as if their values were flattened. See [List.quantileOrNull].
  */
-internal fun List<NumberColumnStorage<*>>.percentileOrNull(percentile: Double, skipNaN: Boolean): Double? {
+internal fun List<NumberColumnStorage<*>>.percentileOrNull(
+    percentile: Double,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod<*, *>,
+): Any? {
     if (percentile !in 0.0..100.0) error("Percentile must be in range [0, 100]")
     // percentile of 25.0 means the 25th 100-quantile, so 25 / 100 = 0.25
-    return quantileOrNull(percentile / 100.0, skipNaN)
+    return quantileOrNull(percentile / 100.0, skipNaN, method)
 }
