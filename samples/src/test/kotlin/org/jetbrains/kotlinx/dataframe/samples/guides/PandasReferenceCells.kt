@@ -67,15 +67,12 @@ import org.jetbrains.kotlinx.dataframe.io.readCsv
 import org.jetbrains.kotlinx.dataframe.io.readExcel
 import org.jetbrains.kotlinx.dataframe.io.readJson
 import org.jetbrains.kotlinx.dataframe.io.readParquet
-import org.jetbrains.kotlinx.dataframe.io.readSqlQuery
-import org.jetbrains.kotlinx.dataframe.io.readSqlTable
 import org.jetbrains.kotlinx.dataframe.io.writeArrowFeather
 import org.jetbrains.kotlinx.dataframe.io.writeCsv
 import org.jetbrains.kotlinx.dataframe.io.writeExcel
 import org.jetbrains.kotlinx.dataframe.io.writeJson
 import org.jetbrains.kotlinx.dataframe.size
 import java.io.File
-import java.sql.Connection
 
 /**
  * Compile-time twins of the Kotlin cells in `pandasToKotlinDataFrameReference.md`.
@@ -106,19 +103,12 @@ class PandasReferenceCells {
         val l: List<Int>
     }
 
-    fun createReadWrite(
-        path: String,
-        file: File,
-        connection: Connection,
-        df: DataFrame<RefRow>,
-    ) {
+    fun createReadWrite(path: String, file: File, df: DataFrame<RefRow>) {
         dataFrameOf("a" to listOf(1, 2))
         DataFrame.readCsv(path)
         DataFrame.readJson(path)
         DataFrame.readArrowFeather(path)
         DataFrame.readParquet(path)
-        DataFrame.readSqlTable(connection, "name")
-        DataFrame.readSqlQuery(connection, "SELECT * FROM sales")
         DataFrame.readExcel(file)
         df.writeExcel(file)
         df.writeCsv(file)

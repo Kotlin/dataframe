@@ -4,10 +4,3 @@
 pandas
 openpyxl         # pd.read_excel / DataFrame.to_excel
 pyarrow          # pd.read_parquet
-
-# Only for the PostgreSQL cases. pandas 1.x needs "sqlalchemy<2"; pandas 2.x and 3.x take 2.x.
-sqlalchemy
-psycopg2-binary
-
-# Only for the PostgreSQL cases with PANDAS_POSTGRES_DOCKER=1 (a container started from Python):
-# testcontainers[postgres]

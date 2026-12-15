@@ -11,7 +11,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlin.math.abs
 
 /**
- * The Kotlin half of a `pandas-*-cases.json` file. The Pandas half is `pandas-validation/validate_pandas.py`.
+ * The Kotlin half of `pandas-reference-cases.json`. The Pandas half is `pandas-validation/validate_pandas.py`.
  *
  * A case has an `id`, a Pandas expression, the value it must give (`expect`) and, when Kotlin DataFrame gives another
  * value on the same data, `expectKotlin`. Expected values are taken from real runs of each side, never from one

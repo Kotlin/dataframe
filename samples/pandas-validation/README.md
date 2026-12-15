@@ -10,44 +10,50 @@ Two pages are checked: the tour (`docs/StardustDocs/topics/guides/migratingFromP
 | **Reference**, Kotlin cells: does every cell of every table compile? | `guides/PandasReferenceCells.kt` is compiled; `guides/PandasReferenceGuardTest.kt` fails when a cell of the page is not a statement of that file | - |
 | **Reference**, results: does a row do what it says, in both libraries? | `guides/PandasReferenceCasesTest.kt`: one test per case of `src/test/resources/pandas-reference-cases.json` | `validate_pandas.py` runs the same cases |
 | **Reference**, claims about Kotlin DataFrame alone | `guides/PandasReferenceClaimsTest.kt`: one test per sentence | - |
-| **Reference**, reading from PostgreSQL | `guides/PandasPostgresCasesTest.kt`: one test per case of `pandas-postgres-cases.json` (task `pandasPostgresTest`, needs a database) | `validate_pandas.py` runs the same cases when it is given a database |
 
 A number is checked on both sides on purpose. If either library changes behaviour, one half goes red.
 Rows where the two libraries give **different** results have `expectKotlin` and a `note` in the cases file; those
 differences are described on the pages.
 
 What nothing checks: the `Notes` column of the reference tables, its prose and its "Rules" section, the *Pandas* column
-of its tables (only the cases of the JSON files are executed), and the left column of the table of names that do not
+of its tables (only the cases of the JSON file are executed), and the left column of the table of names that do not
 exist. Those are read by a person.
 
-The Kotlin half is part of the normal `:samples:test`. The Pandas half is **not**: it needs Python with pandas, which a
-Kotlin CI agent may not have, so it is a separate Gradle task, `:samples:runPandasValidation`, that nothing else depends
-on. Where Python is missing the task fails (it never skips silently). **No CI job runs either half yet**: one would need
-Python with pinned Pandas versions and, for PostgreSQL, Docker.
+The Kotlin half is part of the normal `:samples:test`. The Pandas half is **not**: it needs Docker or Python with
+pandas, which a Kotlin CI agent may not have, so it is a separate Gradle task, `:samples:runPandasValidation`, that
+nothing else depends on. Where neither is available the task fails (it never skips silently). **No CI job runs either
+half yet**: one would need Docker or Python, and pinned Pandas versions.
 
 Shared files, all in `samples/src/test/resources/`: `sales.csv` (the table), `sales-pandas.parquet` (the same table,
 **written by Pandas** because Kotlin DataFrame cannot write Parquet; regenerate it with
-`pd.read_csv("sales.csv").to_parquet("sales-pandas.parquet", index=False)`), `sales-postgres.sql` (the table in
-PostgreSQL) and the two `pandas-*-cases.json` files.
+`pd.read_csv("sales.csv").to_parquet("sales-pandas.parquet", index=False)`) and `pandas-reference-cases.json`.
 
 ## For a human
 
-**One-time setup.** Keep the virtual environment outside the repository. Install the packages of `requirements.txt`
-(pandas, openpyxl for Excel, pyarrow for Parquet; the PostgreSQL ones only if you run those cases). The script runs on
-whatever Python your Pandas supports: 3.7+ for pandas 1.x, 3.9+ for 2.2 and later 2.x, 3.11+ for 3.x. It was checked on pandas
-1.3.5, 2.3.3 and 3.1.1; for 1.x use `sqlalchemy<2`.
+**Run the Pandas side.** The last line says `every page block runs, every check and every case holds`; exit code 0
+means everything holds. There are two ways: with Docker, which needs no Python on your machine, or with your own Python.
+
+*With Docker.* The Docker engine has to be running; nothing else is installed.
+
+```text
+./gradlew :samples:runPandasValidation -PpandasDocker                          # the newest Pandas
+./gradlew :samples:runPandasValidation -PpandasDocker -PpandasVersion=2.3.3    # this Pandas
+```
+
+The task starts a `python:3.12-slim` container that sees the repository read-only, installs the packages of
+`requirements.txt` in it (with pandas pinned to `-PpandasVersion` when that is given), runs the script and removes the
+container. The packages are downloaded on every run. `-PpandasImage=python:3.11-slim` takes another Python.
+`-PpandasVersion` pins pandas only: the other packages come in their newest versions, which an old Pandas may not work
+with; for such a version use your own Python. In Windows PowerShell call `.\gradlew.bat` and put a property that has a
+dot in quotes: `'-PpandasVersion=2.3.3'`.
+
+*With your own Python.* Keep the virtual environment outside the repository. Install the packages of `requirements.txt`
+(pandas, openpyxl for Excel, pyarrow for Parquet). The script runs on whatever Python your Pandas supports: 3.7+ for
+pandas 1.x, 3.9+ for 2.2 and later 2.x, 3.11+ for 3.x. It was checked this way on pandas 1.3.5, 2.3.3 and 3.1.1.
 
 ```text
 python3 -m venv /tmp/pandas-venv
 /tmp/pandas-venv/bin/pip install -r samples/pandas-validation/requirements.txt     # or add "pandas<3" to stay on 2.x
-```
-
-On Windows use `py -m venv %TEMP%\pandas-venv` and `%TEMP%\pandas-venv\Scripts\python` (not run on Windows).
-
-**Run the Pandas side.** The last line says `every page block runs, every check and every case that ran holds`, followed
-by `(NOT RUN: ...)` for a group that was skipped; exit code 0 means everything that ran holds.
-
-```text
 ./gradlew :samples:runPandasValidation -PpandasPython=/tmp/pandas-venv/bin/python
 ```
 
@@ -70,44 +76,6 @@ purpose, it is the line shown on the page (a path in the reader's own project); 
 `:samples:test` declares the reference page as an input, so editing only that page re-runs `PandasReferenceGuardTest`.
 Compile with warnings visible too: the files of this guide must give **no** deprecation warning (`w:` lines), and a green
 build does not say so.
-
-**PostgreSQL cases (optional, need a database).** `pandas-postgres-cases.json` reads the table of `sales-postgres.sql`
-(text, integer and double precision columns) from PostgreSQL in both libraries: `read_sql_table` / `read_sql_query` and
-`readSqlTable` / `readSqlQuery`. Each half creates a schema of its own with a random name, loads the table and drops the
-schema at the end. The database comes from one of two places:
-
-- `PANDAS_POSTGRES_URL`, the address of a **throwaway local** PostgreSQL, for example
-  `postgresql://user:password@127.0.0.1:5432/postgres`. Both halves refuse an address that is not local or has
-  parameters, unless `PANDAS_POSTGRES_ALLOW_REMOTE=1`. Never point them at a database that matters. This is the route
-  that runs both halves against the same database, and the one that has been run.
-- `PANDAS_POSTGRES_DOCKER=1`, a container started with Testcontainers, as `dataframe-jdbc` does (the image tag comes from
-  the version catalog; Python needs `pip install "testcontainers[postgres]"`). **Not verified end to end**: no container
-  was ever started with it. The code compiles and, with no Docker engine, fails with the engine's own message
-  (`Could not find a valid Docker environment`, `DockerException`); treat a first real run as a test of the route itself.
-
-```text
-# 1. a throwaway PostgreSQL, from PostgreSQL binaries you already have (user "pandas", only 127.0.0.1, port 55432) ...
-PGBIN=/path/to/postgresql/bin
-$PGBIN/initdb -D /tmp/pandas-pg-data -U pandas --auth=trust -E UTF8 --no-locale
-$PGBIN/pg_ctl -D /tmp/pandas-pg-data -o "-p 55432 -c listen_addresses=127.0.0.1" -l /tmp/pandas-pg.log -w start
-# ... or with Docker (not run):
-docker run --rm -d --name pandas-pg -e POSTGRES_USER=pandas -e POSTGRES_HOST_AUTH_METHOD=trust \
-    -p 127.0.0.1:55432:5432 postgres:18-alpine
-
-# 2. both halves, on the same address
-export PANDAS_POSTGRES_URL=postgresql://pandas@127.0.0.1:55432/postgres
-./gradlew :samples:pandasPostgresTest                                               # the Kotlin half
-./gradlew :samples:runPandasValidation -PpandasPython=/tmp/pandas-venv/bin/python   # the Pandas half
-
-# 3. clean up: docker stop pandas-pg   or   $PGBIN/pg_ctl -D /tmp/pandas-pg-data stop && rm -rf /tmp/pandas-pg-data
-
-# or, with Docker only, no database of your own: PANDAS_POSTGRES_DOCKER=1 instead of the URL (each half starts its own)
-```
-
-`:samples:pandasPostgresTest` is not part of `:samples:test`, and it fails when neither variable is set. Without them
-the Pandas script prints `NOT RUN  PostgreSQL cases` and repeats it in its last line. That is "not run", not "passed".
-The cases were run against PostgreSQL 18.1 with SQLAlchemy 1.4 (pandas 1.3.5) and 2.1 (pandas 2.3.3, 3.1.1); other
-databases were not run.
 
 **Refresh the page after changing a sample.** This is the procedure of `docs/StardustDocs/AGENTS.md`, restricted to
 this guide's tests so that the other pages are not rewritten:
@@ -171,16 +139,13 @@ Follow in order. Do not skip a step and do not report a step as passed without i
 1. Read `AGENTS.md`, `samples/AGENTS.md`, `docs/StardustDocs/AGENTS.md`. Never run `git commit`, `git add`, `push`,
    `reset`, `rebase` unless the user names that action. Files that were dirty before you started are not yours.
 2. Snapshot: `git status --porcelain > /tmp/before.txt`.
-3. Pandas environment: create a venv **outside** the repository and install `requirements.txt` (see above). If the
-   packages or a Python new enough for the Pandas you test are not available, say so and report the Pandas side as
-   **not run** for that version; do not mark it as passing.
-4. Run `./gradlew :samples:runPandasValidation -PpandasPython=<venv>/bin/python` once for each pandas version you have
-   and quote, for each, the last line of the script's output. The task fails when Python or a package is missing;
-   that is "not run", not "passed". If the last line says `NOT RUN`, report exactly that group as not run.
-4a. PostgreSQL cases: only against a throwaway **local** database you started yourself (see "PostgreSQL cases"), never
-   against an existing one. Run `:samples:pandasPostgresTest` and the Pandas script with the same `PANDAS_POSTGRES_URL`,
-   then stop and delete the database you started. If you cannot start one, say so and report these cases as not run.
-   `PANDAS_POSTGRES_DOCKER=1` has not been verified end to end: report what it printed.
+3. Pandas environment: if `docker info` answers, use Docker and install nothing. Otherwise create a venv **outside**
+   the repository and install `requirements.txt` (see above). If neither Docker nor a Python new enough for the Pandas
+   you test is available, say so and report the Pandas side as **not run** for that version; do not mark it as passing.
+4. Run `./gradlew :samples:runPandasValidation -PpandasDocker -PpandasVersion=<version>`, or the same task with
+   `-PpandasPython=<venv>/bin/python`, once for each pandas version you test and quote, for each, the last line of the
+   script's output: it names the Pandas version that really ran. The task fails when Docker, Python or a package is
+   missing; that is "not run", not "passed".
 5. Run the Kotlin side. Quote `tests/skipped/failures` from `samples/build/test-results/test/TEST-*.xml` for the four
    classes, and count the `w:` lines that name the files of this guide: they must be 0.
 6. Only if you changed samples or the tour page: follow "Refresh the page" above, including the `rm -rf` of the iframe

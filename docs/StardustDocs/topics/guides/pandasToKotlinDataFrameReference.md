@@ -52,8 +52,6 @@ If a Pandas call is not in the tables below, do not invent a name — look it up
 | `pd.read_json(path)`                    | `DataFrame.readJson(path)`                                          |                                                    |
 | `pd.read_feather(path)`                 | `DataFrame.readArrowFeather(path)`                                  | `readArrow` takes an `ArrowReader`, not a path.    |
 | `pd.read_parquet(path)`                 | `DataFrame.readParquet(path)`                                       |                                                    |
-| `pd.read_sql_table("name", engine)`     | `DataFrame.readSqlTable(connection, "name")`                        | First argument: `DbConnectionConfig`, `DataSource` or `Connection` — never a URL string. Column types: [PostgreSQL type mapping](readSqlTypeMapping_PostgreSQL.md) and [where the results differ](#where-the-results-differ). |
-| `pd.read_sql_query("SELECT ...", engine)` | `DataFrame.readSqlQuery(connection, "SELECT * FROM sales")`       | Same first argument. Covered for PostgreSQL only. |
 | `df.to_csv(path, index=False)`          | `df.writeCsv(file)`                                                 | There is no index, so nothing to turn off.         |
 | `df.to_json(path)`                      | `df.writeJson(file)`                                                |                                                    |
 | `df.to_feather(path)`                   | `df.writeArrowFeather(file)`                                        | `writeArrow` does not exist.                       |
@@ -234,8 +232,6 @@ except the text type of a column.
 | Numbers after an Excel round trip | whole numbers stay `int64` | every number is `Double`                       |
 | `melt` and `gather`             | all values of the first column, then of the second | row by row                       |
 | Key columns of `merge(left_on, right_on)` and `join { a match right.b }` | both are kept | only the left one |
-| PostgreSQL `integer` and a column with `NULL`s | `int64`, and `float64` with `NaN` | `Int`, and `Double?` with `null` |
-| PostgreSQL `numeric` (the result of `AVG`) | `float64` | `BigDecimal` |
 
 ## Not covered yet
 
@@ -245,7 +241,6 @@ Do not guess a name for these: no function with such a name exists in Kotlin Dat
 - `to_parquet` (there is no `writeParquet`);
 - `normalize=` in `value_counts` (divide by the number of rows, see above).
 
-Reading from a database is covered for **PostgreSQL** only, with text, integer and floating-point columns.
-Other databases, other column types (dates, arrays, JSON) and writing to a database are not covered.
+Databases are not covered on this page. To read from one, see [](readSqlDatabases.md).
 
 If the task needs something that is not on this page, say so instead of guessing a name.

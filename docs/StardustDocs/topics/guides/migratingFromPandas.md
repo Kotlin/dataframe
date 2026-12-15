@@ -120,8 +120,7 @@ val df = DataFrame.readCsv("sales.csv")
 </tabs>
 
 An empty cell becomes `null`, and the column type becomes nullable (`discount: Double?`).
-Other file formats are read with `readJson`, `readExcel`, `readArrowFeather` and `readParquet`. A database is read
-with `readSqlTable` or `readSqlQuery`, and they take a connection, not a path. See [Read](read.md).
+Other file formats are read with `readJson`, `readExcel`, `readArrowFeather` and `readParquet`. See [Read](read.md).
 
 ### Filter rows
 
