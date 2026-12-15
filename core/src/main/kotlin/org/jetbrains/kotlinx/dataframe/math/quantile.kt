@@ -5,7 +5,6 @@ import org.jetbrains.kotlinx.dataframe.impl.canBeNaN
 import org.jetbrains.kotlinx.dataframe.impl.columns.NumberColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.forEachDouble
 import org.jetbrains.kotlinx.dataframe.impl.columns.forEachLong
-import org.jetbrains.kotlinx.dataframe.impl.columns.isFloatingPoint
 import org.jetbrains.kotlinx.dataframe.impl.isIntraComparable
 import org.jetbrains.kotlinx.dataframe.impl.isPrimitiveNumber
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
@@ -14,6 +13,7 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.round
 import kotlin.random.Random
+import kotlin.reflect.KClass
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
@@ -481,64 +481,134 @@ internal fun List<NumberColumnStorage<*>>.quantileOrNull(
     p: Double,
     skipNaN: Boolean,
     method: QuantileEstimationMethod<*, *>,
-): Any? {
-    if (p !in 0.0..1.0) error("Quantile must be in range [0, 1]")
-    if (isEmpty()) return null
-    val valueClass = when (method) {
-        is QuantileEstimationMethod.Interpolating -> null
+): Number? {
+    check(p in 0.0..1.0) { "Quantile must be in range [0, 1]" }
+    return when (method) {
+        is QuantileEstimationMethod.Interpolating -> interpolatedQuantileOrNull(p, skipNaN, method)
+        is QuantileEstimationMethod.Selecting -> selectedQuantileOrNull(p, skipNaN, method)
+    }
+}
 
-        is QuantileEstimationMethod.Selecting ->
-            requireNotNull(map { it.valueClass }.distinct().singleOrNull()) {
-                "Cannot select the quantile of values of different types with estimation method $method."
+/** [quantileOrNull] with an interpolating [method]: interpolated between the values as [Double]s. */
+private fun List<NumberColumnStorage<*>>.interpolatedQuantileOrNull(
+    p: Double,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod.Interpolating,
+): Number? =
+    quantileOfDoublesOrNull(skipNaN, nan = Double.NaN) { values ->
+        method.quantile(p, values.size) { k -> values.quickSelect(k) }
+    }
+
+/**
+ * [quantileOrNull] with a selecting [method]: one of the values, as a number of their type,
+ * so they must all be of the same type.
+ */
+private fun List<NumberColumnStorage<*>>.selectedQuantileOrNull(
+    p: Double,
+    skipNaN: Boolean,
+    method: QuantileEstimationMethod.Selecting,
+): Number? {
+    val valueClasses = map { it.valueClass }.distinct()
+    require(valueClasses.size <= 1) {
+        "Cannot select the quantile of values of different types with estimation method $method."
+    }
+    return when (val valueClass = valueClasses.singleOrNull()) {
+        // no storages
+        null -> null
+
+        // Floats convert to Doubles and back exactly, and compare the same
+        Double::class, Float::class ->
+            quantileOfDoublesOrNull(skipNaN, nan = Double.NaN.toNumberOf(valueClass)) { values ->
+                values.quickSelect(method.indexOfQuantile(p, values.size)).toNumberOf(valueClass)
             }
-    }
-    val size = sumOf { it.size - (it.nulls?.nullCount ?: 0) }
 
-    // integers are selected as Longs, as Doubles can't represent all Longs
-    if (method is QuantileEstimationMethod.Selecting && !first().isFloatingPoint) {
-        val values = LongArray(size)
-        var count = 0
-        for (storage in this) storage.forEachLong { _, value -> values[count++] = value }
-        return when (count) {
-            0 -> null
-
-            // like a single primitive number in the sequence
-            1 -> values[0].toDouble()
-
-            else -> values.quickSelect(method.indexOfQuantile(p, count), count).let {
-                when (valueClass) {
-                    Int::class -> it.toInt()
-                    Short::class -> it.toShort()
-                    Byte::class -> it.toByte()
-                    else -> it
-                }
+        // integers are selected as Longs, as Doubles can't represent all Longs
+        else -> {
+            val values = nonNullLongs()
+            quantileByValueCount(values.size, singleValue = { values.single().toDouble() }) {
+                values.quickSelect(method.indexOfQuantile(p, values.size)).toNumberOf(valueClass)
             }
-        }
-    }
-
-    val values = DoubleArray(size)
-    var count = 0
-    forEachDouble { value ->
-        when {
-            !value.isNaN() -> values[count++] = value
-
-            // propagate NaN if they are not to be skipped, as Float if a Float is selected
-            !skipNaN -> return if (valueClass == Float::class) Float.NaN else Double.NaN
-        }
-    }
-    return when (count) {
-        0 -> null
-
-        1 -> values[0]
-
-        else -> when (method) {
-            is QuantileEstimationMethod.Interpolating -> method.quantile(p, count) { k -> values.quickSelect(k, count) }
-
-            // Floats convert to Doubles and back exactly, and compare the same
-            is QuantileEstimationMethod.Selecting ->
-                values.quickSelect(method.indexOfQuantile(p, count), count).let {
-                    if (valueClass == Float::class) it.toFloat() else it
-                }
         }
     }
 }
+
+/**
+ * The quantile of the values as [Double]s, like [Sequence.quantileOrNull] gives it for floating point numbers:
+ * [nan] if a value is `NaN`, unless [skipNaN], which leaves out `NaN` values.
+ * The quantile of the other values is given by [quantileByValueCount] and [quantileOfMultipleValues].
+ */
+private inline fun List<NumberColumnStorage<*>>.quantileOfDoublesOrNull(
+    skipNaN: Boolean,
+    nan: Number,
+    quantileOfMultipleValues: (values: DoubleArray) -> Number,
+): Number? {
+    val values = nonNullDoubles()
+    return when {
+        !skipNaN && values.any { it.isNaN() } -> nan
+
+        else -> {
+            val valuesWithoutNaN = values.withoutNaN()
+            quantileByValueCount(valuesWithoutNaN.size, singleValue = { valuesWithoutNaN.single() }) {
+                quantileOfMultipleValues(valuesWithoutNaN)
+            }
+        }
+    }
+}
+
+/**
+ * The quantile of [valueCount] values, like [Sequence.quantileOrNull] gives it: `null` without values,
+ * the [singleValue] as a [Double], else the quantile of the [multipleValues].
+ */
+private inline fun quantileByValueCount(
+    valueCount: Int,
+    singleValue: () -> Double,
+    multipleValues: () -> Number,
+): Number? =
+    when (valueCount) {
+        0 -> null
+        1 -> singleValue()
+        else -> multipleValues()
+    }
+
+/** The number of values that are not `null`. */
+private val List<NumberColumnStorage<*>>.nonNullCount: Int
+    get() = sumOf { it.size - (it.nulls?.nullCount ?: 0) }
+
+/** The values that are not `null`, converted to [Double], in a new array. */
+private fun List<NumberColumnStorage<*>>.nonNullDoubles(): DoubleArray {
+    val values = DoubleArray(nonNullCount)
+    var next = 0
+    forEachDouble { values[next++] = it }
+    return values
+}
+
+/** The values that are not `null`, converted to [Long], in a new array. Only for integers. */
+private fun List<NumberColumnStorage<*>>.nonNullLongs(): LongArray {
+    val values = LongArray(nonNullCount)
+    var next = 0
+    for (storage in this) storage.forEachLong { _, value -> values[next++] = value }
+    return values
+}
+
+/** These values without the `NaN` values: the same array if there are none. */
+private fun DoubleArray.withoutNaN(): DoubleArray =
+    when (val nonNaNCount = count { !it.isNaN() }) {
+        size -> this
+
+        else -> DoubleArray(nonNaNCount).also { nonNaNValues ->
+            var next = 0
+            for (value in this) if (!value.isNaN()) nonNaNValues[next++] = value
+        }
+    }
+
+/** This value as a number of [valueClass]: a [Float] or a [Double], which can represent it exactly. */
+private fun Double.toNumberOf(valueClass: KClass<*>): Number = if (valueClass == Float::class) toFloat() else this
+
+/** This value as a number of [valueClass]: an integer type which can represent it exactly. */
+private fun Long.toNumberOf(valueClass: KClass<*>): Number =
+    when (valueClass) {
+        Int::class -> toInt()
+        Short::class -> toShort()
+        Byte::class -> toByte()
+        else -> this
+    }

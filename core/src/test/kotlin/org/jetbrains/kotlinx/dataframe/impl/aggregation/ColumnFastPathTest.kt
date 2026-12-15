@@ -204,8 +204,19 @@ class ColumnFastPathTest {
                 val sameType = numberType1 === numberType2
                 val cases1 = columns(numberType1).entries.toList()
                 val cases2 = columns(numberType2).entries.toList().reversed()
-                for ((case1, case2) in cases1.zip(cases2)) {
-                    val columns = listOf(column(numberType1, case1.value), column(numberType2, case2.value))
+                // two columns, and, for one type, each column alone
+                val columnCases = cases1.zip(cases2).map { (case1, case2) ->
+                    "${case1.key}, ${case2.key}" to
+                        listOf(column(numberType1, case1.value), column(numberType2, case2.value))
+                } +
+                    if (sameType) {
+                        cases1.map { (case, values) ->
+                            case to listOf(column(numberType1, values))
+                        }
+                    } else {
+                        emptyList()
+                    }
+                for ((case, columns) in columnCases) {
                     // (empty columns share empty reference storage)
                     val storages = columns.mapNotNull { it.values() as? NumberColumnStorage<*> }
                     val values = columns.flatMap { it.values() }.filterNotNull() as List<Number>
@@ -227,7 +238,7 @@ class ColumnFastPathTest {
                                 )
                                 val actual = storages.quantileOrNull(p, skipNaN, method)
 
-                                withClue("$method, p=$p, skipNaN=$skipNaN of ${case1.key}, ${case2.key}: $type") {
+                                withClue("$method, p=$p, skipNaN=$skipNaN of $case: $type") {
                                     shouldBeExactly(actual, expected)
                                 }
                             }
