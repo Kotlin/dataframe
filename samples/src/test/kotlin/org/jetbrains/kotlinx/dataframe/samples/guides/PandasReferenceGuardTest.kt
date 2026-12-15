@@ -1,7 +1,9 @@
 package org.jetbrains.kotlinx.dataframe.samples.guides
 
+import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.ints.shouldBeGreaterThanOrEqual
+import io.kotest.matchers.shouldBe
 import org.junit.Test
 import java.io.File
 
@@ -16,6 +18,7 @@ import java.io.File
  * A Kotlin column is one whose header starts with `Kotlin DataFrame` or is `Write instead`. Inside it, a code span is
  * a cell when it looks like a call: it starts with `df`, `df1`, `DataFrame.`, `dataFrameOf(` or `for (`. Other spans
  * are words from a note (`by`, `B`, `89.17`) and are skipped. A cell with `...` is a template and is skipped too.
+ * A pipe inside a cell must be escaped as `\|`; an unescaped one cuts a code span, and the test fails on it.
  *
  * What this test does NOT look at: the `Notes` column, the prose and the "Rules" section, the Pandas columns, and the
  * left column of the table of names that do not exist. Those are checked by hand, by the cases of
@@ -35,19 +38,22 @@ class PandasReferenceGuardTest {
 
     private val callLike = Regex("""^(df\d?[.\s\[{]|DataFrame\.|dataFrameOf\(|for \()""")
 
+    private val unescapedPipe = Regex("""(?<!\\)\|""")
+
     private fun compact(text: String) = text.filterNot { it.isWhitespace() }
 
     private fun isKotlinColumn(header: String) = header.startsWith("Kotlin DataFrame") || header == "Write instead"
 
-    private fun kotlinCells(): List<String> {
+    private fun kotlinCells(lines: List<String> = page.readLines()): List<String> {
         val cells = mutableListOf<String>()
         var kotlinColumns: List<Int>? = null
-        for (line in page.readLines()) {
+        for (line in lines) {
             if (!line.startsWith("|")) {
                 kotlinColumns = null
                 continue
             }
-            val parts = line.trim().trim('|').split("|").map { it.trim() }
+            // A pipe inside a cell is written as `\|`: split only on unescaped pipes, then unescape.
+            val parts = line.trim().trim('|').split(unescapedPipe).map { it.trim().replace("\\|", "|") }
             if (parts.all { part -> part.all { it in "-: " } }) continue // the |---|---| line
             val columns = kotlinColumns
             if (columns == null) { // the header line
@@ -56,6 +62,8 @@ class PandasReferenceGuardTest {
             }
             for (i in columns) {
                 if (i >= parts.size) continue
+                // An odd number of backticks means a code span was cut, and its cell would be silently skipped.
+                check(parts[i].count { it == '`' } % 2 == 0) { "Unterminated code span in a Kotlin cell: $line" }
                 Regex("`([^`]+)`").findAll(parts[i]).map { it.groupValues[1] }.forEach { span ->
                     if (callLike.containsMatchIn(span) && "..." !in span) cells += span
                 }
@@ -79,6 +87,28 @@ class PandasReferenceGuardTest {
         cells.size shouldBeGreaterThanOrEqual MINIMUM_CELLS_THE_PARSER_MUST_FIND
 
         cells.filter { compact(it) !in statements }.distinct().shouldBeEmpty()
+    }
+
+    @Test
+    fun aKotlinCellWithAnEscapedPipeIsFound() {
+        // In a Markdown table a pipe inside a cell is written as `\|`; it must not split the cell.
+        val table = listOf(
+            "| Pandas | Kotlin DataFrame |",
+            "|---|---|",
+            "| `df[(df.a > 1) \\| (df.b < 2)]` | `df.filter { a > 1 \\|\\| b < 2 }` |",
+        )
+        kotlinCells(table) shouldBe listOf("df.filter { a > 1 || b < 2 }")
+    }
+
+    @Test
+    fun aKotlinCellWithAnUnterminatedCodeSpanFails() {
+        // An unescaped pipe inside code cuts the span in two; the guard must not skip such a cell quietly.
+        val table = listOf(
+            "| Pandas | Kotlin DataFrame |",
+            "|---|---|",
+            "| `df[(df.a > 1) \\| (df.b < 2)]` | `df.filter { a > 1 || b < 2 }` |",
+        )
+        shouldThrow<IllegalStateException> { kotlinCells(table) }
     }
 
     private companion object {

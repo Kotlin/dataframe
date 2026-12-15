@@ -22,8 +22,8 @@ Run two commands from the repository root after you change the guide:
 On Windows, run `.\gradlew.bat` instead of `./gradlew`, and in PowerShell put a property with a dot in quotes:
 `'-PpandasVersion=2.3.3'`.
 
-Neither check runs in CI. If one is red, or you want to add an example or a row, hand the task to a coding agent:
-everything else in this file is written for it.
+The first check also runs in CI, as part of every `build`; the second runs only when you start it. If one is red,
+or you want to add an example or a row, hand the task to a coding agent: everything else in this file is written for it.
 
 ## For an agent
 
@@ -52,8 +52,8 @@ Shared files, all in `samples/src/test/resources/`: `sales.csv` (the table), `sa
 
 ### How the two halves run
 
-The Kotlin half is part of the normal `:samples:test`. Expect 91 tests and 0 failures: 21 in `MigratingFromPandas`, 62
-in `PandasReferenceCasesTest` (one per case), 7 in `PandasReferenceClaimsTest` and 1 in `PandasReferenceGuardTest`.
+The Kotlin half is part of the normal `:samples:test`. Expect 93 tests and 0 failures: 21 in `MigratingFromPandas`, 62
+in `PandasReferenceCasesTest` (one per case), 7 in `PandasReferenceClaimsTest` and 3 in `PandasReferenceGuardTest`.
 One test is skipped: `pandasReadCsv` is `@Ignore`d on purpose, it is the line shown on the page (a path in the reader's
 own project); the real read is `pandasReadCsvResource`. `:samples:test` declares the reference page as an input, so
 editing only that page re-runs `PandasReferenceGuardTest`. Compile with warnings visible too: the files of this guide
@@ -61,9 +61,10 @@ must give **no** deprecation warning (`w:` lines), and a green build does not sa
 
 The Pandas half is `validate_pandas.py`, run by the Gradle task `:samples:runPandasValidation`. Nothing depends on that
 task (not `test`, `check` or `build`), because it needs Docker or Python with pandas, which a Kotlin CI agent may not
-have. **No CI job runs either half yet**: one would need Docker or Python, and pinned Pandas versions. The task never
-skips silently: when Docker, Python or a package is missing, it fails. Exit code 0 means everything holds. It has two
-modes:
+have. **No CI job runs the Pandas half yet**: one would need Docker or Python, and pinned Pandas versions. The Kotlin
+half does run in CI: it is part of `:samples:test`, so every `build` runs it, and so does the Preview Generated Code
+workflow (`korro` depends on `test`). The task never skips silently: when Docker, Python or a package is missing, it
+fails. Exit code 0 means everything holds. It has two modes:
 
 - **`-PpandasDocker`** starts a container of `-PpandasImage` (default `python:3.12-slim`) that sees the repository
   read-only, installs the packages of `requirements.txt` in it (with pandas pinned to `-PpandasVersion` when that is

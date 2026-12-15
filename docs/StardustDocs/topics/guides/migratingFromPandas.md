@@ -27,8 +27,9 @@ It has two parts:
 ## Set up
 
 Add the library and the [compiler plugin](Compiler-Plugin.md) to a Gradle or Maven project: see [Setup](Setup.md).
-The plugin follows the schema of every dataframe as you write, so in a plain Kotlin file columns are typed
-properties (`df.revenue`), with completion and compile-time checks.
+The plugin follows the schema of every dataframe built in your code, so in a plain Kotlin file its columns are
+typed properties (`df.revenue`), with completion and compile-time checks. A frame read from a file is the exception:
+see [Read a file](#read-a-file).
 
 ## Five ideas to take with you
 
@@ -114,6 +115,9 @@ val df = DataFrame.readCsv("sales.csv")
 </tabs>
 
 An empty cell becomes `null`, and the column type becomes nullable (`discount: Double?`).
+The compiler plugin does not know the schema of a file, so `df.revenue` does not compile on this frame yet.
+Declare the schema as a `@DataSchema` interface and call `df.cast<Schema>()`, or read a column by name and type:
+`"revenue"<Int>()`. See [schemas](schemas.md).
 Other file formats are read with `readJson`, `readExcel`, `readArrowFeather` and `readParquet`. See [Read](read.md).
 
 ### Filter rows

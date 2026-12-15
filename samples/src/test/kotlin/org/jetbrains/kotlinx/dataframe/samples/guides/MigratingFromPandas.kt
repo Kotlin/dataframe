@@ -101,6 +101,8 @@ class MigratingFromPandas : DataFrameSampleHelper("migratingFromPandas", "guides
         df.schema().toString() shouldBe
             "region: String\nproduct: String\nyear: Int\nrevenue: Int\ncost: Int\ndiscount: Double?"
         df.cast<Sales>().count { discount == null } shouldBe 2 // empty CSV cell -> null
+        // the page: without a schema, a column of a frame read from a file is read by name and type
+        df.filter { "revenue"<Int>() > 100 }.rowsCount() shouldBe 3
         // the file holds exactly the table that `df` creates in code (validate_pandas.py checks the Pandas side)
         for (name in this.df.columnNames()) df[name].toList() shouldBe this.df[name].toList()
     }
