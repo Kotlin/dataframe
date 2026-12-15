@@ -484,91 +484,75 @@ internal fun List<NumberColumnStorage<*>>.quantileOrNull(
 ): Number? {
     check(p in 0.0..1.0) { "Quantile must be in range [0, 1]" }
     return when (method) {
-        is QuantileEstimationMethod.Interpolating -> interpolatedQuantileOrNull(p, skipNaN, method)
-        is QuantileEstimationMethod.Selecting -> selectedQuantileOrNull(p, skipNaN, method)
-    }
-}
+        is QuantileEstimationMethod.Interpolating -> {
+            val values = nonNullDoubles()
+            when {
+                !skipNaN && values.any { it.isNaN() } -> Double.NaN
 
-/** [quantileOrNull] with an interpolating [method]: interpolated between the values as [Double]s. */
-private fun List<NumberColumnStorage<*>>.interpolatedQuantileOrNull(
-    p: Double,
-    skipNaN: Boolean,
-    method: QuantileEstimationMethod.Interpolating,
-): Number? =
-    quantileOfDoublesOrNull(skipNaN, nan = Double.NaN) { values ->
-        method.quantile(p, values.size) { k -> values.quickSelect(k) }
-    }
+                else -> {
+                    val valuesWithoutNaN = values.withoutNaN()
+                    when (valuesWithoutNaN.size) {
+                        0 -> null
 
-/**
- * [quantileOrNull] with a selecting [method]: one of the values, as a number of their type,
- * so they must all be of the same type.
- */
-private fun List<NumberColumnStorage<*>>.selectedQuantileOrNull(
-    p: Double,
-    skipNaN: Boolean,
-    method: QuantileEstimationMethod.Selecting,
-): Number? {
-    val valueClasses = map { it.valueClass }.distinct()
-    require(valueClasses.size <= 1) {
-        "Cannot select the quantile of values of different types with estimation method $method."
-    }
-    return when (val valueClass = valueClasses.singleOrNull()) {
-        // no storages
-        null -> null
+                        1 -> valuesWithoutNaN.single()
 
-        // Floats convert to Doubles and back exactly, and compare the same
-        Double::class, Float::class ->
-            quantileOfDoublesOrNull(skipNaN, nan = Double.NaN.toNumberOf(valueClass)) { values ->
-                values.quickSelect(method.indexOfQuantile(p, values.size)).toNumberOf(valueClass)
+                        else ->
+                            method
+                                .quantile(p, valuesWithoutNaN.size) { k -> valuesWithoutNaN.quickSelect(k) }
+                    }
+                }
             }
+        }
 
-        // integers are selected as Longs, as Doubles can't represent all Longs
-        else -> {
-            val values = nonNullLongs()
-            quantileByValueCount(values.size, singleValue = { values.single().toDouble() }) {
-                values.quickSelect(method.indexOfQuantile(p, values.size)).toNumberOf(valueClass)
+        is QuantileEstimationMethod.Selecting -> {
+            val numberTypes = this.map { it.valueClass }.distinct()
+            require(numberTypes.size <= 1) {
+                "Cannot select the quantile of values of different types with estimation method $method."
+            }
+            when (val numberType = numberTypes.singleOrNull()) {
+                // no storages
+                null -> null
+
+                // Floats convert to Doubles and back exactly, and compare the same
+                Double::class, Float::class -> {
+                    val values = nonNullDoubles()
+                    when {
+                        !skipNaN && values.any { it.isNaN() } -> Double.NaN.toNumberOf(numberType)
+
+                        else -> {
+                            val valuesWithoutNaN = values.withoutNaN()
+                            when (valuesWithoutNaN.size) {
+                                0 -> null
+
+                                1 -> valuesWithoutNaN.single()
+
+                                else ->
+                                    valuesWithoutNaN
+                                        .quickSelect(method.indexOfQuantile(p, valuesWithoutNaN.size))
+                                        .toNumberOf(numberType)
+                            }
+                        }
+                    }
+                }
+
+                // integers are selected as Longs, as Doubles can't represent all Longs
+                else -> {
+                    val values = nonNullLongs()
+                    when (values.size) {
+                        0 -> null
+
+                        1 -> values.single().toDouble()
+
+                        else ->
+                            values
+                                .quickSelect(method.indexOfQuantile(p, values.size))
+                                .toNumberOf(numberType)
+                    }
+                }
             }
         }
     }
 }
-
-/**
- * The quantile of the values as [Double]s, like [Sequence.quantileOrNull] gives it for floating point numbers:
- * [nan] if a value is `NaN`, unless [skipNaN], which leaves out `NaN` values.
- * The quantile of the other values is given by [quantileByValueCount] and [quantileOfMultipleValues].
- */
-private inline fun List<NumberColumnStorage<*>>.quantileOfDoublesOrNull(
-    skipNaN: Boolean,
-    nan: Number,
-    quantileOfMultipleValues: (values: DoubleArray) -> Number,
-): Number? {
-    val values = nonNullDoubles()
-    return when {
-        !skipNaN && values.any { it.isNaN() } -> nan
-
-        else -> {
-            val valuesWithoutNaN = values.withoutNaN()
-            quantileByValueCount(valuesWithoutNaN.size, singleValue = { valuesWithoutNaN.single() }) {
-                quantileOfMultipleValues(valuesWithoutNaN)
-            }
-        }
-    }
-}
-
-/**
- * The quantile of [valueCount] values, like [Sequence.quantileOrNull] gives it: `null` without values,
- * the [singleValue] as a [Double], else the quantile of the [multipleValues].
- */
-private inline fun quantileByValueCount(
-    valueCount: Int,
-    singleValue: () -> Double,
-    multipleValues: () -> Number,
-): Number? =
-    when (valueCount) {
-        0 -> null
-        1 -> singleValue()
-        else -> multipleValues()
-    }
 
 /** The number of values that are not `null`. */
 private val List<NumberColumnStorage<*>>.nonNullCount: Int
