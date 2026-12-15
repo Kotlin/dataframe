@@ -18,11 +18,12 @@ import org.jetbrains.kotlinx.dataframe.documentation.DocumentationUrls
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import org.jetbrains.kotlinx.dataframe.documentation.LineBreak
 import org.jetbrains.kotlinx.dataframe.documentation.NA
-import org.jetbrains.kotlinx.dataframe.documentation.NaN
+import org.jetbrains.kotlinx.dataframe.documentation.`NaN`
 import org.jetbrains.kotlinx.dataframe.documentation.SelectingColumns
 import org.jetbrains.kotlinx.dataframe.get
 import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IndexPredicate
 import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.rowIndicesWhere
 import org.jetbrains.kotlinx.dataframe.typeClass
@@ -149,29 +150,29 @@ internal inline val AnyCol.canHaveNaN: Boolean get() = typeClass.let { it == Dou
 // region missing values by index, without boxing primitive values
 
 /** Tests whether the value at an index of this column is `null`, like `this[index] == null`. */
-private fun AnyCol.isNullAt(): (index: Int) -> Boolean =
+private fun AnyCol.isNullAt(): IndexPredicate =
     when (val values = values()) {
-        is PrimitiveColumnStorage<*> -> values::isNull
-        else -> { index -> this[index] == null }
+        is PrimitiveColumnStorage<*> -> IndexPredicate(values::isNull)
+        else -> IndexPredicate { index -> this[index] == null }
     }
 
 /** Tests whether the value at an index of this column is [`NaN`][NaN], like `this[index].isNaN`. */
-private fun AnyCol.isNaNAt(): (index: Int) -> Boolean =
+private fun AnyCol.isNaNAt(): IndexPredicate =
     when (val values = values()) {
-        is DoubleColumnStorage -> { index -> !values.isNull(index) && values.getDouble(index).isNaN() }
-        is FloatColumnStorage -> { index -> !values.isNull(index) && values.getFloat(index).isNaN() }
-        is PrimitiveColumnStorage<*> -> { _ -> false }
-        else -> { index -> this[index].isNaN }
+        is DoubleColumnStorage -> IndexPredicate { index -> !values.isNull(index) && values.getDouble(index).isNaN() }
+        is FloatColumnStorage -> IndexPredicate { index -> !values.isNull(index) && values.getFloat(index).isNaN() }
+        is PrimitiveColumnStorage<*> -> IndexPredicate { false }
+        else -> IndexPredicate { index -> this[index].isNaN }
     }
 
 /** Tests whether the value at an index of this column is [`NA`][NA], like `this[index].isNA`. */
-private fun AnyCol.isNAAt(): (index: Int) -> Boolean =
+private fun AnyCol.isNAAt(): IndexPredicate =
     when (val values = values()) {
         is PrimitiveColumnStorage<*> -> isNaNAt().let { isNaN ->
-            { index -> values.isNull(index) || isNaN(index) }
+            IndexPredicate { index -> values.isNull(index) || isNaN(index) }
         }
 
-        else -> { index -> this[index].isNA }
+        else -> IndexPredicate { index -> this[index].isNA }
     }
 
 /**
@@ -181,9 +182,9 @@ private fun AnyCol.isNAAt(): (index: Int) -> Boolean =
 private inline fun <T> DataFrame<T>.dropMissing(
     columns: List<AnyCol>,
     whereAll: Boolean,
-    isMissing: (AnyCol) -> ((index: Int) -> Boolean),
+    isMissing: (AnyCol) -> IndexPredicate,
 ): DataFrame<T> {
-    val tests = columns.map(isMissing)
+    val tests = columns.map(isMissing).toTypedArray()
     val kept = rowIndicesWhere(rowsCount()) { index ->
         if (whereAll) tests.any { !it(index) } else tests.none { it(index) }
     }
@@ -191,7 +192,7 @@ private inline fun <T> DataFrame<T>.dropMissing(
 }
 
 /** Like [filter][DataColumn.filter] of the values for which [isMissing] doesn't hold. */
-private fun <T> DataColumn<T>.dropMissing(isMissing: (index: Int) -> Boolean): DataColumn<T> =
+private fun <T> DataColumn<T>.dropMissing(isMissing: IndexPredicate): DataColumn<T> =
     get(rowIndicesWhere(size()) { !isMissing(it) })
 
 // endregion
