@@ -152,27 +152,27 @@ internal inline val AnyCol.canHaveNaN: Boolean get() = typeClass.let { it == Dou
 /** Tests whether the value at an index of this column is `null`, like `this[index] == null`. */
 private fun AnyCol.isNullAt(): IndexPredicate =
     when (val values = values()) {
-        is PrimitiveColumnStorage<*> -> values::isNull
-        else -> { index: Int -> this[index] == null }
+        is PrimitiveColumnStorage<*> -> IndexPredicate(values::isNull)
+        else -> IndexPredicate { index -> this[index] == null }
     }
 
 /** Tests whether the value at an index of this column is [`NaN`][NaN], like `this[index].isNaN`. */
 private fun AnyCol.isNaNAt(): IndexPredicate =
     when (val values = values()) {
-        is DoubleColumnStorage -> { index: Int -> !values.isNull(index) && values.getDouble(index).isNaN() }
-        is FloatColumnStorage -> { index: Int -> !values.isNull(index) && values.getFloat(index).isNaN() }
-        is PrimitiveColumnStorage<*> -> { _: Int -> false }
-        else -> { index: Int -> this[index].isNaN }
+        is DoubleColumnStorage -> IndexPredicate { index -> !values.isNull(index) && values.getDouble(index).isNaN() }
+        is FloatColumnStorage -> IndexPredicate { index -> !values.isNull(index) && values.getFloat(index).isNaN() }
+        is PrimitiveColumnStorage<*> -> IndexPredicate { false }
+        else -> IndexPredicate { index -> this[index].isNaN }
     }
 
 /** Tests whether the value at an index of this column is [`NA`][NA], like `this[index].isNA`. */
 private fun AnyCol.isNAAt(): IndexPredicate =
     when (val values = values()) {
         is PrimitiveColumnStorage<*> -> isNaNAt().let { isNaN ->
-            { index: Int -> values.isNull(index) || isNaN(index) }
+            IndexPredicate { index -> values.isNull(index) || isNaN(index) }
         }
 
-        else -> { index: Int -> this[index].isNA }
+        else -> IndexPredicate { index -> this[index].isNA }
     }
 
 /**
@@ -192,7 +192,7 @@ private inline fun <T> DataFrame<T>.dropMissing(
 }
 
 /** Like [filter][DataColumn.filter] of the values for which [isMissing] doesn't hold. */
-private inline fun <T> DataColumn<T>.dropMissing(isMissing: IndexPredicate): DataColumn<T> =
+private fun <T> DataColumn<T>.dropMissing(isMissing: IndexPredicate): DataColumn<T> =
     get(rowIndicesWhere(size()) { !isMissing(it) })
 
 // endregion

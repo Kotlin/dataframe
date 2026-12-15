@@ -156,12 +156,20 @@ internal class RowIndices(
     override fun get(index: Int): Int = array[index]
 }
 
-/** Tests the value at an index, without boxing the index. */
-internal typealias IndexPredicate = (index: Int) -> Boolean
+/**
+ * Tests the value at an index, without boxing the index.
+ *
+ * A `fun interface` rather than a function type: a function type is called through the generic
+ * `Function1.invoke(Any?)`, which boxes the index, wherever the predicate is a value instead of a lambda
+ * passed to an inline function.
+ */
+internal fun interface IndexPredicate {
+    operator fun invoke(index: Int): Boolean
+}
 
 /** The indices of `0..<size` for which [predicate] holds, in order. */
 @PublishedApi
-internal inline fun rowIndicesWhere(size: Int, predicate: IndexPredicate): RowIndices {
+internal inline fun rowIndicesWhere(size: Int, predicate: (index: Int) -> Boolean): RowIndices {
     val indices = IntArray(size)
     var count = 0
     for (i in 0..<size) if (predicate(i)) indices[count++] = i
