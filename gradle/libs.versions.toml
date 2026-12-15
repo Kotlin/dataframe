@@ -1,7 +1,7 @@
 [versions]
 kotlinJupyter = "0.19.0-958"
 
-ktlint-gradle = "15.0.0"
+ktlint-gradle = "15.0.1"
 ktlint = "2.0.0"
 
 kotlin = "2.5.0"
@@ -11,7 +11,7 @@ kotlinpoet = "2.4.0"
 # After changing it, run `./gradlew updateDaemonJvm` and commit the regenerated properties file.
 gradle-jdk = "21"
 
-dokka = "2.3.0"
+dokka = "2.3.1"
 libsPublisher = "2.2.0-rc3-dev-59"
 
 # Latest release version of DataFrame, used in examples
@@ -24,7 +24,7 @@ typesafe-conventions = "0.12.2" # manually sync with /build-logic/settings.gradl
 maven-invoker = "3.3.0"
 maven-wrapper = "3.3.4"
 maven = "3.9.11"
-maven-surefire = "3.6.1"
+maven-surefire = "3.7.0"
 binaryCompatibilityValidator = "0.18.2"
 deephavenCsv = "0.19.0"
 fastDoubleParser = "2.0.1"
@@ -42,7 +42,7 @@ h2db = "2.5.252"
 mssql = "13.6.3.jre11"
 mysql = "26.10.0"
 postgresql = "42.7.15"
-sqlite = "3.54.1.0"
+sqlite = "3.55.0.0"
 kotlinDatetime = "0.8.0-0.6.x-compat"
 openapi = "2.1.49"
 kotlinLogging = "8.0.7"
@@ -90,7 +90,7 @@ jts = "1.20.0"
 kandy = "0.8.6"
 kotlin-dl = "0.5.2"
 
-exposed = "1.6.1"
+exposed = "1.6.2"
 hibernate = "7.4.18.Final"
 
 # check the versions down in the [libraries] section too!
