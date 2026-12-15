@@ -26,8 +26,8 @@ If a Pandas call is not in the tables below, do not invent a name — look it up
 1. **Never mutate.** No `df["x"] = ...`, no `inplace`. Every operation returns a new `DataFrame`; assign the
    result to a new `val`.
 2. **Row lambdas read columns as properties** — `df.filter { revenue > 100 }`. Properties come from the compiler
-   plugin or a Kotlin Notebook (`%use dataframe`): they know the schema of a frame built or read in the same code.
-   Without them, read a column by name and type inside the row lambda: `"revenue"<Int>()`. A frame of unknown
+   plugin: it knows the schema of a frame built in the same code.
+   Without it, read a column by name and type inside the row lambda: `"revenue"<Int>()`. A frame of unknown
    schema, for example one read from a file, gets one with `cast<Schema>()` to a `@DataSchema` interface.
 3. **Key columns are positional arguments, not named ones.** `df.join(other, "id")`, not `join(other, by = "id")`
    and not `merge(on = ...)`.
@@ -40,14 +40,14 @@ If a Pandas call is not in the tables below, do not invent a name — look it up
    another aggregation, or its groups taken back with `concat()` or `into(...)`.
 8. **Prefer the current names.** `readCsv` / `writeCsv` / `readJson` / `writeJson` (CamelCase). The old
    `readCSV` / `writeCSV` still compile with a deprecation warning; `readJSON` / `writeJSON` do not exist.
-9. **Imports.** In a notebook `%use dataframe` imports everything. In a project import the functions you use,
-   for example `org.jetbrains.kotlinx.dataframe.api.filter` and `org.jetbrains.kotlinx.dataframe.io.readCsv`.
+9. **Imports.** Import the functions you use, for example `org.jetbrains.kotlinx.dataframe.api.filter` and
+   `org.jetbrains.kotlinx.dataframe.io.readCsv`.
 
 ## Create, read, write
 
 | Pandas                                  | Kotlin DataFrame                                                    | Notes                                              |
 |-----------------------------------------|---------------------------------------------------------------------|----------------------------------------------------|
-| `pd.DataFrame({"a": [1, 2]})`           | `dataFrameOf("a" to listOf(1, 2))`                                  | With the plugin or a notebook the schema is inferred; `cast<Schema>()` is for frames of unknown schema. |
+| `pd.DataFrame({"a": [1, 2]})`           | `dataFrameOf("a" to listOf(1, 2))`                                  | With the compiler plugin the schema is inferred; `cast<Schema>()` is for frames of unknown schema. |
 | `pd.read_csv(path)`                     | `DataFrame.readCsv(path)`                                           | Empty cell → `null`. Single letters → `Char`.      |
 | `pd.read_json(path)`                    | `DataFrame.readJson(path)`                                          |                                                    |
 | `pd.read_feather(path)`                 | `DataFrame.readArrowFeather(path)`                                  | `readArrow` takes an `ArrowReader`, not a path.    |

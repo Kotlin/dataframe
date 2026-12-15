@@ -26,15 +26,9 @@ It has two parts:
 
 ## Set up
 
-The quickest start is a [Kotlin Notebook](SetupKotlinNotebook.md#integrate-kotlin-dataframe).
-It is like Jupyter, but inside IntelliJ IDEA. Run this in a cell:
-
-```text
-%use dataframe
-```
-
-In a Gradle or Maven project, add the library and, for type-safe columns, the compiler plugin.
-See [Setup](Setup.md) and [Compiler plugin](Compiler-Plugin.md).
+Add the library and the [compiler plugin](Compiler-Plugin.md) to a Gradle or Maven project: see [Setup](Setup.md).
+The plugin follows the schema of every dataframe as you write, so in a plain Kotlin file columns are typed
+properties (`df.revenue`), with completion and compile-time checks.
 
 ## Five ideas to take with you
 
