@@ -9,10 +9,6 @@ plugins {
 
 caupain {
     showVersionReferences = true
-    repositories {
-        libraries = libraries.get()
-            .filterNot { it.url == "https://redirector.kotlinlang.org/maven/bootstrap" }
-    }
     outputs {
         markdown { enabled = true }
     }
@@ -23,6 +19,11 @@ caupain {
 }
 
 tasks.withType<DependenciesUpdateTask> {
+    repositories.set(
+        caupain.repositories.libraries.map { repositories ->
+            repositories.filterNot { it.url == "https://redirector.kotlinlang.org/maven/bootstrap" }
+        },
+    )
     selectIf {
         StabilityLevelPolicy.select(dependency, currentVersion, updatedVersion) &&
             !updatedVersion.text.matches("^.*-preview([0-9]+)?$".toRegex())
