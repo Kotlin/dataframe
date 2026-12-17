@@ -13,6 +13,10 @@ plugins {
 
 val repoRootDir = findRootDir()
 
+dependencies {
+    dokkaHtmlPlugin(libs.dokka.versioning.plugin)
+}
+
 dokka {
     dokkaSourceSets.configureEach {
         documentedVisibilities(Public, Protected, Internal, Package)
@@ -29,5 +33,9 @@ dokka {
             "<a href=\"https://twitter.com/KotlinForData\">X</a>",
             "<a href=\"https://www.youtube.com/@Kotlin\">YouTube</a>",
         ).joinToString(" | ")
+    }
+    pluginsConfiguration.versioning {
+        // TODO Issue #2265
+        version = libs.versions.dataframe.get()
     }
 }
