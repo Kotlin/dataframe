@@ -46,6 +46,11 @@ benchmark {
     targets {
         register("test")
     }
+    configurations {
+        register("oneBillionRowChallenge") {
+            include("OneBillionRowChallengeBenchmark")
+        }
+    }
 }
 
 kotlinPublications {

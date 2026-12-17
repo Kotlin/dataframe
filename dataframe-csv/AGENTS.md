@@ -45,5 +45,9 @@ docs there, not in each function.
 - `src/test/kotlin/.../io/DelimCsvTsvTests.kt` is the main test; fixtures (various encodings, BOMs, gzip, zip, locales)
   live in `src/test/resources/`.
 - `kotlinx.benchmark` is configured (`benchmark { targets { register("test") } }`); `BenchmarkTest.kt` holds read
-  benchmarks.
+  benchmarks. `OneBillionRowChallengeBenchmark.kt` runs [the One Billion Row Challenge](https://1brc.dev) with 1M and
+  10M rows: reading, the min/mean/max per station, and both. `OneBillionRowChallenge.kt` holds the generator (same
+  stations, distribution and format as the challenge's `CreateMeasurements`, seeded), the DataFrame solution, and a
+  plain-Kotlin solution that `OneBillionRowChallengeTest` compares it with. Run it alone with
+  `./gradlew dataframe-csv:testOneBillionRowChallengeBenchmark`.
 - Run just this module: `./gradlew dataframe-csv:test` (add `-Pkotlin.dataframe.debug=true` to match CI checks).
