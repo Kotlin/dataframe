@@ -9,19 +9,24 @@ import org.jetbrains.kotlinx.dataframe.api.cast
 import org.jetbrains.kotlinx.dataframe.api.filter
 import org.jetbrains.kotlinx.dataframe.api.select
 import org.jetbrains.kotlinx.dataframe.io.aliasesNameColumns
+import org.jetbrains.kotlinx.dataframe.io.db.PostgreSql
+import org.jetbrains.kotlinx.dataframe.io.db.TableColumnMetadata
 import org.jetbrains.kotlinx.dataframe.io.inferNullability
 import org.jetbrains.kotlinx.dataframe.io.readAllSqlTables
 import org.jetbrains.kotlinx.dataframe.io.readSqlQuery
 import org.jetbrains.kotlinx.dataframe.io.readSqlTable
+import org.jetbrains.kotlinx.dataframe.schema.ColumnSchema
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
 import org.junit.AfterClass
 import org.junit.BeforeClass
 import org.junit.Test
+import java.lang.reflect.Proxy
 import java.math.BigDecimal
 import java.sql.Connection
 import java.sql.DriverManager
 import java.sql.SQLException
 import java.sql.Time
+import java.sql.Types
 import java.time.OffsetDateTime
 import java.time.OffsetTime
 import java.util.Date
@@ -397,6 +402,72 @@ class PostgresH2Test {
         } finally {
             connection.createStatement().use { st -> st.execute("DROP TABLE IF EXISTS json_type") }
         }
+    }
+
+    @Test
+    fun `NULL values in SQL ARRAY column preserve row alignment`() {
+        try {
+            connection.createStatement().use { st ->
+                st.execute("DROP TABLE IF EXISTS nullable_arrays")
+                st.execute("CREATE TABLE nullable_arrays(id INT, ia INT ARRAY, all_null INT ARRAY)")
+                st.execute(
+                    "INSERT INTO nullable_arrays VALUES " +
+                        "(1, ARRAY[1, 2], NULL), (2, NULL, NULL), (3, ARRAY[3], NULL)",
+                )
+            }
+
+            val df = DataFrame.readSqlTable(connection, "nullable_arrays")
+
+            df.rowsCount() shouldBe 3
+            df["ia"].type() shouldBe typeOf<Array<*>?>()
+            df["ia"][0] shouldBe arrayOf(1, 2)
+            df["ia"][1] shouldBe null
+            df["ia"][2] shouldBe arrayOf(3)
+            df["all_null"].type() shouldBe typeOf<Array<*>?>()
+            df["all_null"][0] shouldBe null
+            df["all_null"][1] shouldBe null
+            df["all_null"][2] shouldBe null
+
+            val dfNoInfer = DataFrame.readSqlTable(connection, "nullable_arrays", inferNullability = false)
+            dfNoInfer.rowsCount() shouldBe 3
+            dfNoInfer["ia"].type() shouldBe typeOf<Array<*>?>()
+            dfNoInfer["ia"][1] shouldBe null
+        } finally {
+            connection.createStatement().use { st -> st.execute("DROP TABLE IF EXISTS nullable_arrays") }
+        }
+    }
+
+    @Test
+    fun `NULL values in typed SQL ARRAY column preserve row alignment`() {
+        fun sqlArrayOf(values: Array<Int>): java.sql.Array =
+            Proxy.newProxyInstance(
+                java.sql.Array::class.java.classLoader,
+                arrayOf(java.sql.Array::class.java),
+            ) { _, method, _ ->
+                if (method.name == "getArray") values else null
+            } as java.sql.Array
+
+        val metadata = TableColumnMetadata(
+            name = "ia",
+            sqlTypeName = "_int4",
+            jdbcType = Types.ARRAY,
+            size = Int.MAX_VALUE,
+            javaClassName = "java.sql.Array",
+            isNullable = true,
+        )
+        val column = PostgreSql.buildDataColumn<Any?, Array<*>?>(
+            name = "ia",
+            values = listOf(sqlArrayOf(arrayOf(1, 2)), null, sqlArrayOf(arrayOf(3))),
+            tableColumnMetadata = metadata,
+            targetColumnSchema = ColumnSchema.Value(typeOf<Array<*>?>()),
+            inferNullability = true,
+        )
+
+        column.size() shouldBe 3
+        column.type() shouldBe typeOf<Array<*>?>()
+        column[0] shouldBe arrayOf(1, 2)
+        column[1] shouldBe null
+        column[2] shouldBe arrayOf(3)
     }
 
     @Test
