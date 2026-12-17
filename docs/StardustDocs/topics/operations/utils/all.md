@@ -58,7 +58,7 @@ Output:
 false
 ```
 
-Check if all persons have `age` greater or equal to 15:
+Check if all persons have a name starting with an uppercase letter and `age` greater than or equal to 15:
 
 <!---FUN notebook_test_all_5-->
 

@@ -98,7 +98,7 @@ private typealias SetInsertOperationArg = Nothing
  * ### Examples:
  * ```kotlin
  * // Insert a new column "age" under the column group with path ("info", "personal").
- * df.insert(age).under(pathOf("info", "personal"))
+ * df.insert(age).under { pathOf("info", "personal") }
  *
  * // Insert a new column "count" after the column "url".
  * df.insert(count).after { url }

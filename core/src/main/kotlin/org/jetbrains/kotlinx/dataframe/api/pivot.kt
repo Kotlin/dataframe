@@ -462,7 +462,7 @@ public fun <T> DataFrame<T>.pivot(inward: Boolean? = null, columns: PivotColumns
  * df.pivot("city", "lastName")
  * ```
  * @include [PivotDocs.InwardKDocs]
- * @param columns The [Column Names][String] that defines which columns are used
+ * @param columns The [Column Names][String] that define which columns are used
  * as keys for pivoting.
  * @return A new [Pivot] containing the unique values of the selected column as new columns
  * (or as [column groups][ColumnGroup] for multiple key columns),
@@ -563,7 +563,7 @@ public fun <T> DataFrame<T>.pivotMatches(inward: Boolean = true, columns: PivotC
  * ```
  *
  * @include [PivotDocs.InwardKDocs]
- * @param [columns] The [Column Names][String] that defines which columns are used as [pivot] keys for the operation.
+ * @param [columns] The [Column Names][String] that define which columns are used as [pivot] keys for the operation.
  * @return A new [DataFrame] representing a Boolean presence matrix — with grouping key columns as rows,
  *         pivot key values as columns, and `true`/`false` cells indicating existing combinations.
  */
@@ -660,7 +660,7 @@ public fun <T> DataFrame<T>.pivotCounts(inward: Boolean = true, columns: PivotCo
  * ```
  *
  * @include [PivotDocs.InwardKDocs]
- * @param [columns] The [Column Names][String] that defines which columns are used as [pivot] keys for the operation.
+ * @param [columns] The [Column Names][String] that define which columns are used as [pivot] keys for the operation.
  * @return A new [DataFrame] representing a counting matrix — with grouping key columns as rows,
  *         pivot key values as columns, and the number of rows with the corresponding combinations in the cells.
  */
@@ -726,7 +726,7 @@ public fun <G> GroupBy<*, G>.pivot(vararg columns: ColumnReference<*>, inward: B
  * @include [CommonPivotForGroupByDocs]
  * @include [SelectingColumns.ColumnsSelectionDsl.ColumnsSelectionDslWithExample] {@include [SetPivotOperationArg] {@set [SelectingColumns.RECEIVER] <code>`gb`</code>}}
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param [columns] The [Column names][String] that defines which columns are pivoted.
+ * @param [columns] The [Column names][String] that define which columns are pivoted.
  * @return A new [PivotGroupBy] that preserves the original [groupBy] key columns
  * and pivots the provided columns.
  */
@@ -803,7 +803,7 @@ public fun <G> GroupBy<*, G>.pivotMatches(inward: Boolean = true, columns: Pivot
  * ```
  *
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param [columns] The [Column Names][String] that defines which columns are used as [pivot] keys for the operation.
+ * @param [columns] The [Column Names][String] that define which columns are used as [pivot] keys for the operation.
  * @return A new [DataFrame] representing a Boolean presence matrix — with grouping key columns as rows,
  *         pivot key values as columns, and `true`/`false` cells indicating existing combinations.
  */
@@ -884,7 +884,7 @@ public fun <G> GroupBy<*, G>.pivotCounts(inward: Boolean = true, columns: PivotC
  * ```
  *
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param [columns] The [Column Names][String] that defines which columns are used as [pivot] keys for the operation.
+ * @param [columns] The [Column Names][String] that define which columns are used as [pivot] keys for the operation.
  * @return A new [DataFrame] representing a counting matrix — with grouping key columns as rows,
  *         pivot key values as columns, and the number of rows with the corresponding combinations in the cells.
  */
@@ -1006,7 +1006,7 @@ public fun <T> AggregateGroupedDsl<T>.pivot(
  * ```
  *
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param [columns] The [Column Names][String] that defines which columns are used as [pivot] keys for the operation.
+ * @param [columns] The [Column Names][String] that define which columns are used as [pivot] keys for the operation.
  * @return A [PivotGroupBy] for further [aggregations][PivotGroupByDocs.Aggregation].
  */
 public fun <T> AggregateGroupedDsl<T>.pivot(vararg columns: String, inward: Boolean = true): PivotGroupBy<T> =
@@ -1089,7 +1089,7 @@ public fun <T> AggregateGroupedDsl<T>.pivotMatches(
  * ```
  *
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param columns The [Column Names][String] that defines which columns are used
+ * @param columns The [Column Names][String] that define which columns are used
  * as keys for pivoting and in which order.
  * @return A new [DataFrame] representing a Boolean presence matrix — with grouping key columns as rows,
  * pivot key values as columns, and `true`/`false` cells indicating existing combinations.
@@ -1168,14 +1168,14 @@ public fun <T> AggregateGroupedDsl<T>.pivotCounts(
  * ### Example
  * ```kotlin
  * df.groupBy("firstName").aggregate {
- *     // Compute number of for all unique values of "city"
+ *     // Compute number of matching rows for all unique values of "city"
  *     // across all "firstName" key values and adds it to the aggregation result
  *     pivotCounts("city")
  * }
  * ```
  *
  * @include [PivotDocs.InwardKDocsForGrouped]
- * @param columns The [Column Names][String] that defines which columns are used
+ * @param columns The [Column Names][String] that define which columns are used
  * as keys for pivoting and in which order.
  * @return A new [DataFrame] representing a counting matrix — with grouping key columns as rows,
  * pivot key values as columns, and the number of rows with the corresponding combinations in the cells.
