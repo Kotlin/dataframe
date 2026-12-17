@@ -9,6 +9,8 @@ import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
+import io.kotest.matchers.types.shouldBeSameInstanceAs
+import io.kotest.matchers.types.shouldNotBeSameInstanceAs
 import kotlinx.datetime.LocalDateTime
 import org.intellij.lang.annotations.Language
 import org.jetbrains.kotlinx.dataframe.DataFrame
@@ -30,6 +32,7 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.CharColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.io.ColumnSink
 import org.jetbrains.kotlinx.dataframe.impl.io.FastDoubleParser
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
 import org.junit.After
@@ -39,6 +42,8 @@ import java.io.File
 import java.io.StringWriter
 import java.math.BigDecimal
 import java.net.URL
+import java.util.Collections
+import java.util.IdentityHashMap
 import java.util.Locale
 import java.util.zip.GZIPInputStream
 import kotlin.reflect.KClass
@@ -700,6 +705,33 @@ class DelimCsvTsvTests {
         df["nullableInt"].type() shouldBe typeOf<Int?>()
         df["nullableInt"].values() shouldBe listOf(1, null)
         df["nullableInt"].values().shouldBeInstanceOf<IntColumnStorage>()
+    }
+
+    @Test
+    fun `equal strings are read as the same instance`() {
+        val values = List(100_000) { listOf("a", "bb", null, "ccc")[it % 4] }
+        val csv = values.joinToString("\n", prefix = "string\n") { it ?: "" }
+
+        for (parseParallel in listOf(false, true)) {
+            val column = DataFrame.readCsvStr(csv, parseParallel = parseParallel)["string"]
+            column.values() shouldBe values
+            val instances = Collections.newSetFromMap(IdentityHashMap<Any?, Boolean>())
+            instances.addAll(column.values())
+            instances.size shouldBe 4 // "a", "bb", null, "ccc"
+        }
+    }
+
+    @Test
+    fun `strings are not deduplicated beyond the max number of distinct strings`() {
+        // "a", then more distinct strings than are deduplicated, then "a" again
+        val values =
+            listOf("a", "a") + List(ColumnSink.MAX_DISTINCT_STRINGS_TO_DEDUPLICATE) { "s$it" } + listOf("a", "a")
+        val csv = values.joinToString("\n", prefix = "string\n")
+
+        val strings = DataFrame.readCsvStr(csv)["string"].values().toList()
+        strings shouldBe values
+        strings[0] shouldBeSameInstanceAs strings[1]
+        strings[values.lastIndex - 1] shouldNotBeSameInstanceAs strings[values.lastIndex]
     }
 
     @Test

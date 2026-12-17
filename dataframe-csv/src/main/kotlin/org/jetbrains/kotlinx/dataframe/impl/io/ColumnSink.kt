@@ -46,6 +46,9 @@ internal interface SinkSource<T : Any> :
  * [toColumnStorage] turns the values into the storage of a column with a single copy:
  * primitive storage, with the positions of the `null` values (if any) in a [NullMask].
  *
+ * Deephaven creates a new [String] for every cell, so [STRING] values are deduplicated as they are written:
+ * equal strings become the same instance, see [deduplicateStrings].
+ *
  * The implementation is based on [Writing Your Own Data Sinks](https://github.com/deephaven/deephaven-csv/blob/main/ADVANCED.md).
  */
 @Suppress("UNCHECKED_CAST")
@@ -71,6 +74,14 @@ internal class ColumnSink(val columnIndex: Int, val dataType: DataType) : SinkSo
         )
 
         private const val INITIAL_CAPACITY = 1000
+
+        /**
+         * The number of distinct strings in a column above which [deduplicateStrings] stops.
+         * The more distinct strings, the slower looking them up in the map gets: reading 1M short strings took
+         * about as long as without deduplicating with 10,000 distinct values, but 13 % longer with 16,384 and
+         * 34 % longer with 50,000 (see `ReadStringsBenchmark`).
+         */
+        const val MAX_DISTINCT_STRINGS_TO_DEDUPLICATE = 10_000
     }
 
     /** The values, in an array of the type Deephaven uses for [dataType]; only the first [size] are used. */
@@ -110,6 +121,12 @@ internal class ColumnSink(val columnIndex: Int, val dataType: DataType) : SinkSo
         capacity = newCapacity
     }
 
+    /**
+     * The first instance written of each distinct string, while [deduplicateStrings] still deduplicates;
+     * `null` for other types and once there are more than [MAX_DISTINCT_STRINGS_TO_DEDUPLICATE] distinct strings.
+     */
+    private var distinctStrings: HashMap<String, String>? = if (dataType == STRING) HashMap() else null
+
     private fun setNull(index: Int) {
         (nulls ?: BitSet().also { nulls = it }).set(index)
     }
@@ -131,6 +148,7 @@ internal class ColumnSink(val columnIndex: Int, val dataType: DataType) : SinkSo
             for (index in size..<begin) setNull(index)
         }
         System.arraycopy(src, 0, array, begin, end - begin)
+        deduplicateStrings(begin, end)
         for (srcIndex in 0..<end - begin) {
             if (isNull[srcIndex]) {
                 setNull(begin + srcIndex)
@@ -140,6 +158,29 @@ internal class ColumnSink(val columnIndex: Int, val dataType: DataType) : SinkSo
             }
         }
         size = maxOf(size, end)
+    }
+
+    /**
+     * Replaces each string in [begin]`..<`[end] by the first equal string written, so a column with few distinct values
+     * (like the categories, names, or codes that a CSV often repeats) keeps one [String] per distinct value instead of
+     * one per cell. This takes less memory, and makes hashing and comparing the values faster: a [String] caches its
+     * hash code, and [String.equals] of the same instance returns right away.
+     *
+     * Stops when there are more than [MAX_DISTINCT_STRINGS_TO_DEDUPLICATE] distinct strings,
+     * so a column of (nearly) unique values, like IDs, doesn't get a map with an entry for each value.
+     * The strings deduplicated so far stay so.
+     */
+    private fun deduplicateStrings(begin: Int, end: Int) {
+        val distinctStrings = distinctStrings ?: return
+        val strings = array as Array<String?>
+        for (index in begin..<end) {
+            val string = strings[index] ?: continue
+            strings[index] = distinctStrings.getOrPut(string) { string }
+            if (distinctStrings.size > MAX_DISTINCT_STRINGS_TO_DEDUPLICATE) {
+                this.distinctStrings = null
+                return
+            }
+        }
     }
 
     override fun read(

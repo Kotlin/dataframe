@@ -50,6 +50,9 @@ benchmark {
         register("oneBillionRowChallenge") {
             include("OneBillionRowChallengeBenchmark")
         }
+        register("readStrings") {
+            include("ReadStringsBenchmark")
+        }
     }
 }
 

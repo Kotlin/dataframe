@@ -65,3 +65,7 @@ If you're working with large CSV files, you can adjust the parser manually
 by [configuring Deephaven-specific parameters](https://kotlin.github.io/dataframe/read.html#unlocking-deephaven-csv-features)
 to get the best performance for your use case.
 
+A `String` column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+equal strings are read as the same `String`, which takes less memory and makes grouping by them faster.
+Strings are deduplicated like this until a column has more than 10,000 distinct values.
+

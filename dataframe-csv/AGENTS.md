@@ -29,6 +29,8 @@ One file per operation family, each a set of `DataFrame.Companion` / `AnyFrame` 
 All the public functions delegate to `impl/io/readDelim.kt` and `impl/io/writeDelim.kt`; `ColumnSink.kt` and
 `DataFrameCustomDoubleParser.kt` are internal helpers. `ColumnSink` stores the parsed values unboxed and turns them
 into `:core`'s internal column storage, which this module can use through `friendPaths` into `:core`.
+It also deduplicates strings (Deephaven creates one per cell) until a column has more than
+`MAX_DISTINCT_STRINGS_TO_DEDUPLICATE` distinct values; `ReadStringsBenchmark` measures what that costs and saves.
 Reading transparently handles gzip and zip input (see the `.gz`/`.zip` fixtures in test resources).
 
 `documentationCsv/CommonReadDelimDocs.kt` / `CommonWriteDelimDocs.kt` are KoDEx documentation-only sources: the shared
@@ -49,5 +51,6 @@ docs there, not in each function.
   10M rows: reading, the min/mean/max per station, and both. `OneBillionRowChallenge.kt` holds the generator (same
   stations, distribution and format as the challenge's `CreateMeasurements`, seeded), the DataFrame solution, and a
   plain-Kotlin solution that `OneBillionRowChallengeTest` compares it with. Run it alone with
-  `./gradlew dataframe-csv:testOneBillionRowChallengeBenchmark`.
+  `./gradlew dataframe-csv:testOneBillionRowChallengeBenchmark`. `ReadStringsBenchmark.kt` reads 1M strings with
+  few to only distinct values (`./gradlew dataframe-csv:testReadStringsBenchmark`).
 - Run just this module: `./gradlew dataframe-csv:test` (add `-Pkotlin.dataframe.debug=true` to match CI checks).
