@@ -30,6 +30,7 @@ import org.jetbrains.kotlinx.dataframe.withDefaultTimeZone
 import org.junit.Test
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.math.RoundingMode
 import java.time.format.DateTimeFormatter
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -360,18 +361,44 @@ class ConvertTests {
 
                     is BigDecimal ->
                         when (b) {
-                            is Byte -> bCol.first() shouldBe a.toByte()
-                            is Short -> bCol.first() shouldBe a.toShort()
-                            is Int -> bCol.first() shouldBe a.toInt()
-                            is Long -> bCol.first() shouldBe a.toLong()
+                            is Byte -> bCol.first() shouldBe a.setScale(0, RoundingMode.HALF_UP).toByte()
+                            is Short -> bCol.first() shouldBe a.setScale(0, RoundingMode.HALF_UP).toShort()
+                            is Int -> bCol.first() shouldBe a.setScale(0, RoundingMode.HALF_UP).toInt()
+                            is Long -> bCol.first() shouldBe a.setScale(0, RoundingMode.HALF_UP).toLong()
                             is Float -> bCol.first() shouldBe a.toFloat()
                             is Double -> bCol.first() shouldBe a.toDouble()
-                            is BigInteger -> bCol.first() shouldBe a.toBigInteger()
+                            is BigInteger -> bCol.first() shouldBe a.setScale(0, RoundingMode.HALF_UP).toBigInteger()
                             is BigDecimal -> bCol.first() shouldBe a.toBigDecimal()
                         }
                 }
             }
         }
+    }
+
+    @Test
+    fun `convert BigDecimal to integer types uses HALF_UP rounding`() {
+        val values = columnOf(
+            BigDecimal("1.9"),
+            BigDecimal("1.5"),
+            BigDecimal("1.4"),
+            BigDecimal("-1.4"),
+            BigDecimal("-1.5"),
+            BigDecimal("-1.9"),
+        )
+        values.convertTo<Byte>() shouldBe columnOf<Byte>(2, 2, 1, -1, -2, -2)
+        values.convertTo<Short>() shouldBe columnOf<Short>(2, 2, 1, -1, -2, -2)
+        values.convertTo<Int>() shouldBe columnOf(2, 2, 1, -1, -2, -2)
+        values.convertTo<Long>() shouldBe columnOf(2L, 2L, 1L, -1L, -2L, -2L)
+        values.convertTo<BigInteger>() shouldBe columnOf(
+            BigInteger.valueOf(2),
+            BigInteger.valueOf(2),
+            BigInteger.valueOf(1),
+            BigInteger.valueOf(-1),
+            BigInteger.valueOf(-2),
+            BigInteger.valueOf(-2),
+        )
+        columnOf<Number>(BigDecimal("1.9"), BigDecimal("-1.5")).convertTo<BigInteger>() shouldBe
+            columnOf(BigInteger.valueOf(2), BigInteger.valueOf(-2))
     }
 
     @Test
