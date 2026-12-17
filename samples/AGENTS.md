@@ -94,6 +94,10 @@ recreate it), then run in this order (`korro` **must** run after `test`):
   on disk and `updateShadowResources` registers it again.
 - The test task already sets `--add-opens java.base/java.nio=ALL-UNNAMED` (for Arrow).
 - After editing a sample file, run `./gradlew :samples:ktlintFormat :samples:ktlintCheck`.
+- `:samples:runPandasValidation` checks the Pandas half of the guide for Pandas users. It needs Python or Docker
+  (`-PpandasDocker`), which a Kotlin CI agent may lack, so it is outside `test`/`check`/`build` and fails when they
+  are missing: "not run" is never "passed", report it as not run. Details are in
+  [`pandas-validation/README.md`](pandas-validation/README.md).
 
 ## Writing a sample
 

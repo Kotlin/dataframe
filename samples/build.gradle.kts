@@ -221,6 +221,10 @@ korro {
 tasks.test {
     maxHeapSize = "4g"
     jvmArgs = listOf("--add-opens", "java.base/java.nio=ALL-UNNAMED")
+
+    // PandasReferenceGuardTest reads this page. Without declaring it, an edit of the page alone leaves `test`
+    // UP-TO-DATE and the guard does not run.
+    inputs.file(rootProject.file("docs/StardustDocs/topics/guides/pandasToKotlinDataFrameReference.md"))
 }
 
 val resourcesDir = rootProject.file("docs/StardustDocs/resources")
@@ -242,6 +246,82 @@ tasks.register("updateShadowResources") {
         }
 
         mdFile.writeText(content)
+    }
+}
+
+// The Pandas half of the "Coming from Pandas" guide: see `pandas-validation/README.md`.
+//
+// Deliberately NOT a dependency of `test`, `check` or `build`: it needs Python with pandas, openpyxl and pyarrow, or
+// Docker, which a Kotlin CI agent usually does not have. Run it by hand, or in a CI job that has one of them:
+//     ./gradlew :samples:runPandasValidation [-PpandasPython=/path/to/python]
+//     ./gradlew :samples:runPandasValidation -PpandasDocker [-PpandasVersion=2.3.3] [-PpandasImage=python:3.12-slim]
+// Without `-PpandasDocker` the interpreter is `-PpandasPython`, else the PANDAS_PYTHON environment variable, else
+// `python3` (`python` on Windows). With it, the script runs in a container of `-PpandasImage` that sees the repository
+// read-only and installs `requirements.txt` first, with pandas pinned to `-PpandasVersion` when that is given.
+// A missing interpreter, module or Docker engine FAILS the task: a validation that silently did not run must not
+// look green.
+tasks.register<Exec>("runPandasValidation") {
+    group = "documentation"
+    description = "Runs pandas-validation/validate_pandas.py, the Pandas half of the 'Coming from Pandas' guide. " +
+        "Needs Python with pandas, openpyxl and pyarrow, or Docker (-PpandasDocker); not part of test/check/build."
+
+    val python = providers.gradleProperty("pandasPython")
+        .orElse(providers.environmentVariable("PANDAS_PYTHON"))
+        .orElse(if (System.getProperty("os.name").startsWith("Windows")) "python" else "python3")
+    val script = layout.projectDirectory.file("pandas-validation/validate_pandas.py").asFile
+
+    val inDocker = project.hasProperty("pandasDocker")
+    val pandasImage = providers.gradleProperty("pandasImage")
+    val pandasVersion = providers.gradleProperty("pandasVersion")
+    val repository = rootDir
+
+    // True when the command starts and exits with 0.
+    val succeeds = { command: List<String> ->
+        runCatching {
+            val probe = ProcessBuilder(command).redirectErrorStream(true).start()
+            probe.inputStream.readBytes()
+            probe.waitFor() == 0
+        }.getOrDefault(false)
+    }
+
+    doFirst {
+        // Resolved here, not at configuration time: configuring the build must not look for Python or Docker.
+        if (inDocker) {
+            if (!succeeds(listOf("docker", "info"))) {
+                throw GradleException(
+                    "-PpandasDocker is set, but `docker info` fails: start the Docker engine, or run without " +
+                        "-PpandasDocker on a Python that has the packages. See samples/pandas-validation/README.md.",
+                )
+            }
+            val version = pandasVersion.orNull
+            // The version becomes part of a shell command inside the container: a plain version only.
+            if (version != null && !Regex("[0-9A-Za-z.]+").matches(version)) {
+                throw GradleException("-PpandasVersion must be a plain version such as 2.3.3, but was `$version`.")
+            }
+            val pin = if (version == null) "" else " pandas==$version"
+            val image = pandasImage.getOrElse("python:3.12-slim")
+            val mount = "${repository.absolutePath}:/repo:ro"
+            val folder = "/repo/samples/pandas-validation"
+            val steps = "pip install -q -r $folder/requirements.txt$pin && python $folder/validate_pandas.py"
+            commandLine("docker", "run", "--rm", "-v", mount, image, "sh", "-c", steps)
+        } else {
+            if (pandasVersion.isPresent || pandasImage.isPresent) {
+                throw GradleException(
+                    "-PpandasVersion and -PpandasImage only work together with -PpandasDocker. " +
+                        "Without Docker, install the Pandas version you want into the Python you point at.",
+                )
+            }
+            commandLine(python.get(), script.path)
+
+            if (!succeeds(listOf(python.get(), "-c", "import pandas, openpyxl, pyarrow"))) {
+                throw GradleException(
+                    "`${python.get()}` is not available or lacks pandas, openpyxl or pyarrow. " +
+                        "Install them (pip install -r samples/pandas-validation/requirements.txt), point " +
+                        "-PpandasPython / PANDAS_PYTHON at an interpreter that has them, or use Docker with " +
+                        "-PpandasDocker. See samples/pandas-validation/README.md.",
+                )
+            }
+        }
     }
 }
 
