@@ -443,6 +443,23 @@ public inline fun <reified T> columnOf(vararg values: T): DataColumn<T> =
     ).forceResolve()
 
 /**
+ * Creates an empty [DataColumn] of type [T] with an empty name.
+ *
+ * Follows the same column-kind policy as the vararg [columnOf] overload:
+ * `columnOf<Int>()` returns an empty value column that can be filled later,
+ * `columnOf<AnyFrame>()` an empty [FrameColumn], and `columnOf<AnyRow>()` an empty [ColumnGroup].
+ *
+ * The returned column is force-resolved, so when used as a column reference it resolves
+ * by name against a dataframe, exactly like the columns produced by the vararg overload.
+ *
+ * For more information: {@include [DocumentationUrls.ColumnOf]}
+ *
+ * @param T The type of the values the column will hold.
+ */
+public inline fun <reified T> columnOf(): DataColumn<T> =
+    DataColumn.createByType<T>(name = "", values = emptyList()).forceResolve()
+
+/**
  * Creates a [ColumnGroup] with the given [values] as its children and an empty name.
  * Each child column keeps its own name; to name the group itself, use `named`.
  *
