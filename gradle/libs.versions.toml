@@ -115,7 +115,7 @@ exec = "3.8.0"
 
 [libraries]
 jupyter-api = { group = "org.jetbrains.kotlinx", name = "kotlin-jupyter-kernel", version.ref = "kotlinJupyter" }
-
+dokka-versioning-plugin = { group = "org.jetbrains.dokka", name = "versioning-plugin", version.ref = "dokka" }
 kotlin-stdlib = { group = "org.jetbrains.kotlin", name = "kotlin-stdlib", version.ref = "kotlin" }
 
 kotlin-reflect = { group = "org.jetbrains.kotlin", name = "kotlin-reflect", version.ref = "kotlin" }
