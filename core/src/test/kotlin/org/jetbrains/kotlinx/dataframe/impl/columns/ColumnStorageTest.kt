@@ -7,14 +7,19 @@ import io.kotest.matchers.types.shouldBeInstanceOf
 import io.kotest.matchers.types.shouldBeSameInstanceAs
 import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataColumn
+import org.jetbrains.kotlinx.dataframe.api.add
 import org.jetbrains.kotlinx.dataframe.api.columnOf
+import org.jetbrains.kotlinx.dataframe.api.convert
 import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.filter
 import org.jetbrains.kotlinx.dataframe.api.groupBy
 import org.jetbrains.kotlinx.dataframe.api.map
 import org.jetbrains.kotlinx.dataframe.api.named
+import org.jetbrains.kotlinx.dataframe.api.prev
 import org.jetbrains.kotlinx.dataframe.api.sortBy
 import org.jetbrains.kotlinx.dataframe.api.take
+import org.jetbrains.kotlinx.dataframe.api.update
+import org.jetbrains.kotlinx.dataframe.api.with
 import org.jetbrains.kotlinx.dataframe.columns.ColumnKind
 import org.jetbrains.kotlinx.dataframe.impl.api.createComparator
 import org.junit.Test
@@ -342,6 +347,55 @@ class ColumnStorageTest {
         third shouldBe listOf(1, null, 3)
         third.shouldBeInstanceOf<IntColumnStorage>()
         builder.size shouldBe 3
+    }
+
+    @Test
+    fun `builder shows the values added so far as a list`() {
+        val sequences: List<List<Any?>> = listOf(
+            listOf(1, null, 3, null),
+            listOf(null, null, 3.0, Double.NaN),
+            listOf(null, 2, null, "x", 5),
+            listOf(null, null),
+            listOf("a", null, "c"),
+            List(100) { if (it % 3 == 0) null else it.toLong() },
+            List(100) { if (it == 70) "x" else it },
+        )
+        // the list from before adding values, and the list from halfway, which starts with the values added before
+        for (values in sequences) {
+            for (listFrom in listOf(0, values.size / 2)) {
+                val builder = ColumnStorageBuilder<Any?>(1)
+                var list: List<Any?>? = null
+                values.forEachIndexed { index, value ->
+                    if (index == listFrom) list = builder.asList()
+                    when (value) {
+                        is Int -> builder.addInt(value)
+                        is Double -> builder.addDouble(value)
+                        null -> if (index % 2 == 0) builder.addNull() else builder.add(null)
+                        else -> builder.add(value)
+                    }
+                    // boxed `equals`, as kotest compares `NaN` to `NaN` as different
+                    if (index >= listFrom) {
+                        (list!! == values.take(index + 1)) shouldBe true
+                        (list!![index] == value) shouldBe true
+                    }
+                }
+                shouldThrow<IndexOutOfBoundsException> { list!![values.size] }
+                (builder.build() == values) shouldBe true
+            }
+        }
+    }
+
+    @Test
+    fun `new values of earlier rows can be read while computing a column`() {
+        val df = dataFrameOf(columnOf(1, 2, null, 4, 5) named "a")
+        val expected = listOf(1, 3, 3, 7, 12)
+
+        df.add("total") { ("a"<Int?>() ?: 0) + (prev()?.newValue<Int>() ?: 0) }["total"].toList() shouldBe expected
+        df.update("a").with { (it as Int? ?: 0) + (prev()?.newValue<Int>() ?: 0) }["a"].toList() shouldBe expected
+        df.convert("a").with { (it as Int? ?: 0) + (prev()?.newValue<Int>() ?: 0) }["a"].toList() shouldBe expected
+        // the values switch from primitives to references, and back to the earlier values
+        df.add("mixed") { if (index() == 3) "x" else prev()?.newValue<Any?>() ?: index() }["mixed"].toList() shouldBe
+            listOf(0, 0, 0, "x", "x")
     }
 
     @Test

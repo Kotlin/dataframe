@@ -22,6 +22,7 @@ import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
  * The result matches [toColumnStorage]: primitive values, nullable or not, get primitive storage,
  * anything else reference storage.
  *
+ * The values added so far can be read through [asList], for example to compute the next value from them.
  * Values can still be added after [build]; the storage that was already built is not affected.
  *
  * Not thread-safe.
@@ -46,14 +47,21 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public var hasNulls: Boolean = false
         private set
 
+    /**
+     * The values added so far, boxed, once [asList] is used: the buffers above can't be read while collecting,
+     * and they hand over their array without copying it when they're exactly full.
+     */
+    private var readable: ArrayList<Any?>? = null
+
     public fun add(value: T) {
+        readable?.add(value)
         val objects = objects
         if (objects != null) {
             addObject(objects, value)
             return
         }
         if (value == null) {
-            addNull()
+            appendNull()
             return
         }
         val primitive = primitive
@@ -75,6 +83,12 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     }
 
     public fun addNull() {
+        readable?.add(null)
+        appendNull()
+    }
+
+    /** Adds a `null` value, without adding it to [readable]. */
+    private fun appendNull() {
         val objects = objects
         if (objects != null) {
             addObject(objects, null as T)
@@ -95,6 +109,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addInt(value: Int) {
         val primitive = primitive
         if (primitive is IntBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -105,6 +120,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addLong(value: Long) {
         val primitive = primitive
         if (primitive is LongBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -115,6 +131,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addDouble(value: Double) {
         val primitive = primitive
         if (primitive is DoubleBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -125,6 +142,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addFloat(value: Float) {
         val primitive = primitive
         if (primitive is FloatBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -135,6 +153,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addShort(value: Short) {
         val primitive = primitive
         if (primitive is ShortBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -145,6 +164,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addByte(value: Byte) {
         val primitive = primitive
         if (primitive is ByteBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -155,6 +175,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addChar(value: Char) {
         val primitive = primitive
         if (primitive is CharBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -165,6 +186,7 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     public fun addBoolean(value: Boolean) {
         val primitive = primitive
         if (primitive is BooleanBuffer) {
+            readable?.add(value)
             primitive.builder.add(value)
             size++
         } else {
@@ -173,6 +195,24 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     }
 
     // endregion
+
+    /**
+     * The values added so far, as a list that also shows the values added later, without building the storage:
+     * for reading the values while they're being collected, like `newValue()` in `add` does.
+     *
+     * From the first call on, the builder also keeps the values boxed in a list (the values added before are copied
+     * into it once), so call it before adding values that are read this way.
+     */
+    public fun asList(): List<T> {
+        if (readable == null) readable = ArrayList<Any?>(maxOf(initialCapacity, size)).apply { addAll(build()) }
+        return view
+    }
+
+    private val view = object : AbstractList<T>(), RandomAccess {
+        override val size: Int get() = this@ColumnStorageBuilder.size
+
+        override fun get(index: Int): T = readable!![index] as T
+    }
 
     public fun build(): ColumnStorage<T> {
         objects?.let { return ObjectColumnStorage(it.build(), hasNulls) as ColumnStorage<T> }

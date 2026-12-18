@@ -99,16 +99,19 @@ internal fun <T, R> ColumnsContainer<T>.newColumnWithActualType(
     return createColumnGuessingType(name, values)
 }
 
-internal fun <T, R> computeValues(df: DataFrame<T>, expression: AddExpression<T, R>): Pair<Boolean, List<R>> {
-    var nullable = false
-    val list = ArrayList<R>(df.nrow)
-    df.indices().forEach {
-        val row = AddDataRowImpl(it, df, list)
-        val value = expression(row, row)
-        if (value == null) nullable = true
-        list.add(value)
+/**
+ * Computes the value of [expression] for each row of [df], straight into [ColumnStorage],
+ * and whether any of them is `null`.
+ */
+internal fun <T, R> computeValues(df: DataFrame<T>, expression: AddExpression<T, R>): Pair<Boolean, ColumnStorage<R>> {
+    val builder = ColumnStorageBuilder<R>(df.nrow)
+    // for `newValue()`
+    val values = builder.asList()
+    for (index in df.indices()) {
+        val row = AddDataRowImpl(index, df, values)
+        builder.add(expression(row, row))
     }
-    return nullable to list
+    return builder.hasNulls to builder.build()
 }
 
 // endregion

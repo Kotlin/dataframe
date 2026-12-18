@@ -5946,6 +5946,7 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageBui
 	public final fun addLong (J)V
 	public final fun addNull ()V
 	public final fun addShort (S)V
+	public final fun asList ()Ljava/util/List;
 	public final fun build ()Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public final fun getHasNulls ()Z
 	public final fun getSize ()I

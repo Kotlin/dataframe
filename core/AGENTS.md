@@ -37,7 +37,9 @@ are copied once; existing `ColumnStorage` is shared as is. When building a colum
 `ColumnStorage.slice` (no intermediate list, no boxing).
 When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
 `mapToColumnStorage`), which keeps primitives unboxed, like `map` and `convert` do; `DataColumnImpl` and its subclasses
-only accept `ColumnStorage`.
+only accept `ColumnStorage`. To read the values collected so far (like `newValue()` in `add`, `update` and `convert`),
+use the builder's live `asList()` view (from then on, it also keeps the values boxed, so the storage's arrays can still
+be handed over without a copy); don't `build()` per row, which copies all values each time.
 A column can also be lazy: `DataColumnImpl`/`ValueColumnImpl` take `computeValues` and a `size` instead of values,
 and compute the storage the first time it's needed (`groupBy` creates the columns of its groups like this, so an
 aggregation only copies the columns it uses out of the grouped frame; whether a group has `null`s is computed up front,

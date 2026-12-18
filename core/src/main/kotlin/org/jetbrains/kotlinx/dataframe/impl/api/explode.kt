@@ -103,7 +103,7 @@ internal fun <T> DataFrame<T>.explodeImpl(dropEmpty: Boolean = true, columns: Co
                 if (srcCol.isFrameColumn()) {
                     DataColumn.createFrameColumn(
                         name = srcCol.name,
-                        groups = collector.values as List<AnyFrame>,
+                        groups = collector.data as List<AnyFrame>,
                         schema = srcCol.asAnyFrameColumn().schema, // keep original schema
                     )
                 } else {

@@ -32,6 +32,7 @@ public interface DataCollector<T> {
  * Collects the values straight into [ColumnStorage] (see [ColumnStorageBuilder]), so the column created by
  * [toColumn] doesn't need to copy them.
  * [data] is meant to be read after collecting: it's built when read and rebuilt only after more values are added.
+ * [values] can be read while collecting, without copying the values.
  */
 internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<T> {
 
@@ -43,8 +44,8 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<
     override val data: List<T?>
         get() = built ?: builder.build().also { built = it }
 
-    val values: List<T?>
-        get() = data
+    /** The values collected so far, also showing the values added later. */
+    val values: List<T?> = builder.asList()
 
     override fun add(value: T) {
         builder.add(value)
@@ -61,7 +62,7 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<
 
             type == nullableNothingType -> {
                 require(values.all { it == null }) { "Cannot create DataColumn of type Nothing? with non-null values" }
-                DataColumn.createValueColumn(name, values, nullableNothingType)
+                DataColumn.createValueColumn(name, data, nullableNothingType)
             }
 
             type.isSubtypeOfFrame(orNullable = true) && !hasNulls ->
@@ -79,7 +80,7 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<
 internal open class ColumnDataCollector(initCapacity: Int = 0, val typeOf: (KClass<*>) -> KType) :
     DataCollectorBase<Any?>(initCapacity) {
 
-    override fun toColumn(name: String) = createColumnGuessingType(name, values)
+    override fun toColumn(name: String) = createColumnGuessingType(name, data)
 }
 
 internal class TypedColumnDataCollector<T>(initCapacity: Int = 0, val type: KType, val checkTypes: Boolean = true) :
