@@ -2,6 +2,7 @@ package org.jetbrains.kotlinx.dataframe.impl.api
 
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.DataFrame
+import org.jetbrains.kotlinx.dataframe.DataRow
 import org.jetbrains.kotlinx.dataframe.api.asColumnGroup
 import org.jetbrains.kotlinx.dataframe.api.asDataColumn
 import org.jetbrains.kotlinx.dataframe.api.cast
@@ -10,11 +11,23 @@ import org.jetbrains.kotlinx.dataframe.api.dataFrameOf
 import org.jetbrains.kotlinx.dataframe.api.isColumnGroup
 import org.jetbrains.kotlinx.dataframe.columns.TypeSuggestion
 import org.jetbrains.kotlinx.dataframe.hasNulls
+import org.jetbrains.kotlinx.dataframe.impl.columns.BooleanColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ByteColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.CharColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
+import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.FloatColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.PrimitiveColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ShortColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.createColumnGuessingType
 import org.jetbrains.kotlinx.dataframe.impl.commonType
 import org.jetbrains.kotlinx.dataframe.impl.getListType
 import org.jetbrains.kotlinx.dataframe.impl.guessValueType
 import org.jetbrains.kotlinx.dataframe.nrow
+import kotlin.reflect.KClass
 import kotlin.reflect.KType
 import kotlin.reflect.full.withNullability
 
@@ -34,6 +47,7 @@ internal fun <T> concatImpl(name: String, columns: List<DataColumn<T>?>, columnS
         val merged = concatImpl(frames)
         return DataColumn.createColumnGroup(name, merged).asDataColumn().cast()
     } else {
+        concatColumnsOfSameType(name, columns)?.let { return it }
         var nulls = false
         val types = mutableSetOf<KType>()
         var listOfNullable = false
@@ -80,6 +94,56 @@ internal fun <T> concatImpl(name: String, columns: List<DataColumn<T>?>, columnS
             suggestedType = TypeSuggestion.create(tartypeOf, guessType),
             defaultValue = defaultValue,
         ).cast()
+    }
+}
+
+/**
+ * Concatenates [columns] straight into new storage, without a list of their values in between and without boxing
+ * primitives, if they all have the same type that the general case uses as is:
+ * the same column as the general case gives, which infers whether it's nullable from the values.
+ */
+private fun <T> concatColumnsOfSameType(name: String, columns: List<DataColumn<T>?>): DataColumn<T>? {
+    val type = columns.first()?.type() ?: return null
+    // the general case turns these into other kinds of columns, or the type of their elements
+    if (type.classifier !is KClass<*> || type.classifier in listOf(List::class, DataFrame::class, DataRow::class)) {
+        return null
+    }
+    if (columns.any { it == null || it.type() != type }) return null
+    val builder = ColumnStorageBuilder<T>(columns.sumOf { it!!.size() })
+    for (column in columns) {
+        val storage = column!!.values()
+        if (storage is PrimitiveColumnStorage<*>) {
+            builder.addUnboxed(storage)
+        } else {
+            for (value in storage) builder.add(value)
+        }
+    }
+    val values = builder.build()
+    return ValueColumnImpl(
+        values = values,
+        name = name,
+        type = type.withNullability(values.hasNulls()),
+        defaultValue = columns.firstNotNullResult { it?.defaultValue() },
+    )
+}
+
+/** Adds the values of [storage], without boxing them if they're of the class of the values added before. */
+private fun ColumnStorageBuilder<*>.addUnboxed(storage: PrimitiveColumnStorage<*>) {
+    when (storage) {
+        is IntColumnStorage -> addEach(storage) { addInt(storage.getInt(it)) }
+        is LongColumnStorage -> addEach(storage) { addLong(storage.getLong(it)) }
+        is DoubleColumnStorage -> addEach(storage) { addDouble(storage.getDouble(it)) }
+        is FloatColumnStorage -> addEach(storage) { addFloat(storage.getFloat(it)) }
+        is ShortColumnStorage -> addEach(storage) { addShort(storage.getShort(it)) }
+        is ByteColumnStorage -> addEach(storage) { addByte(storage.getByte(it)) }
+        is CharColumnStorage -> addEach(storage) { addChar(storage.getChar(it)) }
+        is BooleanColumnStorage -> addEach(storage) { addBoolean(storage.getBoolean(it)) }
+    }
+}
+
+private inline fun ColumnStorageBuilder<*>.addEach(storage: PrimitiveColumnStorage<*>, add: (index: Int) -> Unit) {
+    for (index in 0..<storage.size) {
+        if (storage.isNull(index)) addNull() else add(index)
     }
 }
 

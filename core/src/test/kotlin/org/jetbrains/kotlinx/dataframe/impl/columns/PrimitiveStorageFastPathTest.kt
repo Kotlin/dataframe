@@ -9,6 +9,7 @@ import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.api.Infer
 import org.jetbrains.kotlinx.dataframe.api.cast
+import org.jetbrains.kotlinx.dataframe.api.concat
 import org.jetbrains.kotlinx.dataframe.api.convert
 import org.jetbrains.kotlinx.dataframe.api.convertTo
 import org.jetbrains.kotlinx.dataframe.api.convertToDouble
@@ -28,6 +29,7 @@ import org.jetbrains.kotlinx.dataframe.api.median
 import org.jetbrains.kotlinx.dataframe.api.minByOrNull
 import org.jetbrains.kotlinx.dataframe.api.minOrNull
 import org.jetbrains.kotlinx.dataframe.api.percentile
+import org.jetbrains.kotlinx.dataframe.api.remove
 import org.jetbrains.kotlinx.dataframe.api.std
 import org.jetbrains.kotlinx.dataframe.api.toByteArray
 import org.jetbrains.kotlinx.dataframe.api.toDoubleArray
@@ -168,6 +170,11 @@ class PrimitiveStorageFastPathTest {
         add("convertToInt" to { it["plainDouble"].convertToInt() })
         add("convertTo<String>" to { it["byte"].convertTo<String>() })
         add("convert.toLong" to { it.convert("int", "short").toLong() })
+        add("concat" to { listOf(it, it[0..<100], it).concat() })
+        // rows without nulls in "nullableInt"
+        add("concat without nulls" to { listOf(it[1..<7], it[8..<14]).concat() })
+        add("concat with missing columns" to { listOf(it, it.remove("int", "nullableDouble"), it).concat() })
+        add("concat of different types" to { it["int"].concat(it["nullableInt"].cast(), it["int"]) })
         add("corr" to { it.corr("int", "long", "plainDouble", "short").withItself() })
         add("toDoubleArray" to { it["int"].cast<Number>().toDoubleArray().toList() })
         add("toDoubleArray of Doubles" to { it["double"].cast<Number>().toDoubleArray().toList() })

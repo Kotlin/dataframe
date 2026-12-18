@@ -34,6 +34,15 @@ class ConcatTests {
     }
 
     @Test
+    fun `data column concat keeps the first default value`() {
+        val col1 = columnOf(1, 2).named("first")
+        val col2 = DataColumn.createValueColumn("second", listOf(3, 4), typeOf<Int>(), defaultValue = 0)
+        val col3 = DataColumn.createValueColumn("third", listOf(5), typeOf<Int>(), defaultValue = 1)
+
+        col1.concat(col2, col3).defaultValue() shouldBe 0
+    }
+
+    @Test
     fun `data column concat appends values from multiple columns`() {
         val col1 = columnOf(1, 2).named("first")
         val col2 = columnOf(3).named("second")
