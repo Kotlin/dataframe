@@ -103,7 +103,7 @@ internal fun AnyFrame.toSequenceImpl(type: KType): Sequence<Any> {
         if (allParametersPresent) {
             constructor.call(*Array(convertedColumns.size) { row[convertedColumns[it].second] })
         } else {
-            constructor.callBy(convertedColumns.associate { (parameter, column) -> parameter to row[column] })
+            constructor.callBy(convertedColumns.associate { [parameter, column] -> parameter to row[column] })
         }
     }
 }

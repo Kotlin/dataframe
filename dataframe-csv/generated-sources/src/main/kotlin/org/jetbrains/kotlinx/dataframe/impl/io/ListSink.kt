@@ -121,7 +121,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
             data += null
             nullCount++
         }
-        for ((srcIndex, _) in (destBegin..<destEnd).withIndex()) {
+        for ((val srcIndex = index) in (destBegin..<destEnd).withIndex()) {
             val value = getValue(src, srcIndex, isNull)
             if (value == null) nullCount++
             data += value
@@ -134,7 +134,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
         destEnd: Int,
         isNull: BooleanArray,
     ) {
-        for ((srcIndex, destIndex) in (destBegin..<destEnd).withIndex()) {
+        for ((val srcIndex = index, val destIndex = value) in (destBegin..<destEnd).withIndex()) {
             val value = getValue(src, srcIndex, isNull)
             val oldValue = data.set(destIndex, value)
             if (oldValue == null) nullCount--
@@ -172,7 +172,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
         when (dataType) {
             BYTE -> {
                 dest as ByteArray
-                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((val destIndex = index, val srcIndex = value) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Byte?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -181,7 +181,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             SHORT -> {
                 dest as ShortArray
-                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((val destIndex = index, val srcIndex = value) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Short?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -190,7 +190,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             INT -> {
                 dest as IntArray
-                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((val destIndex = index, val srcIndex = value) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Int?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null
@@ -199,7 +199,7 @@ internal class ListSink(val columnIndex: Int, val dataType: DataType) : SinkSour
 
             LONG -> {
                 dest as LongArray
-                for ((destIndex, srcIndex) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
+                for ((val destIndex = index, val srcIndex = value) in (srcBeginAsInt..<srcEndAsInt).withIndex()) {
                     val value = data[srcIndex] as Long?
                     if (value != null) dest[destIndex] = value
                     isNull[destIndex] = value == null

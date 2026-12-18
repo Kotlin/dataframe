@@ -497,7 +497,7 @@ public fun columnOf(vararg values: BaseColumn<*>): DataColumn<DataRow<*>> = colu
 @Refine
 public fun columnOf(vararg columns: Pair<String, BaseColumn<*>>): ColumnGroup<*> =
     dataFrameOf(
-        columns.map { (name, col) ->
+        columns.map { [name, col] ->
             col.rename(name)
         },
     ).asColumnGroup()
@@ -617,7 +617,7 @@ public fun dataFrameOf(columns: Iterable<BaseColumn<*>>): DataFrame<*> {
 @JvmName("dataFrameOfColumns")
 @Refine
 public fun dataFrameOf(vararg columns: Pair<String, BaseColumn<*>>): DataFrame<*> =
-    dataFrameOf(columns.map { (name, col) -> col.rename(name) })
+    dataFrameOf(columns.map { [name, col] -> col.rename(name) })
 
 /**
  * Creates a [<code>DataFrameBuilder</code>][DataFrameBuilder] for a [<code>DataFrame</code>][DataFrame] whose column names are taken from [<code>header</code>][header]
@@ -851,7 +851,7 @@ public class DataFrameBuilder(private val header: List<String>) {
     /** Distributes [<code>values</code>][values] to the columns in row-major order. */
     @JvmName("invoke1")
     internal fun withValues(values: Iterable<Any?>): DataFrame<*> =
-        (header to values.asList()).withValuesImpl().map { (name, values) ->
+        (header to values.asList()).withValuesImpl().map { [name, values] ->
             DataColumn.createByInference(name, values)
         }.toDataFrame()
 

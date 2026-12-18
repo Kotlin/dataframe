@@ -41,7 +41,7 @@ internal fun <T : Comparable<T>> Sequence<T>.medianOrNull(type: KType, skipNaN: 
     val p = 0.5
 
     // TODO make configurable? https://github.com/Kotlin/dataframe/issues/1121
-    val (values, method) =
+    val [values, method] =
         when {
             type.isPrimitiveNumber() ->
                 this.map { (it as Number).toDouble() } to QuantileEstimationMethod.Interpolating.R8
