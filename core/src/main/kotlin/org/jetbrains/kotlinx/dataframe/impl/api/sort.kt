@@ -33,7 +33,7 @@ internal fun <T, G> GroupBy<T, G>.sortByImpl(columns: SortColumnsSelector<G, *>)
     if (groups.isEmpty && groups.schema.value.columns.isNotEmpty()) {
         try {
             // With no groups to sort, resolve the selector against the preserved group schema
-            DataFrame.empty(
+            val _ = DataFrame.empty(
                 groups.schema.value,
             ).castUnchecked<G>().getSortColumns(columns, UnresolvedColumnsPolicy.Fail)
         } catch (e: Exception) {

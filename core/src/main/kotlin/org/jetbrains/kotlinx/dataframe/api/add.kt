@@ -293,14 +293,18 @@ public class AddDsl<T>(
     @PublishedApi
     internal val columns: MutableList<AnyCol> = mutableListOf<AnyCol>()
 
+    @IgnorableReturnValue
     public fun add(column: ColumnReference<*>): Boolean = columns.add(column.resolveSingle(df)!!.data)
 
+    @IgnorableReturnValue
     @Interpretable("AddDslReferencePlus")
     public operator fun ColumnReference<*>.unaryPlus(): Boolean = add(this)
 
+    @IgnorableReturnValue
     @Interpretable("AddDslStringPlus")
     public operator fun String.unaryPlus(): Boolean = add(df[this])
 
+    @IgnorableReturnValue
     @PublishedApi
     internal inline fun <reified R> add(
         name: String,
@@ -314,6 +318,7 @@ public class AddDsl<T>(
         noinline expression: AddExpression<T, R>,
     ): DataColumn<R> = df.mapToColumn("", infer, expression)
 
+    @IgnorableReturnValue
     @Interpretable("From")
     public inline infix fun <reified R> String.from(noinline expression: AddExpression<T, R>): Boolean =
         add(this, Infer.Nulls, expression)
@@ -321,34 +326,42 @@ public class AddDsl<T>(
     // TODO: use path instead of name
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public inline infix fun <reified R> ColumnAccessor<R>.from(noinline expression: AddExpression<T, R>): Boolean =
         name().from(expression)
 
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public inline infix fun <reified R> KProperty<R>.from(noinline expression: AddExpression<T, R>): Boolean =
         add(name, Infer.Nulls, expression)
 
+    @IgnorableReturnValue
     @Interpretable("AddDslFromString")
     public infix fun String.from(column: ColumnReference<*>): Boolean = add(column.rename(this))
 
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public inline infix fun <reified R> ColumnAccessor<R>.from(column: ColumnReference<R>): Boolean = name() from column
 
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public inline infix fun <reified R> KProperty<R>.from(column: ColumnReference<R>): Boolean = name from column
 
+    @IgnorableReturnValue
     @Interpretable("Into")
     public infix fun ColumnReference<*>.into(name: String): Boolean = add(rename(name))
 
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public infix fun <R> ColumnReference<R>.into(column: ColumnAccessor<R>): Boolean = into(column.name())
 
     @AccessApiOverload
     @Deprecated(DEPRECATED_ACCESS_API)
+    @IgnorableReturnValue
     public infix fun <R> ColumnReference<R>.into(column: KProperty<R>): Boolean = into(column.name)
 
     @Interpretable("AddDslStringInvoke")
