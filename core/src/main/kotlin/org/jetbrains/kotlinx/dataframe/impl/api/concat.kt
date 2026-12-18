@@ -142,8 +142,12 @@ private fun ColumnStorageBuilder<*>.addUnboxed(storage: PrimitiveColumnStorage<*
 }
 
 private inline fun ColumnStorageBuilder<*>.addEach(storage: PrimitiveColumnStorage<*>, add: (index: Int) -> Unit) {
-    for (index in 0..<storage.size) {
-        if (storage.isNull(index)) addNull() else add(index)
+    for (index in storage.indices) {
+        if (storage.isNull(index)) {
+            addNull()
+        } else {
+            add(index)
+        }
     }
 }
 

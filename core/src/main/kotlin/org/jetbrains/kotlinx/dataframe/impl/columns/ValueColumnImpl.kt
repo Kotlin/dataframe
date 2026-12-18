@@ -8,12 +8,10 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 import org.jetbrains.kotlinx.dataframe.columns.ColumnResolutionContext
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.core.BuildConfig
-import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
+import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfDataFrame
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import kotlin.reflect.KType
-import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
-import kotlin.reflect.typeOf
 
 @JvmInline
 internal value class StatisticResult(val value: Any?)
@@ -72,7 +70,7 @@ internal open class ValueColumnImpl<T>(
             }
         }
         // check if the type is not non-nullable AnyFrame; a FrameColumn should be created in that case
-        if (type.isSubtypeOfFrame() && type != nothingType) {
+        if (type.isSubtypeOfDataFrame() && type != nothingType) {
             throw IllegalArgumentException("ValueColumnImpl cannot contain AnyFrame values. Use FrameColumn instead.")
         }
     }
@@ -91,7 +89,7 @@ internal open class ValueColumnImpl<T>(
         val nulls = values.hasNulls()
 
         // If this value column was of type `AnyFrame?` and all nulls are filtered out, return a frame column instead
-        if (!nulls && type.isSubtypeOfFrame(orNullable = true)) {
+        if (!nulls && type.isSubtypeOfDataFrame(orNullable = true)) {
             return DataColumn.createFrameColumn(name, values as List<AnyFrame>).cast()
         }
         return DataColumn.createValueColumn(name, values, type.withNullability(nulls))

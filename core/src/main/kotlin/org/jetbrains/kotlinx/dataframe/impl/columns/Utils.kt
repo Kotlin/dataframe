@@ -2,7 +2,6 @@ package org.jetbrains.kotlinx.dataframe.impl.columns
 
 import org.jetbrains.kotlinx.dataframe.AnyBaseCol
 import org.jetbrains.kotlinx.dataframe.AnyCol
-import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.AnyRow
 import org.jetbrains.kotlinx.dataframe.ColumnsContainer
 import org.jetbrains.kotlinx.dataframe.DataColumn
@@ -40,7 +39,7 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.tree.put
 import org.jetbrains.kotlinx.dataframe.impl.columns.tree.topmostChildren
 import org.jetbrains.kotlinx.dataframe.impl.equalsByElement
 import org.jetbrains.kotlinx.dataframe.impl.isNothing
-import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
+import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfDataFrame
 import org.jetbrains.kotlinx.dataframe.impl.rollingHash
 import org.jetbrains.kotlinx.dataframe.nrow
 import org.jetbrains.kotlinx.dataframe.type
@@ -493,7 +492,7 @@ internal fun List<ColumnWithPath<*>>.allColumnsExceptKeepingStructure(
 internal fun KType.toColumnKind(): ColumnKind =
     when {
         this.isNothing -> ColumnKind.Value
-        this.isSubtypeOfFrame() -> ColumnKind.Frame
+        this.isSubtypeOfDataFrame() -> ColumnKind.Frame
         this.isSubtypeOf(typeOf<AnyRow?>()) -> ColumnKind.Group
         else -> ColumnKind.Value
     }

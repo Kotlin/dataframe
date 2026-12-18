@@ -214,7 +214,10 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
      * into it once), so call it before adding values that are read this way.
      */
     public fun asList(): List<T> {
-        if (readable == null) readable = ArrayList<Any?>(maxOf(initialCapacity, size)).apply { addAll(build()) }
+        if (readable == null) {
+            readable = ArrayList<Any?>(maxOf(initialCapacity, size))
+                .apply { addAll(build()) }
+        }
         return view
     }
 
@@ -235,7 +238,13 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
     private fun addObject(objects: ImmutableArray.Builder<Any?>, value: T) {
         if (value == null) hasNulls = true
         val deduplicator = stringDeduplicator
-        objects.add(if (deduplicator != null && value is String) deduplicator.deduplicate(value) else value)
+        objects.add(
+            if (deduplicator != null && value is String) {
+                deduplicator.deduplicate(value)
+            } else {
+                value
+            },
+        )
         size++
     }
 
