@@ -64,9 +64,7 @@ internal object Allocator {
 /**
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format) data from existing [channel]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s; an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never
@@ -85,9 +83,7 @@ public fun DataFrame.Companion.readArrowIPC(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [channel]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s; an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never
@@ -108,9 +104,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format) data from existing [file]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -124,9 +118,7 @@ public fun DataFrame.Companion.readArrowIPC(
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format)
  * data from existing file on the given [path].
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -139,9 +131,7 @@ public fun DataFrame.Companion.readArrowIPC(
 /**
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format) data from existing [byteArray]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -154,9 +144,7 @@ public fun DataFrame.Companion.readArrowIPC(
 /**
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format) data from existing [stream]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -169,9 +157,7 @@ public fun DataFrame.Companion.readArrowIPC(
 /**
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format) data from existing [url]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -194,9 +180,7 @@ public fun DataFrame.Companion.readArrowIPC(
  * Read [Arrow interprocess streaming format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-streaming-format)
  * data from the file or URL at [path].
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -216,9 +200,7 @@ public fun DataFrame.Companion.readArrowIPC(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [file]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -232,9 +214,7 @@ public fun DataFrame.Companion.readArrowFeather(
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files)
  * data from an existing file on the given [path].
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -247,9 +227,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [byteArray]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -262,9 +240,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [stream]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -277,9 +253,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [url]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -301,9 +275,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow random access format](https://arrow.apache.org/java/current/ipc.html#writing-and-reading-random-access-files) data from existing [path]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -321,9 +293,7 @@ public fun DataFrame.Companion.readArrowFeather(
 /**
  * Read [Arrow any format](https://arrow.apache.org/java/current/ipc.html#reading-writing-ipc-formats) data from existing [reader]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -336,9 +306,7 @@ public fun DataFrame.Companion.readArrow(
 /**
  * Read [Arrow any format](https://arrow.apache.org/java/current/ipc.html#reading-writing-ipc-formats) data from existing [ArrowReader]
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A `Timestamp` column that carries a time zone is read as [kotlin.time.Instant], a zone-less one as
  * [kotlinx.datetime.LocalDateTime]; see [readParquet] for the full rule.
@@ -349,9 +317,7 @@ public fun ArrowReader.toDataFrame(nullability: NullabilityOptions = Nullability
 /**
  * Read [Parquet](https://parquet.apache.org/) data from existing [urls] by using [Arrow Dataset](https://arrow.apache.org/docs/java/dataset.html)
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s: an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never
@@ -387,9 +353,7 @@ public fun DataFrame.Companion.readParquet(
 /**
  * Read [Parquet](https://parquet.apache.org/) data from existing [strUrls] by using [Arrow Dataset](https://arrow.apache.org/docs/java/dataset.html)
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s: an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never
@@ -417,9 +381,7 @@ public fun DataFrame.Companion.readParquet(
 /**
  * Read [Parquet](https://parquet.apache.org/) data from existing [paths] by using [Arrow Dataset](https://arrow.apache.org/docs/java/dataset.html)
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s: an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never
@@ -455,9 +417,7 @@ public fun DataFrame.Companion.readParquet(
 /**
  * Read [Parquet](https://parquet.apache.org/) data from existing [files] by using [Arrow Dataset](https://arrow.apache.org/docs/java/dataset.html)
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * Nested Arrow `Struct` columns are read as [ColumnGroup]s: an optional (nullable) struct becomes a column
  * group whose child columns are nullable and hold `null` where the struct is absent (a column group is never

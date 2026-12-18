@@ -24,7 +24,8 @@ this [GitHub Action](./workflows/generated-sources-master.yml) makes sure
 `korro`, and `syncExampleFolders` are run. If there have been any changes in the `generated-sources` folder of
 [core](../core/generated-sources), [dataframe-csv](../dataframe-csv/generated-sources),
 [dataframe-json](../dataframe-json/generated-sources), [dataframe-geo](../dataframe-geo/generated-sources),
-[dataframe-excel](../dataframe-excel/generated-sources) or [dataframe-jdbc](../dataframe-jdbc/generated-sources),
+[dataframe-excel](../dataframe-excel/generated-sources), [dataframe-jdbc](../dataframe-jdbc/generated-sources)
+or [dataframe-arrow](../dataframe-arrow/generated-sources),
 or in [docs/StardustDocs/resources/snippets](../docs/StardustDocs/resources/snippets),
 [docs/StardustDocs/topics](../docs/StardustDocs/topics) or [examples/projects](../examples/projects),
 these are auto-committed to the branch, to keep it up to date.

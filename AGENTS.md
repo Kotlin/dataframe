@@ -84,8 +84,8 @@ Public KDocs use KoDEx notations (`{@include [X]}`, `@set`/`@get`/`$`, `@sample`
   After reverting or editing anything under `*/generated-sources`, run `./gradlew processKDocsMain --rerun`, or
   Dokka/the KoDEx jars are built from the stale files.
 - **Don't hand-edit generated sources, and don't grep/crawl the tree.** Every module built with KoDEx (`core`,
-  `dataframe-csv`, `dataframe-json`, `dataframe-excel`, `dataframe-geo`, `dataframe-jdbc`) has a tracked
-  `generated-sources/` copy,
+  `dataframe-csv`, `dataframe-json`, `dataframe-excel`, `dataframe-geo`, `dataframe-jdbc`, `dataframe-arrow`) has a
+  tracked `generated-sources/` copy,
   plus checked-in accessors under `**/src/generated-dataschema-accessors/` and generated **HTML** under
   `docs/StardustDocs/resources/`. In `generated-sources/` the **implementation and public API are the same** as the
   hand-written `src/main/kotlin/…` — KoDEx only expands the KDoc and strips the doc-only fragments (declarations

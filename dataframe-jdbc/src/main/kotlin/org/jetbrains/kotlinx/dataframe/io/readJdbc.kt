@@ -1031,9 +1031,8 @@ private fun readAndPreprocessRowsFromResultSet(
     preprocessedValueTypes: List<KType>,
     limit: Int?,
 ): List<ColumnStorage<Any?>> {
-    // collected straight into column storage, unboxed where possible, so no list has to be copied afterwards;
-    // the driver creates a new String for every value, so equal strings are deduplicated
-    val columnData = tableColumns.map { ColumnStorageBuilder<Any?>().deduplicateStrings() }
+    // collected straight into column storage, unboxed where possible, so no list has to be copied afterwards
+    val columnData = tableColumns.map { ColumnStorageBuilder<Any?>() }
     var rowsRead = 0
 
     while (rs.next() && (limit == null || rowsRead < limit)) {

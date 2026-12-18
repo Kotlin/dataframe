@@ -1,8 +1,10 @@
 package org.jetbrains.kotlinx.dataframe.impl.io
 
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorageBuilder
+
 /**
- * Makes equal strings the same instance, the first one [deduplicate] got, for readers that create a new [String]
- * for every value they read.
+ * Makes equal strings the same instance, the first one [deduplicate] got, as readers create a new [String]
+ * for every value they read. Used by [ColumnStorageBuilder] for all [String] values, and by the CSV reader.
  *
  * A column whose strings repeat (like categories, names, or codes) then keeps one [String] per distinct value instead
  * of one per cell. This takes less memory, and makes hashing and comparing the values faster: a [String] caches its

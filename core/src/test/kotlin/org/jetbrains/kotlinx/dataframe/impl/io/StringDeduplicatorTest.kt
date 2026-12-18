@@ -47,30 +47,23 @@ class StringDeduplicatorTest {
     }
 
     @Test
-    fun `builder deduplicates strings when asked`() {
+    fun `builder deduplicates strings`() {
         val values = List(1000) { copyOf(listOf("a", "bb", "ccc")[it % 3]) } + null + 1
 
-        val deduplicating = ColumnStorageBuilder<Any?>().deduplicateStrings().apply { addAll(values) }.build()
-        deduplicating shouldBe values
-        distinctInstances(deduplicating) shouldBe 5 // "a", "bb", "ccc", null, 1
-
-        val plain = ColumnStorageBuilder<Any?>().apply { addAll(values) }.build()
-        distinctInstances(plain) shouldBe values.size
+        val storage = ColumnStorageBuilder<Any?>().apply { addAll(values) }.build()
+        storage shouldBe values
+        distinctInstances(storage) shouldBe 5 // "a", "bb", "ccc", null, 1
 
         // other values are kept as they are
-        ColumnStorageBuilder<Int>().deduplicateStrings().apply { addAll(listOf(1, 2)) }.build()
-            .shouldBeInstanceOf<IntColumnStorage>()
+        ColumnStorageBuilder<Int>().apply { addAll(listOf(1, 2)) }.build().shouldBeInstanceOf<IntColumnStorage>()
     }
 
     @Test
-    fun `data collectors deduplicate strings when asked`() {
+    fun `data collectors deduplicate strings`() {
         val values = List(100) { copyOf(listOf("a", "bb")[it % 2]) }
-        val guessing = createDataCollector(deduplicateStrings = true).apply { values.forEach(::add) }
+        val guessing = createDataCollector().apply { values.forEach(::add) }
         distinctInstances(guessing.toColumn("strings").values()) shouldBe 2
-        val typed = createDataCollector<String>(type = typeOf<String>(), deduplicateStrings = true)
-            .apply { values.forEach(::add) }
+        val typed = createDataCollector<String>(type = typeOf<String>()).apply { values.forEach(::add) }
         distinctInstances(typed.toColumn("strings").values()) shouldBe 2
-        distinctInstances(createDataCollector().apply { values.forEach(::add) }.toColumn("strings").values()) shouldBe
-            100
     }
 }

@@ -33,13 +33,10 @@ public interface DataCollector<T> {
  * [toColumn] doesn't need to copy them.
  * [data] is meant to be read after collecting: it's built when read and rebuilt only after more values are added.
  * [values] can be read while collecting, without copying the values.
- * With [deduplicateStrings], equal strings become the same instance (see [ColumnStorageBuilder.deduplicateStrings]).
  */
-internal abstract class DataCollectorBase<T>(initCapacity: Int, deduplicateStrings: Boolean = false) :
-    DataCollector<T> {
+internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<T> {
 
     private val builder = ColumnStorageBuilder<T?>(initCapacity)
-        .also { if (deduplicateStrings) it.deduplicateStrings() }
     private var built: ColumnStorage<T?>? = null
 
     override val hasNulls: Boolean get() = builder.hasNulls
@@ -80,21 +77,14 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int, deduplicateStrin
         }.cast()
 }
 
-internal open class ColumnDataCollector(
-    initCapacity: Int = 0,
-    val typeOf: (KClass<*>) -> KType,
-    deduplicateStrings: Boolean = false,
-) : DataCollectorBase<Any?>(initCapacity, deduplicateStrings) {
+internal open class ColumnDataCollector(initCapacity: Int = 0, val typeOf: (KClass<*>) -> KType) :
+    DataCollectorBase<Any?>(initCapacity) {
 
     override fun toColumn(name: String) = createColumnGuessingType(name, data)
 }
 
-internal class TypedColumnDataCollector<T>(
-    initCapacity: Int = 0,
-    val type: KType,
-    val checkTypes: Boolean = true,
-    deduplicateStrings: Boolean = false,
-) : DataCollectorBase<T?>(initCapacity, deduplicateStrings) {
+internal class TypedColumnDataCollector<T>(initCapacity: Int = 0, val type: KType, val checkTypes: Boolean = true) :
+    DataCollectorBase<T?>(initCapacity) {
 
     internal val kclass = type.jvmErasure
 
@@ -110,11 +100,13 @@ internal class TypedColumnDataCollector<T>(
     override fun toColumn(name: String) = createColumn(name, type)
 }
 
-internal fun createDataCollector(initCapacity: Int = 0, deduplicateStrings: Boolean = false) =
-    ColumnDataCollector(initCapacity, { it.createStarProjectedType(false) }, deduplicateStrings)
+internal fun createDataCollector(initCapacity: Int = 0) =
+    createDataCollector(initCapacity) {
+        it.createStarProjectedType(false)
+    }
 
 internal fun createDataCollector(initCapacity: Int = 0, typeOf: (KClass<*>) -> KType) =
     ColumnDataCollector(initCapacity, typeOf)
 
-internal fun <T> createDataCollector(initCapacity: Int = 0, type: KType, deduplicateStrings: Boolean = false) =
-    TypedColumnDataCollector<T>(initCapacity, type, deduplicateStrings = deduplicateStrings)
+internal fun <T> createDataCollector(initCapacity: Int = 0, type: KType) =
+    TypedColumnDataCollector<T>(initCapacity, type)
