@@ -43,6 +43,10 @@ and compute the storage the first time it's needed (`groupBy` creates the column
 aggregation only copies the columns it uses out of the grouped frame; whether a group has `null`s is computed up front,
 as it decides the column's type). To check whether a type is a `DataFrame` type, use `isSubtypeOfFrame()` rather than
 kotlin-reflect's `isSubtypeOf(typeOf<AnyFrame>())`, which allocates a lot and runs for every column that is created.
+`groupBy` and `join` match rows by key codes (`impl/columns/keyCodes.kt`): each row gets an `Int` code for its keys,
+equal codes for equal keys, numbered in the order the keys first occur, so neither boxes primitive keys nor builds a
+list of the key values per row. Primitive keys are hashed by their bits (with a separate code for `null`) only when all
+key columns being compared store the same class; otherwise the values are compared by `equals`, like before.
 Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold

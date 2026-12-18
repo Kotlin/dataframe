@@ -1,5 +1,6 @@
 package org.jetbrains.kotlinx.dataframe.impl.api
 
+import org.jetbrains.kotlinx.dataframe.AnyCol
 import org.jetbrains.kotlinx.dataframe.AnyFrame
 import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.DataFrame
@@ -20,8 +21,11 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnWithPath
 import org.jetbrains.kotlinx.dataframe.columns.ColumnsResolver
 import org.jetbrains.kotlinx.dataframe.columns.toColumnSet
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnListImpl
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnsList
 import org.jetbrains.kotlinx.dataframe.impl.columns.asAnyFrameColumn
+import org.jetbrains.kotlinx.dataframe.impl.columns.buildColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.keyCodes
 import org.jetbrains.kotlinx.dataframe.indices
 import org.jetbrains.kotlinx.dataframe.kind
 import org.jetbrains.kotlinx.dataframe.nrow
@@ -106,44 +110,66 @@ internal fun <A, B> DataFrame<A>.joinImpl(
             leftCol.path to allRightJoinColumns[colNumber].path
         }.toMap()
 
-    // compute pairs of join key to row index from right dataframe
-    val rightJoinKeyToIndex = other
-        .indices()
-        .map { index -> allRightJoinColumns.map { it.data[index] } to index }
+    // number the join keys of both sides, so rows are matched by comparing numbers,
+    // without a list of the key values (and boxing primitive values) per row
+    val keyCodes = keyCodes(
+        keyColumns = listOf(allLeftJoinColumns.map { it.data }, allRightJoinColumns.map { it.data }),
+        rowCounts = listOf(nrow, other.nrow),
+    )
+    val (leftCodes, rightCodes) = keyCodes.codes
 
-    // group row indices by key from right dataframe
-    val groupedRight = when (joinType) {
-        JoinType.Exclude -> rightJoinKeyToIndex.associate { it.first to emptyList() }
-        else -> rightJoinKeyToIndex.groupBy({ it.first }) { it.second }
+    // the rows of the right dataframe of each key, in order: rightRows[rightRowsStart[key]..<rightRowsStart[key + 1]]
+    val rightRowsStart = IntArray(keyCodes.count + 1)
+    for (code in rightCodes) rightRowsStart[code + 1]++
+    for (code in 0..<keyCodes.count) rightRowsStart[code + 1] += rightRowsStart[code]
+    val rightRows = IntArray(other.nrow)
+    val filled = rightRowsStart.copyOf(keyCodes.count)
+    for (rightRow in rightCodes.indices) rightRows[filled[rightCodes[rightRow]]++] = rightRow
+
+    fun matchCount(leftRow: Int): Int = leftCodes[leftRow].let { rightRowsStart[it + 1] - rightRowsStart[it] }
+
+    // rows of the right dataframe whose key no row of the left dataframe has
+    val keyInLeft = BooleanArray(keyCodes.count)
+    for (code in leftCodes) keyInLeft[code] = true
+    val unmatchedRightRows = if (joinType.allowLeftNulls) {
+        rightCodes.indices.filter {
+            !keyInLeft[rightCodes[it]]
+        }
+    } else {
+        emptyList()
     }
 
-    var outputRowsCount = 0
-
-    // for every row index from left dataframe compute a list of matched indices from right dataframe
-    val leftToRightMapping = indices.map { leftIndex ->
-        val leftKey = allLeftJoinColumns.map { it.data[leftIndex] }
-        val rightIndices = groupedRight[leftKey]
-        outputRowsCount += rightIndices?.size ?: if (joinType.allowRightNulls) 1 else 0
-        rightIndices
+    // the left and right row of each output row; -1 for none
+    var outputRowsCount = unmatchedRightRows.size
+    for (leftRow in leftCodes.indices) {
+        val matches = matchCount(leftRow)
+        outputRowsCount += when {
+            matches == 0 -> if (joinType.allowRightNulls) 1 else 0
+            joinType == JoinType.Exclude -> 0
+            else -> matches
+        }
     }
-
-    // for every row index in right dataframe store a flag indicating whether this row was matched by some row in left dataframe
-    val rightMatched = BooleanArray(other.nrow) { false }
-
-    // number of rows in right dataframe that were not matched by any row in left dataframe. Used for correct allocation of an output array
-    var rightUnmatchedCount = other.nrow
-
-    // compute matched indices from right dataframe and number of rows in output dataframe
-    if (joinType.allowLeftNulls) {
-        leftToRightMapping.forEach { rightIndices ->
-            rightIndices?.forEach { i ->
-                if (!rightMatched[i]) {
-                    rightUnmatchedCount--
-                    rightMatched[i] = true
-                }
+    val leftRowOfOutput = IntArray(outputRowsCount)
+    val rightRowOfOutput = IntArray(outputRowsCount)
+    var row = 0
+    for (leftRow in leftCodes.indices) {
+        val code = leftCodes[leftRow]
+        val matches = matchCount(leftRow)
+        if (matches == 0) {
+            if (joinType.allowRightNulls) {
+                leftRowOfOutput[row] = leftRow
+                rightRowOfOutput[row++] = -1
+            }
+        } else if (joinType != JoinType.Exclude) {
+            for (index in rightRowsStart[code]..<rightRowsStart[code + 1]) {
+                leftRowOfOutput[row] = leftRow
+                rightRowOfOutput[row++] = rightRows[index]
             }
         }
-        outputRowsCount += rightUnmatchedCount
+    }
+    for (rightRow in unmatchedRightRows) {
+        leftRowOfOutput[row] = -1
+        rightRowOfOutput[row++] = rightRow
     }
 
     val leftColumns = getColumnsWithPaths { colsAtAnyDepth().filter { !it.isColumnGroup() } }
@@ -161,91 +187,64 @@ internal fun <A, B> DataFrame<A>.joinImpl(
             emptyList()
         }
 
-    // for every column index from the left dataframe store matching column from the right dataframe
-    val leftToRightColumns = leftColumns.map { rightJoinColumnPaths[pathMapping[it.path()]] }
-
-    val leftColumnsCount = leftColumns.size
-    val newRightColumnsCount = newRightColumns.size
-    val outputColumnsCount = leftColumnsCount + newRightColumnsCount
-
-    val outputData = List<Array<Any?>>(outputColumnsCount) { arrayOfNulls(outputRowsCount) }
-    val hasNulls = BooleanArray(outputColumnsCount) { false }
-
-    var row = 0
-
-    leftToRightMapping.forEachIndexed { leftRow, rightRows ->
-        if (rightRows == null) {
-            if (joinType.allowRightNulls) {
-                for (col in 0 until leftColumnsCount) {
-                    val leftColumn = leftColumns[col].data
-                    outputData[col][row] = leftColumn[leftRow].also { if (it == null) hasNulls[col] = true }
-                }
-                for (col in 0 until newRightColumnsCount) {
-                    outputData[leftColumnsCount + col][row] = null
-                    hasNulls[leftColumnsCount + col] = true
-                }
-                row++
-            }
-        } else {
-            for (rightRow in rightRows) {
-                for (col in 0 until leftColumnsCount) {
-                    val leftColumn = leftColumns[col].data
-                    outputData[col][row] = leftColumn[leftRow].also { if (it == null) hasNulls[col] = true }
-                }
-                for (col in 0 until newRightColumnsCount) {
-                    val rightColumn = newRightColumns[col].data
-                    outputData[leftColumnsCount + col][row] =
-                        rightColumn[rightRow].also { if (it == null) hasNulls[leftColumnsCount + col] = true }
-                }
-                row++
-            }
-        }
+    // the output columns of the left dataframe take the value of an unmatched right row from its matching join column
+    val leftOutputColumns = leftColumns.map { leftColumn ->
+        val rightJoinColumn = rightJoinColumnPaths[pathMapping[leftColumn.path()]]
+        leftColumn to joinedColumn(leftColumn, leftColumn.data, leftRowOfOutput, rightJoinColumn, rightRowOfOutput)
+    }
+    val rightOutputColumns = newRightColumns.map { rightColumn ->
+        rightColumn to joinedColumn(rightColumn, rightColumn.data, rightRowOfOutput, null, null)
     }
 
-    if (joinType.allowLeftNulls) {
-        for (rightRow in rightMatched.indices) {
-            if (!rightMatched[rightRow]) {
-                for (col in 0 until leftColumnsCount) {
-                    val rightColumn = leftToRightColumns[col]
-                    outputData[col][row] = rightColumn?.get(rightRow).also { if (it == null) hasNulls[col] = true }
-                }
-                for (col in 0 until newRightColumnsCount) {
-                    val rightColumn = newRightColumns[col].data
-                    outputData[leftColumnsCount + col][row] =
-                        rightColumn[rightRow].also { if (it == null) hasNulls[leftColumnsCount + col] = true }
-                }
-                row++
-            }
-        }
-    }
+    return (leftOutputColumns + rightOutputColumns).map { (srcColumn, newColumn) -> srcColumn.path to newColumn }
+        .toDataFrameFromPairs()
+}
 
-    val columns = outputData.mapIndexed { columnIndex, columnValues ->
-        val srcColumn = if (columnIndex < leftColumnsCount) {
-            leftColumns[columnIndex]
-        } else {
-            newRightColumns[columnIndex - leftColumnsCount]
-        }
-        val hasNulls = hasNulls[columnIndex]
-        val newColumn = when (srcColumn.kind) {
-            ColumnKind.Value -> DataColumn.createValueColumn(
+/**
+ * The output column of [srcColumn] of a join: the value of [source] at each row of [rows], or, where that is -1,
+ * of [otherSource] at [otherRows] (if any), else `null`.
+ */
+private fun joinedColumn(
+    srcColumn: ColumnWithPath<*>,
+    source: AnyCol,
+    rows: IntArray,
+    otherSource: AnyCol?,
+    otherRows: IntArray?,
+): AnyCol {
+    val values = source.values()
+    return when (srcColumn.kind) {
+        ColumnKind.Value -> {
+            // every output row has a row of this column: copy them straight into new storage, without boxing
+            val storage = if (values is ColumnStorage<*> && rows.none { it < 0 }) {
+                values.slice(rows)
+            } else {
+                buildColumnStorage<Any?>(rows.size) {
+                    for (index in rows.indices) {
+                        val row = rows[index]
+                        add(if (row >= 0) source[row] else otherRows?.let { otherSource?.get(it[index]) })
+                    }
+                }
+            }
+            DataColumn.createValueColumn(
                 name = srcColumn.name,
-                values = columnValues.asList(),
-                type = srcColumn.type.withNullability(hasNulls),
+                values = storage,
+                type = srcColumn.type.withNullability(storage.hasNulls()),
             )
-
-            ColumnKind.Frame -> {
-                // rows without a match on the other side have no dataframe, so they get
-                // an empty dataframe with the schema of the source column instead of null
-                val frameSchema = srcColumn.asAnyFrameColumn().schema
-                val emptyFrame by lazy { DataFrame.empty(frameSchema.value) }
-                val groups = columnValues.map { (it as AnyFrame?) ?: emptyFrame }
-                DataColumn.createFrameColumn(srcColumn.name, groups, frameSchema)
-            }
-
-            ColumnKind.Group -> error("Unexpected ColumnGroup at path ${srcColumn.path}")
         }
-        srcColumn.path to newColumn
-    }
 
-    return columns.toDataFrameFromPairs()
+        ColumnKind.Frame -> {
+            // rows without a match on the other side have no dataframe, so they get
+            // an empty dataframe with the schema of the source column instead of null
+            val frameSchema = srcColumn.asAnyFrameColumn().schema
+            val emptyFrame by lazy { DataFrame.empty(frameSchema.value) }
+            val groups = rows.indices.map { index ->
+                val row = rows[index]
+                val value = if (row >= 0) source[row] else otherRows?.let { otherSource?.get(it[index]) }
+                (value as AnyFrame?) ?: emptyFrame
+            }
+            DataColumn.createFrameColumn(srcColumn.name, groups, frameSchema)
+        }
+
+        ColumnKind.Group -> error("Unexpected ColumnGroup at path ${srcColumn.path}")
+    }
 }

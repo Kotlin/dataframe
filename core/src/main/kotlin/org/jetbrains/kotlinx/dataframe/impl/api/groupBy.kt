@@ -19,6 +19,7 @@ import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
+import org.jetbrains.kotlinx.dataframe.impl.columns.keyCodes
 import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
 import kotlin.reflect.full.isSubtypeOf
@@ -47,25 +48,12 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
             }
         }
     }
-    val keyDataColumns = keyColumns.map { it.data }
     val nRows = rowsCount()
-    // Reuse row membership to redistribute every value column in a sequential pass.
-    val rowToGroup = IntArray(nRows)
-    val groupMap = LinkedHashMap<Any?, Int>()
-    if (keyDataColumns.size == 1) {
-        val column = keyDataColumns[0]
-        for (index in 0 until nRows) {
-            rowToGroup[index] = groupMap.getOrPut(column[index]) { groupMap.size }
-        }
-    } else {
-        for (index in 0 until nRows) {
-            val key = ArrayList<Any?>(keyDataColumns.size)
-            for (column in keyDataColumns) key.add(column[index])
-            rowToGroup[index] = groupMap.getOrPut(key) { groupMap.size }
-        }
-    }
-
-    val nGroups = groupMap.size
+    // the group of each row: its key numbered in the order the keys first occur, without a list of the key values
+    // (and boxing primitive values) per row
+    val keyCodes = keyCodes(listOf(keyColumns.map { it.data }), listOf(nRows))
+    val rowToGroup = keyCodes.codes.single()
+    val nGroups = keyCodes.count
     val groups = groupRows(rowToGroup, nGroups)
 
     val keyIndices = List(nGroups) { groups[it][0] }
