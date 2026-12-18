@@ -24,6 +24,7 @@ internal class DirectedAcyclicGraph<T> private constructor(
         private val edges = mutableListOf<Pair<T, T>>()
         private val vertices = mutableSetOf<T>()
 
+        @IgnorableReturnValue
         fun addEdge(from: T, to: T): Builder<T> {
             edges.add(from to to)
             vertices.add(from)
@@ -31,6 +32,7 @@ internal class DirectedAcyclicGraph<T> private constructor(
             return this
         }
 
+        @IgnorableReturnValue
         fun addEdges(vararg edges: Pair<T, T>): Builder<T> {
             edges.forEach { (from, to) -> addEdge(from, to) }
             return this
