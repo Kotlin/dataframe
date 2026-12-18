@@ -23,6 +23,10 @@ import org.jetbrains.kotlinx.dataframe.impl.io.StringDeduplicator
  * The result matches [toColumnStorage]: primitive values, nullable or not, get primitive storage,
  * anything else reference storage.
  *
+ * Equal [String] values become the same instance, the first one added (see [StringDeduplicator]): readers create a new
+ * [String] for every value they read, and the strings of a column often repeat. This takes less memory, and makes
+ * hashing and comparing them faster.
+ *
  * The values added so far can be read through [asList], for example to compute the next value from them.
  * Values can still be added after [build]; the storage that was already built is not affected.
  *
@@ -54,14 +58,8 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
      */
     private var readable: ArrayList<Any?>? = null
 
-    /** Set by [deduplicateStrings]. */
+    /** Created at the first [String] added, so builders of other values don't create its map. */
     private var stringDeduplicator: StringDeduplicator? = null
-
-    /**
-     * Makes equal [String] values the same instance (see [StringDeduplicator]), for readers that create a new
-     * [String] for every value they read.
-     */
-    internal fun deduplicateStrings(): ColumnStorageBuilder<T> = apply { stringDeduplicator = StringDeduplicator() }
 
     public fun add(value: T) {
         readable?.add(value)
@@ -237,16 +235,12 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
 
     private fun addObject(objects: ImmutableArray.Builder<Any?>, value: T) {
         if (value == null) hasNulls = true
-        val deduplicator = stringDeduplicator
-        objects.add(
-            if (deduplicator != null && value is String) {
-                deduplicator.deduplicate(value)
-            } else {
-                value
-            },
-        )
+        objects.add(if (value is String) deduplicate(value) else value)
         size++
     }
+
+    private fun deduplicate(string: String): String =
+        (stringDeduplicator ?: StringDeduplicator().also { stringDeduplicator = it }).deduplicate(string)
 
     /**
      * Boxes the values collected so far (in [primitive], if any, else they're all `null`) into reference storage,

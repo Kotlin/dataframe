@@ -1,8 +1,10 @@
+import dfbuild.kodex.kodexAwareComponentToPublish
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 
 plugins {
     with(conventions.plugins.dfbuild) {
         alias(kotlinJvm11)
+        alias(kodex)
         alias(dokka)
     }
     with(libs.plugins) {
@@ -40,6 +42,8 @@ kotlinPublications {
         artifactId = project.name
         description = "Kotlin DataFrame: Apache Arrow and Parquet support"
         packageName = artifactId
+        // publishes the KoDEx-processed jars, see `dfbuild.kodex`
+        composeOf { from(kodexAwareComponentToPublish()) }
     }
 }
 

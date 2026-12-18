@@ -16,6 +16,10 @@ Apache Arrow IPC formats and **reads Parquet**:
 Depends only on `core`. Uses the Apache Arrow Java libraries (`arrow-vector`, `arrow-format`, `arrow-memory`, and
 `arrow-dataset` — the last is what enables Parquet) plus `commons-compress` for in-memory seekable channels.
 
+KDocs are processed by KoDEx (`dfbuild.kodex`), so reuse `:core`'s documentation fragments with `@include` (like
+`DeduplicatedStringsSnippet` on the reading functions) instead of copying them; the processed sources in
+`generated-sources/` are committed by the CI bot, like in the other KoDEx modules.
+
 **JVM flag:** Arrow uses off-heap memory via `java.nio`, so the test task passes
 `--add-opens java.base/java.nio=ALL-UNNAMED` (see `build.gradle.kts`). Downstream users on JDK 16+ need an
 equivalent `--add-opens` at runtime. On a modular classpath (e.g. the `examples/projects/spark-parquet-dataframe`

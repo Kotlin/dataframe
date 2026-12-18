@@ -14,7 +14,7 @@ import kotlin.reflect.typeOf
 
 class TypeUtils {
     @Test
-    fun `isSubtypeOfFrame is the same as the subtype check of kotlin-reflect`() {
+    fun `isSubtypeOfDataFrame is the same as the subtype check of kotlin-reflect`() {
         val typeParameter = FrameHolder::class.typeParameters.single().createType()
         val types = listOf(
             typeOf<AnyFrame>(),

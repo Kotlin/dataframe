@@ -717,14 +717,13 @@ private class UnnamedColumn(val col: DataColumn<Any?>) : DataColumn<Any?> by col
 
 // region friend module error suppression
 
-// each JSON string value is a new String: deduplicate them, see StringDeduplicator
 @Suppress("INVISIBLE_REFERENCE")
 private fun createDataCollector(initCapacity: Int = 0): DataCollector<Any?> =
-    org.jetbrains.kotlinx.dataframe.impl.createDataCollector(initCapacity, deduplicateStrings = true)
+    org.jetbrains.kotlinx.dataframe.impl.createDataCollector(initCapacity)
 
 @Suppress("INVISIBLE_REFERENCE")
 private fun <T> createDataCollector(initCapacity: Int = 0, type: KType): DataCollector<T?> =
-    org.jetbrains.kotlinx.dataframe.impl.createDataCollector<T>(initCapacity, type, deduplicateStrings = true)
+    org.jetbrains.kotlinx.dataframe.impl.createDataCollector<T>(initCapacity, type)
 
 @Suppress("INVISIBLE_REFERENCE")
 private fun <T> createColumnGuessingType(
