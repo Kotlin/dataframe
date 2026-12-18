@@ -10,6 +10,8 @@ import kotlin.reflect.KType
  */
 @PublishedApi
 internal fun GroupBy<*, *>.verifyGroupBySchemaImpl(keysType: KType, groupsType: KType) {
-    keys.convertToImpl(keysType, allowConversion = false, ExcessiveColumns.Keep)
-    groups.values().forEach { it.convertToImpl(groupsType, allowConversion = false, ExcessiveColumns.Keep) }
+    val _ = keys.convertToImpl(keysType, allowConversion = false, ExcessiveColumns.Keep)
+    groups.values().forEach {
+        val _ = it.convertToImpl(groupsType, allowConversion = false, ExcessiveColumns.Keep)
+    }
 }
