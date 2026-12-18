@@ -300,7 +300,7 @@ class RenderingTests : TestBase() {
             dataFrameOf("col")(1E27) to "1${d}000000e+27",
             dataFrameOf("col")(1.123) to "1${d}123",
             dataFrameOf("col")(1.0) to "1${d}0",
-        ).forEach { (df, rendered) ->
+        ).forEach { [df, rendered] ->
             df.toHtml().script shouldContain rendered
         }
     }

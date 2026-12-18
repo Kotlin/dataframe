@@ -38,7 +38,7 @@ class ImageSerializationTests {
 
         val decodedImages = decodeImagesFromJson(json, images.size, encodingOptions)
 
-        for ((decodedImage, original) in decodedImages.zip(images)) {
+        for ([decodedImage, original] in decodedImages.zip(images)) {
             val expectedImage = resizeIfNeeded(original, encodingOptions)
             isImagesIdentical(decodedImage, expectedImage, 2) shouldBe true
         }

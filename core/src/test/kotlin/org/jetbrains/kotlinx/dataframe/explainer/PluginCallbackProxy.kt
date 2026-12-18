@@ -88,7 +88,7 @@ object PluginCallbackProxy : PluginCallback {
                 }
 
                 else -> {
-                    statements.forEach { (index, expressions) ->
+                    statements.forEach { (val expressions = value) ->
                         var details: DataFrameHtmlData = statementOutput(expressions)
 
                         details = details.copy(
@@ -155,7 +155,7 @@ object PluginCallbackProxy : PluginCallback {
                 error("${expressions.joinToSource()} Sample without output or input (i.e. function returns some value)")
             }
         } else {
-            for ((i, expression) in expressions.withIndex()) {
+            for ((val i = index, val expression = value) in expressions.withIndex()) {
                 when (i) {
                     0 -> {
                         val table = convertToHtml(expression.df)
