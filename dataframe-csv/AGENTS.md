@@ -29,8 +29,11 @@ One file per operation family, each a set of `DataFrame.Companion` / `AnyFrame` 
 All the public functions delegate to `impl/io/readDelim.kt` and `impl/io/writeDelim.kt`; `ColumnSink.kt` and
 `DataFrameCustomDoubleParser.kt` are internal helpers. `ColumnSink` stores the parsed values unboxed and turns them
 into `:core`'s internal column storage, which this module can use through `friendPaths` into `:core`.
-It also deduplicates strings (Deephaven creates one per cell) until a column has more than
-`MAX_DISTINCT_STRINGS_TO_DEDUPLICATE` distinct values; `ReadStringsBenchmark` measures what that costs and saves.
+It also deduplicates strings (Deephaven creates one per cell) with `:core`'s `StringDeduplicator`, until a column has
+more than `MAX_DISTINCT_STRINGS_TO_DEDUPLICATE` distinct values; `ReadStringsBenchmark` measures what that costs and
+saves. Deduplicating the bytes before Deephaven creates a `String` would need a custom string parser, but Deephaven's type
+inference only treats its own `Parsers.STRING` as the string fallback (others count as custom parsers, tried before the
+char parser), so that would change which types are inferred.
 Reading transparently handles gzip and zip input (see the `.gz`/`.zip` fixtures in test resources).
 
 `documentationCsv/CommonReadDelimDocs.kt` / `CommonWriteDelimDocs.kt` are KoDEx documentation-only sources: the shared

@@ -87,6 +87,10 @@ Dataset API to scan the data and materialize it as a Kotlin `DataFrame`.
 `ARROW_PARQUET_DEFAULT_BATCH_SIZE` is **32768** rows — the number of rows Arrow reads per batch while scanning.
 It is a public constant, so you can reference it when tuning `batchSize` relative to the default.
 
+A `String` column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+equal strings are read as the same `String`, which takes less memory and makes grouping by them faster.
+Strings are deduplicated like this until a column has more than 10,000 distinct values.
+
 ### Examples
 
 <!---FUN readParquet-->

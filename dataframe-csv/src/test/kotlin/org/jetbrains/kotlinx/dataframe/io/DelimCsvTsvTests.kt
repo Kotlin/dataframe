@@ -32,8 +32,8 @@ import org.jetbrains.kotlinx.dataframe.impl.columns.CharColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.DoubleColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.IntColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.LongColumnStorage
-import org.jetbrains.kotlinx.dataframe.impl.io.ColumnSink
 import org.jetbrains.kotlinx.dataframe.impl.io.FastDoubleParser
+import org.jetbrains.kotlinx.dataframe.impl.io.StringDeduplicator
 import org.jetbrains.kotlinx.dataframe.schema.DataFrameSchema
 import org.junit.After
 import org.junit.Before
@@ -725,7 +725,8 @@ class DelimCsvTsvTests {
     fun `strings are not deduplicated beyond the max number of distinct strings`() {
         // "a", then more distinct strings than are deduplicated, then "a" again
         val values =
-            listOf("a", "a") + List(ColumnSink.MAX_DISTINCT_STRINGS_TO_DEDUPLICATE) { "s$it" } + listOf("a", "a")
+            listOf("a", "a") + List(StringDeduplicator.MAX_DISTINCT_STRINGS_TO_DEDUPLICATE) { "s$it" } +
+                listOf("a", "a")
         val csv = values.joinToString("\n", prefix = "string\n")
 
         val strings = DataFrame.readCsvStr(csv)["string"].values().toList()

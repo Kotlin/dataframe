@@ -155,6 +155,8 @@ internal const val ARRAY_COLUMN_NAME: String = "array"
 internal const val VALUE_COLUMN_NAME: String = "value"
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param file Where to fetch the JSON as [InputStream] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -179,6 +181,8 @@ public fun DataFrame.Companion.readJson(
     )
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param path Where to fetch the JSON as [InputStream] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -203,6 +207,8 @@ public fun DataFrame.Companion.readJson(
     )
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param file Where to fetch the JSON as [InputStream] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -227,6 +233,8 @@ public fun DataRow.Companion.readJson(
     ).single()
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param path Where to fetch the JSON as [InputStream] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -251,6 +259,8 @@ public fun DataRow.Companion.readJson(
     ).single()
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param path URL or file path from where to fetch the JSON as [InputStream] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -275,6 +285,8 @@ public fun DataFrame.Companion.readJson(
     )
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param path URL or file path from where to fetch the JSON as [InputStream] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -299,6 +311,8 @@ public fun DataRow.Companion.readJson(
     ).single()
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param url Where to fetch the JSON as [InputStream] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -325,6 +339,8 @@ public fun DataFrame.Companion.readJson(
     }
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param url Where to fetch the JSON as [InputStream] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -349,6 +365,8 @@ public fun DataRow.Companion.readJson(
     ).single()
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param stream JSON as [InputStream] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -397,6 +415,8 @@ public fun DataFrame.Companion.readJson(
     )
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param stream JSON as [InputStream] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -443,6 +463,8 @@ public fun DataRow.Companion.readJson(
     ).single()
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param text JSON as [String] to be converted to a [DataFrame].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.
@@ -468,6 +490,8 @@ public fun DataFrame.Companion.readJsonStr(
     )
 
 /**
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param text JSON as [String] to be converted to a [DataRow].
  * @param keyValuePaths List of [JsonPath]s where instead of a [ColumnGroup], a [FrameColumn]<[NameValueProperty]>
  *     will be created.

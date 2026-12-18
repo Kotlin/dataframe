@@ -116,9 +116,10 @@ internal fun <T> Iterable<DataFrame<T>>.concatKeepingSchema(): DataFrame<T> {
 
     val totalRows = dataFrames.sumOf { it.count() }
     val columns = columnPaths.map { path ->
-        val values = buildColumnStorage<Any?>(totalRows) {
+        // deduplicated again, as the strings of each batch are deduplicated separately
+        val values = ColumnStorageBuilder<Any?>(totalRows).deduplicateStrings().apply {
             for (df in dataFrames) addAll(df.getColumn(path).values())
-        }
+        }.build()
         val hasNulls = dataFrames.any { it.getColumn(path).hasNulls() }
         val col = dataFrames[0][path]
         if (col.isFrameColumn()) {
@@ -133,14 +134,17 @@ internal fun <T> Iterable<DataFrame<T>>.concatKeepingSchema(): DataFrame<T> {
 /**
  * Collects the values at the indices in this range straight into the storage of a column,
  * so primitive values can be added without boxing.
+ * With [deduplicateStrings], equal strings become the same instance (see [ColumnStorageBuilder.deduplicateStrings]).
  */
 private inline fun <T> IntRange.collectValues(
+    deduplicateStrings: Boolean = false,
     crossinline addValue: ColumnStorageBuilder<T>.(index: Int) -> Unit,
 ): ColumnStorage<T> {
     val range = this
-    return buildColumnStorage(if (range.isEmpty()) 0 else range.last - range.first + 1) {
-        for (index in range) addValue(index)
-    }
+    val builder = ColumnStorageBuilder<T>(if (range.isEmpty()) 0 else range.last - range.first + 1)
+    if (deduplicateStrings) builder.deduplicateStrings()
+    for (index in range) builder.addValue(index)
+    return builder.build()
 }
 
 private fun BitVector.values(range: IntRange): List<Boolean?> =
@@ -271,13 +275,13 @@ private fun epochToInstant(value: Long, unitsPerSecond: Long): Instant =
 private fun NullVector.values(range: IntRange): List<Nothing?> = range.collectValues { addNull() }
 
 private fun VarCharVector.values(range: IntRange): List<String?> =
-    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
+    range.collectValues(deduplicateStrings = true) { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun LargeVarCharVector.values(range: IntRange): List<String?> =
-    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
+    range.collectValues(deduplicateStrings = true) { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun ViewVarCharVector.values(range: IntRange): List<String?> =
-    range.collectValues { if (isNull(it)) addNull() else add(String(get(it))) }
+    range.collectValues(deduplicateStrings = true) { if (isNull(it)) addNull() else add(String(get(it))) }
 
 private fun VarBinaryVector.values(range: IntRange): List<ByteArray?> =
     range.collectValues { if (isNull(it)) addNull() else add(get(it)) }

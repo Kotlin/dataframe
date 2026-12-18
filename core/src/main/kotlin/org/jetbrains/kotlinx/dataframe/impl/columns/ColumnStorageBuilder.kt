@@ -9,6 +9,7 @@ import com.danrusu.pods4k.immutableArrays.ImmutableFloatArray
 import com.danrusu.pods4k.immutableArrays.ImmutableIntArray
 import com.danrusu.pods4k.immutableArrays.ImmutableLongArray
 import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
+import org.jetbrains.kotlinx.dataframe.impl.io.StringDeduplicator
 
 /**
  * Collects the values of a column straight into [ColumnStorage], without an intermediate list.
@@ -52,6 +53,15 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
      * and they hand over their array without copying it when they're exactly full.
      */
     private var readable: ArrayList<Any?>? = null
+
+    /** Set by [deduplicateStrings]. */
+    private var stringDeduplicator: StringDeduplicator? = null
+
+    /**
+     * Makes equal [String] values the same instance (see [StringDeduplicator]), for readers that create a new
+     * [String] for every value they read.
+     */
+    internal fun deduplicateStrings(): ColumnStorageBuilder<T> = apply { stringDeduplicator = StringDeduplicator() }
 
     public fun add(value: T) {
         readable?.add(value)
@@ -224,7 +234,8 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
 
     private fun addObject(objects: ImmutableArray.Builder<Any?>, value: T) {
         if (value == null) hasNulls = true
-        objects.add(value)
+        val deduplicator = stringDeduplicator
+        objects.add(if (deduplicator != null && value is String) deduplicator.deduplicate(value) else value)
         size++
     }
 

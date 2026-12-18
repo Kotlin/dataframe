@@ -42,6 +42,8 @@ internal typealias SqlAliasNamesColumnSnippet = Nothing
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * ### Default Behavior:
  * If [DbConnectionConfig.readOnly] is `true` (which is the default), the connection will be:
  * - explicitly set as read-only via `Connection.setReadOnly(true)`
@@ -82,6 +84,8 @@ public fun DataFrame.Companion.readSqlTable(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param [dataSource] the [DataSource] to get a database connection from.
  * @param [tableName] the name of the table to read data from.
  * @param [limit] the maximum number of rows to retrieve from the table.
@@ -121,6 +125,8 @@ public fun DataFrame.Companion.readSqlTable(
  * Reads data from an SQL table and converts it into a [DataFrame].
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * @param [connection] the database connection to read tables from.
  * @param [tableName] the name of the table to read data from.
@@ -217,6 +223,8 @@ private fun executeQueryAndBuildDataFrame(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * __NOTE:__ SQL query should start from SELECT and contain one query for reading data without any manipulation.
  * It should not contain `;` symbol.
  *
@@ -266,6 +274,8 @@ public fun DataFrame.Companion.readSqlQuery(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param [dataSource] the [DataSource] to obtain a database connection from.
  * @param [sqlQuery] the SQL query to execute.
  * @param [limit] the maximum number of rows to retrieve from the result of the SQL query execution.
@@ -304,6 +314,8 @@ public fun DataFrame.Companion.readSqlQuery(
  * @include [SqlAliasNamesColumnSnippet]
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * @param [connection] the database connection to execute the SQL query.
  * @param [sqlQuery] the SQL query to execute.
@@ -359,6 +371,8 @@ public fun DataFrame.Companion.readSqlQuery(
  * Converts the result of an SQL query or SQL table (by name) to the [DataFrame].
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * ### Default Behavior:
  * If [DbConnectionConfig.readOnly] is `true` (which is the default), the connection will be:
@@ -423,6 +437,8 @@ public fun DbConnectionConfig.readDataFrame(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * @param [sqlQueryOrTableName] the SQL query to execute or the name of an SQL table.
  * @param [limit] the maximum number of rows to retrieve from the result of the SQL query execution.
  *   `null` (default) means no limit - all available rows will be fetched
@@ -476,6 +492,8 @@ public fun Connection.readDataFrame(
  * Converts the result of an SQL query or SQL table (by name) to the [DataFrame].
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * ### Example with HikariCP:
  * ```kotlin
@@ -554,6 +572,8 @@ public fun DataSource.readDataFrame(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * A [ResultSet][java.sql.ResultSet] object maintains a cursor pointing to its current row of data.
  * By default, a ResultSet object is not updatable and has a cursor that can only move forward.
  * Therefore, you can iterate through it only once, from the first row to the last row.
@@ -589,6 +609,8 @@ public fun DataFrame.Companion.readResultSet(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * A [ResultSet][java.sql.ResultSet] object maintains a cursor pointing to its current row of data.
  * By default, a ResultSet object is not updatable and has a cursor that can only move forward.
  * Therefore, you can iterate through it only once, from the first row to the last row.
@@ -615,6 +637,8 @@ public fun ResultSet.readDataFrame(dbType: DbType, limit: Int? = null, inferNull
  * Reads the data from a [ResultSet][java.sql.ResultSet] and converts it into a [DataFrame].
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * A [ResultSet][java.sql.ResultSet] object maintains a cursor pointing to its current row of data.
  * By default, a ResultSet object is not updatable and has a cursor that can only move forward.
@@ -656,6 +680,8 @@ public fun DataFrame.Companion.readResultSet(
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
  *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
+ *
  * A [ResultSet][java.sql.ResultSet] object maintains a cursor pointing to its current row of data.
  * By default, a ResultSet object is not updatable and has a cursor that can only move forward.
  * Therefore, you can iterate through it only once, from the first row to the last row.
@@ -691,6 +717,8 @@ public fun ResultSet.readDataFrame(
  * as a map of SQL tables and corresponding [DataFrame]s using the provided database configuration and limit.
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * ### Default Behavior:
  * If [DbConnectionConfig.readOnly] is `true` (which is the default), the connection will be:
@@ -732,6 +760,8 @@ public fun DataFrame.Companion.readAllSqlTables(
  * as a map of SQL tables and corresponding [DataFrame]s.
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * ### Example with HikariCP:
  * ```kotlin
@@ -786,6 +816,8 @@ public fun DataFrame.Companion.readAllSqlTables(
  * as a map of SQL tables and corresponding [DataFrame]s.
  *
  * @include [org.jetbrains.kotlinx.dataframe.documentation.AutoRenameInputSnippet]
+ *
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * @param [connection] the database connection to read tables from.
  * @param [limit] the maximum number of rows to read from each table.
@@ -999,8 +1031,9 @@ private fun readAndPreprocessRowsFromResultSet(
     preprocessedValueTypes: List<KType>,
     limit: Int?,
 ): List<ColumnStorage<Any?>> {
-    // collected straight into column storage, unboxed where possible, so no list has to be copied afterwards
-    val columnData = tableColumns.map { ColumnStorageBuilder<Any?>() }
+    // collected straight into column storage, unboxed where possible, so no list has to be copied afterwards;
+    // the driver creates a new String for every value, so equal strings are deduplicated
+    val columnData = tableColumns.map { ColumnStorageBuilder<Any?>().deduplicateStrings() }
     var rowsRead = 0
 
     while (rs.next() && (limit == null || rowsRead < limit)) {

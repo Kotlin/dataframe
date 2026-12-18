@@ -19,6 +19,13 @@ internal typealias AutoRenamingLink = Nothing
 internal typealias AutoRenameInputSnippet = Nothing
 
 /**
+ * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+ * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
+ * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ */
+internal typealias DeduplicatedStringsSnippet = Nothing
+
+/**
  * {@comment
  *    Column Path auto creation KDoc-snippet.
  *    Include it in KDoc with `@include [ColumnPathCreationSnippet]`.

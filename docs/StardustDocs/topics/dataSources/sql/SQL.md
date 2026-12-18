@@ -45,4 +45,8 @@ or from a given `ResultSet` ([`DataFrame.readResultSet()`](readSqlDatabases.md))
 It is also possible to load all data from non-system tables, each into a separate `DataFrame`
 ([`DataFrame.readAllSqlTables()`](readSqlDatabases.md)).
 
+A `String` column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+equal strings are read as the same `String`, which takes less memory and makes grouping by them faster.
+Strings are deduplicated like this until a column has more than 10,000 distinct values.
+
 See [](readSqlDatabases.md) for more details.

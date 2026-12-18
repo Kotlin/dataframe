@@ -58,6 +58,10 @@ val df = DataFrame.readArrowFeather("https://kotlin.github.io/dataframe/resource
 
 <!---END-->
 
+A `String` column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+equal strings are read as the same `String`, which takes less memory and makes grouping by them faster.
+Strings are deduplicated like this until a column has more than 10,000 distinct values.
+
 ## Write
 
 A [`DataFrame`](DataFrame.md) can be written to Arrow format using the interprocess streaming or random access format. 

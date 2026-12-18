@@ -46,9 +46,7 @@ import java.net.URL
  *
  * ZIP (.zip) or GZIP (.gz) files are supported by default. \[compression\] is automatically detected.
  *
- * A [String] column whose values repeat, like categories or names, keeps a single instance of each distinct value:
- * equal strings are read as the same [String], which takes less memory and makes grouping by them faster.
- * Strings are deduplicated like this until a column has more than 10,000 distinct values.
+ * @include [org.jetbrains.kotlinx.dataframe.documentation.DeduplicatedStringsSnippet]
  *
  * You can also read "raw" $[FILE_TYPE] data from a [String] like this:
  *

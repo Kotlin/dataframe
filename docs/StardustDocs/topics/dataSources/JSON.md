@@ -50,6 +50,10 @@ val df = DataFrame.readJson("https://kotlin.github.io/dataframe/resources/exampl
 
 <!---END-->
 
+A `String` column whose values repeat, like categories or names, keeps a single instance of each distinct value:
+equal strings are read as the same `String`, which takes less memory and makes grouping by them faster.
+Strings are deduplicated like this until a column has more than 10,000 distinct values.
+
 A JSON `null` is read as `null`, so the corresponding column becomes nullable. A property that some records
 simply don't have is read as `null` as well — a [`DataFrame`](DataFrame.md) is rectangular, so every row needs
 a value in every column.
