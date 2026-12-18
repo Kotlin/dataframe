@@ -38,6 +38,11 @@ are copied once; existing `ColumnStorage` is shared as is. When building a colum
 When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
 `mapToColumnStorage`), which keeps primitives unboxed, like `map` and `convert` do; `DataColumnImpl` and its subclasses
 only accept `ColumnStorage`.
+A column can also be lazy: `DataColumnImpl`/`ValueColumnImpl` take `computeValues` and a `size` instead of values,
+and compute the storage the first time it's needed (`groupBy` creates the columns of its groups like this, so an
+aggregation only copies the columns it uses out of the grouped frame; whether a group has `null`s is computed up front,
+as it decides the column's type). To check whether a type is a `DataFrame` type, use `isSubtypeOfFrame()` rather than
+kotlin-reflect's `isSubtypeOf(typeOf<AnyFrame>())`, which allocates a lot and runs for every column that is created.
 Primitive storage is a sealed `PrimitiveColumnStorage` (`compareAt` compares two values without boxing), and number
 storage a sealed `NumberColumnStorage`. To compute over number values without boxing, write the operation once on top of
 the inline loops in `impl/columns/primitiveLoops.kt` (`forEachDouble`, `forEachLong`, `forEachNonNullIndex`), which hold

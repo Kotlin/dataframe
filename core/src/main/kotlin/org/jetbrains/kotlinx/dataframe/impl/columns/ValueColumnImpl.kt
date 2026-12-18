@@ -8,6 +8,7 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
 import org.jetbrains.kotlinx.dataframe.columns.ColumnResolutionContext
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.core.BuildConfig
+import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
 import org.jetbrains.kotlinx.dataframe.impl.nothingType
 import kotlin.reflect.KType
 import kotlin.reflect.full.isSubtypeOf
@@ -43,20 +44,26 @@ internal interface ValueColumnInternal<T> : ValueColumn<T> {
 internal fun <T> ValueColumn<T>.internalValueColumn() =
     this as? ValueColumnInternal<T> ?: ValueColumnInternal.Wrapper(this)
 
+/**
+ * @param computeValues computes the values the first time they are needed, if [values] is `null`,
+ *   see [DataColumnImpl]. Then the [size] must be given.
+ */
 internal open class ValueColumnImpl<T>(
-    values: ColumnStorage<T>,
+    values: ColumnStorage<T>?,
     name: String,
     type: KType,
     val defaultValue: T? = null,
     distinct: Lazy<Set<T>>? = null,
     private val statisticsCache: MutableMap<String, MutableMap<Map<String, Any>, StatisticResult>> = mutableMapOf(),
-) : DataColumnImpl<T>(values, name, type, distinct),
+    computeValues: (() -> ColumnStorage<T>)? = null,
+    size: Int = requireNotNull(values) { "A column needs values or a way to compute them" }.size,
+) : DataColumnImpl<T>(values, name, type, distinct, computeValues, size),
     ValueColumn<T>,
     ValueColumnInternal<T> {
 
     init {
         // This only runs with `kotlin.dataframe.debug=true` in gradle.properties.
-        if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG && values != null) {
             // check if not all values are non-nullable AnyFrame; a FrameColumn should be created in that case
             if (values.isNotEmpty() && values.all { it is AnyFrame }) {
                 throw IllegalArgumentException(
@@ -65,7 +72,7 @@ internal open class ValueColumnImpl<T>(
             }
         }
         // check if the type is not non-nullable AnyFrame; a FrameColumn should be created in that case
-        if (type.isSubtypeOf(typeOf<AnyFrame>()) && type != nothingType) {
+        if (type.isSubtypeOfFrame() && type != nothingType) {
             throw IllegalArgumentException("ValueColumnImpl cannot contain AnyFrame values. Use FrameColumn instead.")
         }
     }
@@ -84,7 +91,7 @@ internal open class ValueColumnImpl<T>(
         val nulls = values.hasNulls()
 
         // If this value column was of type `AnyFrame?` and all nulls are filtered out, return a frame column instead
-        if (!nulls && type.isSubtypeOf(typeOf<AnyFrame?>())) {
+        if (!nulls && type.isSubtypeOfFrame(orNullable = true)) {
             return DataColumn.createFrameColumn(name, values as List<AnyFrame>).cast()
         }
         return DataColumn.createValueColumn(name, values, type.withNullability(nulls))

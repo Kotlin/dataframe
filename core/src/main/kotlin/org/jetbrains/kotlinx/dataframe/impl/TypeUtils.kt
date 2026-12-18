@@ -568,6 +568,26 @@ internal val KType.isNothing: Boolean
     get() = classifier == Nothing::class
 
 internal val nothingType: KType = typeOf<List<Nothing>>().arguments.first().type!!
+
+/**
+ * Whether this type is a subtype of [AnyFrame] (or of `AnyFrame?` if [orNullable]),
+ * like `isSubtypeOf(typeOf<AnyFrame>())`.
+ *
+ * kotlin-reflect's subtype check allocates a lot (supertypes, substitutors, sets), and this runs whenever a column
+ * is created (e.g. for each column of each group of `groupBy`), so a type of a class is checked with
+ * [Class.isAssignableFrom] instead: its type arguments don't matter for being a subtype of `DataFrame<*>`.
+ * Other types (type parameters, `Nothing`) are left to kotlin-reflect.
+ */
+internal fun KType.isSubtypeOfFrame(orNullable: Boolean = false): Boolean {
+    if (isMarkedNullable && !orNullable) return false
+    val classifier = classifier
+    return if (classifier is KClass<*> && classifier != Nothing::class) {
+        DataFrame::class.java.isAssignableFrom(classifier.java)
+    } else {
+        isSubtypeOf(if (orNullable) typeOf<AnyFrame?>() else typeOf<AnyFrame>())
+    }
+}
+
 internal val nullableNothingType: KType = typeOf<List<Nothing?>>().arguments.first().type!!
 
 internal fun nothingType(nullable: Boolean): KType = if (nullable) nullableNothingType else nothingType

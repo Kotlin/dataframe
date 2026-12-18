@@ -12,7 +12,11 @@ import kotlinx.benchmark.Setup
 import kotlinx.benchmark.State
 import kotlinx.benchmark.Warmup
 import org.jetbrains.kotlinx.dataframe.api.GroupBy
+import org.jetbrains.kotlinx.dataframe.api.aggregate
+import org.jetbrains.kotlinx.dataframe.api.count
 import org.jetbrains.kotlinx.dataframe.api.groupBy
+import org.jetbrains.kotlinx.dataframe.api.max
+import org.jetbrains.kotlinx.dataframe.api.mean
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.columns.toColumnSet
 import kotlin.random.Random
@@ -31,6 +35,7 @@ open class GroupByBenchmark {
         "ROWS_100K_GROUPS_1K_KEYS_3_VALUES_4",
         "ROWS_100K_GROUPS_1K_KEYS_1_VALUES_32",
         "ROWS_1M_GROUPS_1K_KEYS_1_VALUES_4",
+        "ROWS_1M_GROUPS_100K_KEYS_1_VALUES_4",
     )
     lateinit var scenario: String
 
@@ -58,6 +63,19 @@ open class GroupByBenchmark {
 
     @Benchmark
     fun groupBy(): GroupBy<*, *> = df.groupBy { keyColumnNames.toColumnSet() }
+
+    /** A statistic of one column per group. */
+    @Benchmark
+    fun groupByMean(): DataFrame<*> = df.groupBy { keyColumnNames.toColumnSet() }.mean("value0")
+
+    /** Several statistics per group, in an `aggregate` body. */
+    @Benchmark
+    fun groupByAggregate(): DataFrame<*> =
+        df.groupBy { keyColumnNames.toColumnSet() }.aggregate {
+            mean("value0") into "mean"
+            max("value1") into "max"
+            count() into "count"
+        }
 }
 
 private enum class GroupByScenario(
@@ -72,4 +90,5 @@ private enum class GroupByScenario(
     ROWS_100K_GROUPS_1K_KEYS_3_VALUES_4(100_000, 1_000, 3, 4),
     ROWS_100K_GROUPS_1K_KEYS_1_VALUES_32(100_000, 1_000, 1, 32),
     ROWS_1M_GROUPS_1K_KEYS_1_VALUES_4(1_000_000, 1_000, 1, 4),
+    ROWS_1M_GROUPS_100K_KEYS_1_VALUES_4(1_000_000, 100_000, 1, 4),
 }

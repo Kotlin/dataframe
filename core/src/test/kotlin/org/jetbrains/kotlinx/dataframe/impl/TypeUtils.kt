@@ -1,10 +1,49 @@
 package org.jetbrains.kotlinx.dataframe.impl
 
+import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
+import org.jetbrains.kotlinx.dataframe.AnyFrame
+import org.jetbrains.kotlinx.dataframe.AnyRow
+import org.jetbrains.kotlinx.dataframe.DataColumn
+import org.jetbrains.kotlinx.dataframe.DataFrame
 import org.junit.Test
+import kotlin.reflect.full.createType
+import kotlin.reflect.full.isSubtypeOf
+import kotlin.reflect.full.withNullability
 import kotlin.reflect.typeOf
 
 class TypeUtils {
+    @Test
+    fun `isSubtypeOfFrame is the same as the subtype check of kotlin-reflect`() {
+        val typeParameter = FrameHolder::class.typeParameters.single().createType()
+        val types = listOf(
+            typeOf<AnyFrame>(),
+            typeOf<AnyFrame?>(),
+            typeOf<DataFrame<Int>>(),
+            typeOf<DataFrame<String>?>(),
+            typeOf<DataFrameImpl<*>>(),
+            typeOf<DataFrameImpl<*>?>(),
+            nothingType,
+            nullableNothingType,
+            typeOf<Int>(),
+            typeOf<Int?>(),
+            typeOf<String>(),
+            typeOf<Any>(),
+            typeOf<Any?>(),
+            typeOf<List<AnyFrame>>(),
+            typeOf<AnyRow>(),
+            typeOf<DataColumn<AnyFrame>>(),
+            typeParameter,
+            typeParameter.withNullability(true),
+        )
+        for (type in types) {
+            withClue(type) {
+                type.isSubtypeOfFrame() shouldBe type.isSubtypeOf(typeOf<AnyFrame>())
+                type.isSubtypeOfFrame(orNullable = true) shouldBe type.isSubtypeOf(typeOf<AnyFrame?>())
+            }
+        }
+    }
+
     @Test
     fun `isPrimitiveArray test`() {
         // All primitive array types -> true
@@ -57,3 +96,7 @@ class TypeUtils {
         commonType(listOf(typeOf<NullableItemList<Int>>(), typeOf<List<Int>>())) shouldBe typeOf<List<out Int?>>()
     }
 }
+
+/** Has a type parameter bounded by [AnyFrame], for its type. */
+@Suppress("unused")
+private class FrameHolder<T : AnyFrame>

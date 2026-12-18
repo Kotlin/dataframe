@@ -64,7 +64,7 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int) : DataCollector<
                 DataColumn.createValueColumn(name, values, nullableNothingType)
             }
 
-            type.isSubtypeOf(typeOf<AnyFrame?>()) && !hasNulls ->
+            type.isSubtypeOfFrame(orNullable = true) && !hasNulls ->
                 DataColumn.createFrameColumn(name, data as List<AnyFrame>)
 
             type.isSubtypeOf(typeOf<AnyRow?>()) && !hasNulls -> {

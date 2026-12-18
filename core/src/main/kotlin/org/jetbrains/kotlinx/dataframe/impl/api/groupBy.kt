@@ -18,6 +18,8 @@ import org.jetbrains.kotlinx.dataframe.columns.FrameColumn
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
 import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
+import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
@@ -143,7 +145,7 @@ private fun distributeColumnValuesIntoGroups(
     groups: Array<IntArray>,
 ): ColumnGroupByResult {
     val type = column.type()
-    val canBecomeFrameColumn = type.isSubtypeOf(typeOf<AnyFrame?>())
+    val canBecomeFrameColumn = type.isSubtypeOfFrame(orNullable = true)
     val nonNullableType = type.withNullability(false)
     val nullableType = type.withNullability(true)
 
@@ -161,11 +163,31 @@ private fun distributeColumnValuesIntoGroups(
 
     val values = column.values()
 
-    // Built-in columns: copy the rows of each group straight into new storage (no boxing, no intermediate list)
+    // Built-in columns: the rows of each group are copied straight into new storage (no boxing, no intermediate
+    // list) the first time they're used, so an aggregation only copies the columns it uses.
+    // Whether a group has nulls is needed up front, as it decides the type (and kind) of its column.
     if (values is ColumnStorage<*>) {
+        val groupHasNulls = BooleanArray(nGroups)
+        if (values.hasNulls()) {
+            for (row in 0 until nRows) {
+                if (values.isNull(row)) groupHasNulls[rowToGroup[row]] = true
+            }
+        }
         return Array(nGroups) { groupIndex ->
-            val groupValues = values.slice(groups[groupIndex])
-            createGroupColumn(groupValues, groupValues.hasNulls())
+            val rows = groups[groupIndex]
+            val nullable = groupHasNulls[groupIndex]
+            if (!nullable && canBecomeFrameColumn) {
+                createGroupColumn(values.slice(rows), nullable = false)
+            } else {
+                @Suppress("UNCHECKED_CAST")
+                ValueColumnImpl(
+                    values = null,
+                    name = column.name(),
+                    type = if (nullable) nullableType else nonNullableType,
+                    computeValues = { values.slice(rows) as ColumnStorage<Any?> },
+                    size = rows.size,
+                )
+            }
         }
     }
 
