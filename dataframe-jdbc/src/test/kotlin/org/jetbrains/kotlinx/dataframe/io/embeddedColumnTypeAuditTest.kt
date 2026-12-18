@@ -107,14 +107,14 @@ class EmbeddedColumnTypeAuditTest {
             "1" to (Types.BIGINT to "java.lang.Integer"),
             "'abc'" to (Types.VARCHAR to "java.lang.String"),
         )
-        for ((firstRow, reported) in firstRows) {
+        for ([firstRow, reported] in firstRows) {
             withSqlite {
                 createStatement().use { st ->
                     st.execute("CREATE TABLE ints(bigintCol BIGINT)")
                     st.execute("INSERT INTO ints VALUES($firstRow)")
                     st.execute("INSERT INTO ints VALUES(2)")
                     st.executeQuery("SELECT bigintCol FROM ints").use { rs ->
-                        val (jdbcType, className) = reported
+                        val [jdbcType, className] = reported
                         rs.metaData.getColumnTypeName(1) shouldBe "BIGINT"
                         rs.metaData.getColumnType(1) shouldBe jdbcType
                         rs.metaData.getColumnClassName(1) shouldBe className
@@ -128,7 +128,7 @@ class EmbeddedColumnTypeAuditTest {
     fun `SQLite INTEGER-affinity column holding a REAL or TEXT value fails instead of converting it`() {
         // the stored value, and the class Xerial returns it as
         val nonIntegers = listOf("1.5" to "java.lang.Double", "'abc'" to "java.lang.String")
-        for ((value, valueClass) in nonIntegers) {
+        for ([value, valueClass] in nonIntegers) {
             withSqlite {
                 createStatement().use { st ->
                     st.execute("CREATE TABLE ints(bigintCol BIGINT)")

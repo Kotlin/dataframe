@@ -50,7 +50,7 @@ object Customers : Table() {
  * This is what we created the [toDataFrameSchema] function for!
  */
 fun main() {
-    val (schema, nameNormalizer) = Customers.toDataFrameSchemaWithNameNormalizer()
+    val [schema, nameNormalizer] = Customers.toDataFrameSchemaWithNameNormalizer()
 
     // checking whether the schema is converted correctly.
     // schema.print()

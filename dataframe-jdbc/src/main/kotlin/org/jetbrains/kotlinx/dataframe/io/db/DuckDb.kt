@@ -170,7 +170,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                     .withPreprocessor { it?.toKotlinUuid() }
 
                 MAP -> {
-                    val (key, value) = parseMapTypes(sqlTypeName)
+                    val [key, value] = parseMapTypes(sqlTypeName)
 
                     val parsedKeyType = parseDuckDbType(key, false)
                     val parsedValueType = parseDuckDbType(value, true).castToAny()
@@ -185,7 +185,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                     jdbcToDfConverterFor<Map<String, Any?>>(isNullable)
                         .withPreprocessor(preprocessedValueType = targetMapType) { map ->
                             // only need to preprocess the values, as the keys are just Strings
-                            map?.mapValues { (_, value) ->
+                            map?.mapValues { (val value) ->
                                 parsedValueType.preprocessOrCast(value)
                             }
                         }
@@ -236,7 +236,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
 
                 STRUCT -> {
                     val structEntries = parseStructType(sqlTypeName)
-                    val parsedStructEntries = structEntries.mapValues { (_, type) ->
+                    val parsedStructEntries = structEntries.mapValues { (val type = value) ->
                         parseDuckDbType(sqlTypeName = type, isNullable = true)
                     }
 
@@ -257,7 +257,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                             } else {
                                 // read data from the struct
                                 val attrs = struct.getAttributes(
-                                    parsedStructEntries.mapValues { (fieldName, entry) ->
+                                    parsedStructEntries.mapValues { (val fieldName = key, val entry = value) ->
                                         val expectedType = entry.expectedJdbcType
                                         val classifier = expectedType.classifier as? KClass<*>
                                             ?: error(
@@ -268,9 +268,11 @@ public object DuckDb : AdvancedDbType("duckdb") {
                                 )
 
                                 // and potentially, preprocess each value individually
-                                parsedStructEntries.entries.withIndex().associate { (i, entry) ->
-                                    entry.key to entry.value.castToAny().preprocessOrCast(attrs[i])
-                                }
+                                parsedStructEntries.entries
+                                    .withIndex()
+                                    .associate { (val i = index, val entry = value) ->
+                                        entry.key to entry.value.castToAny().preprocessOrCast(attrs[i])
+                                    }
                             }
                         }
                         .withColumnBuilder(targetSchema) { name, values, _ ->

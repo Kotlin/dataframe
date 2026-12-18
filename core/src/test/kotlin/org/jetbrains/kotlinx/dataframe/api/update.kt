@@ -49,7 +49,7 @@ class UpdateTests {
                 update { a }.with { 0 }
             }
 
-        val (first, second) = res.get { group }.map { it.a }.toList()
+        val [first, second] = res.get { group }.map { it.a }.toList()
         first shouldBe 1
         second shouldBe 0
 

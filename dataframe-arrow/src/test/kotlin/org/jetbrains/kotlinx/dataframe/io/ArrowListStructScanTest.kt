@@ -160,7 +160,7 @@ internal class ArrowListStructScanTest {
     }
 
     private fun readWithScanCount(allocator: BufferAllocator, elementNullable: Boolean) {
-        val (root, struct) = listStructRoot(allocator, elementNullable)
+        val [root, struct] = listStructRoot(allocator, elementNullable)
         root.use {
             // the list closes its own internal element vector, not the injected counting one
             struct.use {
