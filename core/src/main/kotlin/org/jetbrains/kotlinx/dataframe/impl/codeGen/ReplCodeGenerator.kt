@@ -10,12 +10,16 @@ import kotlin.reflect.KProperty
 
 internal interface ReplCodeGenerator {
 
+    @IgnorableReturnValue
     fun process(df: AnyFrame, property: KProperty<*>? = null): CodeWithTypeCastGenerator
 
+    @IgnorableReturnValue
     fun process(row: AnyRow, property: KProperty<*>? = null): CodeWithTypeCastGenerator
 
+    @IgnorableReturnValue
     fun process(groupBy: GroupBy<*, *>): CodeWithTypeCastGenerator
 
+    @IgnorableReturnValue
     fun process(markerClass: KClass<*>): Code
 
     companion object {
@@ -23,4 +27,5 @@ internal interface ReplCodeGenerator {
     }
 }
 
+@IgnorableReturnValue
 internal inline fun <reified T> ReplCodeGenerator.process(): Code = process(T::class)

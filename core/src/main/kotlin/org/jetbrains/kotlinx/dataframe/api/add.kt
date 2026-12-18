@@ -293,6 +293,7 @@ public class AddDsl<T>(
     @PublishedApi
     internal val columns: MutableList<AnyCol> = mutableListOf<AnyCol>()
 
+    @IgnorableReturnValue
     public fun add(column: ColumnReference<*>): Boolean = columns.add(column.resolveSingle(df)!!.data)
 
     @Interpretable("AddDslReferencePlus")
