@@ -38,8 +38,8 @@ class TypeUtils {
         )
         for (type in types) {
             withClue(type) {
-                type.isSubtypeOfFrame() shouldBe type.isSubtypeOf(typeOf<AnyFrame>())
-                type.isSubtypeOfFrame(orNullable = true) shouldBe type.isSubtypeOf(typeOf<AnyFrame?>())
+                type.isSubtypeOfDataFrame() shouldBe type.isSubtypeOf(typeOf<AnyFrame>())
+                type.isSubtypeOfDataFrame(orNullable = true) shouldBe type.isSubtypeOf(typeOf<AnyFrame?>())
             }
         }
     }

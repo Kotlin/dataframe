@@ -31,7 +31,8 @@ internal abstract class DataColumnImpl<T>(
     val name: String,
     val type: KType,
     distinct: Lazy<Set<T>>? = null,
-    computeValues: (() -> ColumnStorage<T>)? = null,
+    /** Computes the values of a lazy column; `null` once they are computed, so it doesn't keep its inputs alive. */
+    private var computeValues: (() -> ColumnStorage<T>)? = null,
     private val size: Int = requireNotNull(values) { "A column needs values or a way to compute them" }.size,
 ) : DataColumn<T>,
     DataColumnInternal<T> {
@@ -42,9 +43,6 @@ internal abstract class DataColumnImpl<T>(
      */
     @Volatile
     private var storage: ColumnStorage<T>? = values
-
-    /** Computes the values of a lazy column; `null` once they are computed, so it doesn't keep its inputs alive. */
-    private var computeValues: (() -> ColumnStorage<T>)? = computeValues
 
     /** The values of this column, computed the first time if this column is lazy (see [computeValues]). */
     protected val values: ColumnStorage<T>

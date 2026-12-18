@@ -38,7 +38,8 @@ public interface DataCollector<T> {
 internal abstract class DataCollectorBase<T>(initCapacity: Int, deduplicateStrings: Boolean = false) :
     DataCollector<T> {
 
-    private val builder = ColumnStorageBuilder<T?>(initCapacity).apply { if (deduplicateStrings) deduplicateStrings() }
+    private val builder = ColumnStorageBuilder<T?>(initCapacity)
+        .also { if (deduplicateStrings) it.deduplicateStrings() }
     private var built: ColumnStorage<T?>? = null
 
     override val hasNulls: Boolean get() = builder.hasNulls
@@ -67,7 +68,7 @@ internal abstract class DataCollectorBase<T>(initCapacity: Int, deduplicateStrin
                 DataColumn.createValueColumn(name, data, nullableNothingType)
             }
 
-            type.isSubtypeOfFrame(orNullable = true) && !hasNulls ->
+            type.isSubtypeOfDataFrame(orNullable = true) && !hasNulls ->
                 DataColumn.createFrameColumn(name, data as List<AnyFrame>)
 
             type.isSubtypeOf(typeOf<AnyRow?>()) && !hasNulls -> {

@@ -9,7 +9,6 @@ import org.jetbrains.kotlinx.dataframe.DataColumn
 import org.jetbrains.kotlinx.dataframe.DataFrame
 import org.jetbrains.kotlinx.dataframe.DataRow
 import org.jetbrains.kotlinx.dataframe.api.Infer
-import org.jetbrains.kotlinx.dataframe.api.isSubtypeOf
 import org.jetbrains.kotlinx.dataframe.impl.columns.createColumnGuessingType
 import org.jetbrains.kotlinx.dataframe.util.GUESS_VALUE_TYPE
 import java.math.BigDecimal
@@ -578,7 +577,7 @@ internal val nothingType: KType = typeOf<List<Nothing>>().arguments.first().type
  * [Class.isAssignableFrom] instead: its type arguments don't matter for being a subtype of `DataFrame<*>`.
  * Other types (type parameters, `Nothing`) are left to kotlin-reflect.
  */
-internal fun KType.isSubtypeOfFrame(orNullable: Boolean = false): Boolean {
+internal fun KType.isSubtypeOfDataFrame(orNullable: Boolean = false): Boolean {
     if (isMarkedNullable && !orNullable) return false
     val classifier = classifier
     return if (classifier is KClass<*> && classifier != Nothing::class) {

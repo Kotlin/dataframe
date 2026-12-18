@@ -20,11 +20,9 @@ import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.columns.ValueColumnImpl
 import org.jetbrains.kotlinx.dataframe.impl.columns.keyCodes
-import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfFrame
+import org.jetbrains.kotlinx.dataframe.impl.isSubtypeOfDataFrame
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
-import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
-import kotlin.reflect.typeOf
 
 internal class GroupedDataRowImpl<T, G>(private val row: DataRow<T>, private val frameCol: FrameColumn<G>) :
     GroupedDataRow<T, G>,
@@ -133,7 +131,7 @@ private fun distributeColumnValuesIntoGroups(
     groups: Array<IntArray>,
 ): ColumnGroupByResult {
     val type = column.type()
-    val canBecomeFrameColumn = type.isSubtypeOfFrame(orNullable = true)
+    val canBecomeFrameColumn = type.isSubtypeOfDataFrame(orNullable = true)
     val nonNullableType = type.withNullability(false)
     val nullableType = type.withNullability(true)
 
@@ -157,7 +155,7 @@ private fun distributeColumnValuesIntoGroups(
     if (values is ColumnStorage<*>) {
         val groupHasNulls = BooleanArray(nGroups)
         if (values.hasNulls()) {
-            for (row in 0 until nRows) {
+            for (row in 0..<nRows) {
                 if (values.isNull(row)) groupHasNulls[rowToGroup[row]] = true
             }
         }
