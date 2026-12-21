@@ -310,7 +310,7 @@ private fun CsvSpecs.Builder.skipLines(takeHeaderFromCsv: Boolean, skipLines: Lo
  * This is intended.
  */
 private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: Map<String, ColType>): CsvSpecs.Builder {
-    for ((val colName = key, val colType = value) in colTypes) {
+    for ((colName = key, colType = value) in colTypes) {
         if (colName == ColType.DEFAULT) continue
         putParserForName(colName, colType.toCsvParser())
     }

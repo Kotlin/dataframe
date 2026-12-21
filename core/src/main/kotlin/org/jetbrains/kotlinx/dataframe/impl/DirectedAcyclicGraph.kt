@@ -103,7 +103,7 @@ internal class DirectedAcyclicGraph<T> private constructor(
             if (current in visited) return
             visited.add(current)
 
-            adjacencyList.forEach { (val parent = key, val children = value) ->
+            adjacencyList.forEach { (parent = key, children = value) ->
                 if (current in children) {
                     ancestors.add(parent)
                     dfs(parent)
@@ -145,7 +145,7 @@ internal class DirectedAcyclicGraph<T> private constructor(
         val cachedConversion: (T) -> R = { cache.getOrPut(it) { conversion(it) } }
 
         return Builder<R>().apply {
-            for ((val from = key, val to = value) in adjacencyList) {
+            for ((from = key, to = value) in adjacencyList) {
                 for (to in to) {
                     addEdge(from = cachedConversion(from), to = cachedConversion(to))
                 }

@@ -30,7 +30,7 @@ public class DataFrameSchemaImpl(override val columns: Map<String, ColumnSchema>
         // check for each column in this schema if there is a column with the same name in the other schema
         // - if so, check those schemas for equality, taking comparisonMode into account
         // - if not, consider the other schema derived from this (or unrelated (None) if comparisonMode == STRICT)
-        this.columns.forEach { (val thisColName = key, val thisSchema = value) ->
+        this.columns.forEach { (thisColName = key, thisSchema = value) ->
             val otherSchema = other.columns[thisColName]
             result += when {
                 otherSchema != null -> {
@@ -51,7 +51,7 @@ public class DataFrameSchemaImpl(override val columns: Map<String, ColumnSchema>
         }
         // then check for each column in the other schema if there is a column with the same name in this schema
         // if not, consider the other schema as super to this (or unrelated (None) if comparisonMode == STRICT)
-        other.columns.forEach { (val otherColName = key) ->
+        other.columns.forEach { (otherColName = key) ->
             if (this.columns[otherColName] != null) return@forEach
             result += if (comparisonMode == STRICT) None else IsSuper
             if (result == None) return None
@@ -86,8 +86,8 @@ public class DataFrameSchemaImpl(override val columns: Map<String, ColumnSchema>
 
         val otherColumnsIterator = other.columns.entries.iterator()
 
-        return columns.all { (val name = key, val schema = value) ->
-            (val otherName = key, val otherSchema = value) = otherColumnsIterator.next()
+        return columns.all { (name = key, schema = value) ->
+            val (otherName = key, otherSchema = value) = otherColumnsIterator.next()
             name == otherName && schema == otherSchema
         }
     }
@@ -105,7 +105,7 @@ internal fun DataFrameSchemaImpl.render(): String {
 }
 
 internal fun Map<String, ColumnSchema>.render(indent: Int, sb: StringBuilder, indentSequence: String): String {
-    entries.forEachIndexed { i, (val name = key, val columnSchema = value) ->
+    entries.forEachIndexed { i, (name = key, columnSchema = value) ->
         sb.append(indentSequence.repeat(indent))
         sb.append("$name:")
         when (columnSchema) {

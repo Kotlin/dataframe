@@ -117,7 +117,7 @@ public fun AnyFrame.renderToString(
         }
         sb.appendLine()
     } else {
-        for ((val i = index, val colWidth = value) in columnWidths.withIndex()) {
+        for ((i = index, colWidth = value) in columnWidths.withIndex()) {
             val splitterSize = minOf(colWidth, 4)
             val char = if (rowIndex && i == 0) " " else "-"
             val str = char.repeat(splitterSize)

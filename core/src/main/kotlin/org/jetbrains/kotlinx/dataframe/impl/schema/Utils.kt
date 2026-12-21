@@ -39,12 +39,12 @@ internal fun Iterable<DataFrameSchema>.intersectSchemas(): DataFrameSchema {
     val columnsToUpdate = mutableSetOf<String>()
     forEach { schema ->
         if (first) {
-            schema.columns.forEach { (val name = key, val columnSchema = value) ->
+            schema.columns.forEach { (name = key, columnSchema = value) ->
                 collectedTypes[name] = mutableSetOf(columnSchema)
             }
             first = false
         } else {
-            collectedTypes.forEach { (val name = key, val columnSchemas = value) ->
+            collectedTypes.forEach { (name = key, columnSchemas = value) ->
                 val otherType = schema.columns[name]
                 if (otherType == null) {
                     columnsToUpdate.add(name)
@@ -56,7 +56,7 @@ internal fun Iterable<DataFrameSchema>.intersectSchemas(): DataFrameSchema {
             columnsToUpdate.clear()
         }
     }
-    val result = collectedTypes.mapValues { (val columnSchemas = value) ->
+    val result = collectedTypes.mapValues { (columnSchemas = value) ->
         val columnKinds = columnSchemas.map { it.kind }.distinct()
         val kind = columnKinds.first()
         when {
@@ -147,7 +147,7 @@ internal fun ColumnSchema.createNullFilledColumn(name: String, numberOfRows: Int
     }
 
 internal fun DataFrameSchema.createEmptyDataFrame(): AnyFrame =
-    columns.map { (val name = key, val schema = value) ->
+    columns.map { (name = key, schema = value) ->
         schema.createEmptyColumn(name)
     }.toDataFrame()
 
@@ -155,7 +155,7 @@ internal fun DataFrameSchema.createEmptyDataFrame(numberOfRows: Int): AnyFrame =
     if (columns.isEmpty()) {
         DataFrame.empty(numberOfRows)
     } else {
-        columns.map { (val name = key, val schema = value) ->
+        columns.map { (name = key, schema = value) ->
             schema.createNullFilledColumn(name, numberOfRows)
         }.toDataFrame()
     }

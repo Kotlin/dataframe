@@ -19,7 +19,7 @@ internal fun compileTimeSchemaImpl(runtimeSchema: DataFrameSchema?, klass: KClas
 }
 
 internal fun MutableMap<ColumnPath, Int>.putColumnsOrder(schema: DataFrameSchema, path: ColumnPath) {
-    schema.columns.entries.forEachIndexed { i, (val name = key, val column = value) ->
+    schema.columns.entries.forEachIndexed { i, (name = key, column = value) ->
         val columnPath = path + name
         this[columnPath] = i
         when (column) {
@@ -31,7 +31,7 @@ internal fun MutableMap<ColumnPath, Int>.putColumnsOrder(schema: DataFrameSchema
 }
 
 internal fun DataFrameSchema.sortedBy(order: Map<ColumnPath, Int>, path: ColumnPath): DataFrameSchema {
-    val sorted = columns.map { (val name = key, val column = value) ->
+    val sorted = columns.map { (name = key, column = value) ->
         name to when (column) {
             is ColumnSchema.Frame -> ColumnSchema.Frame(
                 column.schema.sortedBy(order, path + name),

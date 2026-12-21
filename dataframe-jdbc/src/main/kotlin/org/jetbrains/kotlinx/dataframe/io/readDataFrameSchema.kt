@@ -329,7 +329,7 @@ public fun DataFrameSchema.Companion.readResultSet(resultSet: ResultSet, dbType:
     val preprocessedValueTypes = getPreprocessedValueTypes(dbType, tableColumns, expectedJdbcTypes)
     val targetColumnSchemas = getTargetColumnSchemas(dbType, tableColumns, preprocessedValueTypes)
         .withIndex()
-        .associate { (val index, val value) ->
+        .associate { (index, value) ->
             tableColumns[index].name to (value ?: ColumnSchema.Value(typeOf<Any?>()))
         }
 
