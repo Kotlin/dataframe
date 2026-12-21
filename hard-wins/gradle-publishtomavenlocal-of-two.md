@@ -3,6 +3,7 @@ status: accepted
 sources:
   - claude:c5bd83bc-cca4-446f-b77c-f90369857bc1
 added: 2026-12-18
+harmful: 1
 ---
 
 # Gradle publishToMavenLocal of two dataframe versions needs a -dev suffix in the resolved version

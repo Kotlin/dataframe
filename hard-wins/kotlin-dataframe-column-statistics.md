@@ -4,6 +4,7 @@ sources:
   - claude:c5bd83bc-cca4-446f-b77c-f90369857bc1
   - core/src/main/kotlin/org/jetbrains/kotlinx/dataframe/impl/columns/ValueColumnImpl.kt@14f34b2c00d4
 added: 2026-12-18
+harmful: 1
 ---
 
 # Kotlin DataFrame column statistics cache makes repeated benchmark timings near zero
