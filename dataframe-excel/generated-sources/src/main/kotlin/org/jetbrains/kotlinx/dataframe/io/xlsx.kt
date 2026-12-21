@@ -104,7 +104,7 @@ internal fun addMissingServiceDescriptorHint(
         return exception
     }
 
-    val (fileFormat, expectedProvider) = when {
+    val [fileFormat, expectedProvider] = when {
         OLE2_FILE_MAGIC_MARKER in message -> "OLE2" to HSSF_WORKBOOK_FACTORY
         OOXML_FILE_MAGIC_MARKER in message -> "OOXML" to XSSF_WORKBOOK_FACTORY
         else -> return exception
@@ -795,7 +795,7 @@ public fun DataFrame.Companion.readExcel(
 private fun getColumnIndices(columns: String): List<Int> =
     columns.split(",").flatMap {
         if (it.contains(":")) {
-            val (start, end) = it.split(":").map { CellReference.convertColStringToIndex(it) }
+            val [start, end] = it.split(":").map { CellReference.convertColStringToIndex(it) }
             start..end
         } else {
             listOf(CellReference.convertColStringToIndex(it))
