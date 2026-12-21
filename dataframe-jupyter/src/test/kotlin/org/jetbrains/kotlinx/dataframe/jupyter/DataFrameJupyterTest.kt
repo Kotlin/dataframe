@@ -22,7 +22,7 @@ fun interface CodeReplacer {
 
         fun byMap(replacements: Map<String, String>) =
             CodeReplacer { code ->
-                replacements.entries.fold(code) { acc, (key, replacement) ->
+                replacements.entries.fold(code) { acc, (key, replacement = value) ->
                     acc.replace(key, replacement)
                 }
             }

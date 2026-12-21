@@ -239,7 +239,7 @@ internal class ArrowTypeMappingTest {
             typeOf<Instant>() to typeOf<Instant?>(),
         )
 
-        roundTripped.forEach { (written, readBack) ->
+        roundTripped.forEach { (written = key, readBack = value) ->
             val arrowType = written.toArrowField("value", ignoreMismatchMessage).type
             val matching = readCases.singleOrNull { it.arrowType == arrowType }
 

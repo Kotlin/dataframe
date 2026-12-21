@@ -230,7 +230,7 @@ fun DataRow<*>.convertToSpark(): Row =
  */
 fun DataFrameSchema.convertToSpark(): StructType =
     DataTypes.createStructType(
-        this.columns.map { (name, schema) ->
+        this.columns.map { (val name = key, val schema = value) ->
             DataTypes.createStructField(name, schema.convertToSpark(), schema.nullable)
         },
     )
@@ -314,7 +314,7 @@ fun KType.convertToSpark(): DataType? =
         isSubtypeOf(typeOf<Set<*>>()) -> error("sets are not supported for now, you can add it yourself")
 
         classifier == Map::class -> {
-            val (key, value) = arguments
+            val [key, value] = arguments
             DataTypes.createMapType(
                 key.type?.convertToSpark(),
                 value.type?.convertToSpark(),
