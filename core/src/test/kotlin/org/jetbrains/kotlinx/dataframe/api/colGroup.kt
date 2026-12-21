@@ -10,6 +10,9 @@ class ColGroupTests : ColumnsSelectionDslTests() {
     @Test
     fun `colGroup exceptions`() {
         shouldThrow<IllegalArgumentException> {
+            dfGroup.select { name.colGroup("lastName") }
+        }
+        shouldThrow<IllegalArgumentException> {
             dfGroup.select { colGroup("age") }
         }
         shouldThrow<IllegalStateException> {

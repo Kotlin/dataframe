@@ -187,8 +187,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
                 ?: throw IllegalStateException(
                     "FrameColumn '${frameCol.path()}' not found in column group '${it.path}'",
                 )
-            child.data.ensureIsFrameColumn()
-            listOf(child)
+            listOf(child.ensureIsFrameColumn())
         }.singleImpl()
 
     /**
@@ -265,8 +264,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
         this.ensureIsColumnGroup().transformSingle {
             val child = it.getCol(name)?.cast<DataFrame<C>>()
                 ?: throw IllegalStateException("Frame column '$name' not found in column group '${it.path}'")
-            child.data.ensureIsFrameColumn()
-            listOf(child)
+            listOf(child.ensureIsFrameColumn())
         }.singleImpl()
 
     /**
@@ -366,8 +364,7 @@ public interface FrameColColumnsSelectionDsl<out _UNUSED> {
         this.ensureIsColumnGroup().transformSingle {
             val child = it.getCol(path)?.cast<DataFrame<C>>()
                 ?: throw IllegalStateException("Frame column '$path' not found in column group '${it.path}'")
-            child.data.ensureIsFrameColumn()
-            listOf(child)
+            listOf(child.ensureIsFrameColumn())
         }.singleImpl()
 
     /**
@@ -676,6 +673,15 @@ internal fun <C> SingleColumn<DataFrame<C>>.ensureIsFrameColumn(): SingleColumn<
 /** @include [SingleColumn.ensureIsFrameColumn] */
 internal fun <C> ColumnAccessor<DataFrame<C>>.ensureIsFrameColumn(): ColumnAccessor<DataFrame<C>> =
     onResolve { col: ColumnWithPath<*>? ->
+        require(col?.isFrameColumn() != false) {
+            "Column at ${col?.path} is not a FrameColumn, but a ${col?.kind()}."
+        }
+    }
+
+/** @include [SingleColumn.ensureIsFrameColumn] */
+@IgnorableReturnValue
+internal fun <C> ColumnWithPath<DataFrame<C>>.ensureIsFrameColumn(): ColumnWithPath<DataFrame<C>> =
+    also { col: ColumnWithPath<*>? ->
         require(col?.isFrameColumn() != false) {
             "Column at ${col?.path} is not a FrameColumn, but a ${col?.kind()}."
         }
