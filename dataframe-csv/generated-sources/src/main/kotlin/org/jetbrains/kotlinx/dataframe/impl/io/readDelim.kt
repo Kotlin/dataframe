@@ -339,6 +339,7 @@ private fun legalizeHeader(header: Array<String>): Array<String> {
     return header.map { generator.addUnique(it) }.toTypedArray()
 }
 
+@IgnorableReturnValue
 private fun CsvSpecs.Builder.skipLines(takeHeaderFromCsv: Boolean, skipLines: Long): CsvSpecs.Builder =
     if (takeHeaderFromCsv) {
         skipHeaderRows(skipLines)
@@ -371,6 +372,7 @@ private fun CsvSpecs.Builder.skipLines(takeHeaderFromCsv: Boolean, skipLines: Lo
  * Note that `skipTypes` will never skip a type explicitly set by `colTypes`.
  * This is intended.
  */
+@IgnorableReturnValue
 private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: Map<String, ColType>): CsvSpecs.Builder {
     for ((colName, colType) in colTypes) {
         if (colName == ColType.DEFAULT) continue
@@ -395,6 +397,7 @@ private fun CsvSpecs.Builder.parsers(parserOptions: ParserOptions?, colTypes: Ma
     return this
 }
 
+@IgnorableReturnValue
 private fun CsvSpecs.Builder.header(header: List<String>): CsvSpecs.Builder =
     if (header.isEmpty()) {
         // take header from csv

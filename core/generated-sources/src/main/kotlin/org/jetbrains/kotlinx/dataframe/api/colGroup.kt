@@ -180,8 +180,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
                 ?: throw IllegalStateException(
                     "ColumnGroup '${colGroup.path()}' not found in column group '${it.path}'",
                 )
-            child.data.ensureIsColumnGroup()
-            listOf(child)
+            listOf(child.ensureIsColumnGroup())
         }.singleImpl()
 
     /**
@@ -605,8 +604,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
         this.ensureIsColumnGroup().transformSingle {
             val child = it.getCol(name)?.cast<DataRow<C>>()
                 ?: throw IllegalStateException("Column group '$name' not found in column group '${it.path}'")
-            child.data.ensureIsColumnGroup()
-            listOf(child)
+            listOf(child.ensureIsColumnGroup())
         }.singleImpl()
 
     /**
@@ -1242,8 +1240,7 @@ public interface ColGroupColumnsSelectionDsl<out _UNUSED> {
             .transformSingle {
                 val child = it.getCol(path)?.cast<DataRow<C>>()
                     ?: throw IllegalStateException("Column group '$path' not found in column group '${it.path}'")
-                child.data.ensureIsColumnGroup()
-                listOf(child)
+                listOf(child.ensureIsColumnGroup())
             }.singleImpl()
 
     /**
@@ -2972,6 +2969,19 @@ internal fun <C> SingleColumn<DataRow<C>>.ensureIsColumnGroup(): SingleColumn<Da
  */
 internal fun <C> ColumnAccessor<DataRow<C>>.ensureIsColumnGroup(): ColumnAccessor<DataRow<C>> =
     onResolve { col: ColumnWithPath<*>? ->
+        require(col?.isColumnGroup() != false) {
+            "Column at '${col?.path?.joinToString()}' is not a ColumnGroup, but a ${col?.kind()}."
+        }
+    }
+
+/**
+ * Checks the validity of this [<code>SingleColumn</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn],
+ * by adding a check to see if it's a [<code>ColumnGroup</code>][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup] (so, a [<code>SingleColumn</code>][org.jetbrains.kotlinx.dataframe.columns.SingleColumn]<*>)
+ * and throwing an [<code>IllegalArgumentException</code>][IllegalArgumentException] if it's not.
+ */
+@IgnorableReturnValue
+internal fun <C> ColumnWithPath<DataRow<C>>.ensureIsColumnGroup(): ColumnWithPath<DataRow<C>> =
+    also { col: ColumnWithPath<*>? ->
         require(col?.isColumnGroup() != false) {
             "Column at '${col?.path?.joinToString()}' is not a ColumnGroup, but a ${col?.kind()}."
         }

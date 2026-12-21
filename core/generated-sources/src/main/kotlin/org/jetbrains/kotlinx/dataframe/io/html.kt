@@ -115,6 +115,7 @@ internal fun tableJs(
     val data = buildString {
         append("[")
 
+        @IgnorableReturnValue
         fun appendColWithChildren(col: ColumnDataForJs): Int {
             val children = col.nested.map { appendColWithChildren(it) }
             val colIndex = index++
