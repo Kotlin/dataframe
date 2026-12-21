@@ -54,8 +54,8 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-@Preview(showBackground = true)
 @Composable
+@Preview(showBackground = true)
 fun DefaultDataFrameScreenPreview() {
     val df = dataFrameOf(
         "name" to listOf("Andrei", "Nikita", "Jolan"),
@@ -98,8 +98,8 @@ fun DataFrameScreen(df: DataFrame<Person>) {
     }
 }
 
-@Preview(showBackground = true)
 @Composable
+@Preview(showBackground = true)
 fun DefaultDataFrameTablePreview() {
     val df = dataFrameOf(
         "name" to listOf("Andrei", "Nikita", "Jolan"),
