@@ -185,7 +185,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                     jdbcToDfConverterFor<Map<String, Any?>>(isNullable)
                         .withPreprocessor(preprocessedValueType = targetMapType) { map ->
                             // only need to preprocess the values, as the keys are just Strings
-                            map?.mapValues { (val value) ->
+                            map?.mapValues { (value) ->
                                 parsedValueType.preprocessOrCast(value)
                             }
                         }
@@ -236,7 +236,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
 
                 STRUCT -> {
                     val structEntries = parseStructType(sqlTypeName)
-                    val parsedStructEntries = structEntries.mapValues { (val type = value) ->
+                    val parsedStructEntries = structEntries.mapValues { (type = value) ->
                         parseDuckDbType(sqlTypeName = type, isNullable = true)
                     }
 
@@ -257,7 +257,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                             } else {
                                 // read data from the struct
                                 val attrs = struct.getAttributes(
-                                    parsedStructEntries.mapValues { (val fieldName = key, val entry = value) ->
+                                    parsedStructEntries.mapValues { (fieldName = key, entry = value) ->
                                         val expectedType = entry.expectedJdbcType
                                         val classifier = expectedType.classifier as? KClass<*>
                                             ?: error(
@@ -270,7 +270,7 @@ public object DuckDb : AdvancedDbType("duckdb") {
                                 // and potentially, preprocess each value individually
                                 parsedStructEntries.entries
                                     .withIndex()
-                                    .associate { (val i = index, val entry = value) ->
+                                    .associate { (i = index, entry = value) ->
                                         entry.key to entry.value.castToAny().preprocessOrCast(attrs[i])
                                     }
                             }
