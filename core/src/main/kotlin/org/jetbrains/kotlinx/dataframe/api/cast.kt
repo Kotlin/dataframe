@@ -169,7 +169,7 @@ public fun <T> DataFrame<*>.castUnchecked(): DataFrame<T> = this as DataFrame<T>
 @Check
 public inline fun <reified T> DataFrame<*>.cast(verify: Boolean = true): DataFrame<T> {
     if (verify) {
-        convertToImpl(
+        val _ = convertToImpl(
             typeOf<T>(),
             allowConversion = false,
             ExcessiveColumns.Keep,
@@ -442,7 +442,7 @@ public fun <T> ColumnGroup<*>.castUnchecked(): ColumnGroup<T> = this as ColumnGr
  */
 public inline fun <reified T> ColumnGroup<*>.cast(verify: Boolean = true): ColumnGroup<T> {
     if (verify) {
-        convertToImpl(typeOf<T>(), allowConversion = false, ExcessiveColumns.Keep)
+        val _ = convertToImpl(typeOf<T>(), allowConversion = false, ExcessiveColumns.Keep)
     }
     return castUnchecked()
 }
