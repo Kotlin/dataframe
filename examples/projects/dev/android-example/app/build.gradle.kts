@@ -74,3 +74,8 @@ dependencies {
     //     exclude(group = "org.jetbrains.kotlinx", module = "dataframe-arrow")
     // }
 }
+
+ktlint {
+    version = libs.versions.ktlint.asProvider()
+    // rules are set up through .editorconfig
+}

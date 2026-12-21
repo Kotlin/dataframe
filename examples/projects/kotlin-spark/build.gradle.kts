@@ -73,3 +73,8 @@ tasks.withType<JavaCompile> {
     targetCompatibility = JavaVersion.VERSION_11.toString()
     options.release.set(11)
 }
+
+ktlint {
+    version = libs.versions.ktlint.asProvider()
+    // rules are set up through .editorconfig
+}
