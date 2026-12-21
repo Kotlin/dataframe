@@ -52,7 +52,7 @@ internal class NumberInputHandler<out Return : Any?>(override val valueTypeIfEmp
         return when (valueType.kType.withNullability(false)) {
             // If the type is not a specific number, but rather a mixed Number, we unify the types first.
             // This is heavy and could be avoided by calling aggregate with a specific number type
-            // or calling aggregateCalculatingType with all known number types
+            // or calling aggregateCalculatingValueType with all known number types
             typeOf<Number>() -> {
                 val unifiedType = calculateValueType(values).kType
 

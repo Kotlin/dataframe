@@ -18,14 +18,14 @@ val df = dataFrameOf("name", "age")(
 the following actions take place:
 
 1. Columns in `df` are analyzed to extract data schema
-2. Empty interface with [`DataSchema`](schema.md) annotation is generated:
+2. Empty interface with [`DataSchema`](schemas.md) annotation is generated:
 
 ```kotlin
 @DataSchema
 interface DataFrameType
 ```
 
-3. Extension properties for this [`DataSchema`](schema.md) are generated:
+3. Extension properties for this [`DataSchema`](schemas.md) are generated:
 
 ```kotlin
 val ColumnsContainer<DataFrameType>.age: DataColumn<Int?> @JvmName("DataFrameType_age") get() = this["age"] as DataColumn<Int?>
@@ -59,7 +59,7 @@ To log all these additional code executions, use cell magic
 
 ## Custom Data Schemas
 
-You can define your own [`DataSchema`](schema.md) interfaces and use them in functions and classes to represent [`DataFrame`](DataFrame.md) with
+You can define your own [`DataSchema`](schemas.md) interfaces and use them in functions and classes to represent [`DataFrame`](DataFrame.md) with
 a specific set of columns:
 
 ```kotlin

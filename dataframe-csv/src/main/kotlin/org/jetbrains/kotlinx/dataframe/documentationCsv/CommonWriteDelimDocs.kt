@@ -97,7 +97,7 @@ internal interface CommonWriteDelimDocs {
     // like "csv" or "txt"
     typealias FILE_EXTENSION = Nothing
 
-    // Function name, like "readCsv"
+    // Function name, like "writeCsv"
     typealias FUNCTION_NAME = Nothing
 
     // Function name, like "toCsvStr"

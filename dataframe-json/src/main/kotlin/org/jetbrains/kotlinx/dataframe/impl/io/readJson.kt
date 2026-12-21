@@ -284,7 +284,7 @@ internal fun fromJsonListAnyColumns(
             listOf(UnnamedColumn(res))
         }
 
-        // Create one column of type FrameColumn<KeyValueProperty>
+        // Create one column of type FrameColumn<NameValueProperty>
         colType == AnyColType.OBJECTS && isKeyValue -> {
             // collect the value types to make sure Value columns with lists and other values aren't all turned into lists
             val valueTypes = mutableSetOf<KType>()

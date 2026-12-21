@@ -296,7 +296,7 @@ public fun DataSource.readDataFrameSchema(sqlQueryOrTableName: String, dbType: D
 }
 
 /**
- * Retrieves the schema of an SQL query result or the SQL table using the provided database configuration.
+ * Retrieves the schema of an SQL query result or the SQL table using the provided database connection.
  *
  * @param [sqlQueryOrTableName] the SQL query to execute and retrieve the schema from.
  * @param [dbType] the type of database, could be a custom object, provided by user, optional, default is `null`,

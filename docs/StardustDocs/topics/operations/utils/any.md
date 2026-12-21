@@ -41,7 +41,7 @@ df
 
 <!---END-->
 
-Check if any person `age` is greater than 21:
+Check if any person's `age` is greater than 21:
 
 <!---FUN notebook_test_any_4-->
 

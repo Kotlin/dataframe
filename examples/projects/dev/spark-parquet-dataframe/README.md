@@ -12,7 +12,7 @@ This example shows how to:
 
 Below is a faithful, step-by-step walkthrough matching the code in `SparkParquetDataframe.kt`.
 
-## The 10 steps of the example (with explanations)
+## The 11 steps of the example (with explanations)
 
 1. Start local Spark
    - A local `SparkSession` is created. The example configures Spark to work against the local filesystem and sets Java options required by Arrow/Parquet.
@@ -62,7 +62,7 @@ Below is a faithful, step-by-step walkthrough matching the code in `SparkParquet
       - 11.2 Use the model-summary table (coefficients + intercept) as the unified model data source.
       - 11.3 Compute the slope/intercept for the chosen feature from the summary table.
       - 11.4 Create a Kandy plot (points + abLine) and save it to `linear_model_plot.jpg`.
-    - The plot is saved as `linear_model_plot.jpg` (an example image is committed at `lets-plot-images/linear_model_plot.jpg`).
+    - The plot is saved as `linear_model_plot.jpg` (an example image is committed at `src/main/resources/linear_model_plot.jpg`).
 
 ![Linear model plot](src/main/resources/linear_model_plot.jpg)
 
@@ -95,7 +95,7 @@ The linear model has multiple coefficients (one per feature). A 2D chart can onl
 9. __medianHouseValue:__ Median house value (in USD)
 10. __oceanProximity:__ Location of the house with respect to the ocean/sea
 
-The CSV file is located at `examples/housing.csv` in the repository root.
+The CSV file is located at `src/main/resources/housing.csv` in this project.
 
 ## Windows note
 
