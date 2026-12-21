@@ -11,6 +11,9 @@ class ValueColTests : ColumnsSelectionDslTests() {
     @Test
     fun `valueCol exceptions`() {
         shouldThrow<IllegalArgumentException> {
+            dfGroup.select { name.valueCol("firstName") } // is actually colGroup
+        }
+        shouldThrow<IllegalArgumentException> {
             df.select { valueCol("name") }
         }
         shouldThrow<IllegalStateException> {
