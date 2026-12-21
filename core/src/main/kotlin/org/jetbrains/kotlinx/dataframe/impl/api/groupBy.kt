@@ -36,10 +36,11 @@ internal class GroupedDataRowImpl<T, G>(private val row: DataRow<T>, private val
 @PublishedApi
 internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSelector<T, *>): GroupBy<T, T> {
     val nameGenerator = nameGenerator(GroupBy.groupedColumnAccessor.name())
-    var keyColumns = getColumnsWithPaths(columns).nameUnnamedColumns()
+    var keyColumns = getColumnsWithPaths(columns)
     if (!moveToTop) {
         keyColumns = keyColumns.map {
             val currentName = it.name()
+            if (currentName.isEmpty()) return@map it
             val uniqueName = nameGenerator.addUnique(currentName)
             if (uniqueName != currentName) {
                 it.rename(uniqueName)
@@ -48,6 +49,7 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
             }
         }
     }
+    keyColumns = keyColumns.nameUnnamedColumns(moveToTop)
     val keyDataColumns = keyColumns.map { it.data }
     val nRows = rowsCount()
     // Reuse row membership to redistribute every value column in a sequential pass.
@@ -111,9 +113,12 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
 /**
  * Gives each column without a name a unique one, the same way [DataFrameImpl] does.
  * Otherwise, multiple unnamed key columns would be inserted into the same (empty) path.
+ *
+ * Unnamed columns end up at the top level, so only the names used there are taken:
+ * the names of all columns if [moveToTop], else the first segment of their paths.
  */
-private fun List<ColumnWithPath<*>>.nameUnnamedColumns(): List<ColumnWithPath<*>> {
-    val nameGenerator = ColumnNameGenerator(map { it.name() })
+private fun List<ColumnWithPath<*>>.nameUnnamedColumns(moveToTop: Boolean): List<ColumnWithPath<*>> {
+    val nameGenerator = ColumnNameGenerator(map { if (moveToTop) it.name() else it.path().first() })
     return map {
         if (it.name().isEmpty()) it.rename(nameGenerator.addUnique(UNNAMED_COLUMN_PREFIX)) else it
     }

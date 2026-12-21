@@ -207,4 +207,22 @@ class GroupByTests {
 
         grouped.keys shouldBe dataFrameOf("a", "untitled", "untitled1")(1, 2, 3).group("a").into("g")
     }
+
+    @Test
+    fun `groupBy with unnamed column next to nested columns called untitled`() {
+        // the column group is called "untitled"
+        dataFrameOf("a")(1).group("a").into("untitled")
+            .groupBy(moveToTop = false) { "untitled"["a"] and expr { 2 } }
+            .keys shouldBe dataFrameOf("a", "untitled1")(1, 2).group("a").into("untitled")
+
+        // the nested column is called "untitled", which is a different path
+        val df = dataFrameOf("untitled")(1).group("untitled").into("g")
+        val nestedKeys = df.groupBy(moveToTop = false) { "g"["untitled"] and expr { 2 } }.keys
+        nestedKeys.columnNames() shouldBe listOf("g", "untitled")
+        nestedKeys["g"]["untitled"][0] shouldBe 1
+        nestedKeys["untitled"][0] shouldBe 2
+
+        // moved to the top, both would have the same path
+        df.groupBy { "g"["untitled"] and expr { 2 } }.keys shouldBe dataFrameOf("untitled", "untitled1")(1, 2)
+    }
 }
