@@ -18,6 +18,13 @@ plugins {
     }
 }
 
+kotlin {
+    compilerOptions {
+        // setting back the default for Kotlin 2.5
+        freeCompilerArgs.add("-Xname-based-destructuring=only-syntax")
+    }
+}
+
 val dependentProjects = with(projects) {
     listOf(
         core,
