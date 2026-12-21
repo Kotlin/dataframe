@@ -122,6 +122,7 @@ internal fun DataFrameSchemaImpl.render(): String {
     return sb.toString()
 }
 
+@IgnorableReturnValue
 internal fun Map<String, ColumnSchema>.render(indent: Int, sb: StringBuilder, indentSequence: String): String {
     entries.forEachIndexed { i, (name, columnSchema) ->
         sb.append(indentSequence.repeat(indent))

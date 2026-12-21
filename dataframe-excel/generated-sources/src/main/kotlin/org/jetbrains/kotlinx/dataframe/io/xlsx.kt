@@ -991,6 +991,7 @@ public fun <T> DataFrame<T>.writeExcel(
  *
  * @throws [IllegalArgumentException] if the [<code>sheetName</code>][sheetName] is invalid or the workbook already contains a sheet with this name.
  */
+@IgnorableReturnValue
 public fun <T> DataFrame<T>.writeExcel(
     wb: Workbook,
     columnsSelector: ColumnsSelector<T, *> = { all() },

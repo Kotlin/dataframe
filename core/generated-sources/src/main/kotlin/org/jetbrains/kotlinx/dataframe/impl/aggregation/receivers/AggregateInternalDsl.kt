@@ -16,8 +16,10 @@ internal interface AggregateInternalDsl<out T> {
 
     val hasGroupingKeys: Boolean
 
+    @IgnorableReturnValue
     fun yield(value: NamedValue): NamedValue
 
+    @IgnorableReturnValue
     fun <R> yield(
         path: ColumnPath,
         value: R,
@@ -26,6 +28,7 @@ internal interface AggregateInternalDsl<out T> {
         guessType: Boolean,
     ) = yield(NamedValue.create(path, value, type, default, guessType))
 
+    @IgnorableReturnValue
     fun <R> yield(
         path: ColumnPath,
         value: R,

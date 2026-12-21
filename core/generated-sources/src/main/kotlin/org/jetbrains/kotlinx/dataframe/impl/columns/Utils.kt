@@ -94,6 +94,7 @@ internal fun <T> AnyCol.grouped() = this as ColumnGroup<T>
 
 internal fun <T> ColumnGroup<*>.withDf(newDf: DataFrame<T>) = DataColumn.createColumnGroup(name, newDf)
 
+@IgnorableReturnValue
 internal fun <T> DataColumn<T>.assertIsComparable(): DataColumn<T> {
     if (!type.isSubtypeOf(typeOf<Comparable<*>?>())) {
         throw RuntimeException("Column '$name' has type '$type' that is not Comparable")
