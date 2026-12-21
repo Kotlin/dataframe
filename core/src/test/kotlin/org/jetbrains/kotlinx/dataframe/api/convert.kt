@@ -745,7 +745,7 @@ class ConvertTests {
         listOf(
             "UTC" to LocalDate(2024, 1, 1),
             "Europe/Berlin" to LocalDate(2024, 1, 2),
-        ).forEach { (zoneId, expected) ->
+        ).forEach { [zoneId, expected] ->
             zoneId.asClue {
                 withDefaultTimeZone(zoneId) {
                     col.convertToLocalDate()[0] shouldBe expected
@@ -760,7 +760,7 @@ class ConvertTests {
         listOf(
             "UTC" to LocalTime(23, 30),
             "Europe/Berlin" to LocalTime(0, 30),
-        ).forEach { (zoneId, expected) ->
+        ).forEach { [zoneId, expected] ->
             zoneId.asClue {
                 withDefaultTimeZone(zoneId) {
                     col.convertToLocalTime()[0] shouldBe expected
@@ -775,7 +775,7 @@ class ConvertTests {
         listOf(
             "UTC" to LocalDate(2024, 1, 1),
             "Europe/Berlin" to LocalDate(2024, 1, 2),
-        ).forEach { (zoneId, expected) ->
+        ).forEach { [zoneId, expected] ->
             zoneId.asClue {
                 withDefaultTimeZone(zoneId) {
                     df.convert("ts").toLocalDate()["ts"][0] shouldBe expected
@@ -790,7 +790,7 @@ class ConvertTests {
         listOf(
             "UTC" to listOf(LocalDate(2024, 1, 1), null),
             "Europe/Berlin" to listOf(LocalDate(2024, 1, 2), null),
-        ).forEach { (zoneId, expected) ->
+        ).forEach { [zoneId, expected] ->
             zoneId.asClue {
                 withDefaultTimeZone(zoneId) {
                     ts.toDataFrame().convert { ts }.toLocalDate()[ts.name()].values().toList() shouldBe expected

@@ -12,7 +12,7 @@ fun main() {
         // <inline-frame src="org.jetbrains.kotlinx.dataframe.samples.api.Modify.addDfs.html"/>
         .groupBy {
             it.nameWithoutExtension.substringBefore("_")
-        }.mapValues { (name, files) ->
+        }.mapValues { (name = key, files = value) ->
             val target = File("../docs/StardustDocs/resources/snippets")
             val original = files
                 .firstOrNull { it.nameWithoutExtension.contains("properties") }

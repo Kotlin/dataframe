@@ -497,7 +497,7 @@ class SortTests : TestBase() {
             "missing" to { age and "missing"<Int>() },
         )
 
-        selectors.forEach { (missing, selector) ->
+        selectors.forEach { [missing, selector] ->
             shouldThrowMessage("Column '$missing' not found among [age].") {
                 grouped.sortByKey(selector = selector)
             }

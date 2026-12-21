@@ -21,8 +21,8 @@ class RemoveTests {
 
     @Test
     fun `remove renamed`() {
-        val (_, removed) = df.removeImpl { "a" named "c" }
-        removed[0].data.column!!.name shouldBe "c"
+        val (removedColumns) = df.removeImpl { "a" named "c" }
+        removedColumns[0].data.column!!.name shouldBe "c"
     }
 
     @Test
