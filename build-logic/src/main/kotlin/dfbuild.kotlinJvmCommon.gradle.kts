@@ -1,3 +1,8 @@
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+
+import org.jetbrains.kotlin.gradle.dsl.ReturnValueCheckerMode
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+
 plugins {
     alias(conventions.plugins.dfbuild.base)
     // enables the linter for every Kotlin module in the project
@@ -9,6 +14,8 @@ plugins {
 kotlin {
     explicitApi()
     jvmToolchain(libs.versions.gradle.jdk.get().toInt())
+    returnValueCheckerMode = ReturnValueCheckerMode.Full
+    returnValueCheckerModeForTests = ReturnValueCheckerMode.Disabled
 }
 
 // Adds the instrumentedJars configuration/artifact to all Kotlin sub-projects.

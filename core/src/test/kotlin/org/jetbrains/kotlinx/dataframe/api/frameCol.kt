@@ -9,6 +9,9 @@ class FrameColTests : ColumnsSelectionDslTests() {
     @Test
     fun `frameCol exceptions`() {
         shouldThrow<IllegalArgumentException> {
+            dfGroup.select { name.frameCol("lastName") }
+        }
+        shouldThrow<IllegalArgumentException> {
             dfWithFrames.select { frameCol("name") }
         }
         shouldThrow<IllegalStateException> {

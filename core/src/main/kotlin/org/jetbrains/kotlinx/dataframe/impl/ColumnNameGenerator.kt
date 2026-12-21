@@ -8,6 +8,7 @@ public class ColumnNameGenerator(columnNames: List<String> = emptyList()) {
 
     private val colNames = columnNames.toMutableList()
 
+    @IgnorableReturnValue
     public fun addUnique(preferredName: String): String {
         var name = preferredName
         var k = 1
