@@ -185,7 +185,7 @@ internal class ArrowTimestampTzTest {
             NullabilityOptions.Infer to typeOf<Instant>(),
             NullabilityOptions.Checking to typeOf<Instant?>(),
             NullabilityOptions.Widening to typeOf<Instant?>(),
-        ).forEach { (nullability, expected) ->
+        ).forEach { (nullability = key, expected = value) ->
             nullability.asClue {
                 DataFrame.readArrowFeather(nullableFieldWithoutNulls, nullability)["ts"].type() shouldBe expected
             }
@@ -478,7 +478,7 @@ internal class ArrowTimestampTzTest {
             TimeUnit.MILLISECOND to 1_000L,
             TimeUnit.MICROSECOND to 1_000_000L,
             TimeUnit.NANOSECOND to 1_000_000_000L,
-        ).forEach { (unit, unitsPerSecond) ->
+        ).forEach { (unit = key, unitsPerSecond = value) ->
             val boundary = Instant.fromEpochSeconds(
                 epochSeconds = Long.MIN_VALUE.floorDiv(unitsPerSecond),
                 nanosecondAdjustment = Long.MIN_VALUE.mod(unitsPerSecond) * (1_000_000_000L / unitsPerSecond),

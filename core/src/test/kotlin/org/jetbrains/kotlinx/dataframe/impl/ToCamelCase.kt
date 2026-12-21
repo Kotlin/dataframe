@@ -67,7 +67,7 @@ class ToCamelCase {
             "room1_11",
         )
 
-        testCases.zip(expected).forEach { (input, expected) ->
+        testCases.zip(expected).forEach { [input, expected] ->
             input.toCamelCaseByDelimiters() shouldBe expected
         }
     }
