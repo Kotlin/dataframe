@@ -14,9 +14,13 @@ import org.jetbrains.kotlinx.dataframe.api.pathOf
 import org.jetbrains.kotlinx.dataframe.api.schema
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
+import org.jetbrains.kotlinx.dataframe.columns.ColumnWithPath
 import org.jetbrains.kotlinx.dataframe.columns.FrameColumn
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
+import org.jetbrains.kotlinx.dataframe.impl.ColumnNameGenerator
+import org.jetbrains.kotlinx.dataframe.impl.DataFrameImpl
 import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
+import org.jetbrains.kotlinx.dataframe.impl.UNNAMED_COLUMN_PREFIX
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
@@ -32,7 +36,7 @@ internal class GroupedDataRowImpl<T, G>(private val row: DataRow<T>, private val
 @PublishedApi
 internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSelector<T, *>): GroupBy<T, T> {
     val nameGenerator = nameGenerator(GroupBy.groupedColumnAccessor.name())
-    var keyColumns = getColumnsWithPaths(columns)
+    var keyColumns = getColumnsWithPaths(columns).nameUnnamedColumns()
     if (!moveToTop) {
         keyColumns = keyColumns.map {
             val currentName = it.name()
@@ -102,6 +106,17 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
 
     val df = keyColumnsDf + groupedColumn
     return GroupByImpl(df, groupedColumn, columns)
+}
+
+/**
+ * Gives each column without a name a unique one, the same way [DataFrameImpl] does.
+ * Otherwise, multiple unnamed key columns would be inserted into the same (empty) path.
+ */
+private fun List<ColumnWithPath<*>>.nameUnnamedColumns(): List<ColumnWithPath<*>> {
+    val nameGenerator = ColumnNameGenerator(map { it.name() })
+    return map {
+        if (it.name().isEmpty()) it.rename(nameGenerator.addUnique(UNNAMED_COLUMN_PREFIX)) else it
+    }
 }
 
 internal typealias ColumnGroupByResult = Array<AnyCol>

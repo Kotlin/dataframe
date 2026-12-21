@@ -148,4 +148,63 @@ class GroupByTests {
         df.groupBy { cols("key") }.groups.size() shouldBe 0
         df.groupBy { none() }.groups.size() shouldBe 0
     }
+
+    @Test
+    fun `groupBy with one unnamed expression column`() {
+        val df = dataFrameOf("a", "b")(1, 2)
+
+        listOf(true, false).forEach { moveToTop ->
+            df.groupBy(moveToTop) { expr { "a"<Int>() + 1 } }.keys shouldBe dataFrameOf("untitled")(2)
+        }
+    }
+
+    // Issue #691
+    @Test
+    fun `groupBy with multiple unnamed expression columns`() {
+        val df = dataFrameOf("a", "b")(
+            1, 2,
+            1, 3,
+            1, 2,
+        )
+
+        listOf(true, false).forEach { moveToTop ->
+            val grouped = df.groupBy(moveToTop) { expr { "a"<Int>() + 1 } and expr { "b"<Int>() - 1 } }
+
+            grouped.keys shouldBe dataFrameOf("untitled", "untitled1")(
+                2, 1,
+                2, 2,
+            )
+            grouped.groups.toList() shouldBe listOf(df[0, 2], df[listOf(1)])
+            grouped.sum("b") shouldBe dataFrameOf("untitled", "untitled1", "b")(
+                2, 1, 4,
+                2, 2, 3,
+            )
+        }
+    }
+
+    @Test
+    fun `groupBy with named and unnamed expression columns`() {
+        val df = dataFrameOf("a", "untitled")(1, 2)
+
+        listOf(true, false).forEach { moveToTop ->
+            df.groupBy(moveToTop) {
+                expr { "a"<Int>() + 1 } and "a" and expr("c") { "a"<Int>() + 2 } and expr { "a"<Int>() + 3 }
+            }.keys shouldBe dataFrameOf("untitled", "a", "c", "untitled1")(2, 1, 3, 4)
+
+            // existing names are never changed
+            df.groupBy(moveToTop) {
+                expr { "a"<Int>() + 1 } and "untitled" and expr { "a"<Int>() + 3 }
+            }.keys shouldBe dataFrameOf("untitled1", "untitled", "untitled2")(2, 2, 4)
+        }
+    }
+
+    @Test
+    fun `groupBy with nested and unnamed columns`() {
+        val df = dataFrameOf("a", "b")(1, 2).group("a", "b").into("g")
+        val grouped = df.groupBy(moveToTop = false) {
+            "g"["a"] and expr { "g"["a"]<Int>() + 1 } and expr { "g"["b"]<Int>() + 1 }
+        }
+
+        grouped.keys shouldBe dataFrameOf("a", "untitled", "untitled1")(1, 2, 3).group("a").into("g")
+    }
 }
