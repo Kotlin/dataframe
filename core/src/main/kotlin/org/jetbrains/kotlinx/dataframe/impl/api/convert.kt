@@ -51,6 +51,7 @@ import org.jetbrains.kotlinx.dataframe.path
 import org.jetbrains.kotlinx.dataframe.type
 import java.math.BigDecimal
 import java.math.BigInteger
+import java.math.RoundingMode
 import java.net.URL
 import java.util.Locale
 import kotlin.math.roundToInt
@@ -651,12 +652,12 @@ internal fun createConverter(from: KType, to: KType, options: ParserOptions? = n
 
             BigDecimal::class -> when (toClass) {
                 Double::class -> convert<BigDecimal> { it.toDouble() }
-                Int::class -> convert<BigDecimal> { it.toInt() }
-                Byte::class -> convert<BigDecimal> { it.toByte() }
-                Short::class -> convert<BigDecimal> { it.toShort() }
+                Int::class -> convert<BigDecimal> { it.setScale(0, RoundingMode.HALF_UP).toInt() }
+                Byte::class -> convert<BigDecimal> { it.setScale(0, RoundingMode.HALF_UP).toByte() }
+                Short::class -> convert<BigDecimal> { it.setScale(0, RoundingMode.HALF_UP).toShort() }
                 Float::class -> convert<BigDecimal> { it.toFloat() }
-                Long::class -> convert<BigDecimal> { it.toLong() }
-                BigInteger::class -> convert<BigDecimal> { it.toBigInteger() }
+                Long::class -> convert<BigDecimal> { it.setScale(0, RoundingMode.HALF_UP).toLong() }
+                BigInteger::class -> convert<BigDecimal> { it.setScale(0, RoundingMode.HALF_UP).toBigInteger() }
                 Boolean::class -> convert<BigDecimal> { it != BigDecimal.ZERO }
                 else -> null
             }
@@ -989,7 +990,7 @@ internal fun Number.toBigDecimal(): BigDecimal =
 internal fun Number.toBigInteger(): BigInteger =
     when (this) {
         is BigInteger -> this
-        is BigDecimal -> this.toBigInteger()
+        is BigDecimal -> this.setScale(0, RoundingMode.HALF_UP).toBigInteger()
         is Int -> this.toBigIntegerKotlin()
         is Byte -> this.toInt().toBigIntegerKotlin()
         is Short -> this.toInt().toBigIntegerKotlin()
