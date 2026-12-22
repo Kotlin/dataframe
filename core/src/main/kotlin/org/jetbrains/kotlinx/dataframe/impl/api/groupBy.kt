@@ -14,9 +14,13 @@ import org.jetbrains.kotlinx.dataframe.api.pathOf
 import org.jetbrains.kotlinx.dataframe.api.schema
 import org.jetbrains.kotlinx.dataframe.api.toDataFrame
 import org.jetbrains.kotlinx.dataframe.columns.ColumnGroup
+import org.jetbrains.kotlinx.dataframe.columns.ColumnWithPath
 import org.jetbrains.kotlinx.dataframe.columns.FrameColumn
 import org.jetbrains.kotlinx.dataframe.columns.ValueColumn
+import org.jetbrains.kotlinx.dataframe.impl.ColumnNameGenerator
+import org.jetbrains.kotlinx.dataframe.impl.DataFrameImpl
 import org.jetbrains.kotlinx.dataframe.impl.GroupByImpl
+import org.jetbrains.kotlinx.dataframe.impl.UNNAMED_COLUMN_PREFIX
 import org.jetbrains.kotlinx.dataframe.impl.nameGenerator
 import kotlin.reflect.full.isSubtypeOf
 import kotlin.reflect.full.withNullability
@@ -36,6 +40,7 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
     if (!moveToTop) {
         keyColumns = keyColumns.map {
             val currentName = it.name()
+            if (currentName.isEmpty()) return@map it
             val uniqueName = nameGenerator.addUnique(currentName)
             if (uniqueName != currentName) {
                 it.rename(uniqueName)
@@ -44,6 +49,7 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
             }
         }
     }
+    keyColumns = keyColumns.nameUnnamedColumns(moveToTop)
     val keyDataColumns = keyColumns.map { it.data }
     val nRows = rowsCount()
     // Reuse row membership to redistribute every value column in a sequential pass.
@@ -102,6 +108,20 @@ internal fun <T> DataFrame<T>.groupByImpl(moveToTop: Boolean, columns: ColumnsSe
 
     val df = keyColumnsDf + groupedColumn
     return GroupByImpl(df, groupedColumn, columns)
+}
+
+/**
+ * Gives each column without a name a unique one, the same way [DataFrameImpl] does.
+ * Otherwise, multiple unnamed key columns would be inserted into the same (empty) path.
+ *
+ * Unnamed columns end up at the top level, so only the names used there are taken:
+ * the names of all columns if [moveToTop], else the first segment of their paths.
+ */
+private fun List<ColumnWithPath<*>>.nameUnnamedColumns(moveToTop: Boolean): List<ColumnWithPath<*>> {
+    val nameGenerator = ColumnNameGenerator(map { if (moveToTop) it.name() else it.path().first() })
+    return map {
+        if (it.name().isEmpty()) it.rename(nameGenerator.addUnique(UNNAMED_COLUMN_PREFIX)) else it
+    }
 }
 
 internal typealias ColumnGroupByResult = Array<AnyCol>

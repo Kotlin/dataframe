@@ -134,6 +134,8 @@ df.groupBy {
 
 <!---END-->
 
+Grouping columns without a name get the names `untitled`, `untitled1`, and so on.
+
 
 With the optional ` moveToTop ` parameter, you can choose whether to make a selected *nested column* a top-level column:  
 

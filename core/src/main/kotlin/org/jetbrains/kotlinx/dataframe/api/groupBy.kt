@@ -441,7 +441,7 @@ private typealias CommonGroupByDocs = Nothing
  * or kept inside a [ColumnGroup][org.jetbrains.kotlinx.dataframe.columns.ColumnGroup].
  * Defaults to `true`.
  * @param [cols] The [Columns Selector][ColumnsSelector] that defines which columns are used
- * as keys for grouping.
+ * as keys for grouping. Key columns without a name, like `expr { }`, are named "untitled", "untitled1", etc.
  * @return A new [GroupBy] containing the unique combinations of values from the provided [key columns][cols],
  * together with their corresponding groups of rows.
  */
