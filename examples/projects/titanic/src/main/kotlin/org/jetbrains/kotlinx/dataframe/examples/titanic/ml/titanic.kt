@@ -57,7 +57,7 @@ fun main() {
     ).cast<Passenger>(verify = true)
 
     // Calculating imputing values
-    val (train, test) = df
+    val [train, test] = df
         // imputing
         .fillNulls { sibsp and parch and age and fare }.perCol { it.mean() }
         .fillNulls { sex }.with { "female" }

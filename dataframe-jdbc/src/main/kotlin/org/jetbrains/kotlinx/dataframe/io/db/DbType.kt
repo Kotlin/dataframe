@@ -222,7 +222,7 @@ public abstract class DbType(public val dbTypeInJdbcUrl: String) {
             }
 
             // Some JDBC drivers (e.g., Apache Hive) throw SQLFeatureNotSupportedException
-            val (tableName, lookupColumnName) = try {
+            val [tableName, lookupColumnName] = try {
                 rsMetaData.getTableName(index).takeUnless { it.isBlank() } to columnName
             } catch (_: Exception) {
                 // Fallback: a column name qualified as `table.column` carries its table

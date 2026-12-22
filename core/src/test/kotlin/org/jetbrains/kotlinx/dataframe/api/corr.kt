@@ -43,11 +43,11 @@ class CorrTests {
             "b", -1.0, 1.0, -1.0,
             "c", 1.0, -1.0, 1.0,
         )
-        corr.columns().zip(expected.columns()).forEach { (a, b) ->
+        corr.columns().zip(expected.columns()).forEach { [a, b] ->
             a.type() shouldBe b.type()
             if (a.isNumber()) {
                 a.name() shouldBe b.name()
-                a.values().zip(b.values()).forEach { (v1, v2) ->
+                a.values().zip(b.values()).forEach { [v1, v2] ->
                     v1 as Double should ToleranceMatcher(v2 as Double, 0.01)
                 }
             } else {
