@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalKotlinGradlePluginApi::class)
+
 import dfbuild.findRootDir
 import dfbuild.kodex.KODEX_COMPONENT_NAME
 import dfbuild.kodex.addKodexVariants
@@ -9,6 +11,8 @@ import nl.jolanrensen.kodex.gradle.RunKodexTask
 import org.gradle.jvm.tasks.Jar
 import org.gradle.kotlin.dsl.support.uppercaseFirstChar
 import org.jetbrains.dokka.gradle.DokkaExtension
+import org.jetbrains.kotlin.gradle.ExperimentalKotlinGradlePluginApi
+import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     alias(conventions.plugins.dfbuild.kotlinJvmCommon)
@@ -103,6 +107,17 @@ kodex {
         replaceArtifactsInJavaComponent = false
     }
 }
+
+/*
+ * KoDEx creates a separate production compilation named `mainKodex`. The Kotlin Gradle plugin
+ * applies test defaults to compilations not named `main`, so keep the published jar's checker
+ * mode in sync with the regular `main` compilation.
+ */
+tasks.withType<KotlinJvmCompile>()
+    .named { it == "compile${kodexSourceSetName.uppercaseFirstChar()}Kotlin" }
+    .configureEach {
+        returnValueCheckerMode = tasks.named<KotlinJvmCompile>("compileKotlin").flatMap { it.returnValueCheckerMode }
+    }
 
 // Alias for processKDocsMain
 tasks.register("kodex") {
