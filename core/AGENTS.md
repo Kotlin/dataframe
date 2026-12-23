@@ -38,7 +38,7 @@ passes every storage, also shared or lazily computed storage, through `toColumnS
 storage of such values into a primitive array (including empty and all-`null` storage). Read values unboxed with
 `ColumnStorage<Int?>.getInt(index)` & co. (or `DataRow.getInt(path)`), which fall back to casting the boxed value for
 any other storage, like that of a column that was only `cast`; the members `IntColumnStorage.getInt` & co. throw for
-`null` like they do, and fast paths that check for `null` themselves use the internal `getIntOrPlaceholder` & co.
+`null` like they do, and fast paths that check for `null` themselves use the internal `getUnboxed`.
 Lists passed to a column are copied once; existing `ColumnStorage` is shared as is (except for that copy into a
 primitive array). When building a column from another column's rows, use
 `ColumnStorage.slice` (no intermediate list, no boxing).

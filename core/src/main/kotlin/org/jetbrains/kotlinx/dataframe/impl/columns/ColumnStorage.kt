@@ -214,8 +214,11 @@ public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullM
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getIntOrPlaceholder(index: Int): Int = array[index]
+    /**
+     * The value at [index], unboxed like [getInt], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Int = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toIntArray(): IntArray = array.toMutableArray()
@@ -252,8 +255,11 @@ public class LongColumnStorage(private val array: ImmutableLongArray, nulls: Nul
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getLongOrPlaceholder(index: Int): Long = array[index]
+    /**
+     * The value at [index], unboxed like [getLong], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Long = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toLongArray(): LongArray = array.toMutableArray()
@@ -290,8 +296,11 @@ public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls:
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getDoubleOrPlaceholder(index: Int): Double = array[index]
+    /**
+     * The value at [index], unboxed like [getDouble], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Double = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toDoubleArray(): DoubleArray = array.toMutableArray()
@@ -328,8 +337,11 @@ public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: N
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getFloatOrPlaceholder(index: Int): Float = array[index]
+    /**
+     * The value at [index], unboxed like [getFloat], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Float = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toFloatArray(): FloatArray = array.toMutableArray()
@@ -366,8 +378,11 @@ public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: N
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getShortOrPlaceholder(index: Int): Short = array[index]
+    /**
+     * The value at [index], unboxed like [getShort], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Short = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toShortArray(): ShortArray = array.toMutableArray()
@@ -404,8 +419,11 @@ public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: Nul
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getByteOrPlaceholder(index: Int): Byte = array[index]
+    /**
+     * The value at [index], unboxed like [getByte], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Byte = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toByteArray(): ByteArray = array.toMutableArray()
@@ -442,8 +460,11 @@ public class CharColumnStorage(private val array: ImmutableCharArray, nulls: Nul
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getCharOrPlaceholder(index: Int): Char = array[index]
+    /**
+     * The value at [index], unboxed like [getChar], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Char = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toCharArray(): CharArray = array.toMutableArray()
@@ -480,8 +501,11 @@ public class BooleanColumnStorage(private val array: ImmutableBooleanArray, null
         return array[index]
     }
 
-    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
-    internal fun getBooleanOrPlaceholder(index: Int): Boolean = array[index]
+    /**
+     * The value at [index], unboxed like [getBoolean], but without checking for `null`: a placeholder if it's `null`.
+     * For loops that check [isNull] themselves.
+     */
+    internal fun getUnboxed(index: Int): Boolean = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toBooleanArray(): BooleanArray = array.toMutableArray()

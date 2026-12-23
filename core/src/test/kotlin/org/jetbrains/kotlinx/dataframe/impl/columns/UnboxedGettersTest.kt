@@ -134,7 +134,7 @@ class UnboxedGettersTest {
     fun `primitive storage throws for null values instead of giving the placeholder`() {
         val storage = listOf(null, 2).toColumnStorage(typeOf<Int?>()) as IntColumnStorage
         shouldThrow<NullPointerException> { storage.getInt(0) }.message shouldBe "The value at index 0 is null"
-        storage.getIntOrPlaceholder(0) shouldBe 0
+        storage.getUnboxed(0) shouldBe 0
         storage.getInt(1) shouldBe 2
     }
 

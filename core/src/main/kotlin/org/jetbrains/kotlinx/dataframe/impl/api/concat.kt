@@ -130,14 +130,14 @@ private fun <T> concatColumnsOfSameType(name: String, columns: List<DataColumn<T
 /** Adds the values of [storage], without boxing them if they're of the class of the values added before. */
 private fun ColumnStorageBuilder<*>.addUnboxed(storage: PrimitiveColumnStorage<*>) {
     when (storage) {
-        is IntColumnStorage -> addEach(storage) { addInt(storage.getIntOrPlaceholder(it)) }
-        is LongColumnStorage -> addEach(storage) { addLong(storage.getLongOrPlaceholder(it)) }
-        is DoubleColumnStorage -> addEach(storage) { addDouble(storage.getDoubleOrPlaceholder(it)) }
-        is FloatColumnStorage -> addEach(storage) { addFloat(storage.getFloatOrPlaceholder(it)) }
-        is ShortColumnStorage -> addEach(storage) { addShort(storage.getShortOrPlaceholder(it)) }
-        is ByteColumnStorage -> addEach(storage) { addByte(storage.getByteOrPlaceholder(it)) }
-        is CharColumnStorage -> addEach(storage) { addChar(storage.getCharOrPlaceholder(it)) }
-        is BooleanColumnStorage -> addEach(storage) { addBoolean(storage.getBooleanOrPlaceholder(it)) }
+        is IntColumnStorage -> addEach(storage) { addInt(storage.getUnboxed(it)) }
+        is LongColumnStorage -> addEach(storage) { addLong(storage.getUnboxed(it)) }
+        is DoubleColumnStorage -> addEach(storage) { addDouble(storage.getUnboxed(it)) }
+        is FloatColumnStorage -> addEach(storage) { addFloat(storage.getUnboxed(it)) }
+        is ShortColumnStorage -> addEach(storage) { addShort(storage.getUnboxed(it)) }
+        is ByteColumnStorage -> addEach(storage) { addByte(storage.getUnboxed(it)) }
+        is CharColumnStorage -> addEach(storage) { addChar(storage.getUnboxed(it)) }
+        is BooleanColumnStorage -> addEach(storage) { addBoolean(storage.getUnboxed(it)) }
     }
 }
 
