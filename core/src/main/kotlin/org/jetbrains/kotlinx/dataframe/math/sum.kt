@@ -83,7 +83,7 @@ internal fun NumberColumnStorage<*>.sum(skipNaN: Boolean): Number =
         is DoubleColumnStorage -> {
             var sum = 0.0
             forEachNonNullIndex {
-                val value = getDouble(it)
+                val value = getDoubleOrPlaceholder(it)
                 if (!(skipNaN && value.isNaN())) sum += value
             }
             sum
@@ -92,7 +92,7 @@ internal fun NumberColumnStorage<*>.sum(skipNaN: Boolean): Number =
         is FloatColumnStorage -> {
             var sum = 0.0f
             forEachNonNullIndex {
-                val value = getFloat(it)
+                val value = getFloatOrPlaceholder(it)
                 if (!(skipNaN && value.isNaN())) sum += value
             }
             sum

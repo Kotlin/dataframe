@@ -20,6 +20,9 @@ import kotlin.reflect.typeOf
  *   need to be copied. Lists from the outside are converted with [toColumnStorage] by the public factories,
  *   like [DataColumn.createValueColumn].
  *   `null` if the values are computed by [computeValues] instead.
+ *   Values of a primitive [type] in object storage are copied into primitive storage (see [toColumnStorage]),
+ *   so that `values()` of an `Int` or `Int?` column is always [IntColumnStorage] (as long as the values are `Int`s),
+ *   whether the storage was built for this column, shared by another column (like by `changeType`), or computed.
  * @param computeValues computes the values the first time they are needed, if [values] is `null`:
  *   a lazy column, like the columns of the groups of [groupBy][org.jetbrains.kotlinx.dataframe.api.groupBy],
  *   which are only copied out of the grouped [DataFrame][org.jetbrains.kotlinx.dataframe.DataFrame] when used.
@@ -42,7 +45,7 @@ internal abstract class DataColumnImpl<T>(
      * is seen by the others with its values; a volatile read costs no more than a plain one on x86.
      */
     @Volatile
-    private var storage: ColumnStorage<T>? = values
+    private var storage: ColumnStorage<T>? = values?.toColumnStorage(type)
 
     /** The values of this column, computed the first time if this column is lazy (see [computeValues]). */
     protected val values: ColumnStorage<T>
@@ -53,7 +56,7 @@ internal abstract class DataColumnImpl<T>(
 
     @Synchronized
     private fun computeStorage(): ColumnStorage<T> =
-        storage ?: requireNotNull(computeValues)().also { values ->
+        storage ?: requireNotNull(computeValues)().toColumnStorage(type).also { values ->
             check(values.size == size) { "Column '$name' computed ${values.size} values instead of $size" }
             if (BuildConfig.DEBUG) checkValueTypes(values)
             storage = values

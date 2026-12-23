@@ -13,6 +13,16 @@ import org.jetbrains.kotlinx.dataframe.columns.ColumnReference
 import org.jetbrains.kotlinx.dataframe.documentation.DocumentationUrls
 import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import org.jetbrains.kotlinx.dataframe.impl.columnName
+import org.jetbrains.kotlinx.dataframe.impl.columns.ColumnStorage
+import org.jetbrains.kotlinx.dataframe.impl.columns.getBoolean
+import org.jetbrains.kotlinx.dataframe.impl.columns.getByte
+import org.jetbrains.kotlinx.dataframe.impl.columns.getChar
+import org.jetbrains.kotlinx.dataframe.impl.columns.getDouble
+import org.jetbrains.kotlinx.dataframe.impl.columns.getFloat
+import org.jetbrains.kotlinx.dataframe.impl.columns.getInt
+import org.jetbrains.kotlinx.dataframe.impl.columns.getLong
+import org.jetbrains.kotlinx.dataframe.impl.columns.getShort
+import org.jetbrains.kotlinx.dataframe.impl.columns.toColumnStorage
 import org.jetbrains.kotlinx.dataframe.impl.owner
 import org.jetbrains.kotlinx.dataframe.index
 import org.jetbrains.kotlinx.dataframe.indices
@@ -29,6 +39,7 @@ import org.jetbrains.kotlinx.dataframe.util.MESSAGE_SHORTCUT
 import kotlin.experimental.ExperimentalTypeInference
 import kotlin.reflect.KProperty
 import kotlin.reflect.KType
+import kotlin.reflect.typeOf
 
 @Deprecated(MESSAGE_SHORTCUT, ReplaceWith(IS_EMPTY_REPLACE), DeprecationLevel.WARNING)
 public fun DataRow<*>.isEmpty(): Boolean = owner.columns().all { it[index] == null }
@@ -305,6 +316,70 @@ public fun <T> DataRow<*>.getValueOrNull(columnName: String): T? = getOrNull(col
 @Deprecated(DEPRECATED_ACCESS_API)
 @AccessApiOverload
 public fun <T> DataRow<*>.getValueOrNull(column: KProperty<T>): T? = getValueOrNull<T>(column.columnName)
+
+// endregion
+
+// region unboxed getters
+
+/**
+ * Returns the value of the column at the given [column\] path in this [DataRow], cast to
+ * [{@get [UnboxedRowGetterDocs.TYPE]}\], without boxing it where it's stored unboxed.
+ *
+ * This gives the same value as `row[column\] as {@get [UnboxedRowGetterDocs.TYPE]}`. A column of type
+ * `{@get [UnboxedRowGetterDocs.TYPE]}` or `{@get [UnboxedRowGetterDocs.TYPE]}?` keeps its values in a primitive array,
+ * so it can be read without boxing; any other column, like one that was only [cast][DataFrame.cast] to
+ * `{@get [UnboxedRowGetterDocs.TYPE]}`, is read boxed and cast. Meant for code that reads many values, like
+ * generated accessors: store the [ColumnPath] once instead of creating it for every row.
+ *
+ * For more information: {@include [DocumentationUrls.DataRow.RowFunctions]}
+ *
+ * @param column the path of the column, like `pathOf("name", "age")` for a column nested in the column group `name`.
+ * @throws [IllegalArgumentException] if there is no column at the given [column\] path.
+ * @throws [NullPointerException] if the value is `null`.
+ * @throws [ClassCastException] if the value is not of type [{@get [UnboxedRowGetterDocs.TYPE]}].
+ */
+@ExcludeFromSources
+internal interface UnboxedRowGetterDocs {
+
+    // The primitive type, like `Int`
+    @ExcludeFromSources
+    typealias TYPE = Nothing
+}
+
+/**
+ * The storage of the column at [column] in the [DataFrame] of this row. The values of a column are
+ * [ColumnStorage], except those of a column group: those are copied, just to throw the [ClassCastException]
+ * that a cast of the value to a primitive type would give.
+ */
+@Suppress("UNCHECKED_CAST")
+private fun <T> DataRow<*>.storageOf(column: ColumnPath): ColumnStorage<T> {
+    val values = df().getColumn(column).values()
+    return (values as? ColumnStorage<*> ?: values.toList().toColumnStorage(typeOf<Any?>())) as ColumnStorage<T>
+}
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Int} */
+public fun DataRow<*>.getInt(column: ColumnPath): Int = storageOf<Int?>(column).getInt(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Long} */
+public fun DataRow<*>.getLong(column: ColumnPath): Long = storageOf<Long?>(column).getLong(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Double} */
+public fun DataRow<*>.getDouble(column: ColumnPath): Double = storageOf<Double?>(column).getDouble(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Float} */
+public fun DataRow<*>.getFloat(column: ColumnPath): Float = storageOf<Float?>(column).getFloat(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Short} */
+public fun DataRow<*>.getShort(column: ColumnPath): Short = storageOf<Short?>(column).getShort(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Byte} */
+public fun DataRow<*>.getByte(column: ColumnPath): Byte = storageOf<Byte?>(column).getByte(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Char} */
+public fun DataRow<*>.getChar(column: ColumnPath): Char = storageOf<Char?>(column).getChar(index())
+
+/** @include [UnboxedRowGetterDocs] {@set [UnboxedRowGetterDocs.TYPE] Boolean} */
+public fun DataRow<*>.getBoolean(column: ColumnPath): Boolean = storageOf<Boolean?>(column).getBoolean(index())
 
 // endregion
 

@@ -126,7 +126,7 @@ class PrimitiveStorageFastPathTest {
     private fun frame(primitive: Boolean): AnyFrame {
         val columns = columns.map { (name, values, type) ->
             val storage = when {
-                !primitive -> values.toColumnStorage(typeOf<Any?>())
+                !primitive -> values.toObjectStorageForPrimitiveTypes()
                 type.isMarkedNullable -> storageWithNaNPlaceholders(values) ?: values.toColumnStorage(type)
                 else -> values.toColumnStorage(type)
             }

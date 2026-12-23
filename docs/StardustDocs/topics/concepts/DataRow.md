@@ -36,6 +36,9 @@ offsets of the `Iterable` overload that point outside the [`DataFrame`](DataFram
 * `getValue<T>(columnName)` — cell value of type `T` by this row and the given `columnName`;
 * `getValueOrNull<T>(columnName)` — cell value of type `T?` by this row 
 and the given `columnName` or `null` if there's no such column;
+* `getInt(path)`, `getLong(path)`, `getDouble(path)`, `getFloat(path)`, `getShort(path)`, `getByte(path)`, `getChar(path)`,
+`getBoolean(path)` — cell value by this row and the given column path, cast to that type, like `row[path] as Int`,
+but read without boxing from a column of that type; throws a `NullPointerException` if the value is `null`;
 * `containsKey(columnName): Boolean` — `true` if there is a top-level column with the given `columnName` in this row's [`DataFrame`](DataFrame.md);
 * `columnName in row` — the same check as `containsKey(columnName)`, in the `in` operator form;
 * `path in row` — `true` if there is a column at the given `ColumnPath` (like `pathOf("name", "firstName") in row`),

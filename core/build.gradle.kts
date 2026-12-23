@@ -138,6 +138,9 @@ benchmark {
         register("columnStorage") {
             include("ColumnStorageBenchmark")
         }
+        register("rowAccess") {
+            include("RowAccessBenchmark")
+        }
     }
 }
 

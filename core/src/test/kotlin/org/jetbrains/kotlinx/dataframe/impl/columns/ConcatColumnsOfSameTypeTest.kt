@@ -66,11 +66,16 @@ class ConcatColumnsOfSameTypeTest {
         for ((parts, type) in cases) {
             // in the storage for the type, and all in object storage
             for (storageType in listOf(type, typeOf<Any?>())) {
+                // `storageType` only names the storage in the clue
                 withClue("$parts of $type in storage for $storageType") {
                     val columns = parts.mapIndexed { index, values ->
                         DataColumn.createValueColumn(
                             name = "column",
-                            values = values.toColumnStorage(storageType),
+                            values = if (storageType == type) {
+                                values.toColumnStorage(type)
+                            } else {
+                                values.toObjectStorageForPrimitiveTypes()
+                            },
                             type = type,
                             defaultValue = if (index == 1) values.firstOrNull() else null,
                         )

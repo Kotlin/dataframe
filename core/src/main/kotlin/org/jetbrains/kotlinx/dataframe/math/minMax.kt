@@ -137,8 +137,8 @@ private inline fun PrimitiveColumnStorage<*>.indexOfBest(
             var best = Char(0)
             indexOfBestByValue(
                 isBetter,
-                compareToBest = { getChar(it).compareTo(best) },
-                setBest = { best = getChar(it) },
+                compareToBest = { getCharOrPlaceholder(it).compareTo(best) },
+                setBest = { best = getCharOrPlaceholder(it) },
             )
         }
 
@@ -146,8 +146,8 @@ private inline fun PrimitiveColumnStorage<*>.indexOfBest(
             var best = false
             indexOfBestByValue(
                 isBetter,
-                compareToBest = { getBoolean(it).compareTo(best) },
-                setBest = { best = getBoolean(it) },
+                compareToBest = { getBooleanOrPlaceholder(it).compareTo(best) },
+                setBest = { best = getBooleanOrPlaceholder(it) },
             )
         }
 

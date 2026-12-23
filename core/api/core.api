@@ -1948,10 +1948,18 @@ public final class org/jetbrains/kotlinx/dataframe/api/DataRowApiKt {
 	public static final fun diffOrNull (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lkotlin/jvm/functions/Function2;)Ljava/lang/Float;
 	public static final fun diffOrNull (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lkotlin/jvm/functions/Function2;)Ljava/lang/Integer;
 	public static final fun diffOrNull (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lkotlin/jvm/functions/Function2;)Ljava/lang/Long;
+	public static final fun getBoolean (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)Z
+	public static final fun getByte (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)B
+	public static final fun getChar (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)C
+	public static final fun getDouble (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)D
+	public static final fun getFloat (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)F
+	public static final fun getInt (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)I
+	public static final fun getLong (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)J
 	public static final fun getRow (Lorg/jetbrains/kotlinx/dataframe/DataRow;I)Lorg/jetbrains/kotlinx/dataframe/DataRow;
 	public static final fun getRowOrNull (Lorg/jetbrains/kotlinx/dataframe/DataRow;I)Lorg/jetbrains/kotlinx/dataframe/DataRow;
 	public static final fun getRows (Lorg/jetbrains/kotlinx/dataframe/DataRow;Ljava/lang/Iterable;)Lorg/jetbrains/kotlinx/dataframe/DataFrame;
 	public static final fun getRows (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lkotlin/ranges/IntRange;)Lorg/jetbrains/kotlinx/dataframe/DataFrame;
+	public static final fun getShort (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnPath;)S
 	public static final fun getValue (Lorg/jetbrains/kotlinx/dataframe/DataRow;Ljava/lang/String;)Ljava/lang/Object;
 	public static final fun getValue (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lkotlin/reflect/KProperty;)Ljava/lang/Object;
 	public static final fun getValue (Lorg/jetbrains/kotlinx/dataframe/DataRow;Lorg/jetbrains/kotlinx/dataframe/columns/ColumnReference;)Ljava/lang/Object;
@@ -5963,6 +5971,14 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorageKt 
 	public static final fun doubleColumnStorage ([DILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun emptyColumnStorage ()Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun floatColumnStorage ([FILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
+	public static final fun getBoolean (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)Z
+	public static final fun getByte (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)B
+	public static final fun getChar (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)C
+	public static final fun getDouble (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)D
+	public static final fun getFloat (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)F
+	public static final fun getInt (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)I
+	public static final fun getLong (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)J
+	public static final fun getShort (Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;I)S
 	public static final fun intColumnStorage ([IILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun longColumnStorage ([JILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;
 	public static final fun objectColumnStorage ([Ljava/lang/Object;ILjava/util/BitSet;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/ColumnStorage;

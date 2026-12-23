@@ -32,8 +32,15 @@ Top-level public interfaces, each in its own file at `…/`:
 Value and frame columns (`impl/columns/DataColumnImpl.kt`) keep their values in **`ColumnStorage`**
 (`impl/columns/ColumnStorage.kt`): an immutable `List` view over a pods4k Immutable Array, with primitive arrays
 for primitive types; for nullable ones (`Int?`, …) a `NullMask` bitmap marks the `null` values, and storage
-without `null` values has no mask. `ColumnStorage.isNull(index)` checks without boxing. Lists passed to a column
-are copied once; existing `ColumnStorage` is shared as is. When building a column from another column's rows, use
+without `null` values has no mask. `ColumnStorage.isNull(index)` checks without boxing. A column of a primitive type
+(`Int`, `Int?`, …) always has the primitive storage of that type when its values are of that type: `DataColumnImpl`
+passes every storage, also shared or lazily computed storage, through `toColumnStorage(type)`, which copies object
+storage of such values into a primitive array (including empty and all-`null` storage). Read values unboxed with
+`ColumnStorage<Int?>.getInt(index)` & co. (or `DataRow.getInt(path)`), which fall back to casting the boxed value for
+any other storage, like that of a column that was only `cast`; the members `IntColumnStorage.getInt` & co. throw for
+`null` like they do, and fast paths that check for `null` themselves use the internal `getIntOrPlaceholder` & co.
+Lists passed to a column are copied once; existing `ColumnStorage` is shared as is (except for that copy into a
+primitive array). When building a column from another column's rows, use
 `ColumnStorage.slice` (no intermediate list, no boxing).
 When collecting new values, build the storage directly with `ColumnStorageBuilder` (`buildColumnStorage`,
 `mapToColumnStorage`), which keeps primitives unboxed, like `map` and `convert` do; `DataColumnImpl` and its subclasses

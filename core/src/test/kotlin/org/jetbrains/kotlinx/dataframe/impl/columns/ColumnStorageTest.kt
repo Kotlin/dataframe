@@ -438,7 +438,7 @@ class ColumnStorageTest {
             val primitive = DataColumn.createByInference("a", values)
             primitive.values().shouldBeInstanceOf<PrimitiveColumnStorage<*>>()
             // the same values in reference storage, compared boxed
-            val boxed = DataColumn.createValueColumn("a", values.toColumnStorage(typeOf<Any?>()), primitive.type())
+            val boxed = DataColumn.createValueColumn("a", values.toObjectStorageForPrimitiveTypes(), primitive.type())
             boxed.values().shouldBeInstanceOf<ObjectColumnStorage<*>>()
 
             for (nullsLast in listOf(false, true)) {

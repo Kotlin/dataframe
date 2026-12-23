@@ -12,6 +12,7 @@ import com.danrusu.pods4k.immutableArrays.ImmutableShortArray
 import com.danrusu.pods4k.immutableArrays.emptyImmutableArray
 import com.danrusu.pods4k.immutableArrays.toMutableArray
 import org.jetbrains.kotlinx.dataframe.DataColumn
+import org.jetbrains.kotlinx.dataframe.documentation.ExcludeFromSources
 import java.util.BitSet
 import kotlin.reflect.KClass
 import kotlin.reflect.KType
@@ -62,9 +63,18 @@ public sealed class ColumnStorage<out T> :
  *
  * @param hasNulls whether [array] contains `null`. As the array is immutable, this is determined once,
  *   by whoever fills the array: they visit every value anyway.
+ * @param keptForPrimitiveTypes whether this storage, and the storage sliced from it, is kept as is for a column of a
+ *   primitive type, instead of being copied into primitive storage (see [toColumnStorage]). Only for tests that
+ *   compare the fast paths over primitive storage with the general path, over the same values in object storage.
  */
-public class ObjectColumnStorage<T>(private val array: ImmutableArray<T>, private val hasNulls: Boolean) :
-    ColumnStorage<T>() {
+public class ObjectColumnStorage<T> internal constructor(
+    private val array: ImmutableArray<T>,
+    private val hasNulls: Boolean,
+    internal val keptForPrimitiveTypes: Boolean,
+) : ColumnStorage<T>() {
+
+    public constructor(array: ImmutableArray<T>, hasNulls: Boolean) : this(array, hasNulls, false)
+
     override val size: Int get() = array.size
 
     override fun get(index: Int): T = array[index]
@@ -81,7 +91,7 @@ public class ObjectColumnStorage<T>(private val array: ImmutableArray<T>, privat
             if (value == null) hasNulls = true
             builder.add(value)
         }
-        return ObjectColumnStorage(builder.build(), hasNulls)
+        return ObjectColumnStorage(builder.build(), hasNulls, keptForPrimitiveTypes)
     }
 
     override fun hasNulls(): Boolean = hasNulls
@@ -91,7 +101,9 @@ public class ObjectColumnStorage<T>(private val array: ImmutableArray<T>, privat
  * Storage of primitive values ([Int], [Double], [Boolean], ...) in an array of that primitive type,
  * with the positions of `null` values in [nulls] (where the array holds a placeholder).
  *
- * Besides the boxed [get], each subclass reads its values unboxed (`getInt`, `getDouble`, ...).
+ * Besides the boxed [get], each subclass reads its values unboxed (`getInt`, `getDouble`, ...), which throw for
+ * `null` values. To read a column that may also have other storage, use the extensions like
+ * [ColumnStorage.getInt][getInt] instead, which fall back to the boxed value.
  */
 public sealed class PrimitiveColumnStorage<out T : Any>(
     /** The positions of the `null` values; `null` if there are none. */
@@ -192,8 +204,18 @@ public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullM
 
     override val valueClass: KClass<Int> get() = Int::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getInt(index: Int): Int = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getInt(index: Int): Int {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getIntOrPlaceholder(index: Int): Int = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toIntArray(): IntArray = array.toMutableArray()
@@ -220,8 +242,18 @@ public class LongColumnStorage(private val array: ImmutableLongArray, nulls: Nul
 
     override val valueClass: KClass<Long> get() = Long::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getLong(index: Int): Long = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getLong(index: Int): Long {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getLongOrPlaceholder(index: Int): Long = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toLongArray(): LongArray = array.toMutableArray()
@@ -248,8 +280,18 @@ public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls:
 
     override val valueClass: KClass<Double> get() = Double::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getDouble(index: Int): Double = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getDouble(index: Int): Double {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getDoubleOrPlaceholder(index: Int): Double = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toDoubleArray(): DoubleArray = array.toMutableArray()
@@ -276,8 +318,18 @@ public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: N
 
     override val valueClass: KClass<Float> get() = Float::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getFloat(index: Int): Float = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getFloat(index: Int): Float {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getFloatOrPlaceholder(index: Int): Float = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toFloatArray(): FloatArray = array.toMutableArray()
@@ -304,8 +356,18 @@ public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: N
 
     override val valueClass: KClass<Short> get() = Short::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getShort(index: Int): Short = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getShort(index: Int): Short {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getShortOrPlaceholder(index: Int): Short = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toShortArray(): ShortArray = array.toMutableArray()
@@ -332,8 +394,18 @@ public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: Nul
 
     override val valueClass: KClass<Byte> get() = Byte::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getByte(index: Int): Byte = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getByte(index: Int): Byte {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getByteOrPlaceholder(index: Int): Byte = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toByteArray(): ByteArray = array.toMutableArray()
@@ -360,8 +432,18 @@ public class CharColumnStorage(private val array: ImmutableCharArray, nulls: Nul
 
     override val valueClass: KClass<Char> get() = Char::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getChar(index: Int): Char = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getChar(index: Int): Char {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getCharOrPlaceholder(index: Int): Char = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toCharArray(): CharArray = array.toMutableArray()
@@ -388,8 +470,18 @@ public class BooleanColumnStorage(private val array: ImmutableBooleanArray, null
 
     override val valueClass: KClass<Boolean> get() = Boolean::class
 
-    /** The value at [index], unboxed; a placeholder if it's `null` (see [isNull]). */
-    public fun getBoolean(index: Int): Boolean = array[index]
+    /**
+     * The value at [index], unboxed.
+     *
+     * @throws NullPointerException if the value is `null` (see [isNull]).
+     */
+    public fun getBoolean(index: Int): Boolean {
+        if (isNull(index)) throwNullAt(index)
+        return array[index]
+    }
+
+    /** The value at [index], unboxed, without checking for `null`: a placeholder if it's `null` (see [isNull]). */
+    internal fun getBooleanOrPlaceholder(index: Int): Boolean = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toBooleanArray(): BooleanArray = array.toMutableArray()
@@ -419,18 +511,22 @@ public fun <T> emptyColumnStorage(): ColumnStorage<T> = emptyStorage
 /**
  * Returns these values as [ColumnStorage] for a column of [type].
  *
- * Existing [ColumnStorage] is returned as is (it's immutable, so it can be shared); any other list is copied.
- *
  * A primitive array is used when [type] is a primitive type, nullable or not, and all values actually are of that
- * type (or `null`).
+ * type (or `null`), so also when there are no values at all, or only `null` values.
  * The values are checked because the column type is not validated outside debug mode
  * (see [Issue #713](https://github.com/Kotlin/dataframe/issues/713)): in case of a mismatch, the values are
  * stored as references, like before.
+ *
+ * Existing [ColumnStorage] is returned as is (it's immutable, so it can be shared), unless it stores values of a
+ * primitive [type] as references: then they're copied into a primitive array, so that a column of a primitive type
+ * always has primitive storage, whichever way it was created.
+ * Any other list is copied.
  */
 @Suppress("UNCHECKED_CAST")
 public fun <T> List<T>.toColumnStorage(type: KType): ColumnStorage<T> {
-    if (this is ColumnStorage<T>) return this
-    if (isEmpty()) return emptyColumnStorage()
+    if (this is PrimitiveColumnStorage<*> || (this is ObjectColumnStorage<*> && keptForPrimitiveTypes)) {
+        return this as ColumnStorage<T>
+    }
 
     val primitiveStorage = when (type.classifier) {
         Int::class -> toIntStorageOrNull()
@@ -443,7 +539,12 @@ public fun <T> List<T>.toColumnStorage(type: KType): ColumnStorage<T> {
         Boolean::class -> toBooleanStorageOrNull()
         else -> null
     }
-    return primitiveStorage as ColumnStorage<T>? ?: toObjectStorage()
+    return when {
+        primitiveStorage != null -> primitiveStorage as ColumnStorage<T>
+        this is ColumnStorage<T> -> this
+        isEmpty() -> emptyColumnStorage()
+        else -> toObjectStorage()
+    }
 }
 
 private fun <T> List<T>.toObjectStorage(): ColumnStorage<T> {
@@ -456,6 +557,65 @@ private fun <T> List<T>.toObjectStorage(): ColumnStorage<T> {
     }
     return ObjectColumnStorage(builder.build(), hasNulls)
 }
+
+// region unboxed getters
+
+/**
+ * The value at [index\], cast to [{@get [UnboxedGetterDocs.TYPE]}], without boxing it if it's stored in
+ * [{@get [UnboxedGetterDocs.TYPE]}ColumnStorage].
+ *
+ * A column of type `{@get [UnboxedGetterDocs.TYPE]}` or `{@get [UnboxedGetterDocs.TYPE]}?` always has that storage,
+ * as long as its values really are `{@get [UnboxedGetterDocs.TYPE]}`s (see [toColumnStorage]).
+ * Any other storage, like that of a column that was only [cast][org.jetbrains.kotlinx.dataframe.api.cast]
+ * to `{@get [UnboxedGetterDocs.TYPE]}`, gets the boxed value and casts it: so this gives the same value as
+ * `get(index) as {@get [UnboxedGetterDocs.TYPE]}` in every storage, and only skips the boxing where it can.
+ *
+ * @throws NullPointerException if the value is `null`.
+ * @throws ClassCastException if the value is not of type [{@get [UnboxedGetterDocs.TYPE]}].
+ */
+@ExcludeFromSources
+internal interface UnboxedGetterDocs {
+
+    // The primitive type, like `Int`
+    @ExcludeFromSources
+    typealias TYPE = Nothing
+}
+
+internal fun throwNullAt(index: Int): Nothing = throw NullPointerException("The value at index $index is null")
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Int} */
+public fun ColumnStorage<Int?>.getInt(index: Int): Int =
+    if (this is IntColumnStorage) getInt(index) else (get(index) ?: throwNullAt(index)) as Int
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Long} */
+public fun ColumnStorage<Long?>.getLong(index: Int): Long =
+    if (this is LongColumnStorage) getLong(index) else (get(index) ?: throwNullAt(index)) as Long
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Double} */
+public fun ColumnStorage<Double?>.getDouble(index: Int): Double =
+    if (this is DoubleColumnStorage) getDouble(index) else (get(index) ?: throwNullAt(index)) as Double
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Float} */
+public fun ColumnStorage<Float?>.getFloat(index: Int): Float =
+    if (this is FloatColumnStorage) getFloat(index) else (get(index) ?: throwNullAt(index)) as Float
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Short} */
+public fun ColumnStorage<Short?>.getShort(index: Int): Short =
+    if (this is ShortColumnStorage) getShort(index) else (get(index) ?: throwNullAt(index)) as Short
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Byte} */
+public fun ColumnStorage<Byte?>.getByte(index: Int): Byte =
+    if (this is ByteColumnStorage) getByte(index) else (get(index) ?: throwNullAt(index)) as Byte
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Char} */
+public fun ColumnStorage<Char?>.getChar(index: Int): Char =
+    if (this is CharColumnStorage) getChar(index) else (get(index) ?: throwNullAt(index)) as Char
+
+/** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Boolean} */
+public fun ColumnStorage<Boolean?>.getBoolean(index: Int): Boolean =
+    if (this is BooleanColumnStorage) getBoolean(index) else (get(index) ?: throwNullAt(index)) as Boolean
+
+// endregion
 
 // region primitive storage
 // Each returns `null` if a value is neither `null` nor of the primitive type,
