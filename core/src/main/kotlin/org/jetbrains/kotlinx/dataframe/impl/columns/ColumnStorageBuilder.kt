@@ -103,7 +103,10 @@ public class ColumnStorageBuilder<T>(private val initialCapacity: Int = DEFAULT_
             return
         }
         hasNulls = true
-        (nulls ?: NullMask.Builder(initialCapacity).also { nulls = it }).setNull(size)
+        if (nulls == null) {
+            nulls = NullMask.Builder(initialCapacity)
+        }
+        nulls!!.setNull(size)
         primitive?.addPlaceholder()
         size++
     }
