@@ -130,14 +130,14 @@ private fun <T> concatColumnsOfSameType(name: String, columns: List<DataColumn<T
 /** Adds the values of [storage], without boxing them if they're of the class of the values added before. */
 private fun ColumnStorageBuilder<*>.addUnboxed(storage: PrimitiveColumnStorage<*>) {
     when (storage) {
-        is IntColumnStorage -> addEach(storage) { addInt(storage.getUnboxed(it)) }
-        is LongColumnStorage -> addEach(storage) { addLong(storage.getUnboxed(it)) }
-        is DoubleColumnStorage -> addEach(storage) { addDouble(storage.getUnboxed(it)) }
-        is FloatColumnStorage -> addEach(storage) { addFloat(storage.getUnboxed(it)) }
-        is ShortColumnStorage -> addEach(storage) { addShort(storage.getUnboxed(it)) }
-        is ByteColumnStorage -> addEach(storage) { addByte(storage.getUnboxed(it)) }
-        is CharColumnStorage -> addEach(storage) { addChar(storage.getUnboxed(it)) }
-        is BooleanColumnStorage -> addEach(storage) { addBoolean(storage.getUnboxed(it)) }
+        is IntColumnStorage -> storage.array.let { values -> addEach(storage) { addInt(values[it]) } }
+        is LongColumnStorage -> storage.array.let { values -> addEach(storage) { addLong(values[it]) } }
+        is DoubleColumnStorage -> storage.array.let { values -> addEach(storage) { addDouble(values[it]) } }
+        is FloatColumnStorage -> storage.array.let { values -> addEach(storage) { addFloat(values[it]) } }
+        is ShortColumnStorage -> storage.array.let { values -> addEach(storage) { addShort(values[it]) } }
+        is ByteColumnStorage -> storage.array.let { values -> addEach(storage) { addByte(values[it]) } }
+        is CharColumnStorage -> storage.array.let { values -> addEach(storage) { addChar(values[it]) } }
+        is BooleanColumnStorage -> storage.array.let { values -> addEach(storage) { addBoolean(values[it]) } }
     }
 }
 

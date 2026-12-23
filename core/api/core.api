@@ -5888,8 +5888,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/BooleanColumnSto
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Boolean;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getBoolean (I)Z
 	public fun getSize ()I
+	public final fun getUnboxed (I)Z
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public fun indexOf (Ljava/lang/Boolean;)I
 	public final fun indexOf (Ljava/lang/Object;)I
@@ -5905,8 +5905,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ByteColumnStorag
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Byte;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getByte (I)B
 	public fun getSize ()I
+	public final fun getUnboxed (I)B
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toByteArray ()[B
 }
@@ -5920,8 +5920,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/CharColumnStorag
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Character;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getChar (I)C
 	public fun getSize ()I
+	public final fun getUnboxed (I)C
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public fun indexOf (Ljava/lang/Character;)I
 	public final fun indexOf (Ljava/lang/Object;)I
@@ -6038,8 +6038,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/DoubleColumnStor
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Double;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getDouble (I)D
 	public fun getSize ()I
+	public final fun getUnboxed (I)D
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toDoubleArray ()[D
 }
@@ -6051,8 +6051,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/FloatColumnStora
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Float;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getFloat (I)F
 	public fun getSize ()I
+	public final fun getUnboxed (I)F
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toFloatArray ()[F
 }
@@ -6064,8 +6064,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/IntColumnStorage
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Integer;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getInt (I)I
 	public fun getSize ()I
+	public final fun getUnboxed (I)I
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toIntArray ()[I
 }
@@ -6077,8 +6077,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/LongColumnStorag
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public fun get (I)Ljava/lang/Long;
 	public synthetic fun get (I)Ljava/lang/Object;
-	public final fun getLong (I)J
 	public fun getSize ()I
+	public final fun getUnboxed (I)J
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toLongArray ()[J
 }
@@ -6162,8 +6162,8 @@ public final class org/jetbrains/kotlinx/dataframe/impl/columns/ShortColumnStora
 	public synthetic fun copy$org_jetbrains_kotlinx_core (ILorg/jetbrains/kotlinx/dataframe/impl/columns/NullMask;Lorg/jetbrains/kotlinx/dataframe/impl/columns/SourceIndex;)Lorg/jetbrains/kotlinx/dataframe/impl/columns/PrimitiveColumnStorage;
 	public synthetic fun get (I)Ljava/lang/Object;
 	public fun get (I)Ljava/lang/Short;
-	public final fun getShort (I)S
 	public fun getSize ()I
+	public final fun getUnboxed (I)S
 	public fun getValueClass ()Lkotlin/reflect/KClass;
 	public final fun toShortArray ()[S
 }

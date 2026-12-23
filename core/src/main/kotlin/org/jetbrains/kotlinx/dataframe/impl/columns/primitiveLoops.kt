@@ -23,12 +23,12 @@ internal inline fun PrimitiveColumnStorage<*>.forEachNonNullIndex(action: (index
 /** Calls [action] with every value that is not `null`, converted to [Double], and its index, in order. */
 internal inline fun NumberColumnStorage<*>.forEachDouble(action: (index: Int, value: Double) -> Unit) {
     when (this) {
-        is DoubleColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it)) }
-        is FloatColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toDouble()) }
-        is IntColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toDouble()) }
-        is LongColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toDouble()) }
-        is ShortColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toDouble()) }
-        is ByteColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toDouble()) }
+        is DoubleColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it]) } }
+        is FloatColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toDouble()) } }
+        is IntColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toDouble()) } }
+        is LongColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toDouble()) } }
+        is ShortColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toDouble()) } }
+        is ByteColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toDouble()) } }
     }
 }
 
@@ -46,10 +46,10 @@ internal inline fun List<NumberColumnStorage<*>>.forEachDouble(action: (value: D
  */
 internal inline fun NumberColumnStorage<*>.forEachLong(action: (index: Int, value: Long) -> Unit) {
     when (this) {
-        is IntColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toLong()) }
-        is LongColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it)) }
-        is ShortColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toLong()) }
-        is ByteColumnStorage -> forEachNonNullIndex { action(it, getUnboxed(it).toLong()) }
+        is IntColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toLong()) } }
+        is LongColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it]) } }
+        is ShortColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toLong()) } }
+        is ByteColumnStorage -> array.let { values -> forEachNonNullIndex { action(it, values[it].toLong()) } }
         is DoubleColumnStorage, is FloatColumnStorage -> error("${valueClass.simpleName} values are not integers")
     }
 }

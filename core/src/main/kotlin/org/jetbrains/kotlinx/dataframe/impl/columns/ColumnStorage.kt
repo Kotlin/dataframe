@@ -101,9 +101,9 @@ public class ObjectColumnStorage<T> internal constructor(
  * Storage of primitive values ([Int], [Double], [Boolean], ...) in an array of that primitive type,
  * with the positions of `null` values in [nulls] (where the array holds a placeholder).
  *
- * Besides the boxed [get], each subclass reads its values unboxed (`getInt`, `getDouble`, ...), which throw for
- * `null` values. To read a column that may also have other storage, use the extensions like
- * [ColumnStorage.getInt][getInt] instead, which fall back to the boxed value.
+ * Besides the boxed [get], each subclass reads its values unboxed with `getUnboxed`, which throws for `null` values.
+ * To read a column that may also have other storage, use the extensions like [ColumnStorage.getInt][getInt]
+ * instead, which fall back to the boxed value.
  */
 public sealed class PrimitiveColumnStorage<out T : Any>(
     /** The positions of the `null` values; `null` if there are none. */
@@ -194,8 +194,11 @@ internal fun interface SourceIndex {
 }
 
 /** Storage of [Int] values in an [ImmutableIntArray], see [PrimitiveColumnStorage]. */
-public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Int>(nulls) {
+public class IntColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableIntArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Int>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -209,16 +212,10 @@ public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullM
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getInt(index: Int): Int {
+    public fun getUnboxed(index: Int): Int {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getInt], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Int = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toIntArray(): IntArray = array.toMutableArray()
@@ -235,8 +232,11 @@ public class IntColumnStorage(private val array: ImmutableIntArray, nulls: NullM
 }
 
 /** Storage of [Long] values in an [ImmutableLongArray], see [PrimitiveColumnStorage]. */
-public class LongColumnStorage(private val array: ImmutableLongArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Long>(nulls) {
+public class LongColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableLongArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Long>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -250,16 +250,10 @@ public class LongColumnStorage(private val array: ImmutableLongArray, nulls: Nul
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getLong(index: Int): Long {
+    public fun getUnboxed(index: Int): Long {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getLong], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Long = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toLongArray(): LongArray = array.toMutableArray()
@@ -276,8 +270,11 @@ public class LongColumnStorage(private val array: ImmutableLongArray, nulls: Nul
 }
 
 /** Storage of [Double] values in an [ImmutableDoubleArray], see [PrimitiveColumnStorage]. */
-public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Double>(nulls) {
+public class DoubleColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableDoubleArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Double>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -291,16 +288,10 @@ public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls:
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getDouble(index: Int): Double {
+    public fun getUnboxed(index: Int): Double {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getDouble], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Double = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toDoubleArray(): DoubleArray = array.toMutableArray()
@@ -317,8 +308,11 @@ public class DoubleColumnStorage(private val array: ImmutableDoubleArray, nulls:
 }
 
 /** Storage of [Float] values in an [ImmutableFloatArray], see [PrimitiveColumnStorage]. */
-public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Float>(nulls) {
+public class FloatColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableFloatArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Float>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -332,16 +326,10 @@ public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: N
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getFloat(index: Int): Float {
+    public fun getUnboxed(index: Int): Float {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getFloat], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Float = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toFloatArray(): FloatArray = array.toMutableArray()
@@ -358,8 +346,11 @@ public class FloatColumnStorage(private val array: ImmutableFloatArray, nulls: N
 }
 
 /** Storage of [Short] values in an [ImmutableShortArray], see [PrimitiveColumnStorage]. */
-public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Short>(nulls) {
+public class ShortColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableShortArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Short>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -373,16 +364,10 @@ public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: N
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getShort(index: Int): Short {
+    public fun getUnboxed(index: Int): Short {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getShort], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Short = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toShortArray(): ShortArray = array.toMutableArray()
@@ -399,8 +384,11 @@ public class ShortColumnStorage(private val array: ImmutableShortArray, nulls: N
 }
 
 /** Storage of [Byte] values in an [ImmutableByteArray], see [PrimitiveColumnStorage]. */
-public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: NullMask? = null) :
-    NumberColumnStorage<Byte>(nulls) {
+public class ByteColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableByteArray,
+    nulls: NullMask? = null,
+) : NumberColumnStorage<Byte>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -414,16 +402,10 @@ public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: Nul
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getByte(index: Int): Byte {
+    public fun getUnboxed(index: Int): Byte {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getByte], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Byte = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toByteArray(): ByteArray = array.toMutableArray()
@@ -440,8 +422,11 @@ public class ByteColumnStorage(private val array: ImmutableByteArray, nulls: Nul
 }
 
 /** Storage of [Char] values in an [ImmutableCharArray], see [PrimitiveColumnStorage]. */
-public class CharColumnStorage(private val array: ImmutableCharArray, nulls: NullMask? = null) :
-    PrimitiveColumnStorage<Char>(nulls) {
+public class CharColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableCharArray,
+    nulls: NullMask? = null,
+) : PrimitiveColumnStorage<Char>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -455,16 +440,10 @@ public class CharColumnStorage(private val array: ImmutableCharArray, nulls: Nul
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getChar(index: Int): Char {
+    public fun getUnboxed(index: Int): Char {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getChar], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Char = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toCharArray(): CharArray = array.toMutableArray()
@@ -481,8 +460,11 @@ public class CharColumnStorage(private val array: ImmutableCharArray, nulls: Nul
 }
 
 /** Storage of [Boolean] values in an [ImmutableBooleanArray], see [PrimitiveColumnStorage]. */
-public class BooleanColumnStorage(private val array: ImmutableBooleanArray, nulls: NullMask? = null) :
-    PrimitiveColumnStorage<Boolean>(nulls) {
+public class BooleanColumnStorage(
+    /** The values, with a placeholder where they're `null` (see [isNull]): for loops that check that themselves. */
+    internal val array: ImmutableBooleanArray,
+    nulls: NullMask? = null,
+) : PrimitiveColumnStorage<Boolean>(nulls) {
     init {
         requireMatchingSize(nulls, array.size)
     }
@@ -496,16 +478,10 @@ public class BooleanColumnStorage(private val array: ImmutableBooleanArray, null
      *
      * @throws NullPointerException if the value is `null` (see [isNull]).
      */
-    public fun getBoolean(index: Int): Boolean {
+    public fun getUnboxed(index: Int): Boolean {
         if (isNull(index)) throwNullAt(index)
         return array[index]
     }
-
-    /**
-     * The value at [index], unboxed like [getBoolean], but without checking for `null`: a placeholder if it's `null`.
-     * For loops that check [isNull] themselves.
-     */
-    internal fun getUnboxed(index: Int): Boolean = array[index]
 
     /** The values copied into a new array, with placeholders where they're `null` (see [isNull]). */
     public fun toBooleanArray(): BooleanArray = array.toMutableArray()
@@ -609,35 +585,35 @@ internal fun throwNullAt(index: Int): Nothing = throw NullPointerException("The 
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Int} */
 public fun ColumnStorage<Int?>.getInt(index: Int): Int =
-    if (this is IntColumnStorage) getInt(index) else (get(index) ?: throwNullAt(index)) as Int
+    if (this is IntColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Int
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Long} */
 public fun ColumnStorage<Long?>.getLong(index: Int): Long =
-    if (this is LongColumnStorage) getLong(index) else (get(index) ?: throwNullAt(index)) as Long
+    if (this is LongColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Long
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Double} */
 public fun ColumnStorage<Double?>.getDouble(index: Int): Double =
-    if (this is DoubleColumnStorage) getDouble(index) else (get(index) ?: throwNullAt(index)) as Double
+    if (this is DoubleColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Double
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Float} */
 public fun ColumnStorage<Float?>.getFloat(index: Int): Float =
-    if (this is FloatColumnStorage) getFloat(index) else (get(index) ?: throwNullAt(index)) as Float
+    if (this is FloatColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Float
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Short} */
 public fun ColumnStorage<Short?>.getShort(index: Int): Short =
-    if (this is ShortColumnStorage) getShort(index) else (get(index) ?: throwNullAt(index)) as Short
+    if (this is ShortColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Short
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Byte} */
 public fun ColumnStorage<Byte?>.getByte(index: Int): Byte =
-    if (this is ByteColumnStorage) getByte(index) else (get(index) ?: throwNullAt(index)) as Byte
+    if (this is ByteColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Byte
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Char} */
 public fun ColumnStorage<Char?>.getChar(index: Int): Char =
-    if (this is CharColumnStorage) getChar(index) else (get(index) ?: throwNullAt(index)) as Char
+    if (this is CharColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Char
 
 /** @include [UnboxedGetterDocs] {@set [UnboxedGetterDocs.TYPE] Boolean} */
 public fun ColumnStorage<Boolean?>.getBoolean(index: Int): Boolean =
-    if (this is BooleanColumnStorage) getBoolean(index) else (get(index) ?: throwNullAt(index)) as Boolean
+    if (this is BooleanColumnStorage) getUnboxed(index) else (get(index) ?: throwNullAt(index)) as Boolean
 
 // endregion
 

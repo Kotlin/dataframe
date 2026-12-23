@@ -100,6 +100,6 @@ private fun productOfDeviationsSum(
         return column1.indices.sumOf { (column1[it] - mean1) * (column2[it] - mean2) }
     }
     var sum = 0.0
-    for (i in column1.indices) sum += (values1.getDouble(i) - mean1) * (values2.getDouble(i) - mean2)
+    for (i in column1.indices) sum += (values1.getUnboxed(i) - mean1) * (values2.getUnboxed(i) - mean2)
     return sum
 }

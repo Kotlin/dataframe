@@ -79,11 +79,13 @@ internal val sumTypeConversion: CalculateReturnType = { type, _ ->
  * the type of the values.
  */
 internal fun NumberColumnStorage<*>.sum(skipNaN: Boolean): Number =
+    // `array` is read in the loops, not hoisted into a local before them like elsewhere: in this function, that made
+    // the sum of nullable `Int`s (the last branch) up to twice as slow in half of the JVMs (`sumNullableInt` benchmark)
     when (this) {
         is DoubleColumnStorage -> {
             var sum = 0.0
             forEachNonNullIndex {
-                val value = getUnboxed(it)
+                val value = array[it]
                 if (!(skipNaN && value.isNaN())) sum += value
             }
             sum
@@ -92,7 +94,7 @@ internal fun NumberColumnStorage<*>.sum(skipNaN: Boolean): Number =
         is FloatColumnStorage -> {
             var sum = 0.0f
             forEachNonNullIndex {
-                val value = getUnboxed(it)
+                val value = array[it]
                 if (!(skipNaN && value.isNaN())) sum += value
             }
             sum

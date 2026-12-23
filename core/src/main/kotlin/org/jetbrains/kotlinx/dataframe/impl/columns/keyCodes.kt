@@ -95,13 +95,13 @@ private fun primitiveCodes(storages: List<PrimitiveColumnStorage<*>>): KeyCodes 
  */
 private inline fun PrimitiveColumnStorage<*>.forEachBits(action: (row: Int, bits: Long) -> Unit) {
     when (this) {
-        is IntColumnStorage -> for (row in indices) action(row, getUnboxed(row).toLong())
-        is LongColumnStorage -> for (row in indices) action(row, getUnboxed(row))
-        is DoubleColumnStorage -> for (row in indices) action(row, getUnboxed(row).toBits())
-        is FloatColumnStorage -> for (row in indices) action(row, getUnboxed(row).toBits().toLong())
-        is ShortColumnStorage -> for (row in indices) action(row, getUnboxed(row).toLong())
-        is ByteColumnStorage -> for (row in indices) action(row, getUnboxed(row).toLong())
-        is CharColumnStorage -> for (row in indices) action(row, getUnboxed(row).code.toLong())
-        is BooleanColumnStorage -> for (row in indices) action(row, if (getUnboxed(row)) 1L else 0L)
+        is IntColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].toLong()) }
+        is LongColumnStorage -> array.let { values -> for (row in indices) action(row, values[row]) }
+        is DoubleColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].toBits()) }
+        is FloatColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].toBits().toLong()) }
+        is ShortColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].toLong()) }
+        is ByteColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].toLong()) }
+        is CharColumnStorage -> array.let { values -> for (row in indices) action(row, values[row].code.toLong()) }
+        is BooleanColumnStorage -> array.let { values -> for (row in indices) action(row, if (values[row]) 1L else 0L) }
     }
 }

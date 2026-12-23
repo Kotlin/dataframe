@@ -135,19 +135,21 @@ private inline fun PrimitiveColumnStorage<*>.indexOfBest(
     when (this) {
         is CharColumnStorage -> {
             var best = Char(0)
+            val values = array
             indexOfBestByValue(
                 isBetter,
-                compareToBest = { getUnboxed(it).compareTo(best) },
-                setBest = { best = getUnboxed(it) },
+                compareToBest = { values[it].compareTo(best) },
+                setBest = { best = values[it] },
             )
         }
 
         is BooleanColumnStorage -> {
             var best = false
+            val values = array
             indexOfBestByValue(
                 isBetter,
-                compareToBest = { getUnboxed(it).compareTo(best) },
-                setBest = { best = getUnboxed(it) },
+                compareToBest = { values[it].compareTo(best) },
+                setBest = { best = values[it] },
             )
         }
 

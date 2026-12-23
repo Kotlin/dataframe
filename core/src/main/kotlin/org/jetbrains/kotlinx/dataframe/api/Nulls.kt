@@ -159,9 +159,18 @@ private fun AnyCol.isNullAt(): IndexPredicate =
 /** Tests whether the value at an index of this column is [`NaN`][NaN], like `this[index].isNaN`. */
 private fun AnyCol.isNaNAt(): IndexPredicate =
     when (val values = values()) {
-        is DoubleColumnStorage -> IndexPredicate { !values.isNull(it) && values.getUnboxed(it).isNaN() }
-        is FloatColumnStorage -> IndexPredicate { !values.isNull(it) && values.getUnboxed(it).isNaN() }
+        is DoubleColumnStorage -> {
+            val array = values.array
+            IndexPredicate { !values.isNull(it) && array[it].isNaN() }
+        }
+
+        is FloatColumnStorage -> {
+            val array = values.array
+            IndexPredicate { !values.isNull(it) && array[it].isNaN() }
+        }
+
         is PrimitiveColumnStorage<*> -> IndexPredicate { false }
+
         else -> IndexPredicate { index -> this[index].isNaN }
     }
 
